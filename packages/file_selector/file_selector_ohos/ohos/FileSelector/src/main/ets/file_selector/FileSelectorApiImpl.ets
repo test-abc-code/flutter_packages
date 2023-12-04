@@ -15,14 +15,15 @@
 
 import fs from '@ohos.file.fs';
 import picker from '@ohos.file.picker';
-import Log from '@ohos/flutter_embedding/src/main/ets/util/Log';
+import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
 import { Result, FileTypes, FileResponse, FileSelectorApiCodec, wrapError } from './GeneratedFileSelectorApi'
-import type { BinaryMessenger } from '@ohos/flutter_embedding/src/main/ets/plugin/common/BinaryMessenger';
-import type MessageCodec from '@ohos/flutter_embedding/src/main/ets/plugin/common/MessageCodec';
-import BasicMessageChannel, { Reply } from '@ohos/flutter_embedding/src/main/ets/plugin/common/BasicMessageChannel';
-import type { AbilityPluginBinding } from '@ohos/flutter_embedding/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
-import type common from '@ohos.app.ability.common';
+import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+import MessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/MessageCodec';
+import BasicMessageChannel, { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
+import { AbilityPluginBinding } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
+import common from '@ohos.app.ability.common';
 import { photoPickerSelect, documentPickerSelect } from './FIleSelectorUtil'
+import ArrayList from '@ohos.util.ArrayList';
 
 const TAG = "FileSelectorApiImpl";
 const DOCUMENT = "Document";
@@ -52,17 +53,17 @@ export class FileSelectorApiImpl {
             let PhotoSelectOptions = new picker.PhotoSelectOptions();
             PhotoSelectOptions.MIMEType = type;
             PhotoSelectOptions.maxSelectNumber = 1;
-            photoPickerSelect(PhotoSelectOptions, this.getContext()).then((PhotoSelectResult) => {
+            photoPickerSelect(PhotoSelectOptions, this.getContext()).then((PhotoSelectResult: picker.PhotoSelectResult) => {
               console.info('PhotoViewPicker.select successfully, PhotoSelectResult uri: ' + JSON.stringify(PhotoSelectResult));
-              let res = <picker.PhotoSelectResult>(PhotoSelectResult);
+              let res: picker.PhotoSelectResult = PhotoSelectResult;
               FileSelectorApiImpl.toFileResponse(res.photoUris[0] , type, PICTURE)
                 .then((file) => {
                   result.success(file);
-              }).catch((err) => {
+              }).catch((err: ESObject) => {
                   Log.e(TAG, 'PhotoViewPicker.select failed with err: ' + err);
                   result.error(err);
               });
-            }).catch((err) => {
+            }).catch((err: ESObject) => {
               Log.e(TAG, 'PhotoViewPicker.select failed with err: ' + err);
               result.error(new Error("Failed to read file, err: " + err));
             });
@@ -74,14 +75,15 @@ export class FileSelectorApiImpl {
         case DOCUMENT:
           try {
             let documentSelectOptions = new picker.DocumentSelectOptions();
-            documentPickerSelect(documentSelectOptions, this.getContext()).then((documentPickerResult) => {
-              if (isNaN(Number(documentPickerResult))) {
-                let uri = documentPickerResult[0];
+            documentSelectOptions.maxSelectNumber = 1;
+            documentPickerSelect(documentSelectOptions, this.getContext()).then((documentPickerResult: ESObject) => {
+              if (Number.isNaN(Number(documentPickerResult))) {
+                let uri: string = documentPickerResult[0];
                 Log.i(TAG,'documentPickerSelect select successfully, documentPicker uri: ' + uri);
                 FileSelectorApiImpl.toFileResponse(uri, TEXT_MIME_TYPE, TEXT)
                   .then((file) => {
                     result.success(file);
-                  }).catch((err) => {
+                  }).catch((err: ESObject) => {
                   Log.e(TAG, 'documentPickerSelect select failed with err: ' + err);
                   result.error(err);
                 });
@@ -119,18 +121,18 @@ export class FileSelectorApiImpl {
             let PhotoSelectOptions = new picker.PhotoSelectOptions();
             PhotoSelectOptions.MIMEType = type;
             PhotoSelectOptions.maxSelectNumber = 5;
-            photoPickerSelect(PhotoSelectOptions, this.getContext()).then((PhotoSelectResult) => {
+            photoPickerSelect(PhotoSelectOptions, this.getContext()).then((PhotoSelectResult: picker.PhotoSelectResult) => {
               Log.i(TAG, 'PhotoViewPicker.select successfully, PhotoSelectResult uri: ' + JSON.stringify(PhotoSelectResult));
-              let res = <picker.PhotoSelectResult>(PhotoSelectResult);
+              const res: picker.PhotoSelectResult = PhotoSelectResult; //<picker.PhotoSelectResult>(PhotoSelectResult);
               FileSelectorApiImpl.toFileListResponse(res.photoUris , type, PICTURE)
                 .then((files) => {
                   Log.i(TAG, 'PhotoViewPicker.select successfully, uri: ' + JSON.stringify(PhotoSelectResult));
                   result.success(files);
-                }).catch((err) => {
+                }).catch((err: ESObject) => {
                   Log.e(TAG, 'PhotoViewPicker.select failed with err: ' + err);
                   result.error(err);
               });
-            }).catch((err) => {
+            }).catch((err: ESObject) => {
               Log.e(TAG, 'PhotoViewPicker.select failed with err: ' + err);
               result.error(new Error("Failed to read file, err: " + err));
             });
@@ -142,14 +144,15 @@ export class FileSelectorApiImpl {
         case DOCUMENT:
           try {
             let documentSelectOptions = new picker.DocumentSelectOptions();
-            documentPickerSelect(documentSelectOptions, this.getContext()).then((documentPickerResult) => {
-              if (isNaN(Number(documentPickerResult))) {
+            documentSelectOptions.maxSelectNumber = 5;
+            documentPickerSelect(documentSelectOptions, this.getContext()).then((documentPickerResult: ESObject) => {
+              if (Number.isNaN(Number(documentPickerResult))) {
                 let pickerResult = documentPickerResult as Array<string>;
                 Log.i(TAG,'documentPickerSelect select successfully, documentPicker uris: ' + pickerResult.toString());
                 FileSelectorApiImpl.toFileListResponse(pickerResult, TEXT_MIME_TYPE, TEXT)
                   .then((files) => {
                     result.success(files);
-                  }).catch((err) => {
+                  }).catch((err: ESObject) => {
                   Log.e(TAG, 'documentPickerSelect select failed with err: ' + err);
                   result.error(err);
                 });
@@ -173,7 +176,7 @@ export class FileSelectorApiImpl {
     throw new Error('Method not implemented.')
   }
 
-  static getCodec(): MessageCodec<any> {
+  static getCodec(): MessageCodec<ESObject> {
     return FileSelectorApiCodec.INSTANCE;
   }
 
@@ -181,51 +184,45 @@ export class FileSelectorApiImpl {
     let api = this;
     {
       this.binding = abilityPluginBinding;
-      let channel = new BasicMessageChannel<any>(
+      const channel: BasicMessageChannel<ESObject> = new BasicMessageChannel<ESObject>(
         binaryMessenger, "dev.flutter.pigeon.FileSelectorApi.openFile", FileSelectorApiImpl.getCodec());
       channel.setMessageHandler({
-        onMessage(msg: any, reply: Reply<any>): void {
+        onMessage(msg: ESObject, reply: Reply<ESObject>): void {
           Log.d(TAG, 'onMessage reply:' + reply)
-          let wrapped = new Array<any>();
-          let args = msg as Array<any>;
-          let initialDirectoryArg = args[0] as string;
-          let allowedTypesArg = args[1] as FileTypes;
-          api.openFile(initialDirectoryArg, allowedTypesArg, {
-            success: (result: any): void => {
-              wrapped.push(result);
-              reply.reply(wrapped);
-            },
-
-            error: (error: Error): void => {
-              let wrappedError = wrapError(error);
-              reply.reply(wrappedError);
-            }
+          const wrapped: Array<ESObject> = new Array<ESObject>();
+          const args: Array<ESObject> = msg as Array<ESObject>;
+          const initialDirectoryArg = args[0] as string;
+          const allowedTypesArg = args[1] as FileTypes;
+          const resultCallback: Result<FileResponse> = new ResultBuilder((result: FileResponse): void => {
+            wrapped.push(result);
+            reply.reply(wrapped);
+          },(error: Error): void => {
+            const wrappedError: ArrayList<ESObject> = msg.wrapError(error);
+            reply.reply(wrappedError);
           })
+          api.openFile(initialDirectoryArg, allowedTypesArg, resultCallback);
         }
       });
     }
     {
       this.binding = abilityPluginBinding;
-      let channel = new BasicMessageChannel<any>(
+      const channel: BasicMessageChannel<ESObject>  = new BasicMessageChannel<ESObject>(
         binaryMessenger, "dev.flutter.pigeon.FileSelectorApi.openFiles", FileSelectorApiImpl.getCodec());
       channel.setMessageHandler({
-        onMessage(msg: any, reply: Reply<any>): void {
+        onMessage(msg: ESObject, reply: Reply<ESObject>): void {
           Log.d(TAG, 'onMessage reply:' + reply)
-          let wrapped = new Array<any>();
-          let args = msg as Array<any>;
-          let initialDirectoryArg = args[0] as string;
-          let allowedTypesArg = args[1] as FileTypes;
-          api.openFiles(initialDirectoryArg, allowedTypesArg, {
-            success: (result: any): void => {
-              wrapped.push(result);
-              reply.reply(wrapped);
-            },
-
-            error: (error: Error): void => {
-              let wrappedError = wrapError(error);
-              reply.reply(wrappedError);
-            }
+          const wrapped: Array<ESObject> = new Array<ESObject>();
+          const args: Array<ESObject> = msg as Array<ESObject>;
+          const initialDirectoryArg = args[0] as string;
+          const allowedTypesArg = args[1] as FileTypes;
+          const resultCallback: Result<Array<FileResponse>> = new ResultsBuilder((result: Array<FileResponse>): void => {
+            wrapped.push(result);
+            reply.reply(wrapped);
+          },(error: Error): void => {
+            const wrappedError: ArrayList<ESObject> = msg.wrapError(error);
+            reply.reply(wrappedError);
           })
+          api.openFiles(initialDirectoryArg, allowedTypesArg, resultCallback);
         }
       });
     }
@@ -248,7 +245,7 @@ export class FileSelectorApiImpl {
 
   static async toFileListResponse(uris: string[], type: string, name: string): Promise<Array<FileResponse>> {
     let files = new Array<FileResponse>();
-    for (var i = 0; i < uris.length; i++) {
+    for (let i = 0; i < uris.length; i++) {
       let file = fs.openSync(uris[i]);
       let stream = fs.fdopenStreamSync(file.fd, "r");
       let stat = fs.statSync(file.fd);
@@ -271,7 +268,7 @@ export class FileSelectorApiImpl {
   }
 }
 
-function tryConvertExtensionsToMimetypes(list: Array<string>): Array<string> {
+function tryConvertExtensionsToMimetypes(list: Array<string>): Array<string> | null {
   if (list == undefined || list.length == 0) {
     Log.w(TAG, 'list is empty')
     return null;
@@ -296,4 +293,23 @@ function tryConvertExtensionsToMimetypes(list: Array<string>): Array<string> {
     }
   }
   return mimeTypes;
+}
+
+class ResultBuilder{
+  success : (result: FileResponse)=>void
+  error: (error: Error) =>void
+
+  constructor(success:ESObject , error:ESObject) {
+    this.success = success
+    this.error = error
+  }
+}
+class ResultsBuilder{
+  success : (result: Array<FileResponse>)=>void
+  error: (error: Error) =>void
+
+  constructor(success:ESObject , error:ESObject) {
+    this.success = success
+    this.error = error
+  }
 }

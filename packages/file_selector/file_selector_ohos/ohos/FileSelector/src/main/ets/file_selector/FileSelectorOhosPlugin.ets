@@ -13,22 +13,22 @@
 * limitations under the License.
 */
 
-import AbilityAware from '@ohos/flutter_embedding/src/main/ets/embedding/engine/plugins/ability/AbilityAware';
+import AbilityAware from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityAware';
 import {
   AbilityPluginBinding
-} from '@ohos/flutter_embedding/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
+} from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
 import {
   FlutterPlugin,
   FlutterPluginBinding
-} from '@ohos/flutter_embedding/src/main/ets/embedding/engine/plugins/FlutterPlugin';
+} from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/FlutterPlugin';
 import { FileSelectorApiImpl } from './FileSelectorApiImpl'
 
 const TAG = "FileSelectorOhosPlugin"
 
 export default class FileSelectorOhosPlugin implements FlutterPlugin, AbilityAware {
 
-  private pluginBinding: FlutterPluginBinding;
-  private fileSelectorApi: FileSelectorApiImpl;
+  private pluginBinding: FlutterPluginBinding | null = null;
+  private fileSelectorApi: FileSelectorApiImpl | null = null;
 
   getUniqueClassName(): string {
     return "FileSelectorOhosPlugin"
@@ -36,8 +36,9 @@ export default class FileSelectorOhosPlugin implements FlutterPlugin, AbilityAwa
 
   onAttachedToAbility(binding: AbilityPluginBinding): void {
     this.fileSelectorApi = new FileSelectorApiImpl(binding);
-    this.fileSelectorApi.setup(
-      this.pluginBinding.getBinaryMessenger(), binding);
+    if (this.pluginBinding != null) {
+      this.fileSelectorApi.setup(this.pluginBinding.getBinaryMessenger(), binding);
+    }
   }
 
   onDetachedFromAbility(): void {

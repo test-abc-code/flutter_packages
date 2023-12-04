@@ -13,9 +13,9 @@
 * limitations under the License.
 */
 
-import { ByteBuffer } from '@ohos/flutter_embedding/src/main/ets/util/ByteBuffer';
-import StandardMessageCodec from '@ohos/flutter_embedding/src/main/ets/plugin/common/StandardMessageCodec';
-import Log from '@ohos/flutter_embedding/src/main/ets/util/Log';
+import { ByteBuffer } from '@ohos/flutter_ohos/src/main/ets/util/ByteBuffer';
+import StandardMessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/StandardMessageCodec';
+import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
 
 const TAG = "GeneratedFileSelectorApi";
 
@@ -24,17 +24,17 @@ class FlutterError extends Error {
   public code: string;
 
   /** The error details. Must be a datatype supported by the api codec. */
-  public details: any;
+  public details: ESObject;
 
-  constructor(code: string, message: string, details: any) {
+  constructor(code: string, message: string, details: ESObject) {
     super(message);
     this.code = code;
     this.details = details;
   }
 }
 
-export function wrapError(exception: Error): Array<any> {
-  let errorList = new Array<any>();
+export function wrapError(exception: Error): Array<ESObject> {
+  let errorList: Array<ESObject> = new Array<ESObject>();
   if (exception instanceof FlutterError) {
     let error = exception as FlutterError;
     errorList.push(error.code);
@@ -118,8 +118,8 @@ export class FileResponse {
     this.bytes = bytes;
   }
 
-  toList(): Array<any> {
-    let toListResult = new Array<any>();
+  toList(): Array<ESObject> {
+    let toListResult: Array<ESObject> = new Array<ESObject>();
     toListResult.push(this.path);
     toListResult.push(this.mimeType);
     toListResult.push(this.name);
@@ -128,32 +128,32 @@ export class FileResponse {
     return toListResult;
   }
 
-  static fromList(list: Array<any>): FileResponse {
-    let path = list[0];
-    let mimeType = list[1];
-    let name = list[2];
-    let size = list[3];
-    let bytes = list[4];
+  static fromList(list: Array<ESObject>): FileResponse {
+    let path: ESObject = list[0];
+    let mimeType: ESObject = list[1];
+    let name: ESObject = list[2];
+    let size: ESObject = list[3];
+    let bytes: ESObject = list[4];
     let response = new FileResponse(path, mimeType, name, size, bytes);
     return response;
   }
 }
 
 export class FileTypes {
-  mimeTypes: Array<string>;
+  mimeTypes: Array<string> = [];
 
   getMimeTypes(): Array<string>  {
     return this.mimeTypes;
   }
 
-  setMimeTypes(setterArg: Array<string>): void {
+  setMimeTypes(setterArg: Array<string> | null): void {
     if (setterArg == null) {
       throw new Error("Nonnull field \"mimeTypes\" is null.");
     }
     this.mimeTypes = setterArg;
   }
 
-  extensions: Array<string>;
+  extensions: Array<string> = [];
 
   getExtensions(): Array<string> {
     return this.extensions;
@@ -169,18 +169,18 @@ export class FileTypes {
   /** Constructor is non-public to enforce null safety; use Builder. */
   FileTypes() {}
 
-  toList(): Array<any> {
-    let toListResult = new Array<any>();
+  toList(): Array<ESObject> {
+    let toListResult: Array<ESObject>  = new Array<ESObject>();
     toListResult.push(this.mimeTypes);
     toListResult.push(this.extensions);
     return toListResult;
   }
 
-  static fromList(list: Array<any>): FileTypes {
+  static fromList(list: Array<ESObject>): FileTypes {
     let pigeonResult = new FileTypes();
-    let mimeTypes = list[0];
+    let mimeTypes: ESObject = list[0];
     pigeonResult.setMimeTypes(mimeTypes as Array<string>);
-    let extensions = list[1];
+    let extensions: ESObject = list[1];
     pigeonResult.setExtensions(extensions as Array<string>);
     Log.d(TAG, 'readValueOfType fromList  mimeTypes:' + mimeTypes + '  extensions:' + pigeonResult.getExtensions())
     return pigeonResult;
@@ -198,22 +198,22 @@ export class FileSelectorApiCodec extends StandardMessageCodec {
 
     private FileSelectorApiCodec() {}
 
-    readValueOfType(type: number, buffer: ByteBuffer): any {
+    readValueOfType(type: number, buffer: ByteBuffer): ESObject {
       switch (type) {
         case 128:
-          var res0 =  FileResponse.fromList(super.readValue(buffer) as Array<any>);
+          let res0 =  FileResponse.fromList(super.readValue(buffer) as Array<ESObject>);
           return res0;
         case -127:
-          let vur = super.readValue(buffer)
-          var res1 =  FileTypes.fromList(vur as Array<any>);
+          let vur: ESObject = super.readValue(buffer)
+          let res1 =  FileTypes.fromList(vur as Array<ESObject>);
           return res1;
         default:
-          var res2 = super.readValueOfType(type, buffer);
+          let res2: ESObject = super.readValueOfType(type, buffer);
           return res2;
       }
     }
 
-    writeValue(stream: ByteBuffer, value: any): any {
+    writeValue(stream: ByteBuffer, value: ESObject): ESObject {
       if (value instanceof FileResponse) {
         stream.writeInt8(128);
         return this.writeValue(stream, (value as FileResponse).toList());

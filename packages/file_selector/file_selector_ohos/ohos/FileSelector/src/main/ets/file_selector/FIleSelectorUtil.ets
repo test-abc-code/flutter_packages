@@ -21,12 +21,13 @@ const ARGS_ZERO = 0;
 const ARGS_ONE = 1;
 const ARGS_TWO = 2;
 
-const PhotoViewMIMETypes = {
-  IMAGE_TYPE: 'image/*',
-  VIDEO_TYPE: 'video/*',
-  IMAGE_VIDEO_TYPE: '*/*',
-  INVALID_TYPE: ''
+enum PhotoViewMIMETypes {
+  IMAGE_TYPE = 'image/*',
+  VIDEO_TYPE = 'video/*',
+  IMAGE_VIDEO_TYPE = '*/*',
+  INVALID_TYPE = ''
 }
+
 
 const PHOTO_VIEW_MIME_TYPE_MAP = new Map([
   [PhotoViewMIMETypes.IMAGE_TYPE, 'FILTER_MEDIA_TYPE_IMAGE'],
@@ -34,8 +35,14 @@ const PHOTO_VIEW_MIME_TYPE_MAP = new Map([
   [PhotoViewMIMETypes.IMAGE_VIDEO_TYPE, 'FILTER_MEDIA_TYPE_ALL'],
 ]);
 
-export async function photoPickerSelect(option: picker.PhotoSelectOptions, context: common.UIAbilityContext) {
-  let config = {
+
+interface  ConfigText {
+   action: string;
+   type: string;
+   parameters: ESObject;
+}
+export async function photoPickerSelect(option: picker.PhotoSelectOptions, context: common.UIAbilityContext): Promise<ESObject> {
+  let config: ConfigText = {
     action: 'ohos.want.action.photoPicker',
     type: 'multipleselect',
     parameters: {
@@ -44,22 +51,27 @@ export async function photoPickerSelect(option: picker.PhotoSelectOptions, conte
       filterMediaType: '*/*'
     },
   }
-  if (option.maxSelectNumber > 0) {
+
+  if (option.maxSelectNumber != null && option.maxSelectNumber > 0) {
     let select = (option.maxSelectNumber === 1) ? 'singleselect' : 'multipleselect';
     config.type = select;
     config.parameters.uri = select;
     config.parameters.maxSelectCount = option.maxSelectNumber;
   }
-  if (option.MIMEType.length > 0 && PHOTO_VIEW_MIME_TYPE_MAP.has(option.MIMEType)) {
+  if (option.MIMEType != null && option.MIMEType.length > 0 && PHOTO_VIEW_MIME_TYPE_MAP.has(option.MIMEType)) {
     config.parameters.filterMediaType = PHOTO_VIEW_MIME_TYPE_MAP.get(option.MIMEType);
   }
 
   try {
     let result = await context.startAbilityForResult(config, {displayId: 1});
     console.log('[picker] result: ' + JSON.stringify(result));
-    let uris = result.want.parameters['select-item-list'];
-    let isOrigin = result.want.parameters['isOriginal'];
-    let selectResult = new picker.PhotoSelectResult();
+    let uris: ESObject = null;
+    let isOrigin: ESObject = null;
+    if (result.want?.parameters != null) {
+      uris = result.want.parameters['select-item-list'];
+      isOrigin = result.want.parameters['isOriginal'];
+    }
+    let selectResult: ESObject  = new picker.PhotoSelectResult();
     if (result.resultCode === -1) {
       result.resultCode = 0;
       uris = [];
@@ -69,7 +81,7 @@ export async function photoPickerSelect(option: picker.PhotoSelectOptions, conte
       selectResult.isOriginalPhoto = isOrigin as boolean;
     }
 
-    return new Promise((resolve, reject) => {
+    return new Promise<picker.PhotoSelectResult>((resolve, reject) => {
       if (result.resultCode === 0) {
         resolve(selectResult);
       } else {
@@ -83,24 +95,35 @@ export async function photoPickerSelect(option: picker.PhotoSelectOptions, conte
   return undefined;
 }
 
-export async function documentPickerSelect(option: picker.DocumentSelectOptions, context: common.UIAbilityContext) {
-  let config = {
+interface ConfigParameters {
+  action: string;
+  parameters: ESObject;
+}
+
+export async function documentPickerSelect(option: picker.DocumentSelectOptions, context: common.UIAbilityContext): Promise<ESObject> {
+  let config: ConfigParameters = {
     action: 'ohos.want.action.OPEN_FILE',
     parameters: {
       startMode: 'choose',
+      key_pick_num: 5
     }
+  }
+
+
+  if (option.maxSelectNumber != null && option.maxSelectNumber > 0) {
+    config.parameters.key_pick_num = option.maxSelectNumber;
   }
 
   try {
     let result = await context.startAbilityForResult(config, {displayId: 1});
-    let select_item_list = result.want.parameters.select_item_list;
-    let uris = select_item_list.valueOf();
+    let select_item_list: ESObject = result.want?.parameters?.select_item_list;
+    let uris: ESObject = select_item_list.valueOf();
 
-    return new Promise((resolve, reject) => {
+    return new Promise<ESObject>((resolve, reject) => {
       if (result.resultCode === 0) {
         resolve(uris);
       } else {
-        console.error('[picker] err: ' + result.resultCode +  "message" + result.want.parameters.message);
+        console.error('[picker] err: ' + result.resultCode +  "message" + result.want?.parameters?.message);
         reject(result.resultCode);
       }
     })
