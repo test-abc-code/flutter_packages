@@ -59,9 +59,11 @@ dependencies:
 
 ## FAQ
 
-### 一、 运行 `flutter pub get` 遇到 `"File name too long"` 问题
+### 一、 运行 `flutter pub get` 遇到 `"File name too long"` 问题或运行 `flutter build`遇到`"The length of path exceeds the maximum length:259"`报错
 
-打开`Git Bash`或`运行 cmd`（需要将git添加到环境变量中）,执行以下命令：
-``` 
-  git config --global core.longpaths true
+ 添加PUB_CACHE环境变量（需要重启命令行/编译软件，路径尽量靠近根目录），例：
+
 ```
+export PUB_CACHE = D:\Pub
+```
+执行`flutter clean`后重新运行命令
