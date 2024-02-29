@@ -1814,7 +1814,7 @@ class WebViewClientFlutterApiCodec extends StandardMessageCodec {
     switch (type) {
       case 128:
         return WebResourceErrorData.fromArray(this.readValue(buffer));
-      case -127:
+      case 129:
         return WebResourceRequestData.fromArray(this.readValue(buffer));
       default:
         return super.readValueOfType(type, buffer);
@@ -1826,7 +1826,7 @@ class WebViewClientFlutterApiCodec extends StandardMessageCodec {
       stream.writeInt8(128);
       super.writeValue(stream, value.toArray());
     } else if (value instanceof WebResourceRequestData) {
-      stream.writeInt8(-127);
+      stream.writeInt8(129);
       super.writeValue(stream, value.toArray());
     } else {
       super.writeValue(stream, value);
@@ -2930,13 +2930,13 @@ export abstract class FlutterAssetManagerHostApi {
       if (api != null) {
         channel.setMessageHandler(
           {
-            onMessage: (message: ESObject, reply: Reply<ESObject>) => {
+            onMessage: async (message: ESObject, reply: Reply<ESObject>) => {
               let wrapped: ArrayList<ESObject> = new ArrayList<ESObject>();
               const args: Array<ESObject> = message;
               const pathArg: string = args[0];
               try {
-                let output: ESObject = api.list(pathArg);
-                wrapped.insert(null, 0);
+                let output: ESObject = await api.list(pathArg);
+                wrapped.insert(output, 0);
               } catch (err) {
                 const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
                 wrapped = wrappedError;
@@ -2964,7 +2964,7 @@ export abstract class FlutterAssetManagerHostApi {
               const nameArg: string = args[0];
               try {
                 let output: ESObject = api.getAssetFilePathByName(nameArg);
-                wrapped.insert(null, 0);
+                wrapped.insert(output, 0);
               } catch (err) {
                 const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
                 wrapped = wrappedError;
