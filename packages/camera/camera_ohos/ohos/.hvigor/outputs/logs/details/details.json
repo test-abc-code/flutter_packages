@@ -6,24 +6,25 @@
         "API_TYPE": "stageMode",
         "TARGETS": [
           {
-            "name": "default"
+            "name": "default",
+            "runtimeOS": "HarmonyOS"
           }
         ],
         "DEVICE_TYPES": [
-          "default",
+          "phone",
           "tablet"
         ]
       }
     ]
   },
-  "totalTime": 23018136000,
+  "totalTime": 40690747500,
   "moduleNum": 1,
   "taskTime": {
     "compileArkTS": 0,
     "buildArkTS": 0,
     "compileJS": 0,
     "buildJS": 0,
-    "compileResource": 1061247300,
+    "compileResource": 1151685200,
     "packageHap": 0,
     "signHap": 0
   },
@@ -43,7 +44,11 @@
   ],
   "MODULES": [
     {
-      "TARGETS": []
+      "TARGETS": [
+        {
+          "NAME": "default"
+        }
+      ]
     }
   ],
   "BUILD_MODE_SET": [
