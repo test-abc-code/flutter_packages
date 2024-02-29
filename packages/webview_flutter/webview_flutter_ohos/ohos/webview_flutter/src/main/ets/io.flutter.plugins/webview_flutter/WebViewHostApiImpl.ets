@@ -82,14 +82,17 @@ export class WebViewHostApiImpl extends WebViewHostApi {
 
   loadUrl(instanceId: number, url: string, headers: Map<string, string>): void {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
-    try {
-      if (url.startsWith("resources/rawfile/")) {
-        webView.getController().loadUrl($rawfile(url.replace("resources/rawfile/","")), this.toWebHeaders(headers));
-      }else {
-        webView.getController().loadUrl(url, this.toWebHeaders(headers));
+    if (webView.getIsControllerAttached()) {
+      try {
+        if (url.startsWith("resources/rawfile/")) {
+          webView.getController().loadUrl($rawfile(url.replace("resources/rawfile/","")), this.toWebHeaders(headers));
+        }else {
+          webView.getController().loadUrl(url, this.toWebHeaders(headers));
+        }
+      } catch (err) {
+        Log.e(TAG, "loadUrl err = " + err);
       }
-    } catch (err) {
-      Log.e(TAG, "loadUrl err = " + err);
+    } else {
       setTimeout(
         () => {
           this.loadUrl(instanceId, url, headers);
@@ -278,6 +281,16 @@ export class WebViewPlatformView extends PlatformView {
 
   private returnValueForShouldOverrideUrlLoading: boolean = false;
 
+  private isControllerAttached: boolean = false;
+
+  getIsControllerAttached(): boolean {
+    return this.isControllerAttached;
+  }
+
+  private onControllerAttached = () => {
+    this.isControllerAttached = true;
+  }
+
   private onDownloadStart = (event: ESObject) => {
     if (this.downloadListener) {
       this.downloadListener.onDownloadStart(
@@ -390,7 +403,8 @@ export class WebViewPlatformView extends PlatformView {
       onPermissionRequest: this.onPermissionRequest,
       onWindowNew: this.onWindowNew,
       onWindowExit: this.onWindowExit,
-      onScroll: this.onScroll
+      onScroll: this.onScroll,
+      onControllerAttached: this.onControllerAttached
     },
     {},
     buildOhosWebView

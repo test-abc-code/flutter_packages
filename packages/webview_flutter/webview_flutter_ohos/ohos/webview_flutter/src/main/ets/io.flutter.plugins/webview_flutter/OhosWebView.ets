@@ -61,7 +61,7 @@ export struct OhosWebView {
           })
           dialogController.open();
           event.handler.setWebController(newWebViewController);
-        })
+        }).onControllerAttached(DynamicUtils.getParams(this.params, "onControllerAttached"))
     }
   }
 }
