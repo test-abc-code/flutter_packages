@@ -1,0 +1,13 @@
+{
+  name: 'entry',
+  version: '1.0.0',
+  description: 'Please describe the basic information.',
+  main: '',
+  author: '',
+  license: '',
+  dependencies: {
+    '@ohos/flutter_ohos': 'file:../har/flutter.har',
+    '@ohos/integration_test': 'file:./har/integration_test.har',
+    '@ohos/camera_ohos': 'file:./har/camera_ohos.har',
+  },
+}

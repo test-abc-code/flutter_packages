@@ -1,0 +1,2032 @@
+[2024-02-29T16:31:41.285] [DEBUG] debug-file - env: nodejsVersion=v18.14.1
+[2024-02-29T16:31:41.288] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  hvigorVersion: '4.0.2',
+  dependencies: { '@ohos/hvigor-ohos-plugin': '4.0.2' }
+}
+[2024-02-29T16:31:49.135] [DEBUG] debug-file - env: daemon=true
+[2024-02-29T16:32:08.486] [WARN] debug-file - hvigor client: Check process info failed. If process with pid=15748 exists and it is an hvigor process, please check the WMI function of your environment or starting hvigor with --no-daemon param.
+[2024-02-29T16:32:08.494] [DEBUG] debug-file - hvigor start cli arguments:{
+  prop: [ 'product=default' ],
+  sync: true,
+  analyze: true,
+  parallel: true,
+  incremental: true,
+  daemon: true,
+  _: []
+}
+[2024-02-29T16:32:10.874] [WARN] debug-file - hvigor client: Check process info failed. If process with pid=15748 exists and it is an hvigor process, please check the WMI function of your environment or starting hvigor with --no-daemon param.
+[2024-02-29T16:32:12.982] [WARN] debug-file - hvigor client: Check process info failed. If process with pid=15748 exists and it is an hvigor process, please check the WMI function of your environment or starting hvigor with --no-daemon param.
+[2024-02-29T16:32:15.940] [WARN] debug-file - hvigor client: Check process info failed. If process with pid=15748 exists and it is an hvigor process, please check the WMI function of your environment or starting hvigor with --no-daemon param.
+[2024-02-29T16:32:15.951] [DEBUG] debug-file - session manager: set active socket. socketId=qLGP568sAcUoIYuNAAAB
+[2024-02-29T16:32:15.961] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-02-29T16:32:15.970] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  enableSignTask: true,
+  skipNativeIncremental: false,
+  poolMaxCoreSize: undefined,
+  poolCacheCapacity: undefined,
+  poolCacheTtl: undefined
+}
+[2024-02-29T16:32:15.974] [DEBUG] debug-file - Cache service initialization finished in 4 ms 
+[2024-02-29T16:32:15.975] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2024-02-29T16:32:15.977] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2024-02-29T16:32:15.979] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2024-02-29T16:32:15.982] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2024-02-29T16:32:15.986] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:32:19.748] [DEBUG] debug-file - hvigorfile, require result:  {}
+[2024-02-29T16:32:19.748] [DEBUG] debug-file - hvigorfile, binding system plugins {}
+[2024-02-29T16:32:19.914] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:32:19.915] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:32:19.923] [DEBUG] debug-file - hvigorfile, require result:  {}
+[2024-02-29T16:32:19.923] [DEBUG] debug-file - hvigorfile, binding system plugins {}
+[2024-02-29T16:32:19.955] [DEBUG] debug-file - Module camera Collected Dependency: 
+[2024-02-29T16:32:19.955] [DEBUG] debug-file - Module camera's total dependency: 0
+[2024-02-29T16:32:19.960] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=camera, buildMode=debug
+[2024-02-29T16:32:19.960] [DEBUG] debug-file - Target 'default' config: {}
+[2024-02-29T16:32:19.961] [DEBUG] debug-file - Module 'camera' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+}
+[2024-02-29T16:32:19.961] [DEBUG] debug-file - End initialize module-target build option map, moduleName=camera
+[2024-02-29T16:32:19.961] [DEBUG] debug-file - Module 'camera' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+} in this build.
+[2024-02-29T16:32:19.963] [DEBUG] debug-file - require SDK: toolchains,ArkTS; moduleName=camera
+[2024-02-29T16:32:19.970] [DEBUG] debug-file - Module camera task initialization takes 6 ms 
+[2024-02-29T16:32:19.971] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:32:20.042] [DEBUG] debug-file - hvigorfile, resolve hvigorfile dependencies in 72 ms 
+[2024-02-29T16:32:20.044] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-02-29T16:32:20.044] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-02-29T16:32:20.045] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-02-29T16:32:20.045] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-02-29T16:32:20.046] [DEBUG] debug-file - Module ohos Collected Dependency: 
+[2024-02-29T16:32:20.046] [DEBUG] debug-file - Module ohos's total dependency: 0
+[2024-02-29T16:32:20.047] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2024-02-29T16:32:20.056] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains
+[2024-02-29T16:32:20.063] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains
+[2024-02-29T16:32:20.067] [DEBUG] debug-file - Sdk init in 16 ms 
+[2024-02-29T16:32:20.080] [DEBUG] debug-file - Project task initialization takes 13 ms 
+[2024-02-29T16:32:20.086] [DEBUG] debug-file - Sdk init in 5 ms 
+[2024-02-29T16:32:20.088] [DEBUG] debug-file - project has submodules:camera
+[2024-02-29T16:32:20.089] [DEBUG] debug-file - module:camera no need to execute packageHap
+[2024-02-29T16:32:20.090] [DEBUG] debug-file - Configuration phase cost:4 s 116 ms 
+[2024-02-29T16:32:20.093] [DEBUG] debug-file - Configuration task cost before running: 4 s 127 ms 
+[2024-02-29T16:32:20.093] [DEBUG] debug-file - camera : init start {
+  rss: 261451776,
+  heapTotal: 123842560,
+  heapUsed: 102482272,
+  external: 1063406,
+  arrayBuffers: 114526
+}
+[2024-02-29T16:32:20.093] [DEBUG] debug-file - Executing task :camera:init
+[2024-02-29T16:32:20.095] [DEBUG] debug-file - camera : init end {
+  rss: 261464064,
+  heapTotal: 123842560,
+  heapUsed: 102527872,
+  external: 1063446,
+  arrayBuffers: 115466
+}
+[2024-02-29T16:32:20.095] [DEBUG] debug-file - runTaskFromQueue task cost before running: 4 s 130 ms 
+[2024-02-29T16:32:20.096] [INFO] debug-file - Finished :camera:init... after 3 ms 
+[2024-02-29T16:32:20.096] [DEBUG] debug-file - ohos : init start {
+  rss: 261468160,
+  heapTotal: 123842560,
+  heapUsed: 102580288,
+  external: 1063446,
+  arrayBuffers: 117270
+}
+[2024-02-29T16:32:20.096] [DEBUG] debug-file - Executing task ::init
+[2024-02-29T16:32:20.096] [DEBUG] debug-file - ohos : init end {
+  rss: 261468160,
+  heapTotal: 123842560,
+  heapUsed: 102605672,
+  external: 1063446,
+  arrayBuffers: 118202
+}
+[2024-02-29T16:32:20.096] [DEBUG] debug-file - runTaskFromQueue task cost before running: 4 s 131 ms 
+[2024-02-29T16:32:20.096] [INFO] debug-file - Finished ::init... after 1 ms 
+[2024-02-29T16:32:20.106] [DEBUG] debug-file - Module 'camera' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+} in this build.
+[2024-02-29T16:32:20.111] [DEBUG] debug-file - hvigor build process will be closed.
+[2024-02-29T16:32:20.115] [DEBUG] debug-file - The build request was finished
+[2024-02-29T16:32:20.117] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-02-29T16:32:20.118] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-02-29T16:32:26.690] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-02-29T16:32:26.691] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-02-29T16:32:39.308] [DEBUG] debug-file - session manager: set active socket. socketId=cIYWKlVDij8l-GlsAAAD
+[2024-02-29T16:32:39.316] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-02-29T16:32:39.320] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: true,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  enableSignTask: true,
+  skipNativeIncremental: false,
+  poolMaxCoreSize: undefined,
+  poolCacheCapacity: undefined,
+  poolCacheTtl: undefined
+}
+[2024-02-29T16:32:39.321] [DEBUG] debug-file - Cache service initialization finished in 1 ms 
+[2024-02-29T16:32:39.322] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:32:39.328] [DEBUG] debug-file - hvigorfile, require result:  {}
+[2024-02-29T16:32:39.328] [DEBUG] debug-file - hvigorfile, binding system plugins {}
+[2024-02-29T16:32:39.333] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:32:39.335] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:32:39.339] [DEBUG] debug-file - hvigorfile, require result:  {}
+[2024-02-29T16:32:39.339] [DEBUG] debug-file - hvigorfile, binding system plugins {}
+[2024-02-29T16:32:39.345] [DEBUG] debug-file - Module camera Collected Dependency: 
+[2024-02-29T16:32:39.345] [DEBUG] debug-file - Module camera's total dependency: 0
+[2024-02-29T16:32:39.348] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=camera, buildMode=debug
+[2024-02-29T16:32:39.348] [DEBUG] debug-file - Target 'default' config: {}
+[2024-02-29T16:32:39.348] [DEBUG] debug-file - Module 'camera' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+}
+[2024-02-29T16:32:39.348] [DEBUG] debug-file - End initialize module-target build option map, moduleName=camera
+[2024-02-29T16:32:39.348] [DEBUG] debug-file - Module 'camera' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+} in this build.
+[2024-02-29T16:32:39.349] [DEBUG] debug-file - require SDK: toolchains,ArkTS; moduleName=camera
+[2024-02-29T16:32:39.353] [DEBUG] debug-file - Module camera task initialization takes 3 ms 
+[2024-02-29T16:32:39.354] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:32:39.416] [DEBUG] debug-file - hvigorfile, resolve hvigorfile dependencies in 62 ms 
+[2024-02-29T16:32:39.416] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-02-29T16:32:39.417] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-02-29T16:32:39.417] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-02-29T16:32:39.417] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-02-29T16:32:39.419] [DEBUG] debug-file - Module ohos Collected Dependency: 
+[2024-02-29T16:32:39.419] [DEBUG] debug-file - Module ohos's total dependency: 0
+[2024-02-29T16:32:39.420] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2024-02-29T16:32:39.427] [DEBUG] debug-file - Sdk init in 4 ms 
+[2024-02-29T16:32:39.435] [DEBUG] debug-file - Project task initialization takes 9 ms 
+[2024-02-29T16:32:39.439] [DEBUG] debug-file - Sdk init in 4 ms 
+[2024-02-29T16:32:39.440] [DEBUG] debug-file - project has submodules:camera
+[2024-02-29T16:32:39.441] [DEBUG] debug-file - module:camera no need to execute packageHap
+[2024-02-29T16:32:39.441] [DEBUG] debug-file - Configuration phase cost:121 ms 
+[2024-02-29T16:32:39.443] [DEBUG] debug-file - Configuration task cost before running: 124 ms 
+[2024-02-29T16:32:39.449] [DEBUG] debug-file - camera : default@PreBuild start {
+  rss: 241328128,
+  heapTotal: 111521792,
+  heapUsed: 98497736,
+  external: 1062489,
+  arrayBuffers: 112071
+}
+[2024-02-29T16:32:39.449] [DEBUG] debug-file - Executing task :camera:default@PreBuild
+[2024-02-29T16:32:39.454] [DEBUG] debug-file - current product is not Atomic service.
+[2024-02-29T16:32:39.583] [DEBUG] debug-file - Use tool [win32: JAVA_HOME, CLASSPATH]
+ [
+  {
+    JAVA_HOME: 'D:\\software\\DevEco Studio 4.1.3.500\\DevEco Studio\\jbr'
+  },
+  { CLASSPATH: undefined }
+]
+[2024-02-29T16:32:39.584] [DEBUG] debug-file - Use tool [win32: NODE_HOME]
+ [ { NODE_HOME: 'C:\\Users\\xyhuangdk\\node\\node-18.14.1' } ]
+[2024-02-29T16:32:39.615] [DEBUG] debug-file - camera : default@PreBuild end {
+  rss: 264187904,
+  heapTotal: 133898240,
+  heapUsed: 96252904,
+  external: 1030937,
+  arrayBuffers: 64595
+}
+[2024-02-29T16:32:39.615] [DEBUG] debug-file - runTaskFromQueue task cost before running: 297 ms 
+[2024-02-29T16:32:39.616] [INFO] debug-file - Finished :camera:default@PreBuild... after 168 ms 
+[2024-02-29T16:32:39.618] [DEBUG] debug-file - camera : default@CreateHarBuildProfile start {
+  rss: 264212480,
+  heapTotal: 133898240,
+  heapUsed: 96485368,
+  external: 1030937,
+  arrayBuffers: 66433
+}
+[2024-02-29T16:32:39.618] [DEBUG] debug-file - Executing task :camera:default@CreateHarBuildProfile
+[2024-02-29T16:32:39.620] [DEBUG] debug-file - camera : default@CreateHarBuildProfile end {
+  rss: 264220672,
+  heapTotal: 133898240,
+  heapUsed: 96523824,
+  external: 1030937,
+  arrayBuffers: 67421
+}
+[2024-02-29T16:32:39.620] [DEBUG] debug-file - runTaskFromQueue task cost before running: 302 ms 
+[2024-02-29T16:32:39.620] [INFO] debug-file - Finished :camera:default@CreateHarBuildProfile... after 2 ms 
+[2024-02-29T16:32:39.622] [DEBUG] debug-file - camera : default@ProcessOHPackageJson start {
+  rss: 264241152,
+  heapTotal: 133898240,
+  heapUsed: 96718888,
+  external: 1030937,
+  arrayBuffers: 69294
+}
+[2024-02-29T16:32:39.622] [DEBUG] debug-file - Executing task :camera:default@ProcessOHPackageJson
+[2024-02-29T16:32:39.625] [DEBUG] debug-file - camera : default@ProcessOHPackageJson end {
+  rss: 264249344,
+  heapTotal: 133898240,
+  heapUsed: 96755832,
+  external: 1030937,
+  arrayBuffers: 70280
+}
+[2024-02-29T16:32:39.625] [DEBUG] debug-file - runTaskFromQueue task cost before running: 307 ms 
+[2024-02-29T16:32:39.625] [INFO] debug-file - Finished :camera:default@ProcessOHPackageJson... after 3 ms 
+[2024-02-29T16:32:39.627] [DEBUG] debug-file - camera : default@ConfigureCmake start {
+  rss: 264257536,
+  heapTotal: 133898240,
+  heapUsed: 96929680,
+  external: 1030937,
+  arrayBuffers: 72150
+}
+[2024-02-29T16:32:39.627] [DEBUG] debug-file - Executing task :camera:default@ConfigureCmake
+[2024-02-29T16:32:39.627] [DEBUG] debug-file - camera : default@ConfigureCmake end {
+  rss: 264257536,
+  heapTotal: 133898240,
+  heapUsed: 96960336,
+  external: 1030937,
+  arrayBuffers: 73124
+}
+[2024-02-29T16:32:39.627] [DEBUG] debug-file - runTaskFromQueue task cost before running: 309 ms 
+[2024-02-29T16:32:39.628] [INFO] debug-file - Finished :camera:default@ConfigureCmake... after 1 ms 
+[2024-02-29T16:32:39.630] [DEBUG] debug-file - camera : default@MergeProfile start {
+  rss: 264269824,
+  heapTotal: 133898240,
+  heapUsed: 97160896,
+  external: 1030937,
+  arrayBuffers: 74976
+}
+[2024-02-29T16:32:39.630] [DEBUG] debug-file - Executing task :camera:default@MergeProfile
+[2024-02-29T16:32:39.632] [DEBUG] debug-file - Change app api release type with 'Beta1'
+[2024-02-29T16:32:39.632] [DEBUG] debug-file - Change app compile API version with '4.1.0.52'
+[2024-02-29T16:32:39.632] [DEBUG] debug-file - Change app target API version with '40100011'
+[2024-02-29T16:32:39.632] [DEBUG] debug-file - Change app minimum API version with '40100011'
+[2024-02-29T16:32:39.635] [DEBUG] debug-file - camera : default@MergeProfile end {
+  rss: 264318976,
+  heapTotal: 133898240,
+  heapUsed: 97280400,
+  external: 1030937,
+  arrayBuffers: 77607
+}
+[2024-02-29T16:32:39.635] [DEBUG] debug-file - runTaskFromQueue task cost before running: 317 ms 
+[2024-02-29T16:32:39.635] [INFO] debug-file - Finished :camera:default@MergeProfile... after 5 ms 
+[2024-02-29T16:32:39.636] [DEBUG] debug-file - camera : default@BuildNativeWithCmake start {
+  rss: 264323072,
+  heapTotal: 133898240,
+  heapUsed: 97496128,
+  external: 1030937,
+  arrayBuffers: 79453
+}
+[2024-02-29T16:32:39.636] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithCmake
+[2024-02-29T16:32:39.637] [DEBUG] debug-file - camera : default@BuildNativeWithCmake end {
+  rss: 264323072,
+  heapTotal: 133898240,
+  heapUsed: 97522032,
+  external: 1030937,
+  arrayBuffers: 80439
+}
+[2024-02-29T16:32:39.637] [DEBUG] debug-file - runTaskFromQueue task cost before running: 319 ms 
+[2024-02-29T16:32:39.637] [INFO] debug-file - Finished :camera:default@BuildNativeWithCmake... after 1 ms 
+[2024-02-29T16:32:39.640] [DEBUG] debug-file - camera : default@ProcessProfile start {
+  rss: 264323072,
+  heapTotal: 133898240,
+  heapUsed: 97739704,
+  external: 1039129,
+  arrayBuffers: 90501
+}
+[2024-02-29T16:32:39.640] [DEBUG] debug-file - Executing task :camera:default@ProcessProfile
+[2024-02-29T16:32:39.642] [DEBUG] debug-file - [
+  'C:\\Users\\xyhuangdk\\node\\node-18.14.1\\node.exe',
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\ets\\build-tools\\ets-loader\\bin\\ark\\ts2abc.js',
+  '--target-api-version',
+  '11'
+]
+[2024-02-29T16:32:58.259] [DEBUG] debug-file - 11.0.2.0
+[2024-02-29T16:32:58.261] [DEBUG] debug-file - camera : default@ProcessProfile end {
+  rss: 266317824,
+  heapTotal: 133898240,
+  heapUsed: 99626432,
+  external: 1086473,
+  arrayBuffers: 139850
+}
+[2024-02-29T16:32:58.261] [DEBUG] debug-file - runTaskFromQueue task cost before running: 18 s 943 ms 
+[2024-02-29T16:32:58.261] [INFO] debug-file - Finished :camera:default@ProcessProfile... after 18 s 622 ms 
+[2024-02-29T16:32:58.262] [DEBUG] debug-file - camera : default@BuildNativeWithNinja start {
+  rss: 266321920,
+  heapTotal: 133898240,
+  heapUsed: 99855872,
+  external: 1086473,
+  arrayBuffers: 141722
+}
+[2024-02-29T16:32:58.263] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithNinja
+[2024-02-29T16:32:58.265] [DEBUG] debug-file - camera : default@BuildNativeWithNinja end {
+  rss: 266321920,
+  heapTotal: 133898240,
+  heapUsed: 99927904,
+  external: 1086473,
+  arrayBuffers: 142709
+}
+[2024-02-29T16:32:58.265] [DEBUG] debug-file - runTaskFromQueue task cost before running: 18 s 947 ms 
+[2024-02-29T16:32:58.265] [INFO] debug-file - Finished :camera:default@BuildNativeWithNinja... after 3 ms 
+[2024-02-29T16:32:58.271] [DEBUG] debug-file - camera : default@LintArkTS start {
+  rss: 266334208,
+  heapTotal: 133898240,
+  heapUsed: 100319808,
+  external: 1094665,
+  arrayBuffers: 152777
+}
+[2024-02-29T16:32:58.271] [DEBUG] debug-file - Executing task :camera:default@LintArkTS
+[2024-02-29T16:32:58.280] [DEBUG] debug-file - default@LintArkTS work[0] is submitted.
+[2024-02-29T16:32:58.281] [DEBUG] debug-file - default@LintArkTS work[0] is pushed to ready queue.
+[2024-02-29T16:32:58.282] [DEBUG] debug-file - default@LintArkTS work[0] has been dispatched to worker[0].
+[2024-02-29T16:32:58.282] [DEBUG] debug-file - default@LintArkTS work[0] is dispatched.
+[2024-02-29T16:32:58.282] [DEBUG] debug-file - camera : default@LintArkTS end {
+  rss: 266625024,
+  heapTotal: 133898240,
+  heapUsed: 100768016,
+  external: 1096025,
+  arrayBuffers: 131356
+}
+[2024-02-29T16:32:58.286] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@ProcessResource
+[2024-02-29T16:32:58.287] [DEBUG] debug-file - camera : default@ProcessResource start {
+  rss: 266702848,
+  heapTotal: 133898240,
+  heapUsed: 100982576,
+  external: 1104217,
+  arrayBuffers: 140553
+}
+[2024-02-29T16:32:58.290] [DEBUG] debug-file - Executing task :camera:default@ProcessResource
+[2024-02-29T16:32:58.292] [DEBUG] debug-file - camera : default@ProcessResource end {
+  rss: 266911744,
+  heapTotal: 133898240,
+  heapUsed: 101122168,
+  external: 1104217,
+  arrayBuffers: 141531
+}
+[2024-02-29T16:32:58.296] [DEBUG] debug-file - runTaskFromQueue task cost before running: 18 s 977 ms 
+[2024-02-29T16:32:58.299] [INFO] debug-file - Finished :camera:default@ProcessResource... after 12 ms 
+[2024-02-29T16:32:58.302] [DEBUG] debug-file - camera : default@ProcessLibs start {
+  rss: 267329536,
+  heapTotal: 133898240,
+  heapUsed: 101548632,
+  external: 1120601,
+  arrayBuffers: 159779
+}
+[2024-02-29T16:32:58.302] [DEBUG] debug-file - Executing task :camera:default@ProcessLibs
+[2024-02-29T16:32:58.303] [DEBUG] debug-file - Libs: E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\cmake\default\obj
+E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs
+[2024-02-29T16:32:58.312] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:32:58.314] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:32:58.314] [DEBUG] debug-file - []
+[2024-02-29T16:32:58.314] [DEBUG] debug-file - camera : default@ProcessLibs end {
+  rss: 267059200,
+  heapTotal: 133898240,
+  heapUsed: 101998352,
+  external: 1123673,
+  arrayBuffers: 165585
+}
+[2024-02-29T16:32:58.314] [DEBUG] debug-file - runTaskFromQueue task cost before running: 18 s 996 ms 
+[2024-02-29T16:32:58.315] [INFO] debug-file - Finished :camera:default@ProcessLibs... after 13 ms 
+[2024-02-29T16:32:58.318] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@CompileResource
+[2024-02-29T16:32:58.320] [DEBUG] debug-file - camera : default@CompileResource start {
+  rss: 267284480,
+  heapTotal: 133898240,
+  heapUsed: 102318136,
+  external: 1123673,
+  arrayBuffers: 167889
+}
+[2024-02-29T16:32:58.320] [DEBUG] debug-file - Executing task :camera:default@CompileResource
+[2024-02-29T16:32:58.331] [DEBUG] debug-file - Use tool [C:\Users\xyhuangdk\AppData\Local\Huawei\Sdk\HarmonyOS-NEXT-DP1\base\toolchains\restool.exe]
+ [
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\toolchains\\restool.exe',
+  '-l',
+  'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json'
+]
+[2024-02-29T16:32:58.332] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 237457408,
+  heapTotal: 96149504,
+  heapUsed: 85641568,
+  external: 1050217,
+  arrayBuffers: 84704
+} os memoryUsage :21.906723022460938
+[2024-02-29T16:32:59.708] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2024-02-29T16:32:59.713] [DEBUG] debug-file - camera : default@CompileResource end {
+  rss: 289808384,
+  heapTotal: 91168768,
+  heapUsed: 83026584,
+  external: 1029527,
+  arrayBuffers: 63185
+}
+[2024-02-29T16:32:59.713] [DEBUG] debug-file - runTaskFromQueue task cost before running: 20 s 395 ms 
+[2024-02-29T16:32:59.714] [INFO] debug-file - Finished :camera:default@CompileResource... after 1 s 394 ms 
+[2024-02-29T16:32:59.717] [DEBUG] debug-file - camera : default@DoNativeStrip start {
+  rss: 290242560,
+  heapTotal: 91168768,
+  heapUsed: 83329928,
+  external: 1029527,
+  arrayBuffers: 65056
+}
+[2024-02-29T16:32:59.717] [DEBUG] debug-file - Executing task :camera:default@DoNativeStrip
+[2024-02-29T16:32:59.718] [DEBUG] debug-file - Start executing task ,{} DoNativeStrip
+[2024-02-29T16:32:59.719] [DEBUG] debug-file - do not need strip,now start copy so file in libs
+[2024-02-29T16:32:59.722] [DEBUG] debug-file - strip task all done
+[2024-02-29T16:32:59.722] [DEBUG] debug-file - do not need strip,copied so file in libs
+[2024-02-29T16:32:59.722] [DEBUG] debug-file - Task execution end,{} DoNativeStrip
+[2024-02-29T16:32:59.722] [DEBUG] debug-file - camera : default@DoNativeStrip end {
+  rss: 290746368,
+  heapTotal: 91168768,
+  heapUsed: 83595560,
+  external: 1031063,
+  arrayBuffers: 66358
+}
+[2024-02-29T16:32:59.722] [DEBUG] debug-file - runTaskFromQueue task cost before running: 20 s 404 ms 
+[2024-02-29T16:32:59.722] [INFO] debug-file - Finished :camera:default@DoNativeStrip... after 5 ms 
+[2024-02-29T16:32:59.724] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles start {
+  rss: 291188736,
+  heapTotal: 91168768,
+  heapUsed: 83835792,
+  external: 1031063,
+  arrayBuffers: 68211
+}
+[2024-02-29T16:32:59.724] [DEBUG] debug-file - Executing task :camera:default@ProcessObfuscationFiles
+[2024-02-29T16:32:59.724] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles end {
+  rss: 291340288,
+  heapTotal: 91168768,
+  heapUsed: 83872232,
+  external: 1031063,
+  arrayBuffers: 69202
+}
+[2024-02-29T16:32:59.725] [DEBUG] debug-file - runTaskFromQueue task cost before running: 20 s 406 ms 
+[2024-02-29T16:32:59.725] [INFO] debug-file - Finished :camera:default@ProcessObfuscationFiles... after 1 ms 
+[2024-02-29T16:32:59.729] [DEBUG] debug-file - camera : default@CacheNativeLibs start {
+  rss: 291266560,
+  heapTotal: 91168768,
+  heapUsed: 83281456,
+  external: 1031063,
+  arrayBuffers: 69423
+}
+[2024-02-29T16:32:59.730] [DEBUG] debug-file - Executing task :camera:default@CacheNativeLibs
+[2024-02-29T16:32:59.730] [DEBUG] debug-file - cache-native-libs start
+[2024-02-29T16:32:59.734] [DEBUG] debug-file - cache-native-libs end
+[2024-02-29T16:32:59.734] [DEBUG] debug-file - camera : default@CacheNativeLibs end {
+  rss: 291540992,
+  heapTotal: 91168768,
+  heapUsed: 83376848,
+  external: 1031063,
+  arrayBuffers: 63451
+}
+[2024-02-29T16:32:59.734] [DEBUG] debug-file - runTaskFromQueue task cost before running: 20 s 416 ms 
+[2024-02-29T16:32:59.735] [INFO] debug-file - Finished :camera:default@CacheNativeLibs... after 5 ms 
+[2024-02-29T16:33:05.798] [DEBUG] debug-file - worker[0] has one work done.
+[2024-02-29T16:33:05.798] [DEBUG] debug-file - default@LintArkTS work[0] done.
+[2024-02-29T16:33:05.798] [DEBUG] debug-file - A work dispatched to worker[0] failed because unable to get work from ready queue.
+[2024-02-29T16:33:05.799] [INFO] debug-file - Finished :camera:default@LintArkTS... after 7 s 529 ms 
+[2024-02-29T16:33:05.806] [DEBUG] debug-file - camera : default@PackageHar start {
+  rss: 554491904,
+  heapTotal: 91168768,
+  heapUsed: 83849976,
+  external: 1037593,
+  arrayBuffers: 73382
+}
+[2024-02-29T16:33:05.806] [DEBUG] debug-file - Executing task :camera:default@PackageHar
+[2024-02-29T16:33:05.898] [DEBUG] debug-file - camera : default@PackageHar end {
+  rss: 556720128,
+  heapTotal: 91430912,
+  heapUsed: 84359344,
+  external: 1070369,
+  arrayBuffers: 104027
+}
+[2024-02-29T16:33:05.899] [DEBUG] debug-file - runTaskFromQueue task cost before running: 26 s 580 ms 
+[2024-02-29T16:33:05.899] [INFO] debug-file - Finished :camera:default@PackageHar... after 93 ms 
+[2024-02-29T16:33:05.900] [DEBUG] debug-file - camera : assembleHar start {
+  rss: 556888064,
+  heapTotal: 91430912,
+  heapUsed: 84552152,
+  external: 1070369,
+  arrayBuffers: 105874
+}
+[2024-02-29T16:33:05.900] [DEBUG] debug-file - Executing task :camera:assembleHar
+[2024-02-29T16:33:05.900] [DEBUG] debug-file - camera : assembleHar end {
+  rss: 556920832,
+  heapTotal: 91430912,
+  heapUsed: 84576672,
+  external: 1070369,
+  arrayBuffers: 106826
+}
+[2024-02-29T16:33:05.900] [DEBUG] debug-file - runTaskFromQueue task cost before running: 26 s 582 ms 
+[2024-02-29T16:33:05.900] [INFO] debug-file - Finished :camera:assembleHar... after 1 ms 
+[2024-02-29T16:33:05.901] [DEBUG] debug-file - BUILD SUCCESSFUL in 26 s 582 ms 
+[2024-02-29T16:33:05.902] [DEBUG] debug-file - Update task camera:default@PreBuild input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\AppScope\app.json5 cache by regenerate.
+[2024-02-29T16:33:05.903] [DEBUG] debug-file - Update task camera:default@PreBuild input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\module.json5 cache by regenerate.
+[2024-02-29T16:33:05.904] [DEBUG] debug-file - Update task camera:default@PreBuild input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\build-profile.json5 cache by regenerate.
+[2024-02-29T16:33:05.904] [DEBUG] debug-file - Update task camera:default@PreBuild input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build-profile.json5 cache by regenerate.
+[2024-02-29T16:33:05.904] [DEBUG] debug-file - Update task camera:default@PreBuild input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\oh-package.json5 cache by regenerate.
+[2024-02-29T16:33:05.905] [DEBUG] debug-file - Incremental task camera:default@PreBuild post-execution cost:4 ms .
+[2024-02-29T16:33:05.905] [DEBUG] debug-file - Update task camera:default@CreateHarBuildProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\AppScope\app.json5 cache by regenerate.
+[2024-02-29T16:33:05.906] [DEBUG] debug-file - Update task camera:default@CreateHarBuildProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\build-profile.json5 cache by regenerate.
+[2024-02-29T16:33:05.906] [DEBUG] debug-file - Update task camera:default@CreateHarBuildProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\BuildProfile.ets cache.
+[2024-02-29T16:33:05.907] [DEBUG] debug-file - Incremental task camera:default@CreateHarBuildProfile post-execution cost:2 ms .
+[2024-02-29T16:33:05.907] [DEBUG] debug-file - Update task camera:default@ConfigureCmake output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\.cxx\default\default\hvigor cache.
+[2024-02-29T16:33:05.907] [DEBUG] debug-file - Incremental task camera:default@ConfigureCmake post-execution cost:1 ms .
+[2024-02-29T16:33:05.907] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\AppScope\app.json5 cache by regenerate.
+[2024-02-29T16:33:05.908] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\build-profile.json5 cache by regenerate.
+[2024-02-29T16:33:05.908] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\module.json5 cache by regenerate.
+[2024-02-29T16:33:05.909] [DEBUG] debug-file - Update task camera:default@MergeProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache.
+[2024-02-29T16:33:05.909] [DEBUG] debug-file - Incremental task camera:default@MergeProfile post-execution cost:3 ms .
+[2024-02-29T16:33:05.910] [DEBUG] debug-file - Update task camera:default@ProcessProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache by regenerate.
+[2024-02-29T16:33:05.910] [DEBUG] debug-file - Update task camera:default@ProcessProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache.
+[2024-02-29T16:33:05.911] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile post-execution cost:2 ms .
+[2024-02-29T16:33:05.912] [DEBUG] debug-file - Update task camera:default@LintArkTS input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\ets cache by regenerate.
+[2024-02-29T16:33:05.924] [DEBUG] debug-file - Update task camera:default@LintArkTS input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\BuildProfile.ets cache by regenerate.
+[2024-02-29T16:33:05.924] [DEBUG] debug-file - Incremental task camera:default@LintArkTS post-execution cost:13 ms .
+[2024-02-29T16:33:05.925] [DEBUG] debug-file - Update task camera:default@ProcessResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache.
+[2024-02-29T16:33:05.925] [DEBUG] debug-file - Incremental task camera:default@ProcessResource post-execution cost:1 ms .
+[2024-02-29T16:33:05.925] [DEBUG] debug-file - Update task camera:default@ProcessLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs cache by regenerate.
+[2024-02-29T16:33:05.926] [DEBUG] debug-file - Update task camera:default@ProcessLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache.
+[2024-02-29T16:33:05.927] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs post-execution cost:3 ms .
+[2024-02-29T16:33:05.927] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\resources cache by regenerate.
+[2024-02-29T16:33:05.932] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache by regenerate.
+[2024-02-29T16:33:05.932] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache by regenerate.
+[2024-02-29T16:33:05.933] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default cache.
+[2024-02-29T16:33:05.935] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default\ResourceTable.h cache.
+[2024-02-29T16:33:05.936] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default cache.
+[2024-02-29T16:33:05.937] [DEBUG] debug-file - Incremental task camera:default@CompileResource post-execution cost:10 ms .
+[2024-02-29T16:33:05.937] [DEBUG] debug-file - Update task camera:default@DoNativeStrip input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:33:05.937] [DEBUG] debug-file - Update task camera:default@DoNativeStrip output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache.
+[2024-02-29T16:33:05.938] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip post-execution cost:2 ms .
+[2024-02-29T16:33:05.939] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:33:05.939] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:33:05.940] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json cache.
+[2024-02-29T16:33:05.941] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs post-execution cost:3 ms .
+[2024-02-29T16:33:05.941] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default cache by regenerate.
+[2024-02-29T16:33:05.942] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera cache by regenerate.
+[2024-02-29T16:33:05.955] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:33:05.955] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\ResourceTable.txt cache by regenerate.
+[2024-02-29T16:33:05.956] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\pm\default cache by regenerate.
+[2024-02-29T16:33:05.957] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\cache\default\default@PackageHar cache.
+[2024-02-29T16:33:05.968] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\outputs\default cache.
+[2024-02-29T16:33:05.969] [DEBUG] debug-file - Incremental task camera:default@PackageHar post-execution cost:29 ms .
+[2024-02-29T16:33:05.982] [DEBUG] debug-file - hvigor build process will be closed.
+[2024-02-29T16:33:05.988] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-02-29T16:33:05.989] [DEBUG] debug-file - session manager: send message to worker process.
+[2024-02-29T16:33:05.990] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-02-29T16:33:05.991] [DEBUG] debug-file - watch worker: worker id should be larger than 0. Nothing will be sent to any worker thread.
+[2024-02-29T16:38:02.514] [DEBUG] debug-file - env: nodejsVersion=v18.14.1
+[2024-02-29T16:38:02.517] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  hvigorVersion: '4.0.2',
+  dependencies: { '@ohos/hvigor-ohos-plugin': '4.0.2' }
+}
+[2024-02-29T16:38:02.518] [DEBUG] debug-file - env: daemon=false
+[2024-02-29T16:38:02.518] [DEBUG] debug-file - no-daemon, use the default node options
+[2024-02-29T16:38:03.014] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  enableSignTask: true,
+  skipNativeIncremental: false,
+  poolMaxCoreSize: undefined,
+  poolCacheCapacity: undefined,
+  poolCacheTtl: undefined
+}
+[2024-02-29T16:38:03.020] [DEBUG] debug-file - Cache service initialization finished in 6 ms 
+[2024-02-29T16:38:03.021] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2024-02-29T16:38:03.022] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2024-02-29T16:38:03.023] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2024-02-29T16:38:03.026] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2024-02-29T16:38:03.031] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:38:06.136] [DEBUG] debug-file - hvigorfile, require result:  { appTasks: [Getter] }
+[2024-02-29T16:38:06.136] [DEBUG] debug-file - hvigorfile, binding system plugins { appTasks: [Getter] }
+[2024-02-29T16:38:06.337] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:38:06.339] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:38:06.348] [DEBUG] debug-file - hvigorfile, require result:  { harTasks: [Getter] }
+[2024-02-29T16:38:06.348] [DEBUG] debug-file - hvigorfile, binding system plugins { harTasks: [Getter] }
+[2024-02-29T16:38:06.385] [DEBUG] debug-file - Module camera Collected Dependency: 
+[2024-02-29T16:38:06.386] [DEBUG] debug-file - Module camera's total dependency: 0
+[2024-02-29T16:38:06.391] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=camera, buildMode=debug
+[2024-02-29T16:38:06.392] [DEBUG] debug-file - Target 'default' config: {}
+[2024-02-29T16:38:06.393] [DEBUG] debug-file - Module 'camera' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+}
+[2024-02-29T16:38:06.393] [DEBUG] debug-file - End initialize module-target build option map, moduleName=camera
+[2024-02-29T16:38:06.394] [DEBUG] debug-file - Module 'camera' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+} in this build.
+[2024-02-29T16:38:06.396] [DEBUG] debug-file - require SDK: toolchains,ArkTS; moduleName=camera
+[2024-02-29T16:38:06.406] [DEBUG] debug-file - Module camera task initialization takes 7 ms 
+[2024-02-29T16:38:06.407] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:38:06.408] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-02-29T16:38:06.409] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-02-29T16:38:06.409] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-02-29T16:38:06.410] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-02-29T16:38:06.411] [DEBUG] debug-file - Module ohos Collected Dependency: 
+[2024-02-29T16:38:06.412] [DEBUG] debug-file - Module ohos's total dependency: 0
+[2024-02-29T16:38:06.414] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2024-02-29T16:38:06.424] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains
+[2024-02-29T16:38:06.433] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains
+[2024-02-29T16:38:06.437] [DEBUG] debug-file - Sdk init in 18 ms 
+[2024-02-29T16:38:06.455] [DEBUG] debug-file - Project task initialization takes 18 ms 
+[2024-02-29T16:38:06.462] [DEBUG] debug-file - Sdk init in 7 ms 
+[2024-02-29T16:38:06.464] [DEBUG] debug-file - project has submodules:camera
+[2024-02-29T16:38:06.466] [DEBUG] debug-file - module:camera no need to execute packageHap
+[2024-02-29T16:38:06.467] [DEBUG] debug-file - Configuration phase cost:3 s 447 ms 
+[2024-02-29T16:38:06.469] [DEBUG] debug-file - Configuration task cost before running: 3 s 460 ms 
+[2024-02-29T16:38:06.471] [DEBUG] debug-file - camera : clean start {
+  rss: 261693440,
+  heapTotal: 125153280,
+  heapUsed: 94265544,
+  external: 1048014,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:38:06.471] [DEBUG] debug-file - Executing task :camera:clean
+[2024-02-29T16:38:06.533] [DEBUG] debug-file - camera : clean end {
+  rss: 261738496,
+  heapTotal: 125153280,
+  heapUsed: 95581176,
+  external: 1048054,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:38:06.533] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 525 ms 
+[2024-02-29T16:38:06.535] [INFO] debug-file - Finished :camera:clean... after 63 ms 
+[2024-02-29T16:38:06.541] [DEBUG] debug-file - camera : default@PreBuild start {
+  rss: 261906432,
+  heapTotal: 125153280,
+  heapUsed: 95934072,
+  external: 1056246,
+  arrayBuffers: 87628
+}
+[2024-02-29T16:38:06.541] [DEBUG] debug-file - Executing task :camera:default@PreBuild
+[2024-02-29T16:38:06.550] [DEBUG] debug-file - Incremental task camera:default@PreBuild pre-execution cost: 6 ms .
+[2024-02-29T16:38:06.550] [DEBUG] debug-file - camera : default@PreBuild end {
+  rss: 261713920,
+  heapTotal: 125153280,
+  heapUsed: 96099560,
+  external: 1056246,
+  arrayBuffers: 87628
+}
+[2024-02-29T16:38:06.552] [INFO] debug-file - UP-TO-DATE :camera:default@PreBuild...  
+[2024-02-29T16:38:06.554] [DEBUG] debug-file - camera : default@CreateHarBuildProfile start {
+  rss: 261742592,
+  heapTotal: 125153280,
+  heapUsed: 96549144,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.555] [DEBUG] debug-file - Executing task :camera:default@CreateHarBuildProfile
+[2024-02-29T16:38:06.556] [DEBUG] debug-file - hvigor start cli arguments:{
+  prop: [ 'module=camera@default', 'product=default' ],
+  mode: 'module',
+  daemon: false,
+  _: [ 'clean', 'assembleHar' ]
+}
+[2024-02-29T16:38:06.558] [DEBUG] debug-file - Incremental task camera:default@CreateHarBuildProfile pre-execution cost: 2 ms .
+[2024-02-29T16:38:06.558] [DEBUG] debug-file - camera : default@CreateHarBuildProfile end {
+  rss: 261767168,
+  heapTotal: 125153280,
+  heapUsed: 96648680,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.559] [INFO] debug-file - UP-TO-DATE :camera:default@CreateHarBuildProfile...  
+[2024-02-29T16:38:06.563] [DEBUG] debug-file - camera : default@ProcessOHPackageJson start {
+  rss: 261775360,
+  heapTotal: 125153280,
+  heapUsed: 96867344,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.563] [DEBUG] debug-file - Executing task :camera:default@ProcessOHPackageJson
+[2024-02-29T16:38:06.567] [DEBUG] debug-file - camera : default@ProcessOHPackageJson end {
+  rss: 261832704,
+  heapTotal: 125153280,
+  heapUsed: 96908288,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.567] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 559 ms 
+[2024-02-29T16:38:06.568] [INFO] debug-file - Finished :camera:default@ProcessOHPackageJson... after 5 ms 
+[2024-02-29T16:38:06.570] [DEBUG] debug-file - camera : default@ConfigureCmake start {
+  rss: 261849088,
+  heapTotal: 125153280,
+  heapUsed: 97106072,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.570] [DEBUG] debug-file - Executing task :camera:default@ConfigureCmake
+[2024-02-29T16:38:06.571] [DEBUG] debug-file - camera : default@ConfigureCmake end {
+  rss: 261861376,
+  heapTotal: 125153280,
+  heapUsed: 97138680,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.571] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 563 ms 
+[2024-02-29T16:38:06.572] [INFO] debug-file - Finished :camera:default@ConfigureCmake... after 2 ms 
+[2024-02-29T16:38:06.575] [DEBUG] debug-file - camera : default@MergeProfile start {
+  rss: 261873664,
+  heapTotal: 125153280,
+  heapUsed: 97363560,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:38:06.575] [DEBUG] debug-file - Executing task :camera:default@MergeProfile
+[2024-02-29T16:38:06.578] [DEBUG] debug-file - camera:default@MergeProfile is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json' does not exist.
+[2024-02-29T16:38:06.579] [DEBUG] debug-file - Incremental task camera:default@MergeProfile pre-execution cost: 3 ms .
+[2024-02-29T16:38:06.580] [DEBUG] debug-file - Change app api release type with 'Beta1'
+[2024-02-29T16:38:06.581] [DEBUG] debug-file - Change app compile API version with '4.1.0.52'
+[2024-02-29T16:38:06.581] [DEBUG] debug-file - Change app target API version with '40100011'
+[2024-02-29T16:38:06.582] [DEBUG] debug-file - Change app minimum API version with '40100011'
+[2024-02-29T16:38:06.584] [DEBUG] debug-file - camera : default@MergeProfile end {
+  rss: 261918720,
+  heapTotal: 125153280,
+  heapUsed: 97512680,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:38:06.585] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 576 ms 
+[2024-02-29T16:38:06.585] [INFO] debug-file - Finished :camera:default@MergeProfile... after 10 ms 
+[2024-02-29T16:38:06.587] [DEBUG] debug-file - camera : default@BuildNativeWithCmake start {
+  rss: 261959680,
+  heapTotal: 125153280,
+  heapUsed: 97771992,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:38:06.588] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithCmake
+[2024-02-29T16:38:06.588] [DEBUG] debug-file - camera : default@BuildNativeWithCmake end {
+  rss: 261959680,
+  heapTotal: 125153280,
+  heapUsed: 97799912,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:38:06.589] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 580 ms 
+[2024-02-29T16:38:06.589] [INFO] debug-file - Finished :camera:default@BuildNativeWithCmake... after 2 ms 
+[2024-02-29T16:38:06.595] [DEBUG] debug-file - camera : default@ProcessProfile start {
+  rss: 261984256,
+  heapTotal: 125153280,
+  heapUsed: 98041472,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:38:06.596] [DEBUG] debug-file - Executing task :camera:default@ProcessProfile
+[2024-02-29T16:38:06.598] [DEBUG] debug-file - camera:default@ProcessProfile is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json' has been changed.
+[2024-02-29T16:38:06.598] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile pre-execution cost: 2 ms .
+[2024-02-29T16:38:06.600] [DEBUG] debug-file - [
+  'C:\\Users\\xyhuangdk\\node\\node-18.14.1\\node.exe',
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\ets\\build-tools\\ets-loader\\bin\\ark\\ts2abc.js',
+  '--target-api-version',
+  '11'
+]
+[2024-02-29T16:38:24.133] [DEBUG] debug-file - 11.0.2.0
+[2024-02-29T16:38:24.135] [DEBUG] debug-file - camera : default@ProcessProfile end {
+  rss: 249610240,
+  heapTotal: 125153280,
+  heapUsed: 100151056,
+  external: 1119974,
+  arrayBuffers: 151356
+}
+[2024-02-29T16:38:24.136] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 127 ms 
+[2024-02-29T16:38:24.136] [INFO] debug-file - Finished :camera:default@ProcessProfile... after 17 s 540 ms 
+[2024-02-29T16:38:24.138] [DEBUG] debug-file - camera : default@BuildNativeWithNinja start {
+  rss: 249974784,
+  heapTotal: 125153280,
+  heapUsed: 100410496,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:38:24.138] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithNinja
+[2024-02-29T16:38:24.141] [DEBUG] debug-file - camera : default@BuildNativeWithNinja end {
+  rss: 247250944,
+  heapTotal: 125153280,
+  heapUsed: 100485472,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:38:24.141] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 133 ms 
+[2024-02-29T16:38:24.142] [INFO] debug-file - Finished :camera:default@BuildNativeWithNinja... after 4 ms 
+[2024-02-29T16:38:24.149] [DEBUG] debug-file - camera : default@LintArkTS start {
+  rss: 247296000,
+  heapTotal: 125153280,
+  heapUsed: 100913128,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:38:24.149] [DEBUG] debug-file - Executing task :camera:default@LintArkTS
+[2024-02-29T16:38:24.163] [DEBUG] debug-file - Incremental task camera:default@LintArkTS pre-execution cost: 14 ms .
+[2024-02-29T16:38:24.164] [DEBUG] debug-file - camera : default@LintArkTS end {
+  rss: 247832576,
+  heapTotal: 125415424,
+  heapUsed: 101329400,
+  external: 1136358,
+  arrayBuffers: 167740
+}
+[2024-02-29T16:38:24.164] [INFO] debug-file - UP-TO-DATE :camera:default@LintArkTS...  
+[2024-02-29T16:38:24.168] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@ProcessResource
+[2024-02-29T16:38:24.169] [DEBUG] debug-file - camera : default@ProcessResource start {
+  rss: 247869440,
+  heapTotal: 125415424,
+  heapUsed: 101583568,
+  external: 1136358,
+  arrayBuffers: 167740
+}
+[2024-02-29T16:38:24.172] [DEBUG] debug-file - Executing task :camera:default@ProcessResource
+[2024-02-29T16:38:24.173] [DEBUG] debug-file - camera:default@ProcessResource is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json' does not exist.
+[2024-02-29T16:38:24.173] [DEBUG] debug-file - Incremental task camera:default@ProcessResource pre-execution cost: 1 ms .
+[2024-02-29T16:38:24.175] [DEBUG] debug-file - camera : default@ProcessResource end {
+  rss: 247881728,
+  heapTotal: 125415424,
+  heapUsed: 101735192,
+  external: 1144550,
+  arrayBuffers: 175932
+}
+[2024-02-29T16:38:24.179] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 170 ms 
+[2024-02-29T16:38:24.184] [INFO] debug-file - Finished :camera:default@ProcessResource... after 15 ms 
+[2024-02-29T16:38:24.189] [DEBUG] debug-file - camera : default@ProcessLibs start {
+  rss: 247980032,
+  heapTotal: 125415424,
+  heapUsed: 102201064,
+  external: 1152742,
+  arrayBuffers: 184124
+}
+[2024-02-29T16:38:24.189] [DEBUG] debug-file - Executing task :camera:default@ProcessLibs
+[2024-02-29T16:38:24.191] [DEBUG] debug-file - camera:default@ProcessLibs is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default' does not exist.
+[2024-02-29T16:38:24.192] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs pre-execution cost: 2 ms .
+[2024-02-29T16:38:24.193] [DEBUG] debug-file - Libs: E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\cmake\default\obj
+E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs
+[2024-02-29T16:38:24.203] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:38:24.205] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:38:24.206] [DEBUG] debug-file - []
+[2024-02-29T16:38:24.206] [DEBUG] debug-file - camera : default@ProcessLibs end {
+  rss: 248225792,
+  heapTotal: 125677568,
+  heapUsed: 102789232,
+  external: 1155814,
+  arrayBuffers: 187196
+}
+[2024-02-29T16:38:24.207] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 198 ms 
+[2024-02-29T16:38:24.207] [INFO] debug-file - Finished :camera:default@ProcessLibs... after 18 ms 
+[2024-02-29T16:38:24.212] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@CompileResource
+[2024-02-29T16:38:24.215] [DEBUG] debug-file - camera : default@CompileResource start {
+  rss: 248258560,
+  heapTotal: 125677568,
+  heapUsed: 103156704,
+  external: 1164006,
+  arrayBuffers: 195388
+}
+[2024-02-29T16:38:24.215] [DEBUG] debug-file - Executing task :camera:default@CompileResource
+[2024-02-29T16:38:24.221] [DEBUG] debug-file - camera:default@CompileResource is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json' has been changed.
+[2024-02-29T16:38:24.221] [DEBUG] debug-file - Incremental task camera:default@CompileResource pre-execution cost: 6 ms .
+[2024-02-29T16:38:24.226] [DEBUG] debug-file - Use tool [C:\Users\xyhuangdk\AppData\Local\Huawei\Sdk\HarmonyOS-NEXT-DP1\base\toolchains\restool.exe]
+ [
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\toolchains\\restool.exe',
+  '-l',
+  'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json'
+]
+[2024-02-29T16:38:24.228] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 248406016,
+  heapTotal: 125677568,
+  heapUsed: 103644472,
+  external: 1164006,
+  arrayBuffers: 195388
+} os memoryUsage :22.973804473876953
+[2024-02-29T16:38:26.292] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2024-02-29T16:38:26.297] [DEBUG] debug-file - camera : default@CompileResource end {
+  rss: 248594432,
+  heapTotal: 125677568,
+  heapUsed: 103772808,
+  external: 1164132,
+  arrayBuffers: 195514
+}
+[2024-02-29T16:38:26.297] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 288 ms 
+[2024-02-29T16:38:26.298] [INFO] debug-file - Finished :camera:default@CompileResource... after 2 s 83 ms 
+[2024-02-29T16:38:26.302] [DEBUG] debug-file - camera : default@DoNativeStrip start {
+  rss: 248614912,
+  heapTotal: 125939712,
+  heapUsed: 104368912,
+  external: 1172324,
+  arrayBuffers: 203706
+}
+[2024-02-29T16:38:26.302] [DEBUG] debug-file - Executing task :camera:default@DoNativeStrip
+[2024-02-29T16:38:26.304] [DEBUG] debug-file - camera:default@DoNativeStrip is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default' does not exist.
+[2024-02-29T16:38:26.304] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip pre-execution cost: 2 ms .
+[2024-02-29T16:38:26.305] [DEBUG] debug-file - Start executing task ,{} DoNativeStrip
+[2024-02-29T16:38:26.306] [DEBUG] debug-file - do not need strip,now start copy so file in libs
+[2024-02-29T16:38:26.308] [DEBUG] debug-file - strip task all done
+[2024-02-29T16:38:26.308] [DEBUG] debug-file - do not need strip,copied so file in libs
+[2024-02-29T16:38:26.308] [DEBUG] debug-file - Task execution end,{} DoNativeStrip
+[2024-02-29T16:38:26.309] [DEBUG] debug-file - camera : default@DoNativeStrip end {
+  rss: 248659968,
+  heapTotal: 125939712,
+  heapUsed: 104571864,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:38:26.309] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 301 ms 
+[2024-02-29T16:38:26.310] [INFO] debug-file - Finished :camera:default@DoNativeStrip... after 8 ms 
+[2024-02-29T16:38:26.312] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles start {
+  rss: 248750080,
+  heapTotal: 125939712,
+  heapUsed: 104848376,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:38:26.313] [DEBUG] debug-file - Executing task :camera:default@ProcessObfuscationFiles
+[2024-02-29T16:38:26.313] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles end {
+  rss: 249081856,
+  heapTotal: 125939712,
+  heapUsed: 104876544,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:38:26.314] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 305 ms 
+[2024-02-29T16:38:26.314] [INFO] debug-file - Finished :camera:default@ProcessObfuscationFiles... after 2 ms 
+[2024-02-29T16:38:26.319] [DEBUG] debug-file - camera : default@CacheNativeLibs start {
+  rss: 249151488,
+  heapTotal: 125939712,
+  heapUsed: 105206600,
+  external: 1182052,
+  arrayBuffers: 213434
+}
+[2024-02-29T16:38:26.319] [DEBUG] debug-file - Executing task :camera:default@CacheNativeLibs
+[2024-02-29T16:38:26.322] [DEBUG] debug-file - camera:default@CacheNativeLibs is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json' does not exist.
+[2024-02-29T16:38:26.322] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs pre-execution cost: 3 ms .
+[2024-02-29T16:38:26.322] [DEBUG] debug-file - cache-native-libs start
+[2024-02-29T16:38:26.328] [DEBUG] debug-file - cache-native-libs end
+[2024-02-29T16:38:26.328] [DEBUG] debug-file - camera : default@CacheNativeLibs end {
+  rss: 232898560,
+  heapTotal: 99725312,
+  heapUsed: 94967408,
+  external: 1182052,
+  arrayBuffers: 71244
+}
+[2024-02-29T16:38:26.329] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 320 ms 
+[2024-02-29T16:38:26.330] [INFO] debug-file - Finished :camera:default@CacheNativeLibs... after 11 ms 
+[2024-02-29T16:38:26.337] [DEBUG] debug-file - camera : default@PackageHar start {
+  rss: 222179328,
+  heapTotal: 99725312,
+  heapUsed: 95361264,
+  external: 1048054,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:38:26.338] [DEBUG] debug-file - Executing task :camera:default@PackageHar
+[2024-02-29T16:38:26.340] [DEBUG] debug-file - camera:default@PackageHar is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default' has been changed.
+[2024-02-29T16:38:26.341] [DEBUG] debug-file - Incremental task camera:default@PackageHar pre-execution cost: 2 ms .
+[2024-02-29T16:38:26.442] [DEBUG] debug-file - camera : default@PackageHar end {
+  rss: 222203904,
+  heapTotal: 97890304,
+  heapUsed: 96123240,
+  external: 1096190,
+  arrayBuffers: 127572
+}
+[2024-02-29T16:38:26.442] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 433 ms 
+[2024-02-29T16:38:26.443] [INFO] debug-file - Finished :camera:default@PackageHar... after 106 ms 
+[2024-02-29T16:38:26.445] [DEBUG] debug-file - camera : assembleHar start {
+  rss: 223469568,
+  heapTotal: 101560320,
+  heapUsed: 95493152,
+  external: 1096190,
+  arrayBuffers: 87636
+}
+[2024-02-29T16:38:26.445] [DEBUG] debug-file - Executing task :camera:assembleHar
+[2024-02-29T16:38:26.446] [DEBUG] debug-file - camera : assembleHar end {
+  rss: 222748672,
+  heapTotal: 101560320,
+  heapUsed: 95519272,
+  external: 1096190,
+  arrayBuffers: 87636
+}
+[2024-02-29T16:38:26.446] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 438 ms 
+[2024-02-29T16:38:26.447] [INFO] debug-file - Finished :camera:assembleHar... after 2 ms 
+[2024-02-29T16:38:26.448] [DEBUG] debug-file - BUILD SUCCESSFUL in 23 s 439 ms 
+[2024-02-29T16:38:26.449] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@PreBuild is up-to-date.
+[2024-02-29T16:38:26.449] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@CreateHarBuildProfile is up-to-date.
+[2024-02-29T16:38:26.450] [DEBUG] debug-file - Update task camera:default@ConfigureCmake output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\.cxx\default\default\hvigor cache.
+[2024-02-29T16:38:26.450] [DEBUG] debug-file - Incremental task camera:default@ConfigureCmake post-execution cost:1 ms .
+[2024-02-29T16:38:26.451] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\AppScope\app.json5 cache by regenerate.
+[2024-02-29T16:38:26.451] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\build-profile.json5 cache by regenerate.
+[2024-02-29T16:38:26.452] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\module.json5 cache by regenerate.
+[2024-02-29T16:38:26.453] [DEBUG] debug-file - Update task camera:default@MergeProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache.
+[2024-02-29T16:38:26.454] [DEBUG] debug-file - Incremental task camera:default@MergeProfile post-execution cost:4 ms .
+[2024-02-29T16:38:26.455] [DEBUG] debug-file - Update task camera:default@ProcessProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache from map.
+[2024-02-29T16:38:26.455] [DEBUG] debug-file - Update task camera:default@ProcessProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache.
+[2024-02-29T16:38:26.456] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile post-execution cost:2 ms .
+[2024-02-29T16:38:26.456] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@LintArkTS is up-to-date.
+[2024-02-29T16:38:26.457] [DEBUG] debug-file - Update task camera:default@ProcessResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache.
+[2024-02-29T16:38:26.458] [DEBUG] debug-file - Incremental task camera:default@ProcessResource post-execution cost:1 ms .
+[2024-02-29T16:38:26.459] [DEBUG] debug-file - Update task camera:default@ProcessLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs cache by regenerate.
+[2024-02-29T16:38:26.461] [DEBUG] debug-file - Update task camera:default@ProcessLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache.
+[2024-02-29T16:38:26.462] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs post-execution cost:4 ms .
+[2024-02-29T16:38:26.463] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\resources cache by regenerate.
+[2024-02-29T16:38:26.467] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache from map.
+[2024-02-29T16:38:26.468] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache by regenerate.
+[2024-02-29T16:38:26.469] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default cache.
+[2024-02-29T16:38:26.472] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default\ResourceTable.h cache.
+[2024-02-29T16:38:26.473] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default cache.
+[2024-02-29T16:38:26.474] [DEBUG] debug-file - Incremental task camera:default@CompileResource post-execution cost:12 ms .
+[2024-02-29T16:38:26.475] [DEBUG] debug-file - Update task camera:default@DoNativeStrip input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:38:26.476] [DEBUG] debug-file - Update task camera:default@DoNativeStrip output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache.
+[2024-02-29T16:38:26.483] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip post-execution cost:9 ms .
+[2024-02-29T16:38:26.484] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:38:26.485] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:38:26.486] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json cache.
+[2024-02-29T16:38:26.488] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs post-execution cost:5 ms .
+[2024-02-29T16:38:26.489] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default cache from map.
+[2024-02-29T16:38:26.489] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera cache by regenerate.
+[2024-02-29T16:38:26.502] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:38:26.503] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\ResourceTable.txt cache by regenerate.
+[2024-02-29T16:38:26.504] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\pm\default cache by regenerate.
+[2024-02-29T16:38:26.506] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\cache\default\default@PackageHar cache.
+[2024-02-29T16:38:26.520] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\outputs\default cache.
+[2024-02-29T16:38:26.522] [DEBUG] debug-file - Incremental task camera:default@PackageHar post-execution cost:34 ms .
+[2024-02-29T16:41:20.097] [DEBUG] debug-file - env: nodejsVersion=v18.14.1
+[2024-02-29T16:41:20.099] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  hvigorVersion: '4.0.2',
+  dependencies: { '@ohos/hvigor-ohos-plugin': '4.0.2' }
+}
+[2024-02-29T16:41:20.100] [DEBUG] debug-file - env: daemon=false
+[2024-02-29T16:41:20.100] [DEBUG] debug-file - no-daemon, use the default node options
+[2024-02-29T16:41:20.640] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  enableSignTask: true,
+  skipNativeIncremental: false,
+  poolMaxCoreSize: undefined,
+  poolCacheCapacity: undefined,
+  poolCacheTtl: undefined
+}
+[2024-02-29T16:41:20.646] [DEBUG] debug-file - Cache service initialization finished in 6 ms 
+[2024-02-29T16:41:20.648] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2024-02-29T16:41:20.648] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2024-02-29T16:41:20.649] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2024-02-29T16:41:20.652] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2024-02-29T16:41:20.658] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:41:23.643] [DEBUG] debug-file - hvigorfile, require result:  { appTasks: [Getter] }
+[2024-02-29T16:41:23.643] [DEBUG] debug-file - hvigorfile, binding system plugins { appTasks: [Getter] }
+[2024-02-29T16:41:23.792] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:41:23.794] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:41:23.801] [DEBUG] debug-file - hvigorfile, require result:  { harTasks: [Getter] }
+[2024-02-29T16:41:23.801] [DEBUG] debug-file - hvigorfile, binding system plugins { harTasks: [Getter] }
+[2024-02-29T16:41:23.831] [DEBUG] debug-file - Module camera Collected Dependency: 
+[2024-02-29T16:41:23.831] [DEBUG] debug-file - Module camera's total dependency: 0
+[2024-02-29T16:41:23.836] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=camera, buildMode=debug
+[2024-02-29T16:41:23.836] [DEBUG] debug-file - Target 'default' config: {}
+[2024-02-29T16:41:23.837] [DEBUG] debug-file - Module 'camera' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+}
+[2024-02-29T16:41:23.837] [DEBUG] debug-file - End initialize module-target build option map, moduleName=camera
+[2024-02-29T16:41:23.838] [DEBUG] debug-file - Module 'camera' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+} in this build.
+[2024-02-29T16:41:23.839] [DEBUG] debug-file - require SDK: toolchains,ArkTS; moduleName=camera
+[2024-02-29T16:41:23.847] [DEBUG] debug-file - Module camera task initialization takes 5 ms 
+[2024-02-29T16:41:23.848] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:41:23.849] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-02-29T16:41:23.849] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-02-29T16:41:23.850] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-02-29T16:41:23.850] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-02-29T16:41:23.851] [DEBUG] debug-file - Module ohos Collected Dependency: 
+[2024-02-29T16:41:23.852] [DEBUG] debug-file - Module ohos's total dependency: 0
+[2024-02-29T16:41:23.854] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2024-02-29T16:41:23.863] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains
+[2024-02-29T16:41:23.869] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains
+[2024-02-29T16:41:23.872] [DEBUG] debug-file - Sdk init in 14 ms 
+[2024-02-29T16:41:23.888] [DEBUG] debug-file - Project task initialization takes 16 ms 
+[2024-02-29T16:41:23.894] [DEBUG] debug-file - Sdk init in 6 ms 
+[2024-02-29T16:41:23.899] [DEBUG] debug-file - project has submodules:camera
+[2024-02-29T16:41:23.900] [DEBUG] debug-file - module:camera no need to execute packageHap
+[2024-02-29T16:41:23.901] [DEBUG] debug-file - Configuration phase cost:3 s 255 ms 
+[2024-02-29T16:41:23.903] [DEBUG] debug-file - Configuration task cost before running: 3 s 269 ms 
+[2024-02-29T16:41:23.905] [DEBUG] debug-file - camera : clean start {
+  rss: 260788224,
+  heapTotal: 125415424,
+  heapUsed: 94422568,
+  external: 1048014,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:41:23.905] [DEBUG] debug-file - Executing task :camera:clean
+[2024-02-29T16:41:23.967] [DEBUG] debug-file - camera : clean end {
+  rss: 260833280,
+  heapTotal: 125415424,
+  heapUsed: 95523448,
+  external: 1048054,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:41:23.968] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 333 ms 
+[2024-02-29T16:41:23.969] [INFO] debug-file - Finished :camera:clean... after 63 ms 
+[2024-02-29T16:41:23.976] [DEBUG] debug-file - camera : default@PreBuild start {
+  rss: 261058560,
+  heapTotal: 125415424,
+  heapUsed: 95876264,
+  external: 1056246,
+  arrayBuffers: 87628
+}
+[2024-02-29T16:41:23.977] [DEBUG] debug-file - Executing task :camera:default@PreBuild
+[2024-02-29T16:41:23.985] [DEBUG] debug-file - Incremental task camera:default@PreBuild pre-execution cost: 6 ms .
+[2024-02-29T16:41:23.986] [DEBUG] debug-file - camera : default@PreBuild end {
+  rss: 260911104,
+  heapTotal: 125415424,
+  heapUsed: 96132464,
+  external: 1056246,
+  arrayBuffers: 87628
+}
+[2024-02-29T16:41:23.987] [INFO] debug-file - UP-TO-DATE :camera:default@PreBuild...  
+[2024-02-29T16:41:23.990] [DEBUG] debug-file - camera : default@CreateHarBuildProfile start {
+  rss: 260935680,
+  heapTotal: 125415424,
+  heapUsed: 96407656,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:23.990] [DEBUG] debug-file - Executing task :camera:default@CreateHarBuildProfile
+[2024-02-29T16:41:23.991] [DEBUG] debug-file - hvigor start cli arguments:{
+  prop: [ 'module=camera@default', 'product=default' ],
+  mode: 'module',
+  daemon: false,
+  _: [ 'clean', 'assembleHar' ]
+}
+[2024-02-29T16:41:23.993] [DEBUG] debug-file - Incremental task camera:default@CreateHarBuildProfile pre-execution cost: 2 ms .
+[2024-02-29T16:41:23.993] [DEBUG] debug-file - camera : default@CreateHarBuildProfile end {
+  rss: 260964352,
+  heapTotal: 125415424,
+  heapUsed: 96539840,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:23.994] [INFO] debug-file - UP-TO-DATE :camera:default@CreateHarBuildProfile...  
+[2024-02-29T16:41:23.996] [DEBUG] debug-file - camera : default@ProcessOHPackageJson start {
+  rss: 260976640,
+  heapTotal: 125415424,
+  heapUsed: 96758432,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:23.997] [DEBUG] debug-file - Executing task :camera:default@ProcessOHPackageJson
+[2024-02-29T16:41:24.000] [DEBUG] debug-file - camera : default@ProcessOHPackageJson end {
+  rss: 261070848,
+  heapTotal: 125415424,
+  heapUsed: 96799448,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:24.000] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 366 ms 
+[2024-02-29T16:41:24.000] [INFO] debug-file - Finished :camera:default@ProcessOHPackageJson... after 4 ms 
+[2024-02-29T16:41:24.002] [DEBUG] debug-file - camera : default@ConfigureCmake start {
+  rss: 261095424,
+  heapTotal: 125415424,
+  heapUsed: 97202504,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:24.003] [DEBUG] debug-file - Executing task :camera:default@ConfigureCmake
+[2024-02-29T16:41:24.003] [DEBUG] debug-file - camera : default@ConfigureCmake end {
+  rss: 261095424,
+  heapTotal: 125415424,
+  heapUsed: 97235136,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:24.003] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 369 ms 
+[2024-02-29T16:41:24.004] [INFO] debug-file - Finished :camera:default@ConfigureCmake... after 2 ms 
+[2024-02-29T16:41:24.007] [DEBUG] debug-file - camera : default@MergeProfile start {
+  rss: 261115904,
+  heapTotal: 125415424,
+  heapUsed: 97459640,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:41:24.007] [DEBUG] debug-file - Executing task :camera:default@MergeProfile
+[2024-02-29T16:41:24.009] [DEBUG] debug-file - camera:default@MergeProfile is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json' does not exist.
+[2024-02-29T16:41:24.010] [DEBUG] debug-file - Incremental task camera:default@MergeProfile pre-execution cost: 3 ms .
+[2024-02-29T16:41:24.011] [DEBUG] debug-file - Change app api release type with 'Beta1'
+[2024-02-29T16:41:24.011] [DEBUG] debug-file - Change app compile API version with '4.1.0.52'
+[2024-02-29T16:41:24.012] [DEBUG] debug-file - Change app target API version with '40100011'
+[2024-02-29T16:41:24.012] [DEBUG] debug-file - Change app minimum API version with '40100011'
+[2024-02-29T16:41:24.014] [DEBUG] debug-file - camera : default@MergeProfile end {
+  rss: 261189632,
+  heapTotal: 125415424,
+  heapUsed: 97608664,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:41:24.015] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 381 ms 
+[2024-02-29T16:41:24.015] [INFO] debug-file - Finished :camera:default@MergeProfile... after 9 ms 
+[2024-02-29T16:41:24.017] [DEBUG] debug-file - camera : default@BuildNativeWithCmake start {
+  rss: 261234688,
+  heapTotal: 125415424,
+  heapUsed: 97867912,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:41:24.018] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithCmake
+[2024-02-29T16:41:24.018] [DEBUG] debug-file - camera : default@BuildNativeWithCmake end {
+  rss: 261234688,
+  heapTotal: 125415424,
+  heapUsed: 97895688,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:41:24.018] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 384 ms 
+[2024-02-29T16:41:24.019] [INFO] debug-file - Finished :camera:default@BuildNativeWithCmake... after 2 ms 
+[2024-02-29T16:41:24.022] [DEBUG] debug-file - camera : default@ProcessProfile start {
+  rss: 261263360,
+  heapTotal: 125415424,
+  heapUsed: 98136816,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:41:24.022] [DEBUG] debug-file - Executing task :camera:default@ProcessProfile
+[2024-02-29T16:41:24.024] [DEBUG] debug-file - camera:default@ProcessProfile is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json' has been changed.
+[2024-02-29T16:41:24.024] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile pre-execution cost: 1 ms .
+[2024-02-29T16:41:24.025] [DEBUG] debug-file - [
+  'C:\\Users\\xyhuangdk\\node\\node-18.14.1\\node.exe',
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\ets\\build-tools\\ets-loader\\bin\\ark\\ts2abc.js',
+  '--target-api-version',
+  '11'
+]
+[2024-02-29T16:41:42.356] [DEBUG] debug-file - 11.0.2.0
+[2024-02-29T16:41:42.358] [DEBUG] debug-file - camera : default@ProcessProfile end {
+  rss: 247586816,
+  heapTotal: 125415424,
+  heapUsed: 100022992,
+  external: 1119974,
+  arrayBuffers: 151356
+}
+[2024-02-29T16:41:42.358] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 724 ms 
+[2024-02-29T16:41:42.358] [INFO] debug-file - Finished :camera:default@ProcessProfile... after 18 s 336 ms 
+[2024-02-29T16:41:42.361] [DEBUG] debug-file - camera : default@BuildNativeWithNinja start {
+  rss: 247611392,
+  heapTotal: 125415424,
+  heapUsed: 100282384,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:41:42.361] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithNinja
+[2024-02-29T16:41:42.364] [DEBUG] debug-file - camera : default@BuildNativeWithNinja end {
+  rss: 247619584,
+  heapTotal: 125415424,
+  heapUsed: 100357448,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:41:42.364] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 730 ms 
+[2024-02-29T16:41:42.365] [INFO] debug-file - Finished :camera:default@BuildNativeWithNinja... after 4 ms 
+[2024-02-29T16:41:42.372] [DEBUG] debug-file - camera : default@LintArkTS start {
+  rss: 249524224,
+  heapTotal: 125415424,
+  heapUsed: 100960880,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:41:42.372] [DEBUG] debug-file - Executing task :camera:default@LintArkTS
+[2024-02-29T16:41:42.387] [DEBUG] debug-file - Incremental task camera:default@LintArkTS pre-execution cost: 14 ms .
+[2024-02-29T16:41:42.387] [DEBUG] debug-file - camera : default@LintArkTS end {
+  rss: 248692736,
+  heapTotal: 125415424,
+  heapUsed: 101121032,
+  external: 1136358,
+  arrayBuffers: 167740
+}
+[2024-02-29T16:41:42.388] [INFO] debug-file - UP-TO-DATE :camera:default@LintArkTS...  
+[2024-02-29T16:41:42.392] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@ProcessResource
+[2024-02-29T16:41:42.393] [DEBUG] debug-file - camera : default@ProcessResource start {
+  rss: 248717312,
+  heapTotal: 125415424,
+  heapUsed: 101375240,
+  external: 1136358,
+  arrayBuffers: 167740
+}
+[2024-02-29T16:41:42.397] [DEBUG] debug-file - Executing task :camera:default@ProcessResource
+[2024-02-29T16:41:42.398] [DEBUG] debug-file - camera:default@ProcessResource is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json' does not exist.
+[2024-02-29T16:41:42.398] [DEBUG] debug-file - Incremental task camera:default@ProcessResource pre-execution cost: 1 ms .
+[2024-02-29T16:41:42.400] [DEBUG] debug-file - camera : default@ProcessResource end {
+  rss: 248729600,
+  heapTotal: 125415424,
+  heapUsed: 101526848,
+  external: 1144550,
+  arrayBuffers: 175932
+}
+[2024-02-29T16:41:42.403] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 769 ms 
+[2024-02-29T16:41:42.407] [INFO] debug-file - Finished :camera:default@ProcessResource... after 14 ms 
+[2024-02-29T16:41:42.411] [DEBUG] debug-file - camera : default@ProcessLibs start {
+  rss: 248758272,
+  heapTotal: 125415424,
+  heapUsed: 101992704,
+  external: 1152742,
+  arrayBuffers: 184124
+}
+[2024-02-29T16:41:42.411] [DEBUG] debug-file - Executing task :camera:default@ProcessLibs
+[2024-02-29T16:41:42.413] [DEBUG] debug-file - camera:default@ProcessLibs is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default' does not exist.
+[2024-02-29T16:41:42.414] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs pre-execution cost: 2 ms .
+[2024-02-29T16:41:42.415] [DEBUG] debug-file - Libs: E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\cmake\default\obj
+E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs
+[2024-02-29T16:41:42.423] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:41:42.425] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:41:42.425] [DEBUG] debug-file - []
+[2024-02-29T16:41:42.426] [DEBUG] debug-file - camera : default@ProcessLibs end {
+  rss: 248967168,
+  heapTotal: 125677568,
+  heapUsed: 102699568,
+  external: 1155814,
+  arrayBuffers: 187196
+}
+[2024-02-29T16:41:42.426] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 792 ms 
+[2024-02-29T16:41:42.427] [INFO] debug-file - Finished :camera:default@ProcessLibs... after 16 ms 
+[2024-02-29T16:41:42.430] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@CompileResource
+[2024-02-29T16:41:42.432] [DEBUG] debug-file - camera : default@CompileResource start {
+  rss: 248995840,
+  heapTotal: 125677568,
+  heapUsed: 103067088,
+  external: 1164006,
+  arrayBuffers: 195388
+}
+[2024-02-29T16:41:42.433] [DEBUG] debug-file - Executing task :camera:default@CompileResource
+[2024-02-29T16:41:42.438] [DEBUG] debug-file - camera:default@CompileResource is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json' has been changed.
+[2024-02-29T16:41:42.438] [DEBUG] debug-file - Incremental task camera:default@CompileResource pre-execution cost: 5 ms .
+[2024-02-29T16:41:42.443] [DEBUG] debug-file - Use tool [C:\Users\xyhuangdk\AppData\Local\Huawei\Sdk\HarmonyOS-NEXT-DP1\base\toolchains\restool.exe]
+ [
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\toolchains\\restool.exe',
+  '-l',
+  'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json'
+]
+[2024-02-29T16:41:42.445] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 249163776,
+  heapTotal: 125677568,
+  heapUsed: 103555048,
+  external: 1164006,
+  arrayBuffers: 195388
+} os memoryUsage :22.699222564697266
+[2024-02-29T16:41:43.384] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2024-02-29T16:41:43.389] [DEBUG] debug-file - camera : default@CompileResource end {
+  rss: 249278464,
+  heapTotal: 125939712,
+  heapUsed: 103940864,
+  external: 1164132,
+  arrayBuffers: 195514
+}
+[2024-02-29T16:41:43.389] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 755 ms 
+[2024-02-29T16:41:43.390] [INFO] debug-file - Finished :camera:default@CompileResource... after 957 ms 
+[2024-02-29T16:41:43.394] [DEBUG] debug-file - camera : default@DoNativeStrip start {
+  rss: 249298944,
+  heapTotal: 125939712,
+  heapUsed: 104278488,
+  external: 1172324,
+  arrayBuffers: 203706
+}
+[2024-02-29T16:41:43.394] [DEBUG] debug-file - Executing task :camera:default@DoNativeStrip
+[2024-02-29T16:41:43.396] [DEBUG] debug-file - camera:default@DoNativeStrip is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default' does not exist.
+[2024-02-29T16:41:43.396] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip pre-execution cost: 2 ms .
+[2024-02-29T16:41:43.397] [DEBUG] debug-file - Start executing task ,{} DoNativeStrip
+[2024-02-29T16:41:43.398] [DEBUG] debug-file - do not need strip,now start copy so file in libs
+[2024-02-29T16:41:43.400] [DEBUG] debug-file - strip task all done
+[2024-02-29T16:41:43.400] [DEBUG] debug-file - do not need strip,copied so file in libs
+[2024-02-29T16:41:43.401] [DEBUG] debug-file - Task execution end,{} DoNativeStrip
+[2024-02-29T16:41:43.401] [DEBUG] debug-file - camera : default@DoNativeStrip end {
+  rss: 249348096,
+  heapTotal: 125939712,
+  heapUsed: 104481928,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:41:43.401] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 767 ms 
+[2024-02-29T16:41:43.402] [INFO] debug-file - Finished :camera:default@DoNativeStrip... after 8 ms 
+[2024-02-29T16:41:43.405] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles start {
+  rss: 249364480,
+  heapTotal: 125939712,
+  heapUsed: 104758760,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:41:43.405] [DEBUG] debug-file - Executing task :camera:default@ProcessObfuscationFiles
+[2024-02-29T16:41:43.405] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles end {
+  rss: 249659392,
+  heapTotal: 125939712,
+  heapUsed: 104786984,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:41:43.406] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 772 ms 
+[2024-02-29T16:41:43.406] [INFO] debug-file - Finished :camera:default@ProcessObfuscationFiles... after 2 ms 
+[2024-02-29T16:41:43.411] [DEBUG] debug-file - camera : default@CacheNativeLibs start {
+  rss: 249696256,
+  heapTotal: 125939712,
+  heapUsed: 105116960,
+  external: 1182052,
+  arrayBuffers: 213434
+}
+[2024-02-29T16:41:43.411] [DEBUG] debug-file - Executing task :camera:default@CacheNativeLibs
+[2024-02-29T16:41:43.414] [DEBUG] debug-file - camera:default@CacheNativeLibs is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json' does not exist.
+[2024-02-29T16:41:43.415] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs pre-execution cost: 3 ms .
+[2024-02-29T16:41:43.415] [DEBUG] debug-file - cache-native-libs start
+[2024-02-29T16:41:43.420] [DEBUG] debug-file - cache-native-libs end
+[2024-02-29T16:41:43.421] [DEBUG] debug-file - camera : default@CacheNativeLibs end {
+  rss: 233406464,
+  heapTotal: 99463168,
+  heapUsed: 94957432,
+  external: 1182052,
+  arrayBuffers: 71244
+}
+[2024-02-29T16:41:43.421] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 787 ms 
+[2024-02-29T16:41:43.422] [INFO] debug-file - Finished :camera:default@CacheNativeLibs... after 11 ms 
+[2024-02-29T16:41:43.429] [DEBUG] debug-file - camera : default@PackageHar start {
+  rss: 222691328,
+  heapTotal: 99463168,
+  heapUsed: 95351360,
+  external: 1048054,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:41:43.430] [DEBUG] debug-file - Executing task :camera:default@PackageHar
+[2024-02-29T16:41:43.432] [DEBUG] debug-file - camera:default@PackageHar is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default' has been changed.
+[2024-02-29T16:41:43.433] [DEBUG] debug-file - Incremental task camera:default@PackageHar pre-execution cost: 2 ms .
+[2024-02-29T16:41:43.523] [DEBUG] debug-file - camera : default@PackageHar end {
+  rss: 222457856,
+  heapTotal: 98152448,
+  heapUsed: 96158536,
+  external: 1096190,
+  arrayBuffers: 127572
+}
+[2024-02-29T16:41:43.524] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 890 ms 
+[2024-02-29T16:41:43.525] [INFO] debug-file - Finished :camera:default@PackageHar... after 96 ms 
+[2024-02-29T16:41:43.527] [DEBUG] debug-file - camera : assembleHar start {
+  rss: 223363072,
+  heapTotal: 101298176,
+  heapUsed: 95529672,
+  external: 1096190,
+  arrayBuffers: 87636
+}
+[2024-02-29T16:41:43.527] [DEBUG] debug-file - Executing task :camera:assembleHar
+[2024-02-29T16:41:43.528] [DEBUG] debug-file - camera : assembleHar end {
+  rss: 223694848,
+  heapTotal: 101298176,
+  heapUsed: 95555824,
+  external: 1096190,
+  arrayBuffers: 87636
+}
+[2024-02-29T16:41:43.528] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 894 ms 
+[2024-02-29T16:41:43.528] [INFO] debug-file - Finished :camera:assembleHar... after 2 ms 
+[2024-02-29T16:41:43.529] [DEBUG] debug-file - BUILD SUCCESSFUL in 22 s 895 ms 
+[2024-02-29T16:41:43.530] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@PreBuild is up-to-date.
+[2024-02-29T16:41:43.530] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@CreateHarBuildProfile is up-to-date.
+[2024-02-29T16:41:43.531] [DEBUG] debug-file - Update task camera:default@ConfigureCmake output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\.cxx\default\default\hvigor cache.
+[2024-02-29T16:41:43.532] [DEBUG] debug-file - Incremental task camera:default@ConfigureCmake post-execution cost:1 ms .
+[2024-02-29T16:41:43.532] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\AppScope\app.json5 cache by regenerate.
+[2024-02-29T16:41:43.533] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\build-profile.json5 cache by regenerate.
+[2024-02-29T16:41:43.533] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\module.json5 cache by regenerate.
+[2024-02-29T16:41:43.534] [DEBUG] debug-file - Update task camera:default@MergeProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache.
+[2024-02-29T16:41:43.535] [DEBUG] debug-file - Incremental task camera:default@MergeProfile post-execution cost:3 ms .
+[2024-02-29T16:41:43.535] [DEBUG] debug-file - Update task camera:default@ProcessProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache from map.
+[2024-02-29T16:41:43.535] [DEBUG] debug-file - Update task camera:default@ProcessProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache.
+[2024-02-29T16:41:43.536] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile post-execution cost:1 ms .
+[2024-02-29T16:41:43.536] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@LintArkTS is up-to-date.
+[2024-02-29T16:41:43.537] [DEBUG] debug-file - Update task camera:default@ProcessResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache.
+[2024-02-29T16:41:43.537] [DEBUG] debug-file - Incremental task camera:default@ProcessResource post-execution cost:1 ms .
+[2024-02-29T16:41:43.538] [DEBUG] debug-file - Update task camera:default@ProcessLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs cache by regenerate.
+[2024-02-29T16:41:43.539] [DEBUG] debug-file - Update task camera:default@ProcessLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache.
+[2024-02-29T16:41:43.539] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs post-execution cost:2 ms .
+[2024-02-29T16:41:43.540] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\resources cache by regenerate.
+[2024-02-29T16:41:43.544] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache from map.
+[2024-02-29T16:41:43.544] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache by regenerate.
+[2024-02-29T16:41:43.545] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default cache.
+[2024-02-29T16:41:43.548] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default\ResourceTable.h cache.
+[2024-02-29T16:41:43.548] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default cache.
+[2024-02-29T16:41:43.550] [DEBUG] debug-file - Incremental task camera:default@CompileResource post-execution cost:10 ms .
+[2024-02-29T16:41:43.550] [DEBUG] debug-file - Update task camera:default@DoNativeStrip input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:41:43.551] [DEBUG] debug-file - Update task camera:default@DoNativeStrip output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache.
+[2024-02-29T16:41:43.552] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip post-execution cost:2 ms .
+[2024-02-29T16:41:43.552] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:41:43.553] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:41:43.554] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json cache.
+[2024-02-29T16:41:43.554] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs post-execution cost:3 ms .
+[2024-02-29T16:41:43.555] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default cache from map.
+[2024-02-29T16:41:43.555] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera cache by regenerate.
+[2024-02-29T16:41:43.567] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:41:43.568] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\ResourceTable.txt cache by regenerate.
+[2024-02-29T16:41:43.569] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\pm\default cache by regenerate.
+[2024-02-29T16:41:43.570] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\cache\default\default@PackageHar cache.
+[2024-02-29T16:41:43.581] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\outputs\default cache.
+[2024-02-29T16:41:43.583] [DEBUG] debug-file - Incremental task camera:default@PackageHar post-execution cost:28 ms .
+[2024-02-29T16:46:09.850] [DEBUG] debug-file - env: nodejsVersion=v18.14.1
+[2024-02-29T16:46:09.852] [DEBUG] debug-file - env: hvigor-config.json5 content = {
+  hvigorVersion: '4.0.2',
+  dependencies: { '@ohos/hvigor-ohos-plugin': '4.0.2' }
+}
+[2024-02-29T16:46:09.853] [DEBUG] debug-file - env: daemon=false
+[2024-02-29T16:46:09.854] [DEBUG] debug-file - no-daemon, use the default node options
+[2024-02-29T16:46:10.378] [DEBUG] debug-file - Hvigor init with startParameters:{
+  hvigorfileTypeCheck: false,
+  parallelExecution: true,
+  incrementalExecution: true,
+  printStackTrace: false,
+  daemon: false,
+  analyze: 0,
+  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },
+  enableSignTask: true,
+  skipNativeIncremental: false,
+  poolMaxCoreSize: undefined,
+  poolCacheCapacity: undefined,
+  poolCacheTtl: undefined
+}
+[2024-02-29T16:46:10.384] [DEBUG] debug-file - Cache service initialization finished in 6 ms 
+[2024-02-29T16:46:10.386] [DEBUG] debug-file - Since there is no instance or instance is terminated, create a new worker pool.
+[2024-02-29T16:46:10.386] [DEBUG] debug-file - Worker pool is initialized with config:  {
+  minPoolNum: 2,
+  maxCoreSize: undefined,
+  cacheCapacity: undefined,
+  cacheTtl: undefined
+}
+[2024-02-29T16:46:10.388] [DEBUG] debug-file - Create  resident worker with id: 0.
+[2024-02-29T16:46:10.391] [DEBUG] debug-file - Create  resident worker with id: 1.
+[2024-02-29T16:46:10.396] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:46:13.491] [DEBUG] debug-file - hvigorfile, require result:  { appTasks: [Getter] }
+[2024-02-29T16:46:13.492] [DEBUG] debug-file - hvigorfile, binding system plugins { appTasks: [Getter] }
+[2024-02-29T16:46:13.642] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\hvigorfile.ts
+[2024-02-29T16:46:13.644] [DEBUG] debug-file - hvigorfile, resolving E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:46:13.651] [DEBUG] debug-file - hvigorfile, require result:  { harTasks: [Getter] }
+[2024-02-29T16:46:13.652] [DEBUG] debug-file - hvigorfile, binding system plugins { harTasks: [Getter] }
+[2024-02-29T16:46:13.682] [DEBUG] debug-file - Module camera Collected Dependency: 
+[2024-02-29T16:46:13.682] [DEBUG] debug-file - Module camera's total dependency: 0
+[2024-02-29T16:46:13.686] [DEBUG] debug-file - Start initialize module-target build option map, moduleName=camera, buildMode=debug
+[2024-02-29T16:46:13.687] [DEBUG] debug-file - Target 'default' config: {}
+[2024-02-29T16:46:13.688] [DEBUG] debug-file - Module 'camera' target 'default' build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+}
+[2024-02-29T16:46:13.688] [DEBUG] debug-file - End initialize module-target build option map, moduleName=camera
+[2024-02-29T16:46:13.688] [DEBUG] debug-file - Module 'camera' target 'default' using build option: {
+  "debuggable": true,
+  "copyFrom": "default"
+} in this build.
+[2024-02-29T16:46:13.690] [DEBUG] debug-file - require SDK: toolchains,ArkTS; moduleName=camera
+[2024-02-29T16:46:13.698] [DEBUG] debug-file - Module camera task initialization takes 6 ms 
+[2024-02-29T16:46:13.699] [DEBUG] debug-file - hvigorfile, resolve finished E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\hvigorfile.ts
+[2024-02-29T16:46:13.700] [DEBUG] debug-file - Start initialize project's product build option map with build mode debug.
+[2024-02-29T16:46:13.700] [DEBUG] debug-file - Picking option from product 'default' with build mode 'debug'.
+[2024-02-29T16:46:13.700] [DEBUG] debug-file - Product 'default' build option: {}
+[2024-02-29T16:46:13.701] [DEBUG] debug-file - End initialize project's product build option map with build mode 'debug'.
+[2024-02-29T16:46:13.702] [DEBUG] debug-file - Module ohos Collected Dependency: 
+[2024-02-29T16:46:13.702] [DEBUG] debug-file - Module ohos's total dependency: 0
+[2024-02-29T16:46:13.704] [DEBUG] debug-file - Product 'default' using build option: {
+  "debuggable": true
+} in this build.
+[2024-02-29T16:46:13.712] [DEBUG] debug-file - Local scan or download HarmonyOS sdk components toolchains
+[2024-02-29T16:46:13.718] [DEBUG] debug-file - Local scan or download hmscore sdk components toolchains
+[2024-02-29T16:46:13.721] [DEBUG] debug-file - Sdk init in 14 ms 
+[2024-02-29T16:46:13.737] [DEBUG] debug-file - Project task initialization takes 16 ms 
+[2024-02-29T16:46:13.744] [DEBUG] debug-file - Sdk init in 6 ms 
+[2024-02-29T16:46:13.749] [DEBUG] debug-file - project has submodules:camera
+[2024-02-29T16:46:13.750] [DEBUG] debug-file - module:camera no need to execute packageHap
+[2024-02-29T16:46:13.751] [DEBUG] debug-file - Configuration phase cost:3 s 366 ms 
+[2024-02-29T16:46:13.753] [DEBUG] debug-file - Configuration task cost before running: 3 s 380 ms 
+[2024-02-29T16:46:13.755] [DEBUG] debug-file - camera : clean start {
+  rss: 261980160,
+  heapTotal: 125415424,
+  heapUsed: 94413712,
+  external: 1048014,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:46:13.755] [DEBUG] debug-file - Executing task :camera:clean
+[2024-02-29T16:46:13.819] [DEBUG] debug-file - camera : clean end {
+  rss: 262025216,
+  heapTotal: 125415424,
+  heapUsed: 95514632,
+  external: 1048054,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:46:13.819] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 447 ms 
+[2024-02-29T16:46:13.821] [INFO] debug-file - Finished :camera:clean... after 65 ms 
+[2024-02-29T16:46:13.828] [DEBUG] debug-file - camera : default@PreBuild start {
+  rss: 262270976,
+  heapTotal: 125415424,
+  heapUsed: 95867520,
+  external: 1056246,
+  arrayBuffers: 87628
+}
+[2024-02-29T16:46:13.828] [DEBUG] debug-file - Executing task :camera:default@PreBuild
+[2024-02-29T16:46:13.836] [DEBUG] debug-file - Incremental task camera:default@PreBuild pre-execution cost: 6 ms .
+[2024-02-29T16:46:13.837] [DEBUG] debug-file - camera : default@PreBuild end {
+  rss: 262053888,
+  heapTotal: 125415424,
+  heapUsed: 96120840,
+  external: 1056246,
+  arrayBuffers: 87628
+}
+[2024-02-29T16:46:13.838] [INFO] debug-file - UP-TO-DATE :camera:default@PreBuild...  
+[2024-02-29T16:46:13.841] [DEBUG] debug-file - camera : default@CreateHarBuildProfile start {
+  rss: 262078464,
+  heapTotal: 125415424,
+  heapUsed: 96395928,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.841] [DEBUG] debug-file - Executing task :camera:default@CreateHarBuildProfile
+[2024-02-29T16:46:13.842] [DEBUG] debug-file - hvigor start cli arguments:{
+  prop: [ 'module=camera@default', 'product=default' ],
+  mode: 'module',
+  daemon: false,
+  _: [ 'clean', 'assembleHar' ]
+}
+[2024-02-29T16:46:13.844] [DEBUG] debug-file - Incremental task camera:default@CreateHarBuildProfile pre-execution cost: 2 ms .
+[2024-02-29T16:46:13.844] [DEBUG] debug-file - camera : default@CreateHarBuildProfile end {
+  rss: 262094848,
+  heapTotal: 125415424,
+  heapUsed: 96495376,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.845] [INFO] debug-file - UP-TO-DATE :camera:default@CreateHarBuildProfile...  
+[2024-02-29T16:46:13.848] [DEBUG] debug-file - camera : default@ProcessOHPackageJson start {
+  rss: 262111232,
+  heapTotal: 125415424,
+  heapUsed: 96713968,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.848] [DEBUG] debug-file - Executing task :camera:default@ProcessOHPackageJson
+[2024-02-29T16:46:13.851] [DEBUG] debug-file - camera : default@ProcessOHPackageJson end {
+  rss: 262238208,
+  heapTotal: 125415424,
+  heapUsed: 96754896,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.852] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 479 ms 
+[2024-02-29T16:46:13.852] [INFO] debug-file - Finished :camera:default@ProcessOHPackageJson... after 5 ms 
+[2024-02-29T16:46:13.854] [DEBUG] debug-file - camera : default@ConfigureCmake start {
+  rss: 262258688,
+  heapTotal: 125415424,
+  heapUsed: 97188440,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.855] [DEBUG] debug-file - Executing task :camera:default@ConfigureCmake
+[2024-02-29T16:46:13.855] [DEBUG] debug-file - camera : default@ConfigureCmake end {
+  rss: 262262784,
+  heapTotal: 125415424,
+  heapUsed: 97221024,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.856] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 483 ms 
+[2024-02-29T16:46:13.856] [INFO] debug-file - Finished :camera:default@ConfigureCmake... after 2 ms 
+[2024-02-29T16:46:13.859] [DEBUG] debug-file - camera : default@MergeProfile start {
+  rss: 262279168,
+  heapTotal: 125415424,
+  heapUsed: 97445624,
+  external: 1064438,
+  arrayBuffers: 95820
+}
+[2024-02-29T16:46:13.860] [DEBUG] debug-file - Executing task :camera:default@MergeProfile
+[2024-02-29T16:46:13.863] [DEBUG] debug-file - camera:default@MergeProfile is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json' does not exist.
+[2024-02-29T16:46:13.863] [DEBUG] debug-file - Incremental task camera:default@MergeProfile pre-execution cost: 3 ms .
+[2024-02-29T16:46:13.865] [DEBUG] debug-file - Change app api release type with 'Beta1'
+[2024-02-29T16:46:13.866] [DEBUG] debug-file - Change app compile API version with '4.1.0.52'
+[2024-02-29T16:46:13.867] [DEBUG] debug-file - Change app target API version with '40100011'
+[2024-02-29T16:46:13.867] [DEBUG] debug-file - Change app minimum API version with '40100011'
+[2024-02-29T16:46:13.871] [DEBUG] debug-file - camera : default@MergeProfile end {
+  rss: 262336512,
+  heapTotal: 125415424,
+  heapUsed: 97594552,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:46:13.872] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 499 ms 
+[2024-02-29T16:46:13.872] [INFO] debug-file - Finished :camera:default@MergeProfile... after 13 ms 
+[2024-02-29T16:46:13.875] [DEBUG] debug-file - camera : default@BuildNativeWithCmake start {
+  rss: 262406144,
+  heapTotal: 125415424,
+  heapUsed: 97853792,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:46:13.876] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithCmake
+[2024-02-29T16:46:13.876] [DEBUG] debug-file - camera : default@BuildNativeWithCmake end {
+  rss: 262406144,
+  heapTotal: 125415424,
+  heapUsed: 97881600,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:46:13.877] [DEBUG] debug-file - runTaskFromQueue task cost before running: 3 s 504 ms 
+[2024-02-29T16:46:13.878] [INFO] debug-file - Finished :camera:default@BuildNativeWithCmake... after 2 ms 
+[2024-02-29T16:46:13.882] [DEBUG] debug-file - camera : default@ProcessProfile start {
+  rss: 262434816,
+  heapTotal: 125415424,
+  heapUsed: 98122808,
+  external: 1072630,
+  arrayBuffers: 104012
+}
+[2024-02-29T16:46:13.883] [DEBUG] debug-file - Executing task :camera:default@ProcessProfile
+[2024-02-29T16:46:13.884] [DEBUG] debug-file - camera:default@ProcessProfile is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json' has been changed.
+[2024-02-29T16:46:13.884] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile pre-execution cost: 2 ms .
+[2024-02-29T16:46:13.886] [DEBUG] debug-file - [
+  'C:\\Users\\xyhuangdk\\node\\node-18.14.1\\node.exe',
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\ets\\build-tools\\ets-loader\\bin\\ark\\ts2abc.js',
+  '--target-api-version',
+  '11'
+]
+[2024-02-29T16:46:32.115] [DEBUG] debug-file - 11.0.2.0
+[2024-02-29T16:46:32.117] [DEBUG] debug-file - camera : default@ProcessProfile end {
+  rss: 247783424,
+  heapTotal: 125415424,
+  heapUsed: 100032368,
+  external: 1119974,
+  arrayBuffers: 151356
+}
+[2024-02-29T16:46:32.118] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 745 ms 
+[2024-02-29T16:46:32.118] [INFO] debug-file - Finished :camera:default@ProcessProfile... after 18 s 236 ms 
+[2024-02-29T16:46:32.120] [DEBUG] debug-file - camera : default@BuildNativeWithNinja start {
+  rss: 247803904,
+  heapTotal: 125415424,
+  heapUsed: 100291512,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:46:32.121] [DEBUG] debug-file - Executing task :camera:default@BuildNativeWithNinja
+[2024-02-29T16:46:32.123] [DEBUG] debug-file - camera : default@BuildNativeWithNinja end {
+  rss: 248471552,
+  heapTotal: 125415424,
+  heapUsed: 100366616,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:46:32.124] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 751 ms 
+[2024-02-29T16:46:32.124] [INFO] debug-file - Finished :camera:default@BuildNativeWithNinja... after 4 ms 
+[2024-02-29T16:46:32.131] [DEBUG] debug-file - camera : default@LintArkTS start {
+  rss: 249950208,
+  heapTotal: 125415424,
+  heapUsed: 100800384,
+  external: 1128166,
+  arrayBuffers: 159548
+}
+[2024-02-29T16:46:32.132] [DEBUG] debug-file - Executing task :camera:default@LintArkTS
+[2024-02-29T16:46:32.146] [DEBUG] debug-file - Incremental task camera:default@LintArkTS pre-execution cost: 14 ms .
+[2024-02-29T16:46:32.147] [DEBUG] debug-file - camera : default@LintArkTS end {
+  rss: 248836096,
+  heapTotal: 125415424,
+  heapUsed: 101112168,
+  external: 1136358,
+  arrayBuffers: 167740
+}
+[2024-02-29T16:46:32.148] [INFO] debug-file - UP-TO-DATE :camera:default@LintArkTS...  
+[2024-02-29T16:46:32.151] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@ProcessResource
+[2024-02-29T16:46:32.152] [DEBUG] debug-file - camera : default@ProcessResource start {
+  rss: 248885248,
+  heapTotal: 125415424,
+  heapUsed: 101366408,
+  external: 1136358,
+  arrayBuffers: 167740
+}
+[2024-02-29T16:46:32.156] [DEBUG] debug-file - Executing task :camera:default@ProcessResource
+[2024-02-29T16:46:32.156] [DEBUG] debug-file - camera:default@ProcessResource is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json' does not exist.
+[2024-02-29T16:46:32.157] [DEBUG] debug-file - Incremental task camera:default@ProcessResource pre-execution cost: 1 ms .
+[2024-02-29T16:46:32.158] [DEBUG] debug-file - camera : default@ProcessResource end {
+  rss: 248893440,
+  heapTotal: 125415424,
+  heapUsed: 101518040,
+  external: 1144550,
+  arrayBuffers: 175932
+}
+[2024-02-29T16:46:32.161] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 789 ms 
+[2024-02-29T16:46:32.165] [INFO] debug-file - Finished :camera:default@ProcessResource... after 13 ms 
+[2024-02-29T16:46:32.169] [DEBUG] debug-file - camera : default@ProcessLibs start {
+  rss: 248918016,
+  heapTotal: 125415424,
+  heapUsed: 101984072,
+  external: 1152742,
+  arrayBuffers: 184124
+}
+[2024-02-29T16:46:32.169] [DEBUG] debug-file - Executing task :camera:default@ProcessLibs
+[2024-02-29T16:46:32.171] [DEBUG] debug-file - camera:default@ProcessLibs is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default' does not exist.
+[2024-02-29T16:46:32.171] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs pre-execution cost: 2 ms .
+[2024-02-29T16:46:32.172] [DEBUG] debug-file - Libs: E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\cmake\default\obj
+E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs
+[2024-02-29T16:46:32.180] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:46:32.183] [DEBUG] debug-file - Collect files: 
+[2024-02-29T16:46:32.183] [DEBUG] debug-file - []
+[2024-02-29T16:46:32.184] [DEBUG] debug-file - camera : default@ProcessLibs end {
+  rss: 249110528,
+  heapTotal: 125677568,
+  heapUsed: 102579104,
+  external: 1155814,
+  arrayBuffers: 187196
+}
+[2024-02-29T16:46:32.184] [DEBUG] debug-file - runTaskFromQueue task cost before running: 21 s 811 ms 
+[2024-02-29T16:46:32.185] [INFO] debug-file - Finished :camera:default@ProcessLibs... after 16 ms 
+[2024-02-29T16:46:32.188] [DEBUG] debug-file - restool module names: camera; moduleName=camera, taskName=default@CompileResource
+[2024-02-29T16:46:32.191] [DEBUG] debug-file - camera : default@CompileResource start {
+  rss: 249135104,
+  heapTotal: 125677568,
+  heapUsed: 103056728,
+  external: 1164006,
+  arrayBuffers: 195388
+}
+[2024-02-29T16:46:32.191] [DEBUG] debug-file - Executing task :camera:default@CompileResource
+[2024-02-29T16:46:32.196] [DEBUG] debug-file - camera:default@CompileResource is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json' has been changed.
+[2024-02-29T16:46:32.197] [DEBUG] debug-file - Incremental task camera:default@CompileResource pre-execution cost: 6 ms .
+[2024-02-29T16:46:32.202] [DEBUG] debug-file - Use tool [C:\Users\xyhuangdk\AppData\Local\Huawei\Sdk\HarmonyOS-NEXT-DP1\base\toolchains\restool.exe]
+ [
+  'C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\toolchains\\restool.exe',
+  '-l',
+  'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json'
+]
+[2024-02-29T16:46:32.203] [DEBUG] debug-file - current process  memoryUsage: {
+  rss: 249339904,
+  heapTotal: 125677568,
+  heapUsed: 103544784,
+  external: 1164006,
+  arrayBuffers: 195388
+} os memoryUsage :22.740856170654297
+[2024-02-29T16:46:33.247] [DEBUG] debug-file - Info: restool resources compile success.
+
+[2024-02-29T16:46:33.251] [DEBUG] debug-file - camera : default@CompileResource end {
+  rss: 249503744,
+  heapTotal: 125677568,
+  heapUsed: 103671368,
+  external: 1164132,
+  arrayBuffers: 195514
+}
+[2024-02-29T16:46:33.252] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 879 ms 
+[2024-02-29T16:46:33.252] [INFO] debug-file - Finished :camera:default@CompileResource... after 1 s 62 ms 
+[2024-02-29T16:46:33.256] [DEBUG] debug-file - camera : default@DoNativeStrip start {
+  rss: 249528320,
+  heapTotal: 125939712,
+  heapUsed: 104268432,
+  external: 1172324,
+  arrayBuffers: 203706
+}
+[2024-02-29T16:46:33.257] [DEBUG] debug-file - Executing task :camera:default@DoNativeStrip
+[2024-02-29T16:46:33.258] [DEBUG] debug-file - camera:default@DoNativeStrip is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default' does not exist.
+[2024-02-29T16:46:33.259] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip pre-execution cost: 2 ms .
+[2024-02-29T16:46:33.259] [DEBUG] debug-file - Start executing task ,{} DoNativeStrip
+[2024-02-29T16:46:33.260] [DEBUG] debug-file - do not need strip,now start copy so file in libs
+[2024-02-29T16:46:33.262] [DEBUG] debug-file - strip task all done
+[2024-02-29T16:46:33.263] [DEBUG] debug-file - do not need strip,copied so file in libs
+[2024-02-29T16:46:33.263] [DEBUG] debug-file - Task execution end,{} DoNativeStrip
+[2024-02-29T16:46:33.263] [DEBUG] debug-file - camera : default@DoNativeStrip end {
+  rss: 249581568,
+  heapTotal: 125939712,
+  heapUsed: 104471832,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:46:33.264] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 891 ms 
+[2024-02-29T16:46:33.264] [INFO] debug-file - Finished :camera:default@DoNativeStrip... after 8 ms 
+[2024-02-29T16:46:33.267] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles start {
+  rss: 249593856,
+  heapTotal: 125939712,
+  heapUsed: 104749016,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:46:33.267] [DEBUG] debug-file - Executing task :camera:default@ProcessObfuscationFiles
+[2024-02-29T16:46:33.268] [DEBUG] debug-file - camera : default@ProcessObfuscationFiles end {
+  rss: 249901056,
+  heapTotal: 125939712,
+  heapUsed: 104777216,
+  external: 1173860,
+  arrayBuffers: 205242
+}
+[2024-02-29T16:46:33.268] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 895 ms 
+[2024-02-29T16:46:33.268] [INFO] debug-file - Finished :camera:default@ProcessObfuscationFiles... after 2 ms 
+[2024-02-29T16:46:33.272] [DEBUG] debug-file - camera : default@CacheNativeLibs start {
+  rss: 249970688,
+  heapTotal: 125939712,
+  heapUsed: 105107272,
+  external: 1182052,
+  arrayBuffers: 213434
+}
+[2024-02-29T16:46:33.272] [DEBUG] debug-file - Executing task :camera:default@CacheNativeLibs
+[2024-02-29T16:46:33.275] [DEBUG] debug-file - camera:default@CacheNativeLibs is not up-to-date, since the output file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json' does not exist.
+[2024-02-29T16:46:33.275] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs pre-execution cost: 3 ms .
+[2024-02-29T16:46:33.276] [DEBUG] debug-file - cache-native-libs start
+[2024-02-29T16:46:33.282] [DEBUG] debug-file - cache-native-libs end
+[2024-02-29T16:46:33.283] [DEBUG] debug-file - camera : default@CacheNativeLibs end {
+  rss: 233717760,
+  heapTotal: 99463168,
+  heapUsed: 94973208,
+  external: 1182052,
+  arrayBuffers: 71244
+}
+[2024-02-29T16:46:33.283] [DEBUG] debug-file - runTaskFromQueue task cost before running: 22 s 911 ms 
+[2024-02-29T16:46:33.284] [INFO] debug-file - Finished :camera:default@CacheNativeLibs... after 12 ms 
+[2024-02-29T16:46:33.291] [DEBUG] debug-file - camera : default@PackageHar start {
+  rss: 222998528,
+  heapTotal: 99463168,
+  heapUsed: 95367056,
+  external: 1048054,
+  arrayBuffers: 79436
+}
+[2024-02-29T16:46:33.292] [DEBUG] debug-file - Executing task :camera:default@PackageHar
+[2024-02-29T16:46:33.294] [DEBUG] debug-file - camera:default@PackageHar is not up-to-date, since the input file 'E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default' has been changed.
+[2024-02-29T16:46:33.295] [DEBUG] debug-file - Incremental task camera:default@PackageHar pre-execution cost: 2 ms .
+[2024-02-29T16:46:33.386] [DEBUG] debug-file - camera : default@PackageHar end {
+  rss: 222748672,
+  heapTotal: 98152448,
+  heapUsed: 96090576,
+  external: 1096190,
+  arrayBuffers: 127572
+}
+[2024-02-29T16:46:33.386] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 14 ms 
+[2024-02-29T16:46:33.388] [INFO] debug-file - Finished :camera:default@PackageHar... after 96 ms 
+[2024-02-29T16:46:33.389] [DEBUG] debug-file - camera : assembleHar start {
+  rss: 223494144,
+  heapTotal: 101298176,
+  heapUsed: 95467656,
+  external: 1096190,
+  arrayBuffers: 87636
+}
+[2024-02-29T16:46:33.389] [DEBUG] debug-file - Executing task :camera:assembleHar
+[2024-02-29T16:46:33.390] [DEBUG] debug-file - camera : assembleHar end {
+  rss: 223694848,
+  heapTotal: 101298176,
+  heapUsed: 95493808,
+  external: 1096190,
+  arrayBuffers: 87636
+}
+[2024-02-29T16:46:33.390] [DEBUG] debug-file - runTaskFromQueue task cost before running: 23 s 18 ms 
+[2024-02-29T16:46:33.391] [INFO] debug-file - Finished :camera:assembleHar... after 2 ms 
+[2024-02-29T16:46:33.391] [DEBUG] debug-file - BUILD SUCCESSFUL in 23 s 19 ms 
+[2024-02-29T16:46:33.392] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@PreBuild is up-to-date.
+[2024-02-29T16:46:33.393] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@CreateHarBuildProfile is up-to-date.
+[2024-02-29T16:46:33.393] [DEBUG] debug-file - Update task camera:default@ConfigureCmake output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\.cxx\default\default\hvigor cache.
+[2024-02-29T16:46:33.394] [DEBUG] debug-file - Incremental task camera:default@ConfigureCmake post-execution cost:1 ms .
+[2024-02-29T16:46:33.394] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\AppScope\app.json5 cache by regenerate.
+[2024-02-29T16:46:33.395] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\build-profile.json5 cache by regenerate.
+[2024-02-29T16:46:33.396] [DEBUG] debug-file - Update task camera:default@MergeProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\module.json5 cache by regenerate.
+[2024-02-29T16:46:33.396] [DEBUG] debug-file - Update task camera:default@MergeProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache.
+[2024-02-29T16:46:33.397] [DEBUG] debug-file - Incremental task camera:default@MergeProfile post-execution cost:3 ms .
+[2024-02-29T16:46:33.397] [DEBUG] debug-file - Update task camera:default@ProcessProfile input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default\module.json cache from map.
+[2024-02-29T16:46:33.398] [DEBUG] debug-file - Update task camera:default@ProcessProfile output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache.
+[2024-02-29T16:46:33.398] [DEBUG] debug-file - Incremental task camera:default@ProcessProfile post-execution cost:1 ms .
+[2024-02-29T16:46:33.399] [DEBUG] debug-file - There is no need to refresh cache, since the incremental task camera:default@LintArkTS is up-to-date.
+[2024-02-29T16:46:33.399] [DEBUG] debug-file - Update task camera:default@ProcessResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache.
+[2024-02-29T16:46:33.400] [DEBUG] debug-file - Incremental task camera:default@ProcessResource post-execution cost:1 ms .
+[2024-02-29T16:46:33.400] [DEBUG] debug-file - Update task camera:default@ProcessLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\libs cache by regenerate.
+[2024-02-29T16:46:33.401] [DEBUG] debug-file - Update task camera:default@ProcessLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache.
+[2024-02-29T16:46:33.402] [DEBUG] debug-file - Incremental task camera:default@ProcessLibs post-execution cost:3 ms .
+[2024-02-29T16:46:33.403] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\src\main\resources cache by regenerate.
+[2024-02-29T16:46:33.407] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\process_profile\default\module.json cache from map.
+[2024-02-29T16:46:33.407] [DEBUG] debug-file - Update task camera:default@CompileResource input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\resConfig.json cache by regenerate.
+[2024-02-29T16:46:33.408] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default cache.
+[2024-02-29T16:46:33.411] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default\ResourceTable.h cache.
+[2024-02-29T16:46:33.412] [DEBUG] debug-file - Update task camera:default@CompileResource output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\r\default cache.
+[2024-02-29T16:46:33.413] [DEBUG] debug-file - Incremental task camera:default@CompileResource post-execution cost:11 ms .
+[2024-02-29T16:46:33.413] [DEBUG] debug-file - Update task camera:default@DoNativeStrip input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:46:33.414] [DEBUG] debug-file - Update task camera:default@DoNativeStrip output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache.
+[2024-02-29T16:46:33.415] [DEBUG] debug-file - Incremental task camera:default@DoNativeStrip post-execution cost:2 ms .
+[2024-02-29T16:46:33.416] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\libs\default cache by regenerate.
+[2024-02-29T16:46:33.416] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:46:33.417] [DEBUG] debug-file - Update task camera:default@CacheNativeLibs output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\patch\default\base_native_libs.json cache.
+[2024-02-29T16:46:33.418] [DEBUG] debug-file - Incremental task camera:default@CacheNativeLibs post-execution cost:3 ms .
+[2024-02-29T16:46:33.418] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\merge_profile\default cache from map.
+[2024-02-29T16:46:33.419] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera cache by regenerate.
+[2024-02-29T16:46:33.430] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\stripped_native_libs\default cache by regenerate.
+[2024-02-29T16:46:33.431] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\intermediates\res\default\ResourceTable.txt cache by regenerate.
+[2024-02-29T16:46:33.432] [DEBUG] debug-file - Update task camera:default@PackageHar input file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\generated\pm\default cache by regenerate.
+[2024-02-29T16:46:33.433] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\cache\default\default@PackageHar cache.
+[2024-02-29T16:46:33.445] [DEBUG] debug-file - Update task camera:default@PackageHar output file:E:\yww\flutter_packages\packages\camera\camera_ohos\ohos\camera\build\default\outputs\default cache.
+[2024-02-29T16:46:33.446] [DEBUG] debug-file - Incremental task camera:default@PackageHar post-execution cost:29 ms .

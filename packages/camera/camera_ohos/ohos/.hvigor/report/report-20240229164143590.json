@@ -1,0 +1,5043 @@
+{
+  "version": "2.0",
+  "events": [
+    {
+      "head": {
+        "id": "7665b022-1396-4c38-8d83-ef03cd70a218",
+        "name": "hvigor client: daemon process use default node options.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166517476848100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a61e9095-3b39-439d-a140-be43565053d4",
+        "name": "env: nodejsVersion=v18.14.1",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166517481099900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "da12e45c-987c-4c10-ae1b-5478497b7794",
+        "name": "env: hvigor-config.json5 content = {\n  hvigorVersion: '4.0.2',\n  dependencies: { '@ohos/hvigor-ohos-plugin': '4.0.2' }\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166517483433800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "bd6bc9bf-4c25-490e-a525-99284a210bec",
+        "name": "env: daemon=false",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166517484149700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9788746b-f89e-42a4-96cf-538a36cb0e98",
+        "name": "no-daemon, use the default node options",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166517484493500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3aa20faa-0ed6-49d1-9bee-a44023d8335f",
+        "name": "init",
+        "description": "Initialize and build task graph.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518019815300,
+        "endTime": 166521287075800
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "Init",
+        "taskRunReasons": [],
+        "logId": "195c7170-3adb-488b-9a28-b1ad5c63adf8"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "a68da296-32b0-4fbc-8ff3-779e084a6ed4",
+        "name": "Hvigor init with startParameters:{\n  hvigorfileTypeCheck: false,\n  parallelExecution: true,\n  incrementalExecution: true,\n  printStackTrace: false,\n  daemon: false,\n  analyze: 0,\n  logLevel: Level { level: 20000, levelStr: 'INFO', colour: 'green' },\n  enableSignTask: true,\n  skipNativeIncremental: false,\n  poolMaxCoreSize: undefined,\n  poolCacheCapacity: undefined,\n  poolCacheTtl: undefined\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518024106900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "63de8a20-1748-4d6a-ba97-81331e870a74",
+        "name": "Cache service initialization finished in 6 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518030650700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "44ce3224-45f3-44e0-8dfe-34af84580bf9",
+        "name": "Since there is no instance or instance is terminated, create a new worker pool.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518032124300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e62fa1ae-bbd9-4d66-8878-c1868a5e0ddd",
+        "name": "Worker pool is initialized with config:  {\n  minPoolNum: 2,\n  maxCoreSize: undefined,\n  cacheCapacity: undefined,\n  cacheTtl: undefined\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518032563900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "be0bc677-ae45-459d-8a9d-434f30892bc1",
+        "name": "Create  resident worker with id: 0.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518034026900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b320cfc7-f0a0-42e9-8a6c-0ef0f08f5204",
+        "name": "Create  resident worker with id: 1.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518036792500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3d1ac5a1-33d6-452a-b3db-ab2b5e29b578",
+        "name": "hvigorfile, resolving E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\hvigorfile.ts",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518042378700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f2a11e3d-b2d4-4a8e-9997-b50cb3b2b1d4",
+        "name": "hvigorfile, require result:  { appTasks: [Getter] }",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521027171500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "13aa9162-9809-495d-9ff3-5800684fa2c2",
+        "name": "hvigorfile, binding system plugins { appTasks: [Getter] }",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521027855600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "fa723180-e746-485f-a149-14dc3c1a490a",
+        "name": "hvigorfile, resolve finished E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\hvigorfile.ts",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521176861100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "419fc392-cadf-4c96-97a4-15acca8cb9e4",
+        "name": "hvigorfile, resolving E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\hvigorfile.ts",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521178977100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3d945144-2953-40b8-a2d8-a18f9def4117",
+        "name": "hvigorfile, require result:  { harTasks: [Getter] }",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521185509200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "7568bfad-22df-427a-9ab6-9b39cd21b997",
+        "name": "hvigorfile, binding system plugins { harTasks: [Getter] }",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521186012200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "86e58099-c39c-4b04-a7c6-1faedfa41148",
+        "name": "Module camera Collected Dependency: ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521215371300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "5942e464-2800-42d3-9724-b74912bad827",
+        "name": "Module camera's total dependency: 0",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521215718100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "5daf218f-59bc-4000-b2cd-cd20723c629b",
+        "name": "Start initialize module-target build option map, moduleName=camera, buildMode=debug",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521220121900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "5af18e55-b424-4919-95fb-28c0c1ff25e0",
+        "name": "Target 'default' config: {}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521220640600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3384f20f-78da-4854-8dc2-e9ca39148ac6",
+        "name": "Module 'camera' target 'default' build option: {\n  \"debuggable\": true,\n  \"copyFrom\": \"default\"\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521221420600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "d7270238-b41f-4ce2-a2c7-67473782a986",
+        "name": "End initialize module-target build option map, moduleName=camera",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521221730900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "d1f4449c-e5a5-40f3-bba4-5ebee1bf1568",
+        "name": "Module 'camera' target 'default' using build option: {\n  \"debuggable\": true,\n  \"copyFrom\": \"default\"\n} in this build.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521222239800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "600971b8-7df9-4422-82b9-d0143392693e",
+        "name": "require SDK: toolchains,ArkTS; moduleName=camera",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521224060900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "c9d60447-0efd-42e8-8e31-20c8a5c1fe05",
+        "name": "Module camera task initialization takes 5 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521231140100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "26aab82d-45e6-4c15-b1b7-c7fd0f60f939",
+        "name": "hvigorfile, resolve finished E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\hvigorfile.ts",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521232216100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "df0a95b0-fa87-4212-b94c-0f0c4d4c5e6d",
+        "name": "Start initialize project's product build option map with build mode debug.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521233541100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "7bd75dc0-e5ca-4690-bb8e-4a0d26f363b8",
+        "name": "Picking option from product 'default' with build mode 'debug'.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521234024200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e5fca84b-4ec8-46f3-9e89-b2e224f52bc2",
+        "name": "Product 'default' build option: {}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521234412500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "855fafda-3c76-4e6d-a3d5-705c49ecaf73",
+        "name": "End initialize project's product build option map with build mode 'debug'.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521234805000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2c53dd7b-696e-4368-bfda-61d029947024",
+        "name": "Module ohos Collected Dependency: ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521236047700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "32c5058a-d950-4863-97fa-eb95bda340e5",
+        "name": "Module ohos's total dependency: 0",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521236364000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3532deb9-1cf6-4c4c-8720-ea26a210066e",
+        "name": "Product 'default' using build option: {\n  \"debuggable\": true\n} in this build.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521238333200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "d20bed16-361d-4a95-9a83-79a74c24f121",
+        "name": "harmonyOS sdk scan",
+        "description": "HarmonyOS sdk scan",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521246922300,
+        "endTime": 166521251503000
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "Other",
+        "taskRunReasons": []
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "49496c30-1ba2-4772-aa09-724429390125",
+        "name": "Local scan or download HarmonyOS sdk components toolchains",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521247342500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "07cc3249-746e-4398-ad27-2725a68ae878",
+        "name": "hmscore sdk scan",
+        "description": "Hmscore sdk scan",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521252716800,
+        "endTime": 166521255135600
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "Other",
+        "taskRunReasons": []
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "63debf5e-5d0c-4f97-a10f-19f41c95a4de",
+        "name": "Local scan or download hmscore sdk components toolchains",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521253151300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "14f53980-7d79-4c15-a9df-cfe5742bb829",
+        "name": "Sdk init in 14 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521256332300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ec809482-1730-43b4-aaae-bf2cbe359853",
+        "name": "sdkVersion",
+        "description": "4.1.0.52",
+        "type": "mark"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521256722600
+      },
+      "additional": {
+        "time": {
+          "year": 2024,
+          "month": 2,
+          "day": 29,
+          "hour": 16,
+          "minute": 41
+        },
+        "markType": "other"
+      }
+    },
+    {
+      "head": {
+        "id": "d8271073-6f04-4fc5-8289-3a10882d8af9",
+        "name": "Project task initialization takes 16 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521272374500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a3cce06d-7173-41bd-b333-ef944633c0c2",
+        "name": "Sdk init in 6 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521278252900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b3a26051-f837-4c90-8f78-a860b959e3c0",
+        "name": "project has submodules:camera",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521283444500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f7e288d3-089b-427c-9f28-7f21e0311ffc",
+        "name": "module:camera no need to execute packageHap",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521284783100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9294d837-5e7d-429e-9420-0eee1ee606d4",
+        "name": "Configuration phase cost:3 s 255 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521285617300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "195c7170-3adb-488b-9a28-b1ad5c63adf8",
+        "name": "init",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518019815300,
+        "endTime": 166521287075800
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "3aa20faa-0ed6-49d1-9bee-a44023d8335f"
+      }
+    },
+    {
+      "head": {
+        "id": "91359a49-4ccc-48af-9d9e-cc26ad8f493d",
+        "name": "Configuration task cost before running: 3 s 269 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521287801500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3bc88cc9-f110-457b-af43-e0441c4bba21",
+        "name": "camera:clean",
+        "description": "Clear the cache information.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521290033500,
+        "endTime": 166521352606400
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "camera",
+        "category": "Other",
+        "taskRunReasons": [],
+        "detailId": "b4b1ec25-493f-481c-8cee-eee1fa740246",
+        "logId": "2be3bf2c-8bad-4518-b46d-1ad1c1dd37b9"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "b4b1ec25-493f-481c-8cee-eee1fa740246",
+        "name": "create camera:clean task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521289079400
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "3bc88cc9-f110-457b-af43-e0441c4bba21"
+      }
+    },
+    {
+      "head": {
+        "id": "625381e9-22c8-4e28-b1d1-dec066b23f3a",
+        "name": "camera : clean start {\n  rss: 260788224,\n  heapTotal: 125415424,\n  heapUsed: 94422568,\n  external: 1048014,\n  arrayBuffers: 79436\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521289624700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ef7675bf-6a5c-4558-a264-71acf01999e1",
+        "name": "Executing task :camera:clean",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521290080500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "24e46216-8c2f-4c6f-8251-7589b797cac7",
+        "name": "camera : clean end {\n  rss: 260833280,\n  heapTotal: 125415424,\n  heapUsed: 95523448,\n  external: 1048054,\n  arrayBuffers: 79436\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521351629300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "617d4723-67d6-4401-92d1-85da161c5766",
+        "name": "runTaskFromQueue task cost before running: 3 s 333 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521352127800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2be3bf2c-8bad-4518-b46d-1ad1c1dd37b9",
+        "name": "Finished :camera:clean",
+        "description": "Clear the cache information.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521290033500,
+        "endTime": 166521352606400
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "3bc88cc9-f110-457b-af43-e0441c4bba21"
+      }
+    },
+    {
+      "head": {
+        "id": "4716404e-9568-4b31-bc76-c65a48323efb",
+        "name": "camera:default@PreBuild",
+        "description": "Pre-build in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521361423200,
+        "endTime": 166521370656800
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Verification",
+        "taskRunReasons": [],
+        "detailId": "d96fe48b-1195-4ff7-91d6-ba5006c08c25",
+        "logId": "99343097-d854-4520-9f17-485a1b8767c3"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "d96fe48b-1195-4ff7-91d6-ba5006c08c25",
+        "name": "create camera:default@PreBuild task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521355524000
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "4716404e-9568-4b31-bc76-c65a48323efb"
+      }
+    },
+    {
+      "head": {
+        "id": "cfc55c23-f13c-4097-a383-326ef8f23dfd",
+        "name": "camera : default@PreBuild start {\n  rss: 261058560,\n  heapTotal: 125415424,\n  heapUsed: 95876264,\n  external: 1056246,\n  arrayBuffers: 87628\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521360990100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "0c3bf21d-3bff-4aff-8188-05311518063e",
+        "name": "Executing task :camera:default@PreBuild",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521361436700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f0b2d27c-fc6e-4f36-8537-6edf11c75494",
+        "name": "Incremental task camera:default@PreBuild pre-execution cost: 6 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521369627400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "71e03f12-118f-403d-be84-a096358bcea2",
+        "name": "camera : default@PreBuild end {\n  rss: 260911104,\n  heapTotal: 125415424,\n  heapUsed: 96132464,\n  external: 1056246,\n  arrayBuffers: 87628\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521370209000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "99343097-d854-4520-9f17-485a1b8767c3",
+        "name": "UP-TO-DATE :camera:default@PreBuild",
+        "description": "Pre-build in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521361423200,
+        "endTime": 166521370656800
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "4716404e-9568-4b31-bc76-c65a48323efb"
+      }
+    },
+    {
+      "head": {
+        "id": "b33d10f0-978c-4a2b-b284-1fa61d7260fa",
+        "name": "camera:default@CreateHarBuildProfile",
+        "description": "Create the BuildProfile.ets file for the HAR package.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521374823100,
+        "endTime": 166521378060400
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Generate",
+        "taskRunReasons": [],
+        "detailId": "e5b89ea2-939a-48d4-984c-5b9493cbe8f5",
+        "logId": "8baa259c-0c9e-41ba-a457-286f42d45ad0"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "e5b89ea2-939a-48d4-984c-5b9493cbe8f5",
+        "name": "create camera:default@CreateHarBuildProfile task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521373005500
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "b33d10f0-978c-4a2b-b284-1fa61d7260fa"
+      }
+    },
+    {
+      "head": {
+        "id": "c193d732-b86a-4c7b-a423-8500e3d2c1b7",
+        "name": "camera : default@CreateHarBuildProfile start {\n  rss: 260935680,\n  heapTotal: 125415424,\n  heapUsed: 96407656,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521374381100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "bdb5c5f8-18f2-42d6-9517-861c35f7e31b",
+        "name": "Executing task :camera:default@CreateHarBuildProfile",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521374839500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a0d16c5a-6547-42f2-849f-185a463f157a",
+        "name": "hvigor start cli arguments:{\n  prop: [ 'module=camera@default', 'product=default' ],\n  mode: 'module',\n  daemon: false,\n  _: [ 'clean', 'assembleHar' ]\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521375425700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "296147a7-0a8e-435e-bc50-9a63eee9ca0f",
+        "name": "Incremental task camera:default@CreateHarBuildProfile pre-execution cost: 2 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521377374300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "d6307a71-901c-4880-95e8-10e7c3484780",
+        "name": "camera : default@CreateHarBuildProfile end {\n  rss: 260964352,\n  heapTotal: 125415424,\n  heapUsed: 96539840,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521377746400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "8baa259c-0c9e-41ba-a457-286f42d45ad0",
+        "name": "UP-TO-DATE :camera:default@CreateHarBuildProfile",
+        "description": "Create the BuildProfile.ets file for the HAR package.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521374823100,
+        "endTime": 166521378060400
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "b33d10f0-978c-4a2b-b284-1fa61d7260fa"
+      }
+    },
+    {
+      "head": {
+        "id": "3e138375-44a8-443b-9df8-b0d2eeb66557",
+        "name": "camera:default@ProcessOHPackageJson",
+        "description": "Process HAR package.json in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521381346700,
+        "endTime": 166521384911800
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Generate",
+        "taskRunReasons": [],
+        "detailId": "ae18935d-89a7-4f09-a763-dcbf0c487915",
+        "logId": "76e563e9-203b-490f-ba43-775e3acb6d93"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "ae18935d-89a7-4f09-a763-dcbf0c487915",
+        "name": "create camera:default@ProcessOHPackageJson task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521379447900
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "3e138375-44a8-443b-9df8-b0d2eeb66557"
+      }
+    },
+    {
+      "head": {
+        "id": "d2fd25f2-d720-48d2-bd59-587332b11939",
+        "name": "camera : default@ProcessOHPackageJson start {\n  rss: 260976640,\n  heapTotal: 125415424,\n  heapUsed: 96758432,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521381008900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9aed0d2f-3d59-450c-ae20-1b55b5ca7766",
+        "name": "Executing task :camera:default@ProcessOHPackageJson",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521381359700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "65f937ee-777e-43cb-9888-f566ae6236d4",
+        "name": "camera : default@ProcessOHPackageJson end {\n  rss: 261070848,\n  heapTotal: 125415424,\n  heapUsed: 96799448,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521384274200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "412c1eda-7436-4c6b-98b8-5b2ec9e83738",
+        "name": "runTaskFromQueue task cost before running: 3 s 366 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521384635800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "76e563e9-203b-490f-ba43-775e3acb6d93",
+        "name": "Finished :camera:default@ProcessOHPackageJson",
+        "description": "Process HAR package.json in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521381346700,
+        "endTime": 166521384911800
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "3e138375-44a8-443b-9df8-b0d2eeb66557"
+      }
+    },
+    {
+      "head": {
+        "id": "f5cfecc9-9244-4786-987b-631f06b43edd",
+        "name": "camera:default@ConfigureCmake",
+        "description": "cache native strip .so fileInfo",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521387116700,
+        "endTime": 166521388323100
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Native",
+        "taskRunReasons": [],
+        "detailId": "1eae473a-55ca-43ae-8d83-5ae66be372a4",
+        "logId": "8863e0e4-7f4e-473b-9dfb-b24642e586d1"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "1eae473a-55ca-43ae-8d83-5ae66be372a4",
+        "name": "create camera:default@ConfigureCmake task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521386369100
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "f5cfecc9-9244-4786-987b-631f06b43edd"
+      }
+    },
+    {
+      "head": {
+        "id": "a9238328-e60e-4663-9c8a-232a181a02d8",
+        "name": "camera : default@ConfigureCmake start {\n  rss: 261095424,\n  heapTotal: 125415424,\n  heapUsed: 97202504,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521386799900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e5b6eb83-c5db-43dc-9aab-b12c2662930b",
+        "name": "Executing task :camera:default@ConfigureCmake",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521387132500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "1ebebb92-b254-40ef-82f6-4befe9d76b00",
+        "name": "camera : default@ConfigureCmake end {\n  rss: 261095424,\n  heapTotal: 125415424,\n  heapUsed: 97235136,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521387693500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "002297c8-738b-4f45-a20b-8170a1bc8b8a",
+        "name": "runTaskFromQueue task cost before running: 3 s 369 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521388029600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "8863e0e4-7f4e-473b-9dfb-b24642e586d1",
+        "name": "Finished :camera:default@ConfigureCmake",
+        "description": "cache native strip .so fileInfo",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521387116700,
+        "endTime": 166521388323100
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "f5cfecc9-9244-4786-987b-631f06b43edd"
+      }
+    },
+    {
+      "head": {
+        "id": "3ad495d6-b286-444e-8c7a-e779f8240753",
+        "name": "camera:default@MergeProfile",
+        "description": "Merge app config manifest files in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521391539700,
+        "endTime": 166521399731500
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Config",
+        "taskRunReasons": [
+          "The output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default\\module.json' does not exist."
+        ],
+        "detailId": "64df9a74-90f4-41b8-ac91-e2c641d386ab",
+        "logId": "6372f6d8-2c61-434a-b2c6-4508cef3f18e"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "64df9a74-90f4-41b8-ac91-e2c641d386ab",
+        "name": "create camera:default@MergeProfile task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521389672300
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "3ad495d6-b286-444e-8c7a-e779f8240753"
+      }
+    },
+    {
+      "head": {
+        "id": "5fcb24a6-4a0a-4a16-8d4c-c4bb4237d203",
+        "name": "camera : default@MergeProfile start {\n  rss: 261115904,\n  heapTotal: 125415424,\n  heapUsed: 97459640,\n  external: 1064438,\n  arrayBuffers: 95820\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521391112200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ec538a8f-51fb-42a4-b67e-506223aa1353",
+        "name": "Executing task :camera:default@MergeProfile",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521391556700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b3d5c36f-c42b-43b3-aafa-71d393be8967",
+        "name": "camera:default@MergeProfile is not up-to-date, since the output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default\\module.json' does not exist.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521393858100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2d53b2d2-312b-4426-902e-05c331e68ffa",
+        "name": "Incremental task camera:default@MergeProfile pre-execution cost: 3 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521394296700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "227bb240-796f-4df5-b55f-7f33e09fd84c",
+        "name": "Change app api release type with 'Beta1'",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521395418600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "c8e657a3-36d7-41fb-b866-10873a82563d",
+        "name": "Change app compile API version with '4.1.0.52'",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521395940900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "45252625-61f8-4bbe-93c7-5b150599c252",
+        "name": "Change app target API version with '40100011'",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521396285900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "938a67ff-a6de-4c97-bdfe-093281c2d454",
+        "name": "Change app minimum API version with '40100011'",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521396618700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "dbb3e926-1812-4ff5-9279-01e482dcb7bc",
+        "name": "camera : default@MergeProfile end {\n  rss: 261189632,\n  heapTotal: 125415424,\n  heapUsed: 97608664,\n  external: 1072630,\n  arrayBuffers: 104012\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521399088000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f147358c-c02e-4443-aae4-cc1292c34c7b",
+        "name": "runTaskFromQueue task cost before running: 3 s 381 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521399444300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6372f6d8-2c61-434a-b2c6-4508cef3f18e",
+        "name": "Finished :camera:default@MergeProfile",
+        "description": "Merge app config manifest files in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521391539700,
+        "endTime": 166521399731500
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "3ad495d6-b286-444e-8c7a-e779f8240753"
+      }
+    },
+    {
+      "head": {
+        "id": "39839967-19cf-4373-b213-d9ad99e707da",
+        "name": "camera:default@BuildNativeWithCmake",
+        "description": "Compile CPP source with CMake in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521402157400,
+        "endTime": 166521403206400
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Native",
+        "taskRunReasons": [],
+        "detailId": "f339f469-03b1-481f-ad3d-09ddaff0ff01",
+        "logId": "2b7e9e8f-e77f-4fff-9096-48f6a57a7558"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "f339f469-03b1-481f-ad3d-09ddaff0ff01",
+        "name": "create camera:default@BuildNativeWithCmake task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521401186200
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "39839967-19cf-4373-b213-d9ad99e707da"
+      }
+    },
+    {
+      "head": {
+        "id": "3f9b318c-7b17-4052-a387-d0219b614d29",
+        "name": "camera : default@BuildNativeWithCmake start {\n  rss: 261234688,\n  heapTotal: 125415424,\n  heapUsed: 97867912,\n  external: 1072630,\n  arrayBuffers: 104012\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521401836500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f4f964b8-47c4-4e4a-86f9-33cb284f8876",
+        "name": "Executing task :camera:default@BuildNativeWithCmake",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521402170000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "4955129e-e450-4d3c-bf40-a80588a6a5c8",
+        "name": "camera : default@BuildNativeWithCmake end {\n  rss: 261234688,\n  heapTotal: 125415424,\n  heapUsed: 97895688,\n  external: 1072630,\n  arrayBuffers: 104012\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521402568000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "d080c34e-dd4b-49cb-a8b8-690e09a98450",
+        "name": "runTaskFromQueue task cost before running: 3 s 384 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521402895800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2b7e9e8f-e77f-4fff-9096-48f6a57a7558",
+        "name": "Finished :camera:default@BuildNativeWithCmake",
+        "description": "Compile CPP source with CMake in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521402157400,
+        "endTime": 166521403206400
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "39839967-19cf-4373-b213-d9ad99e707da"
+      }
+    },
+    {
+      "head": {
+        "id": "d268f412-64f4-4ae1-8e5b-9d75568c5e00",
+        "name": "camera:default@ProcessProfile",
+        "description": "Process app config manifest files in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521407066700,
+        "endTime": 166539742865800
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Config",
+        "taskRunReasons": [
+          "The input file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default\\module.json' has been changed."
+        ],
+        "detailId": "85b4518b-72f5-4694-8734-b4020fd4d028",
+        "logId": "67e3f086-97a6-4ae1-a093-7280aa25beb0"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "85b4518b-72f5-4694-8734-b4020fd4d028",
+        "name": "create camera:default@ProcessProfile task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521404585700
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "d268f412-64f4-4ae1-8e5b-9d75568c5e00"
+      }
+    },
+    {
+      "head": {
+        "id": "4dd02eed-2088-4ec0-8548-ce0cf84b046c",
+        "name": "camera : default@ProcessProfile start {\n  rss: 261263360,\n  heapTotal: 125415424,\n  heapUsed: 98136816,\n  external: 1072630,\n  arrayBuffers: 104012\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521406756500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "fe27f421-1b19-4bbd-9b28-9fe3b607186d",
+        "name": "Executing task :camera:default@ProcessProfile",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521407082200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "265fe5a4-c074-4a97-b94c-65f94651462c",
+        "name": "camera:default@ProcessProfile is not up-to-date, since the input file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default\\module.json' has been changed.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521408138500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "45dfb024-85d5-4823-8843-658c805063a1",
+        "name": "Incremental task camera:default@ProcessProfile pre-execution cost: 1 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521408475000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "42b5d733-24cc-42e3-b575-88801be475fc",
+        "name": "11.0.2.0",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539740249000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "bcb64f55-c1d5-4de1-ac6c-b20bde2927d0",
+        "name": "camera : default@ProcessProfile end {\n  rss: 247586816,\n  heapTotal: 125415424,\n  heapUsed: 100022992,\n  external: 1119974,\n  arrayBuffers: 151356\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539742159800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e0f9a9a8-5e24-451d-a5f4-ea5603b72089",
+        "name": "runTaskFromQueue task cost before running: 21 s 724 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539742568200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "67e3f086-97a6-4ae1-a093-7280aa25beb0",
+        "name": "Finished :camera:default@ProcessProfile",
+        "description": "Process app config manifest files in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166521407066700,
+        "endTime": 166539742865800
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "d268f412-64f4-4ae1-8e5b-9d75568c5e00"
+      }
+    },
+    {
+      "head": {
+        "id": "1bc685ec-02ed-41d5-8cac-5bd837a1fdae",
+        "name": "camera:default@BuildNativeWithNinja",
+        "description": "Compile CPP source with Ninja in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539745603100,
+        "endTime": 166539749019700
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Native",
+        "taskRunReasons": [],
+        "detailId": "2a30e1bb-5e06-4bb3-81a5-16939d012073",
+        "logId": "1673e6b7-8765-466e-9fdb-fc98bbb1d9b0"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "2a30e1bb-5e06-4bb3-81a5-16939d012073",
+        "name": "create camera:default@BuildNativeWithNinja task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539744534800
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "1bc685ec-02ed-41d5-8cac-5bd837a1fdae"
+      }
+    },
+    {
+      "head": {
+        "id": "1df34916-e8a8-41dd-a17d-bc8d63dfbad3",
+        "name": "camera : default@BuildNativeWithNinja start {\n  rss: 247611392,\n  heapTotal: 125415424,\n  heapUsed: 100282384,\n  external: 1128166,\n  arrayBuffers: 159548\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539745189300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6fb89575-e564-4aff-baa2-e3e50b3c76cf",
+        "name": "Executing task :camera:default@BuildNativeWithNinja",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539745621300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ca0a9de6-95e1-4095-8a16-558acb7e3dfe",
+        "name": "camera : default@BuildNativeWithNinja end {\n  rss: 247619584,\n  heapTotal: 125415424,\n  heapUsed: 100357448,\n  external: 1128166,\n  arrayBuffers: 159548\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539748136800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f5728539-cbf6-4cc9-8bba-9cb0b7c760dd",
+        "name": "runTaskFromQueue task cost before running: 21 s 730 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539748596700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "1673e6b7-8765-466e-9fdb-fc98bbb1d9b0",
+        "name": "Finished :camera:default@BuildNativeWithNinja",
+        "description": "Compile CPP source with Ninja in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539745603100,
+        "endTime": 166539749019700
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "1bc685ec-02ed-41d5-8cac-5bd837a1fdae"
+      }
+    },
+    {
+      "head": {
+        "id": "fdd48274-9aee-455c-b553-aac931b7d855",
+        "name": "camera:default@LintArkTS",
+        "description": "Lint ArkTS for HAR files.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539756615800,
+        "endTime": 166539772409700
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "ArkTS",
+        "taskRunReasons": [],
+        "detailId": "3a58ddb9-c4e2-4742-b4b1-aff09c00a038",
+        "logId": "bea2bfbd-1985-41b7-8c0c-fe84ea798821"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "3a58ddb9-c4e2-4742-b4b1-aff09c00a038",
+        "name": "create camera:default@LintArkTS task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539751021300
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "fdd48274-9aee-455c-b553-aac931b7d855"
+      }
+    },
+    {
+      "head": {
+        "id": "da37bd63-9b1d-431b-8b56-0a4a7cf970f5",
+        "name": "camera : default@LintArkTS start {\n  rss: 249524224,\n  heapTotal: 125415424,\n  heapUsed: 100960880,\n  external: 1128166,\n  arrayBuffers: 159548\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539756241500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "8665d19b-c364-4cfd-91e0-60fa776a2c5a",
+        "name": "Executing task :camera:default@LintArkTS",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539756634300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ab16149c-1fcc-418b-80ab-fb3d426eede4",
+        "name": "Incremental task camera:default@LintArkTS pre-execution cost: 14 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539771345800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "231b9d15-a437-4eb8-a286-0a7fccebbc7d",
+        "name": "camera : default@LintArkTS end {\n  rss: 248692736,\n  heapTotal: 125415424,\n  heapUsed: 101121032,\n  external: 1136358,\n  arrayBuffers: 167740\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539771835500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "bea2bfbd-1985-41b7-8c0c-fe84ea798821",
+        "name": "UP-TO-DATE :camera:default@LintArkTS",
+        "description": "Lint ArkTS for HAR files.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539756615800,
+        "endTime": 166539772409700
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "fdd48274-9aee-455c-b553-aac931b7d855"
+      }
+    },
+    {
+      "head": {
+        "id": "d00b038d-2407-451c-9eae-106592c4f657",
+        "name": "camera:default@ProcessResource",
+        "description": "Process resources in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539778241600,
+        "endTime": 166539788371700
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Resources",
+        "taskRunReasons": [
+          "The output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json' does not exist."
+        ],
+        "detailId": "9096c56e-c672-4251-9659-85f82b356979",
+        "logId": "76f4c65e-e80c-4e0d-9d06-7d309bdf07db"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "9096c56e-c672-4251-9659-85f82b356979",
+        "name": "create camera:default@ProcessResource task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539774345900
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "d00b038d-2407-451c-9eae-106592c4f657"
+      }
+    },
+    {
+      "head": {
+        "id": "be83f221-efa6-4348-9aad-fabd2029cd31",
+        "name": "restool module names: camera; moduleName=camera, taskName=default@ProcessResource",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539776681100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f0049aa5-7e94-415b-9b4e-916bcd283ef6",
+        "name": "camera : default@ProcessResource start {\n  rss: 248717312,\n  heapTotal: 125415424,\n  heapUsed: 101375240,\n  external: 1136358,\n  arrayBuffers: 167740\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539777853900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "fed40c00-b34d-486b-81fa-7d1a661b2c68",
+        "name": "Executing task :camera:default@ProcessResource",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539781667000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9703de79-8140-4041-a8f4-e02cb41475ec",
+        "name": "camera:default@ProcessResource is not up-to-date, since the output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json' does not exist.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539782365100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9289b62d-5c94-4f64-ace3-84bd40c8d99d",
+        "name": "Incremental task camera:default@ProcessResource pre-execution cost: 1 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539782798500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2ef91b82-94d0-4b47-a05f-6d5c46b71536",
+        "name": "camera : default@ProcessResource end {\n  rss: 248729600,\n  heapTotal: 125415424,\n  heapUsed: 101526848,\n  external: 1144550,\n  arrayBuffers: 175932\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539784635200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "79745b02-6260-488d-9a1f-6b35ba175976",
+        "name": "runTaskFromQueue task cost before running: 21 s 769 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539787989000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "76f4c65e-e80c-4e0d-9d06-7d309bdf07db",
+        "name": "Finished :camera:default@ProcessResource",
+        "description": "Process resources in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539778241600,
+        "endTime": 166539788371700
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "d00b038d-2407-451c-9eae-106592c4f657"
+      }
+    },
+    {
+      "head": {
+        "id": "eb46cfe7-8c18-4123-8252-8d8b362397dc",
+        "name": "camera:default@ProcessLibs",
+        "description": "Process .so files in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539795729000,
+        "endTime": 166539810843900
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Resources",
+        "taskRunReasons": [
+          "The output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\libs\\default' does not exist."
+        ],
+        "detailId": "f76e413f-5d9f-4cb6-9c4d-65eb9cbd965f",
+        "logId": "f1338a2b-765c-4bcb-b79c-184f5d5719bc"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "f76e413f-5d9f-4cb6-9c4d-65eb9cbd965f",
+        "name": "create camera:default@ProcessLibs task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539792853000
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "eb46cfe7-8c18-4123-8252-8d8b362397dc"
+      }
+    },
+    {
+      "head": {
+        "id": "15007fd4-bbd9-41e1-88a5-54fe9e07fd34",
+        "name": "camera : default@ProcessLibs start {\n  rss: 248758272,\n  heapTotal: 125415424,\n  heapUsed: 101992704,\n  external: 1152742,\n  arrayBuffers: 184124\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539795340200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6dcd1599-6b83-43c0-a137-d1fc97675ea9",
+        "name": "Executing task :camera:default@ProcessLibs",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539795751800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "1f934f71-8026-48d2-8350-25dae0d89953",
+        "name": "camera:default@ProcessLibs is not up-to-date, since the output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\libs\\default' does not exist.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539798066700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "27fdcabf-c401-4302-9b3e-85f7b02efbef",
+        "name": "Incremental task camera:default@ProcessLibs pre-execution cost: 2 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539798470100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "fe8f7ab4-9a4d-4182-a18e-c19a32c6eba4",
+        "name": "Libs: E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\cmake\\default\\obj\r\nE:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\libs",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539799591300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "cc7aa342-dacf-4286-85c2-a99681bdf7f5",
+        "name": "Collect files: ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539807169800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ff6be863-83fd-4af5-8959-f5ff6ca0c0c6",
+        "name": "Collect files: ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539809298100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3a387132-40d4-4053-8297-bf04a191257c",
+        "name": "camera : default@ProcessLibs end {\n  rss: 248967168,\n  heapTotal: 125677568,\n  heapUsed: 102699568,\n  external: 1155814,\n  arrayBuffers: 187196\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539810214200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "96306567-0536-4b36-9ee1-d5bbb7f623ea",
+        "name": "runTaskFromQueue task cost before running: 21 s 792 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539810553500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f1338a2b-765c-4bcb-b79c-184f5d5719bc",
+        "name": "Finished :camera:default@ProcessLibs",
+        "description": "Process .so files in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539795729000,
+        "endTime": 166539810843900
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "eb46cfe7-8c18-4123-8252-8d8b362397dc"
+      }
+    },
+    {
+      "head": {
+        "id": "6c316e33-4785-4413-81e5-d1c092644e11",
+        "name": "camera:default@CompileResource",
+        "description": "Compile project resources in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539817382700,
+        "endTime": 166540774061600
+      },
+      "additional": {
+        "children": [
+          "9464407e-2a4b-4409-b4a1-26b589b3d719",
+          "81645c8e-9fca-445e-969c-5e00d57b286c"
+        ],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Resources",
+        "taskRunReasons": [
+          "The input file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\process_profile\\default\\module.json' has been changed."
+        ],
+        "detailId": "f15e6ce1-e575-4669-906f-7cf8f4031825",
+        "logId": "19e9e77d-ae03-4dc5-b380-3ae86775a758"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "f15e6ce1-e575-4669-906f-7cf8f4031825",
+        "name": "create camera:default@CompileResource task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539812483300
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "6c316e33-4785-4413-81e5-d1c092644e11"
+      }
+    },
+    {
+      "head": {
+        "id": "805f6e02-334f-4d1a-b8c2-be23f8e6d13b",
+        "name": "restool module names: camera; moduleName=camera, taskName=default@CompileResource",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539814448600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6cd12c4f-8590-4854-a54b-b50c9c68ed59",
+        "name": "camera : default@CompileResource start {\n  rss: 248995840,\n  heapTotal: 125677568,\n  heapUsed: 103067088,\n  external: 1164006,\n  arrayBuffers: 195388\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539816997000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b25ce628-4fa3-4b46-84f5-66645a92a242",
+        "name": "Executing task :camera:default@CompileResource",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539817504600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "d6ead811-f57b-406a-bc7f-c6b2987b54ab",
+        "name": "camera:default@CompileResource is not up-to-date, since the input file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\process_profile\\default\\module.json' has been changed.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539822535100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "61fa6252-b749-4055-8091-a8e5ea989fde",
+        "name": "Incremental task camera:default@CompileResource pre-execution cost: 5 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539822956100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9464407e-2a4b-4409-b4a1-26b589b3d719",
+        "name": "create intermediate resource category",
+        "description": "",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539825045000,
+        "endTime": 166539827188400
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "",
+        "taskRunReasons": [],
+        "parent": "6c316e33-4785-4413-81e5-d1c092644e11",
+        "logId": "93fe528f-fc7a-41df-ae7e-7fcb2439323b"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "93fe528f-fc7a-41df-ae7e-7fcb2439323b",
+        "name": "create intermediate resource category",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539825045000,
+        "endTime": 166539827188400
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "9464407e-2a4b-4409-b4a1-26b589b3d719",
+        "parent": "19e9e77d-ae03-4dc5-b380-3ae86775a758"
+      }
+    },
+    {
+      "head": {
+        "id": "2142a51e-1550-4f4a-8115-0ebb548968c3",
+        "name": "Use tool [C:\\Users\\xyhuangdk\\AppData\\Local\\Huawei\\Sdk\\HarmonyOS-NEXT-DP1\\base\\toolchains\\restool.exe]\n [\n  'C:\\\\Users\\\\xyhuangdk\\\\AppData\\\\Local\\\\Huawei\\\\Sdk\\\\HarmonyOS-NEXT-DP1\\\\base\\\\toolchains\\\\restool.exe',\n  '-l',\n  'E:\\\\yww\\\\flutter_packages\\\\packages\\\\camera\\\\camera_ohos\\\\ohos\\\\camera\\\\build\\\\default\\\\intermediates\\\\res\\\\default\\\\resConfig.json'\n]",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539827467400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "81645c8e-9fca-445e-969c-5e00d57b286c",
+        "name": "execute compile resource command using restool",
+        "description": "",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539828405500,
+        "endTime": 166540772415600
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "",
+        "taskRunReasons": [],
+        "parent": "6c316e33-4785-4413-81e5-d1c092644e11",
+        "logId": "62fc8c75-ca28-4796-851f-52271be17d74"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "8ecd51b6-8b2d-48c5-b526-99d3e4bb884f",
+        "name": "current process  memoryUsage: {\n  rss: 249163776,\n  heapTotal: 125677568,\n  heapUsed: 103555048,\n  external: 1164006,\n  arrayBuffers: 195388\n} os memoryUsage :22.699222564697266",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539829393100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b7687110-f24e-4063-a439-84fbd6009bce",
+        "name": "Info: restool resources compile success.\r\n",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540768421300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "62fc8c75-ca28-4796-851f-52271be17d74",
+        "name": "execute compile resource command using restool",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539828405500,
+        "endTime": 166540772415600
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "81645c8e-9fca-445e-969c-5e00d57b286c",
+        "parent": "19e9e77d-ae03-4dc5-b380-3ae86775a758"
+      }
+    },
+    {
+      "head": {
+        "id": "718e2a8a-57d1-4954-905c-4752f4c68d5c",
+        "name": "camera : default@CompileResource end {\n  rss: 249278464,\n  heapTotal: 125939712,\n  heapUsed: 103940864,\n  external: 1164132,\n  arrayBuffers: 195514\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540773321900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9ccfe2db-b90c-460f-afc7-dc90172b1588",
+        "name": "runTaskFromQueue task cost before running: 22 s 755 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540773749200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "19e9e77d-ae03-4dc5-b380-3ae86775a758",
+        "name": "Finished :camera:default@CompileResource",
+        "description": "Compile project resources in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166539817382700,
+        "endTime": 166540774061600
+      },
+      "additional": {
+        "logType": "info",
+        "children": [
+          "93fe528f-fc7a-41df-ae7e-7fcb2439323b",
+          "62fc8c75-ca28-4796-851f-52271be17d74"
+        ],
+        "durationId": "6c316e33-4785-4413-81e5-d1c092644e11"
+      }
+    },
+    {
+      "head": {
+        "id": "8b0ff7a0-150b-400f-9877-8a9a1657b41c",
+        "name": "camera:default@DoNativeStrip",
+        "description": "Strip .so files to decrease size.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540778834800,
+        "endTime": 166540786356100
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Native",
+        "taskRunReasons": [
+          "The output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\stripped_native_libs\\default' does not exist."
+        ],
+        "detailId": "00493734-5094-4096-9d34-f313f1c26563",
+        "logId": "62fd98c3-0e79-4e86-b970-e83f08baccfa"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "00493734-5094-4096-9d34-f313f1c26563",
+        "name": "create camera:default@DoNativeStrip task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540775635400
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "8b0ff7a0-150b-400f-9877-8a9a1657b41c"
+      }
+    },
+    {
+      "head": {
+        "id": "2d1e6477-c8a3-457f-9947-3bbc440b5064",
+        "name": "camera : default@DoNativeStrip start {\n  rss: 249298944,\n  heapTotal: 125939712,\n  heapUsed: 104278488,\n  external: 1172324,\n  arrayBuffers: 203706\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540778482900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e1ea01e6-1b6d-4407-9cdd-35eca16023d1",
+        "name": "Executing task :camera:default@DoNativeStrip",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540778850900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a055e73a-bffc-42ab-ae49-d2eb379c3ebd",
+        "name": "camera:default@DoNativeStrip is not up-to-date, since the output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\stripped_native_libs\\default' does not exist.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540780384500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "c35093b4-ca5c-408b-a874-d992a24d0ee2",
+        "name": "Incremental task camera:default@DoNativeStrip pre-execution cost: 2 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540780718700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "861ab1b2-b4da-44db-8030-98a9d97bfe63",
+        "name": "Start executing task ,{} DoNativeStrip",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540781202800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "41188c6e-cf9f-4d2d-93c8-0921b975e032",
+        "name": "do not need strip,now start copy so file in libs",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540782593400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a4afaca4-8fec-42c9-b95a-9105326ef0b3",
+        "name": "strip task all done",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540784649100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "5f0bdffc-8fc0-4bec-974e-ffab8696746f",
+        "name": "do not need strip,copied so file in libs",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540784992900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b1226cd6-4a32-4d68-8a0c-0492b6d82c16",
+        "name": "Task execution end,{} DoNativeStrip",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540785324200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b55c0a91-07ae-487c-ba3d-ae52eb319b77",
+        "name": "camera : default@DoNativeStrip end {\n  rss: 249348096,\n  heapTotal: 125939712,\n  heapUsed: 104481928,\n  external: 1173860,\n  arrayBuffers: 205242\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540785674500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "4d18f281-b8e1-4297-b47d-5493e3a0d06f",
+        "name": "runTaskFromQueue task cost before running: 22 s 767 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540786044000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "62fd98c3-0e79-4e86-b970-e83f08baccfa",
+        "name": "Finished :camera:default@DoNativeStrip",
+        "description": "Strip .so files to decrease size.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540778834800,
+        "endTime": 166540786356100
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "8b0ff7a0-150b-400f-9877-8a9a1657b41c"
+      }
+    },
+    {
+      "head": {
+        "id": "264cf3d2-3c6b-4a66-b38e-4092559e037c",
+        "name": "camera:default@ProcessObfuscationFiles",
+        "description": "",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540789536600,
+        "endTime": 166540790983500
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Other",
+        "taskRunReasons": [],
+        "detailId": "ea1cb484-5a96-4905-b85c-87ff2f7f31e7",
+        "logId": "aed32176-b37d-4e26-be00-12750ecbd2e8"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "ea1cb484-5a96-4905-b85c-87ff2f7f31e7",
+        "name": "create camera:default@ProcessObfuscationFiles task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540787909600
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "264cf3d2-3c6b-4a66-b38e-4092559e037c"
+      }
+    },
+    {
+      "head": {
+        "id": "ad434f65-31a7-4ea0-9da2-ef0c4cc16e13",
+        "name": "camera : default@ProcessObfuscationFiles start {\n  rss: 249364480,\n  heapTotal: 125939712,\n  heapUsed: 104758760,\n  external: 1173860,\n  arrayBuffers: 205242\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540789195400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "285e7aa2-063e-424e-b38a-89be3263863f",
+        "name": "Executing task :camera:default@ProcessObfuscationFiles",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540789549300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "08ee255f-bd08-47a9-af0e-e0147d283cd0",
+        "name": "camera : default@ProcessObfuscationFiles end {\n  rss: 249659392,\n  heapTotal: 125939712,\n  heapUsed: 104786984,\n  external: 1173860,\n  arrayBuffers: 205242\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540790082500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "87d239df-9c30-4cde-8503-54b85b62418b",
+        "name": "runTaskFromQueue task cost before running: 22 s 772 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540790612400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "aed32176-b37d-4e26-be00-12750ecbd2e8",
+        "name": "Finished :camera:default@ProcessObfuscationFiles",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540789536600,
+        "endTime": 166540790983500
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "264cf3d2-3c6b-4a66-b38e-4092559e037c"
+      }
+    },
+    {
+      "head": {
+        "id": "5e16cdd9-ce68-48a5-9bca-b209f483a786",
+        "name": "camera:default@CacheNativeLibs",
+        "description": "cache native strip .so fileInfo",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540795769800,
+        "endTime": 166540806428700
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Native",
+        "taskRunReasons": [
+          "The output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\patch\\default\\base_native_libs.json' does not exist."
+        ],
+        "detailId": "87bb0793-1f58-4eb7-9a7f-40d52e725b74",
+        "logId": "ea005951-7a31-4e4d-b19e-29dca9a84cee"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "87bb0793-1f58-4eb7-9a7f-40d52e725b74",
+        "name": "create camera:default@CacheNativeLibs task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540792623700
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "5e16cdd9-ce68-48a5-9bca-b209f483a786"
+      }
+    },
+    {
+      "head": {
+        "id": "1f8b7f1b-16a8-4b5c-97d5-da9af4c0f303",
+        "name": "camera : default@CacheNativeLibs start {\n  rss: 249696256,\n  heapTotal: 125939712,\n  heapUsed: 105116960,\n  external: 1182052,\n  arrayBuffers: 213434\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540795389000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "5127792b-6536-42c7-8e4c-bf2d93a16689",
+        "name": "Executing task :camera:default@CacheNativeLibs",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540795802300
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "fbc3b194-4caa-4eb2-8886-9a65d55e8de1",
+        "name": "camera:default@CacheNativeLibs is not up-to-date, since the output file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\patch\\default\\base_native_libs.json' does not exist.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540798929200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e4a52a12-bce6-499c-a6b4-92a2f68059cf",
+        "name": "Incremental task camera:default@CacheNativeLibs pre-execution cost: 3 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540799318600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3e0fae13-a08c-49c7-b45f-046611769c2f",
+        "name": "cache-native-libs start",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540799732600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "43b44108-4418-4f63-b99f-8fb5d4920518",
+        "name": "cache-native-libs end",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540804944200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "516a16af-d08d-448e-9b1c-9df8c4570cb2",
+        "name": "camera : default@CacheNativeLibs end {\n  rss: 233406464,\n  heapTotal: 99463168,\n  heapUsed: 94957432,\n  external: 1182052,\n  arrayBuffers: 71244\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540805550000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a5c44a0b-39f8-4adc-9ce8-e726f157b353",
+        "name": "runTaskFromQueue task cost before running: 22 s 787 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540806030900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ea005951-7a31-4e4d-b19e-29dca9a84cee",
+        "name": "Finished :camera:default@CacheNativeLibs",
+        "description": "cache native strip .so fileInfo",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540795769800,
+        "endTime": 166540806428700
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "5e16cdd9-ce68-48a5-9bca-b209f483a786"
+      }
+    },
+    {
+      "head": {
+        "id": "857960ab-ba40-4dee-92ba-0601fea7f49d",
+        "name": "camera:default@PackageHar",
+        "description": "Build the HAR package in the stage model.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540814448700,
+        "endTime": 166540908961200
+      },
+      "additional": {
+        "children": [
+          "bd9c1443-d0b6-46bb-a2ca-2ad472e8299c",
+          "19b04192-ba76-4f04-8a8f-69a773ba02b2"
+        ],
+        "state": "success",
+        "targetName": "default",
+        "moduleName": "camera",
+        "category": "Package",
+        "taskRunReasons": [
+          "The input file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default' has been changed."
+        ],
+        "detailId": "374c7a9f-1b3e-4f5e-83f0-6c124c5bf1e2",
+        "logId": "3e235762-8c64-48fa-9889-fd4e7e965190"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "374c7a9f-1b3e-4f5e-83f0-6c124c5bf1e2",
+        "name": "create camera:default@PackageHar task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540808281400
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "857960ab-ba40-4dee-92ba-0601fea7f49d"
+      }
+    },
+    {
+      "head": {
+        "id": "a4a71fcc-bfa0-4aed-b7bf-f1143e6afff2",
+        "name": "camera : default@PackageHar start {\n  rss: 222691328,\n  heapTotal: 99463168,\n  heapUsed: 95351360,\n  external: 1048054,\n  arrayBuffers: 79436\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540814079800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "175ca9ac-1683-4df8-88a7-e66fee33c6a0",
+        "name": "Executing task :camera:default@PackageHar",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540814467500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2759365b-0c36-4635-8f0c-22f3a51f5bc1",
+        "name": "camera:default@PackageHar is not up-to-date, since the input file 'E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default' has been changed.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540816904200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e0bc9f41-79db-46f8-a0ca-d9bff6ecc9c6",
+        "name": "Incremental task camera:default@PackageHar pre-execution cost: 2 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540817224000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "bd9c1443-d0b6-46bb-a2ca-2ad472e8299c",
+        "name": "verify and initialize packaging information",
+        "description": "",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540818090500,
+        "endTime": 166540888171700
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "",
+        "taskRunReasons": [],
+        "parent": "857960ab-ba40-4dee-92ba-0601fea7f49d",
+        "logId": "95413586-e993-49b5-80ad-ab5181709982"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "95413586-e993-49b5-80ad-ab5181709982",
+        "name": "verify and initialize packaging information",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540818090500,
+        "endTime": 166540888171700
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "bd9c1443-d0b6-46bb-a2ca-2ad472e8299c",
+        "parent": "3e235762-8c64-48fa-9889-fd4e7e965190"
+      }
+    },
+    {
+      "head": {
+        "id": "19b04192-ba76-4f04-8a8f-69a773ba02b2",
+        "name": "execute ohpm packaging command",
+        "description": "",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540888841100,
+        "endTime": 166540907954800
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "",
+        "category": "",
+        "taskRunReasons": [],
+        "parent": "857960ab-ba40-4dee-92ba-0601fea7f49d",
+        "logId": "8b27434a-8992-494a-bf44-c7600a2bc51f"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "8b27434a-8992-494a-bf44-c7600a2bc51f",
+        "name": "execute ohpm packaging command",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540888841100,
+        "endTime": 166540907954800
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "19b04192-ba76-4f04-8a8f-69a773ba02b2",
+        "parent": "3e235762-8c64-48fa-9889-fd4e7e965190"
+      }
+    },
+    {
+      "head": {
+        "id": "5c629d48-c143-46e9-a3a1-e3faf1964134",
+        "name": "camera : default@PackageHar end {\n  rss: 222457856,\n  heapTotal: 98152448,\n  heapUsed: 96158536,\n  external: 1096190,\n  arrayBuffers: 127572\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540908045800
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "66b3308a-2969-4f25-82c8-a9484218c392",
+        "name": "runTaskFromQueue task cost before running: 22 s 890 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540908568600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3e235762-8c64-48fa-9889-fd4e7e965190",
+        "name": "Finished :camera:default@PackageHar",
+        "description": "Build the HAR package in the stage model.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540814448700,
+        "endTime": 166540908961200
+      },
+      "additional": {
+        "logType": "info",
+        "children": [
+          "95413586-e993-49b5-80ad-ab5181709982",
+          "8b27434a-8992-494a-bf44-c7600a2bc51f"
+        ],
+        "durationId": "857960ab-ba40-4dee-92ba-0601fea7f49d"
+      }
+    },
+    {
+      "head": {
+        "id": "a6305823-2245-4f31-848a-c34e3c1cc0fe",
+        "name": "camera:assembleHar",
+        "description": "Assemble the task for the packaged HAR file.",
+        "type": "duration"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540911655100,
+        "endTime": 166540912933100
+      },
+      "additional": {
+        "children": [],
+        "state": "success",
+        "targetName": "",
+        "moduleName": "camera",
+        "category": "Hook",
+        "taskRunReasons": [],
+        "detailId": "61983ab5-ec24-4f5a-bdc3-15780860bd8f",
+        "logId": "6143d3dc-912a-4143-a62e-59f4dd34999f"
+      },
+      "log": {
+        "_logger": {
+          "category": "DurationEvent",
+          "context": {},
+          "callStackSkipIndex": 0
+        },
+        "_filelogger": {
+          "category": "debug-file",
+          "context": {},
+          "callStackSkipIndex": 0
+        }
+      }
+    },
+    {
+      "head": {
+        "id": "61983ab5-ec24-4f5a-bdc3-15780860bd8f",
+        "name": "create camera:assembleHar task",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540911223500
+      },
+      "additional": {
+        "logType": "detail",
+        "children": [],
+        "durationId": "a6305823-2245-4f31-848a-c34e3c1cc0fe"
+      }
+    },
+    {
+      "head": {
+        "id": "9cc93ce8-6574-4eab-b134-522bcbe7729c",
+        "name": "camera : assembleHar start {\n  rss: 223363072,\n  heapTotal: 101298176,\n  heapUsed: 95529672,\n  external: 1096190,\n  arrayBuffers: 87636\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540911285600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b9dfa2c4-d53e-4ae0-b995-bcd11ce8237d",
+        "name": "Executing task :camera:assembleHar",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540911670100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "8acc5d99-ba45-44ef-a836-81307b952ad7",
+        "name": "camera : assembleHar end {\n  rss: 223694848,\n  heapTotal: 101298176,\n  heapUsed: 95555824,\n  external: 1096190,\n  arrayBuffers: 87636\n}",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540912170700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2837c455-fa47-47ce-880c-8425b803a98c",
+        "name": "runTaskFromQueue task cost before running: 22 s 894 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540912591200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6143d3dc-912a-4143-a62e-59f4dd34999f",
+        "name": "Finished :camera:assembleHar",
+        "description": "Assemble the task for the packaged HAR file.",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540911655100,
+        "endTime": 166540912933100
+      },
+      "additional": {
+        "logType": "info",
+        "children": [],
+        "durationId": "a6305823-2245-4f31-848a-c34e3c1cc0fe"
+      }
+    },
+    {
+      "head": {
+        "id": "2251eec1-2dec-4436-9a12-ba89ec1e57bf",
+        "name": "BUILD SUCCESSFUL in 22 s 895 ms ",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540913618700
+      },
+      "additional": {
+        "logType": "info",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6adfe403-6c77-431a-aae8-003dc99642f0",
+        "name": "clean,assembleHar",
+        "description": "",
+        "type": "mark"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166518019183800,
+        "endTime": 166540914341300
+      },
+      "additional": {
+        "time": {
+          "year": 2024,
+          "month": 2,
+          "day": 29,
+          "hour": 16,
+          "minute": 41
+        },
+        "completeCommand": "{\"prop\":[\"module=camera@default\",\"product=default\"],\"mode\":\"module\",\"daemon\":false,\"_\":[\"clean\",\"assembleHar\"]};clean --mode module -p module=camera@default -p product=default assembleHar --no-daemon",
+        "hvigorVersion": "4.0.2",
+        "markType": "history",
+        "category": "build",
+        "state": "success"
+      }
+    },
+    {
+      "head": {
+        "id": "cf30dcda-5352-45a1-a15b-0a270410105c",
+        "name": "There is no need to refresh cache, since the incremental task camera:default@PreBuild is up-to-date.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540914496500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f7247bb2-1508-4b91-a8ec-c9ca3339fa5d",
+        "name": "There is no need to refresh cache, since the incremental task camera:default@CreateHarBuildProfile is up-to-date.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540914851700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "2265637e-60dc-4897-8b98-a525cc7f95f7",
+        "name": "Update task camera:default@ConfigureCmake output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\.cxx\\default\\default\\hvigor cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540915480400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "e5ee176c-e321-47da-a9f9-66675e77502f",
+        "name": "Incremental task camera:default@ConfigureCmake post-execution cost:1 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540916113600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "a56ee3d8-4a47-448a-a251-78250a4f6854",
+        "name": "Update task camera:default@MergeProfile input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\AppScope\\app.json5 cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540916524200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "366e3b2d-2c0b-4cee-9a65-24cdde802489",
+        "name": "Update task camera:default@MergeProfile input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\build-profile.json5 cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540917243100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "39c372e3-a20d-4959-860c-225e12b7378d",
+        "name": "Update task camera:default@MergeProfile input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\src\\main\\module.json5 cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540917949200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "15328503-e758-4f83-ac03-01a794fb8862",
+        "name": "Update task camera:default@MergeProfile output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default\\module.json cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540918569400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9900d7fd-3a6f-4eb3-a5bf-b87372735812",
+        "name": "Incremental task camera:default@MergeProfile post-execution cost:3 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540919288700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "b3822e99-9e38-49ec-a4ed-82b384beea70",
+        "name": "Update task camera:default@ProcessProfile input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default\\module.json cache from map.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540919634900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "8f3ad182-d467-42fa-9afb-072f3c8a1f6b",
+        "name": "Update task camera:default@ProcessProfile output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\process_profile\\default\\module.json cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540919945500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "eee42fac-746d-42ec-bc79-d288518b080c",
+        "name": "Incremental task camera:default@ProcessProfile post-execution cost:1 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540920612900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "32c65151-c3d6-4f3b-b4ab-3152e9668675",
+        "name": "There is no need to refresh cache, since the incremental task camera:default@LintArkTS is up-to-date.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540920928500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "7a5273a6-9913-4f83-ba17-b1b2d2400d93",
+        "name": "Update task camera:default@ProcessResource output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540921260400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9e450b7d-1da9-4487-ac74-24bf9e5f9932",
+        "name": "Incremental task camera:default@ProcessResource post-execution cost:1 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540921872600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "4c04a318-d1ac-40f4-9ed4-4242002d6067",
+        "name": "Update task camera:default@ProcessLibs input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\libs cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540922326200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "0d935914-a7f5-45f9-941f-86f92cf42c80",
+        "name": "Update task camera:default@ProcessLibs output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\libs\\default cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540923341100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "9e392e1c-3337-4ed5-8576-a9c23f3d7318",
+        "name": "Incremental task camera:default@ProcessLibs post-execution cost:2 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540924089100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "f680661c-db86-4361-ad4a-2acbcc45a316",
+        "name": "Update task camera:default@CompileResource input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\src\\main\\resources cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540924399600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "52e27ca7-0f0e-4af0-978b-b1ea72ff3529",
+        "name": "Update task camera:default@CompileResource input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\process_profile\\default\\module.json cache from map.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540928546400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "53493f9c-28dd-4edf-abda-98c64fdd60fd",
+        "name": "Update task camera:default@CompileResource input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\resConfig.json cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540928903100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "c1b6eb10-5cb9-4ec1-96ef-2eba653faa64",
+        "name": "Update task camera:default@CompileResource output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540929566000
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "6ae626ae-78b1-4ab9-aa5d-6ef948b14491",
+        "name": "Update task camera:default@CompileResource output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\generated\\r\\default\\ResourceTable.h cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540932399400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "0481001a-1ab8-4fd9-9d66-c5ee770f12a7",
+        "name": "Update task camera:default@CompileResource output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\generated\\r\\default cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540933033200
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "32c526d3-8681-4121-bd9d-7a738a811f5c",
+        "name": "Incremental task camera:default@CompileResource post-execution cost:10 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540934137700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "8bf6650c-3c81-4ecf-9000-4680ee4fdebc",
+        "name": "Update task camera:default@DoNativeStrip input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\libs\\default cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540934631400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ed6d03fb-f356-4dd6-a4a0-6a9c42cc53e6",
+        "name": "Update task camera:default@DoNativeStrip output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\stripped_native_libs\\default cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540935414600
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "89e098c9-4cac-4c8d-ad21-78ed30009659",
+        "name": "Incremental task camera:default@DoNativeStrip post-execution cost:2 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540936193100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3821c3ed-d231-46e3-a410-ab3fc296861c",
+        "name": "Update task camera:default@CacheNativeLibs input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\libs\\default cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540936801100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "aeee8f3f-d006-49a6-8bf4-a12a52ac0b2b",
+        "name": "Update task camera:default@CacheNativeLibs input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\stripped_native_libs\\default cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540937608900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "5977696a-ac47-4f54-bf98-ee491c93d24e",
+        "name": "Update task camera:default@CacheNativeLibs output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\patch\\default\\base_native_libs.json cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540938421700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3f8536dd-b325-4272-9a0e-3a8cc0a9ca8d",
+        "name": "Incremental task camera:default@CacheNativeLibs post-execution cost:3 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540939053700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "3b6b741b-d89a-4767-88ac-1aeb600d62b7",
+        "name": "Update task camera:default@PackageHar input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\merge_profile\\default cache from map.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540939687900
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "91d7fbc1-09e3-4095-a34a-80e50cc53a8f",
+        "name": "Update task camera:default@PackageHar input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540939981400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "35e6421d-ca81-4fda-b999-104926a953be",
+        "name": "Update task camera:default@PackageHar input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\stripped_native_libs\\default cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540951786100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "33380d3e-1457-4ba9-8f7f-1ed7fb208269",
+        "name": "Update task camera:default@PackageHar input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\intermediates\\res\\default\\ResourceTable.txt cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540952687500
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "ba802a55-aeec-4718-9144-3467a4ed4aec",
+        "name": "Update task camera:default@PackageHar input file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\generated\\pm\\default cache by regenerate.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540953381400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "fcfa535a-b9f2-4892-9f69-1a3bd17b5fcb",
+        "name": "Update task camera:default@PackageHar output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\cache\\default\\default@PackageHar cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540954423400
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "4a38971d-5618-4b8d-83fd-79c4bc25cf41",
+        "name": "Update task camera:default@PackageHar output file:E:\\yww\\flutter_packages\\packages\\camera\\camera_ohos\\ohos\\camera\\build\\default\\outputs\\default cache.",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540966004100
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    },
+    {
+      "head": {
+        "id": "4bb01990-c790-4285-8f55-3cb1a67389ca",
+        "name": "Incremental task camera:default@PackageHar post-execution cost:28 ms .",
+        "description": "",
+        "type": "log"
+      },
+      "body": {
+        "pid": 16772,
+        "tid": "Main Thread",
+        "startTime": 166540967284700
+      },
+      "additional": {
+        "logType": "debug",
+        "children": []
+      }
+    }
+  ],
+  "workLog": []
+}
