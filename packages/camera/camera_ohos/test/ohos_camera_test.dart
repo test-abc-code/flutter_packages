@@ -6,8 +6,8 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:async/async.dart';
-import 'package:camera_android/src/android_camera.dart';
-import 'package:camera_android/src/utils.dart';
+import 'package:camera_ohos/src/ohos_camera.dart';
+import 'package:camera_ohos/src/utils.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -15,18 +15,18 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'method_channel_mock.dart';
 
-const String _channelName = 'plugins.flutter.io/camera_android';
+const String _channelName = 'plugins.flutter.io/camera_ohos';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('registers instance', () async {
-    AndroidCamera.registerWith();
-    expect(CameraPlatform.instance, isA<AndroidCamera>());
+    OhosCamera.registerWith();
+    expect(CameraPlatform.instance, isA<OhosCamera>());
   });
 
   test('registration does not set message handlers', () async {
-    AndroidCamera.registerWith();
+    OhosCamera.registerWith();
 
     // Setting up a handler requires bindings to be initialized, and since
     // registerWith is called very early in initialization the bindings won't
@@ -36,7 +36,7 @@ void main() {
         await _ambiguate(TestDefaultBinaryMessengerBinding.instance)!
             .defaultBinaryMessenger
             .handlePlatformMessage(
-                AndroidCamera.deviceEventChannelName,
+                OhosCamera.deviceEventChannelName,
                 const StandardMethodCodec().encodeMethodCall(const MethodCall(
                     'orientation_changed',
                     <String, Object>{'orientation': 'portraitDown'})),
@@ -55,7 +55,7 @@ void main() {
               'imageFormatGroup': 'unknown',
             }
           });
-      final AndroidCamera camera = AndroidCamera();
+      final OhosCamera camera = OhosCamera();
 
       // Act
       final int cameraId = await camera.createCamera(
@@ -89,7 +89,7 @@ void main() {
           message: 'Mock error message used during testing.',
         )
       });
-      final AndroidCamera camera = AndroidCamera();
+      final OhosCamera camera = OhosCamera();
 
       // Act
       expect(
@@ -120,7 +120,7 @@ void main() {
           message: 'Mock error message used during testing.',
         )
       });
-      final AndroidCamera camera = AndroidCamera();
+      final OhosCamera camera = OhosCamera();
 
       // Act
       expect(
@@ -155,7 +155,7 @@ void main() {
             )
           },
         );
-        final AndroidCamera camera = AndroidCamera();
+        final OhosCamera camera = OhosCamera();
 
         // Act
         expect(
@@ -185,7 +185,7 @@ void main() {
             },
             'initialize': null
           });
-      final AndroidCamera camera = AndroidCamera();
+      final OhosCamera camera = OhosCamera();
       final int cameraId = await camera.createCamera(
         const CameraDescription(
           name: 'Test',
@@ -232,7 +232,7 @@ void main() {
             'dispose': <String, dynamic>{'cameraId': 1}
           });
 
-      final AndroidCamera camera = AndroidCamera();
+      final OhosCamera camera = OhosCamera();
       final int cameraId = await camera.createCamera(
         const CameraDescription(
           name: 'Test',
@@ -270,7 +270,7 @@ void main() {
   });
 
   group('Event Tests', () {
-    late AndroidCamera camera;
+    late OhosCamera camera;
     late int cameraId;
     setUp(() async {
       MethodChannelMock(
@@ -280,7 +280,7 @@ void main() {
           'initialize': null
         },
       );
-      camera = AndroidCamera();
+      camera = OhosCamera();
       cameraId = await camera.createCamera(
         const CameraDescription(
           name: 'Test',
@@ -425,7 +425,7 @@ void main() {
         await _ambiguate(TestDefaultBinaryMessengerBinding.instance)!
             .defaultBinaryMessenger
             .handlePlatformMessage(
-                AndroidCamera.deviceEventChannelName,
+                OhosCamera.deviceEventChannelName,
                 const StandardMethodCodec().encodeMethodCall(
                     MethodCall('orientation_changed', event.toJson())),
                 null);
@@ -442,7 +442,7 @@ void main() {
   });
 
   group('Function Tests', () {
-    late AndroidCamera camera;
+    late OhosCamera camera;
     late int cameraId;
 
     setUp(() async {
@@ -453,7 +453,7 @@ void main() {
           'initialize': null
         },
       );
-      camera = AndroidCamera();
+      camera = OhosCamera();
       cameraId = await camera.createCamera(
         const CameraDescription(
           name: 'Test',
@@ -943,7 +943,7 @@ void main() {
 
     test('Should throw MissingPluginException when handling unknown method',
         () {
-      final AndroidCamera camera = AndroidCamera();
+      final OhosCamera camera = OhosCamera();
 
       expect(
           () => camera.handleCameraMethodCall(

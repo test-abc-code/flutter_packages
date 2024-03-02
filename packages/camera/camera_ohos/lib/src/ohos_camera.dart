@@ -15,13 +15,13 @@ import 'type_conversion.dart';
 import 'utils.dart';
 
 const MethodChannel _channel =
-    MethodChannel('plugins.flutter.io/camera_android');
+    MethodChannel('plugins.flutter.io/camera_ohos');
 
-/// The Android implementation of [CameraPlatform] that uses method channels.
-class AndroidCamera extends CameraPlatform {
+/// The Ohos implementation of [CameraPlatform] that uses method channels.
+class OhosCamera extends CameraPlatform {
   /// Registers this class as the default instance of [CameraPlatform].
   static void registerWith() {
-    CameraPlatform.instance = AndroidCamera();
+    CameraPlatform.instance = OhosCamera();
   }
 
   final Map<int, MethodChannel> _channels = <int, MethodChannel>{};
@@ -30,7 +30,7 @@ class AndroidCamera extends CameraPlatform {
   /// sent on.
   @visibleForTesting
   static const String deviceEventChannelName =
-      'plugins.flutter.io/camera_android/fromPlatform';
+      'plugins.flutter.io/camera_ohos/fromPlatform';
 
   /// The controller we need to broadcast the different events coming
   /// from handleMethodCall, specific to camera events.
@@ -120,7 +120,7 @@ class AndroidCamera extends CameraPlatform {
   }) {
     _channels.putIfAbsent(cameraId, () {
       final MethodChannel channel =
-          MethodChannel('plugins.flutter.io/camera_android/camera$cameraId');
+          MethodChannel('plugins.flutter.io/camera_ohos/camera$cameraId');
       channel.setMethodCallHandler(
           (MethodCall call) => handleCameraMethodCall(call, cameraId));
       return channel;
@@ -329,7 +329,7 @@ class AndroidCamera extends CameraPlatform {
 
   void _startStreamListener() {
     const EventChannel cameraEventChannel =
-        EventChannel('plugins.flutter.io/camera_android/imageStream');
+        EventChannel('plugins.flutter.io/camera_ohos/imageStream');
     _platformImageStreamSubscription =
         cameraEventChannel.receiveBroadcastStream().listen((dynamic imageData) {
       _frameStreamController!

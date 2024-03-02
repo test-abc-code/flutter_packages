@@ -4,7 +4,7 @@
 
 import 'dart:typed_data';
 
-import 'package:camera_android/src/type_conversion.dart';
+import 'package:camera_ohos/src/type_conversion.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 
