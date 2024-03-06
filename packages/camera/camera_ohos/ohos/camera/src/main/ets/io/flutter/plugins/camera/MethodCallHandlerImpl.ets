@@ -39,7 +39,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         // 检查权限
       }
         break;
-      case 'initialize': {
+      case 'initialize':
         if (this.camera != null) {
           try {
             this.camera.open();
@@ -53,9 +53,131 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
             "Camera Not found. Please call the 'create' method before calling 'initialize",
             null);
         }
-      }
+        break;
+      case 'takePicture':
+        if (this.camera != null) {
+          this.camera.takePicture(result);
+        }
+        break;
+      case 'prepareForVideoRecording':
+        result.success(null);
+        break;
+      case 'startVideoRecording':
+        if (this.camera != null) {
+          this.camera.startVideoRecording();
+        }
+        break;
+      case 'stopVideoRecording':
+        if (this.camera != null) {
+          this.camera.stopVideoRecording();
+        }
+        break;
+      case 'pauseVideoRecording':
+        this.camera?.pauseVideoRecording();
+        break;
+      case 'resumeVideoRecording':
+        this.camera?.resumeVideoRecording();
+        break;
+      case 'setFlashMode':
+        try {
+          this.camera?.setFlashMode();
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'setExposureMode':
+        try {
+          this.camera?.setExposureMode();
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'setExposurePoint':
+        try {
+          this.camera?.setExposurePoint();
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'getMinExposureOffset':
+        try {
+          result.success(this.camera?.getMinExposureOffset());
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'getMaxExposureOffset':
+        try {
+          result.success(this.camera?.getMaxExposureOffset());
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'getExposureOffsetStepSize':
+        try {
+          result.success(this.camera?.getExposureOffsetStepSize());
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'setExposureOffset':
+        try {
+          this.camera?.setExposureOffset(result);
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'setFocusMode':
+        try {
+          this.camera?.setFocusMode(result);
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'setFocusPoint':
+        try {
+          this.camera?.setFocusPoint(result);
+        } catch (e) {
+          this.handleException(e, result);
+        }
+        break;
+      case 'startImageStream':
+
+        break;
+      case 'stopImageStream':
+
+        break;
+      case 'getMaxZoomLevel':
+
+        break;
+      case 'getMinZoomLevel':
+
+        break;
+      case 'setZoomLevel':
+
+        break;
+      case 'lockCaptureOrientation':
+
+        break;
+      case 'unlockCaptureOrientation':
+
+        break;
+      case 'pausePreview':
+
+        break;
+      case 'resumePreview':
+
+        break;
+      case 'setDescriptionWhileRecording':
+
+        break;
+      case 'dispose':
+        if (this.camera != null) {
+          this.camera.dispose();
+        }
         break;
       default:
+        result.notImplemented();
         break;
     }
   }
