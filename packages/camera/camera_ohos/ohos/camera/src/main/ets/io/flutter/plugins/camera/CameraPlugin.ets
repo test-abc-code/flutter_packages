@@ -44,7 +44,8 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
 
   onAttachedToAbility(binding: AbilityPluginBinding): void {
     if (this.flutterPluginBinding != null) {
-      this.maybeStartListening(this.flutterPluginBinding.getBinaryMessenger(), this.flutterPluginBinding.getTextureRegistry());
+      this.methodCallHandler = new MethodCallHandlerImpl(binding.getAbility().context,
+        this.flutterPluginBinding.getBinaryMessenger(), this.flutterPluginBinding.getTextureRegistry());
     }
   }
 
@@ -53,9 +54,5 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
       this.methodCallHandler.stopListening();
       this.methodCallHandler = null;
     }
-  }
-
-  maybeStartListening(messenger: BinaryMessenger, textureRegistry: TextureRegistry) {
-    this.methodCallHandler = new MethodCallHandlerImpl(messenger,textureRegistry);
   }
 }
