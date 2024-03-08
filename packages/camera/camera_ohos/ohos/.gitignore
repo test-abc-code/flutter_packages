@@ -1,2 +1,4 @@
 .gitignore
 oh_modules
+/.hvigor/
+/.hvigor/cache/

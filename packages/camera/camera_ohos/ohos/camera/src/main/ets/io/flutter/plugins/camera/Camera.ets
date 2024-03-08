@@ -1,6 +1,23 @@
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
+import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
+import { CameraFeatureFactory } from './features/CameraFeatureFactory';
+import { DartMessenger } from './DartMessenger';
+import { CameraProperties } from './CameraProperties';
+import { ResolutionPreset } from './types/ResolutionPreset';
 
 export class Camera {
+  constructor(
+    context: Context,
+    flutterTexture: SurfaceTextureEntry,
+    cameraFeatureFactory: CameraFeatureFactory,
+    dartMessenger: DartMessenger,
+    cameraProperties: CameraProperties,
+    resolutionPreset: ResolutionPreset,
+    enableAudio: boolean
+  ) {
+  }
+
+
   dispose() {
     throw new Error('Method not implemented.');
   }
@@ -53,11 +70,11 @@ export class Camera {
     throw new Error('Method not implemented.');
   }
 
-  open(){
+  open() {
 
   }
 
-  takePicture(result: MethodResult){
+  takePicture(result: MethodResult) {
 
   }
 

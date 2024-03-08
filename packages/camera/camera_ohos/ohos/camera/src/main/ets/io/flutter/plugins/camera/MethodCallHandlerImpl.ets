@@ -4,15 +4,26 @@ import MethodChannel, {
   MethodResult
 } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { CameraUtils } from './CameraUtils';
-import { BusinessError } from '@ohos.base';
 import { Camera } from './Camera';
 import { CameraPermissions } from './CameraPermissions';
 import { promptAction } from '@kit.ArkUI';
+import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
+import { DartMessenger } from './DartMessenger';
+import { ResolutionPreset } from './types/ResolutionPreset';
+import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
+import { CameraPropertiesImpl } from './CameraPropertiesImpl';
+import { CameraProperties } from './CameraProperties';
+import { HashMap } from '@kit.ArkTS';
+
+function handleException(error: Error, result: MethodResult) {
+  result.error("CameraError", error.message, null);
+}
 
 export class MethodCallHandlerImpl implements MethodCallHandler {
   private context: Context;
   private messenger: BinaryMessenger;
   private cameraPermissions: CameraPermissions;
+  private textureRegistry: TextureRegistry;
   private methodChannel: MethodChannel;
   private imageStreamChannel: EventChannel;
   private camera: Camera | null = null;
@@ -25,6 +36,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.context = context;
     this.messenger = messenger
     this.cameraPermissions = cameraPermissions;
+    this.textureRegistry = textureRegistry;
     this.methodChannel = new MethodChannel(messenger, 'plugins.flutter.io/camera_ohos');
     this.imageStreamChannel = new EventChannel(messenger, 'plugins.flutter.io/camera_android/imageStream');
     this.methodChannel.setMethodCallHandler(this);
@@ -38,7 +50,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         try {
           result.success(CameraUtils.getSupportedCameras(this.context))
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'create': {
@@ -54,6 +66,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
             console.error("camera_ohos---onMethodCall---create---授权成功")
             if (errCode == null) {
               // 授权成功
+              this.instantiateCamera(call, result);
             } else {
               // 授权拒绝
               console.error("camera_ohos---onMethodCall---create---授权拒绝")
@@ -70,7 +83,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
             this.camera.open();
             result.success(null)
           } catch (e) {
-            this.handleException(e, result)
+            handleException(e, result)
           }
         } else {
           result.error(
@@ -107,63 +120,63 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         try {
           this.camera?.setFlashMode();
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'setExposureMode':
         try {
           this.camera?.setExposureMode();
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'setExposurePoint':
         try {
           this.camera?.setExposurePoint();
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'getMinExposureOffset':
         try {
           result.success(this.camera?.getMinExposureOffset());
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'getMaxExposureOffset':
         try {
           result.success(this.camera?.getMaxExposureOffset());
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'getExposureOffsetStepSize':
         try {
           result.success(this.camera?.getExposureOffsetStepSize());
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'setExposureOffset':
         try {
           this.camera?.setExposureOffset(result);
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'setFocusMode':
         try {
           this.camera?.setFocusMode(result);
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'setFocusPoint':
         try {
           this.camera?.setFocusPoint(result);
         } catch (e) {
-          this.handleException(e, result);
+          handleException(e, result);
         }
         break;
       case 'startImageStream':
@@ -211,7 +224,36 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.methodChannel.setMethodCallHandler(null);
   }
 
-  handleException(error: Error, result: MethodResult) {
-    result.error("CameraError", error.message, null);
+  instantiateCamera(call: MethodCall, result: MethodResult) {
+    let cameraName: string = call.argument('cameraName');
+    let preset: string = call.argument('resolutionPreset');
+    let enableAudio: boolean = call.argument('enableAudio');
+
+    const flutterSurfaceTexture: SurfaceTextureEntry =
+      this.textureRegistry.createSurfaceTexture();
+    const dartMessenger: DartMessenger =
+      new DartMessenger(
+        this.messenger, flutterSurfaceTexture.getTextureId(), () => {
+      });
+    const cameraProperties: CameraProperties =
+      new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
+    // const resolutionPreset: ResolutionPreset = ResolutionPreset.valueOf(preset);
+    const resolutionPreset: ResolutionPreset = ResolutionPreset.low;// ets不知道怎么匹配枚举类型，待完善
+
+    this.camera = new Camera(
+      this.context,
+      flutterSurfaceTexture,
+      new CameraFeatureFactoryImpl(),
+      dartMessenger,
+      cameraProperties,
+      resolutionPreset,
+      enableAudio
+    );
+
+    const reply: HashMap<String, Object> = new HashMap();
+    reply.set('cameraId', flutterSurfaceTexture.getTextureId());
+    result.success(reply);
   }
+
+
 }

@@ -1,200 +1,75 @@
-// Copyright 2013 The Flutter Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+import { MethodChannel, PlatformChannel } from '@ohos/flutter_ohos';
+import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
+import { BinaryMessageHandler, BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+import { HashMap } from '@kit.ArkTS';
+import { CameraUtils } from './CameraUtils';
+import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 
-package io.flutter.plugins.camera;
+enum DeviceEventType {
+  ORIENTATION_CHANGED = "orientation_changed",
+}
 
-import android.os.Handler;
-import android.text.TextUtils;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import io.flutter.embedding.engine.systemchannels.PlatformChannel;
-import io.flutter.plugin.common.BinaryMessenger;
-import io.flutter.plugin.common.MethodChannel;
-import io.flutter.plugins.camera.features.autofocus.FocusMode;
-import io.flutter.plugins.camera.features.exposurelock.ExposureMode;
-import java.util.HashMap;
-import java.util.Map;
+enum CameraEventType {
+  ERROR = "error",
+  CLOSING = "camera_closing",
+  INITIALIZED = "initialized",
 
-/** Utility class that facilitates communication to the Flutter client */
-public class DartMessenger {
-  @NonNull private final Handler handler;
-  @Nullable MethodChannel cameraChannel;
-  @Nullable MethodChannel deviceChannel;
+}
 
-  /** Specifies the different device related message types. */
-  enum DeviceEventType {
-    /** Indicates the device's orientation has changed. */
-    ORIENTATION_CHANGED("orientation_changed");
-    final String method;
+export class DartMessenger {
+  private handler: Function;// 这里是Handler类型，ohos上handler怎么实现还不知道，待完善
+  cameraChannel: MethodChannel;
+  deviceChannel: MethodChannel;
 
-    DeviceEventType(String method) {
-      this.method = method;
-    }
-  }
-
-  /** Specifies the different camera related message types. */
-  enum CameraEventType {
-    /** Indicates that an error occurred while interacting with the camera. */
-    ERROR("error"),
-    /** Indicates that the camera is closing. */
-    CLOSING("camera_closing"),
-    /** Indicates that the camera is initialized. */
-    INITIALIZED("initialized");
-
-    final String method;
-
-    /**
-     * Converts the supplied method name to the matching {@link CameraEventType}.
-     *
-     * @param method name to be converted into a {@link CameraEventType}.
-     */
-    CameraEventType(String method) {
-      this.method = method;
-    }
-  }
-
-  /**
-   * Creates a new instance of the {@link DartMessenger} class.
-   *
-   * @param messenger is the {@link BinaryMessenger} that is used to communicate with Flutter.
-   * @param cameraId identifies the camera which is the source of the communication.
-   * @param handler the handler used to manage the thread's message queue. This should always be a
-   *     handler managing the main thread since communication with Flutter should always happen on
-   *     the main thread. The handler is mainly supplied so it will be easier test this class.
-   */
-  DartMessenger(BinaryMessenger messenger, long cameraId, @NonNull Handler handler) {
-    cameraChannel =
-        new MethodChannel(messenger, "plugins.flutter.io/camera_android/camera" + cameraId);
-    deviceChannel = new MethodChannel(messenger, "plugins.flutter.io/camera_android/fromPlatform");
+  constructor(messenger: BinaryMessenger, cameraId: Number, handler: Function) {
+    this.cameraChannel =
+      new MethodChannel(messenger, "plugins.flutter.io/camera_ohos/camera" + cameraId);
+    this.deviceChannel = new MethodChannel(messenger, "plugins.flutter.io/camera_ohos/fromPlatform");
     this.handler = handler;
   }
 
-  /**
-   * Sends a message to the Flutter client informing the orientation of the device has been changed.
-   *
-   * @param orientation specifies the new orientation of the device.
-   */
-  public void sendDeviceOrientationChangeEvent(
-      @NonNull PlatformChannel.DeviceOrientation orientation) {
-    this.send(
-        DeviceEventType.ORIENTATION_CHANGED,
-        new HashMap<String, Object>() {
-          {
-            put("orientation", CameraUtils.serializeDeviceOrientation(orientation));
-          }
-        });
+  sendDeviceOrientationChangeEvent(orientation: DeviceOrientation) {
+    const args: HashMap<String, Object> = new HashMap();
+    args.set('orientation', CameraUtils.serializeDeviceOrientation(orientation));
+    this.sendDeviceEvent(DeviceEventType.ORIENTATION_CHANGED, args);
   }
 
-  /**
-   * Sends a message to the Flutter client informing that the camera has been initialized.
-   *
-   * @param previewWidth describes the preview width that is supported by the camera.
-   * @param previewHeight describes the preview height that is supported by the camera.
-   * @param exposureMode describes the current exposure mode that is set on the camera.
-   * @param focusMode describes the current focus mode that is set on the camera.
-   * @param exposurePointSupported indicates if the camera supports setting an exposure point.
-   * @param focusPointSupported indicates if the camera supports setting a focus point.
-   */
-  void sendCameraInitializedEvent(
-      Integer previewWidth,
-      Integer previewHeight,
-      ExposureMode exposureMode,
-      FocusMode focusMode,
-      Boolean exposurePointSupported,
-      Boolean focusPointSupported) {
-    assert (previewWidth != null);
-    assert (previewHeight != null);
-    assert (exposureMode != null);
-    assert (focusMode != null);
-    assert (exposurePointSupported != null);
-    assert (focusPointSupported != null);
-    this.send(
-        CameraEventType.INITIALIZED,
-        new HashMap<String, Object>() {
-          {
-            put("previewWidth", previewWidth.doubleValue());
-            put("previewHeight", previewHeight.doubleValue());
-            put("exposureMode", exposureMode.toString());
-            put("focusMode", focusMode.toString());
-            put("exposurePointSupported", exposurePointSupported);
-            put("focusPointSupported", focusPointSupported);
-          }
-        });
+  sendCameraInitializedEvent() {
+
   }
 
-  /** Sends a message to the Flutter client informing that the camera is closing. */
-  void sendCameraClosingEvent() {
-    send(CameraEventType.CLOSING);
+  sendCameraClosingEvent() {
+    this.sendCameraEvent(CameraEventType.CLOSING);
   }
 
-  /**
-   * Sends a message to the Flutter client informing that an error occurred while interacting with
-   * the camera.
-   *
-   * @param description contains details regarding the error that occurred.
-   */
-  void sendCameraErrorEvent(@Nullable String description) {
-    this.send(
-        CameraEventType.ERROR,
-        new HashMap<String, Object>() {
-          {
-            if (!TextUtils.isEmpty(description)) put("description", description);
-          }
-        });
+  sendCameraErrorEvent(description?: string) {
+    const args: HashMap<String, Object> = new HashMap();
+    if (description) {
+      args.set('description', description);
+    }
+    this.sendCameraEvent(CameraEventType.ERROR, args);
   }
 
-  private void send(CameraEventType eventType) {
-    send(eventType, new HashMap<>());
-  }
-
-  private void send(CameraEventType eventType, Map<String, Object> args) {
-    if (cameraChannel == null) {
+  sendCameraEvent(eventType: CameraEventType, args: HashMap<String, Object> = new HashMap()) {
+    if (this.cameraChannel == null) {
       return;
     }
-
-    handler.post(
-        new Runnable() {
-          @Override
-          public void run() {
-            cameraChannel.invokeMethod(eventType.method, args);
-          }
-        });
   }
 
-  private void send(DeviceEventType eventType) {
-    send(eventType, new HashMap<>());
-  }
-
-  private void send(DeviceEventType eventType, Map<String, Object> args) {
-    if (deviceChannel == null) {
+  sendDeviceEvent(eventType: DeviceEventType, args: HashMap<String, Object> = new HashMap()) {
+    if (this.deviceChannel == null) {
       return;
     }
-
-    handler.post(() -> deviceChannel.invokeMethod(eventType.method, args));
   }
 
-  /**
-   * Send a success payload to a {@link MethodChannel.Result} on the main thread.
-   *
-   * @param payload The payload to send.
-   */
-  public void finish(@NonNull MethodChannel.Result result, @Nullable Object payload) {
-    handler.post(() -> result.success(payload));
+  finish(result: MethodResult, payload?: Object) {
+
   }
 
-  /**
-   * Send an error payload to a {@link MethodChannel.Result} on the main thread.
-   *
-   * @param errorCode error code.
-   * @param errorMessage error message.
-   * @param errorDetails error details.
-   */
-  public void error(
-      @NonNull MethodChannel.Result result,
-      @NonNull String errorCode,
-      @Nullable String errorMessage,
-      @Nullable Object errorDetails) {
-    handler.post(() -> result.error(errorCode, errorMessage, errorDetails));
+  error(
+    result: MethodResult,
+    errorCode: string,
+    errorMessage?:string,
+    errorDetails?:Object) {
   }
 }

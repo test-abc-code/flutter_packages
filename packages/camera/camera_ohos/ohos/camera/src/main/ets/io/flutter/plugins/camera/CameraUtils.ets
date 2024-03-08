@@ -1,7 +1,33 @@
 import camera from '@ohos.multimedia.camera';
 import { BusinessError } from '@ohos.base';
+import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 
 export class CameraUtils {
+  constructor() {
+  }
+
+  static getCameraManager(context: Context): camera.CameraManager {
+    return camera.getCameraManager(context);
+  }
+
+  static serializeDeviceOrientation(orientation: DeviceOrientation): string {
+    if (orientation == null)
+      throw new Error("Could not serialize null device orientation.");
+    switch (orientation) {
+      case DeviceOrientation.PORTRAIT_UP:
+        return "portraitUp";
+      case DeviceOrientation.PORTRAIT_DOWN:
+        return "portraitDown";
+      case DeviceOrientation.LANDSCAPE_LEFT:
+        return "landscapeLeft";
+      case DeviceOrientation.LANDSCAPE_RIGHT:
+        return "landscapeRight";
+      default:
+        throw new Error(
+          "Could not serialize device orientation: " + String(orientation));
+    }
+  }
+
   static getSupportedCameras(context: Context): Array<Map<String, Object>> {
     let cameraArray: Array<Map<String, Object>> = [];
     try {
