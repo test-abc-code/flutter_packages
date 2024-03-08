@@ -6,24 +6,33 @@ import MethodChannel, {
 import { CameraUtils } from './CameraUtils';
 import { BusinessError } from '@ohos.base';
 import { Camera } from './Camera';
+import { CameraPermissions } from './CameraPermissions';
+import { promptAction } from '@kit.ArkUI';
 
 export class MethodCallHandlerImpl implements MethodCallHandler {
+  private context: Context;
   private messenger: BinaryMessenger;
+  private cameraPermissions: CameraPermissions;
   private methodChannel: MethodChannel;
   private imageStreamChannel: EventChannel;
-  private context: Context;
   private camera: Camera | null = null;
 
-  constructor(context: Context, messenger: BinaryMessenger, textureRegistry: TextureRegistry) {
+  constructor(
+    context: Context,
+    messenger: BinaryMessenger,
+    cameraPermissions: CameraPermissions,
+    textureRegistry: TextureRegistry) {
     this.context = context;
     this.messenger = messenger
+    this.cameraPermissions = cameraPermissions;
     this.methodChannel = new MethodChannel(messenger, 'plugins.flutter.io/camera_ohos');
     this.imageStreamChannel = new EventChannel(messenger, 'plugins.flutter.io/camera_android/imageStream');
     this.methodChannel.setMethodCallHandler(this);
   }
 
   onMethodCall(call: MethodCall, result: MethodResult): void {
-    console.error("camera_ohos :::  onMethodCall :::", call.method)
+    console.error("camera_ohos---onMethodCall---call.method---", call.method)
+
     switch (call.method) {
       case 'availableCameras':
         try {
@@ -33,10 +42,26 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         break;
       case 'create': {
+        console.error("camera_ohos---onMethodCall---create")
         if (this.camera != null) {
           this.camera.close();
         }
         // 检查权限
+        this.cameraPermissions.requestPermissions(
+          this.context,
+          false,
+          (errCode: string | null, errDesc: string | null) => {
+            console.error("camera_ohos---onMethodCall---create---授权成功")
+            if (errCode == null) {
+              // 授权成功
+            } else {
+              // 授权拒绝
+              console.error("camera_ohos---onMethodCall---create---授权拒绝")
+              promptAction.showToast({ message: errDesc });
+              result.error(errCode, errDesc, null);
+            }
+          }
+        )
       }
         break;
       case 'initialize':

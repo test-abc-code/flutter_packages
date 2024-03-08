@@ -15,6 +15,7 @@ import { MethodCallHandlerImpl } from './MethodCallHandlerImpl';
 import PlatformViewFactory from '@ohos/flutter_ohos/src/main/ets/plugin/platform/PlatformViewFactory';
 import common from '@ohos.app.ability.common';
 import "@ohos/flutter_ohos/src/main/ets/component/FlutterComponent"
+import { CameraPermissions } from './CameraPermissions';
 
 export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   private TAG: string = 'CameraPlugin';
@@ -45,7 +46,7 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   onAttachedToAbility(binding: AbilityPluginBinding): void {
     if (this.flutterPluginBinding != null) {
       this.methodCallHandler = new MethodCallHandlerImpl(binding.getAbility().context,
-        this.flutterPluginBinding.getBinaryMessenger(), this.flutterPluginBinding.getTextureRegistry());
+        this.flutterPluginBinding.getBinaryMessenger(), new CameraPermissions(), this.flutterPluginBinding.getTextureRegistry());
     }
   }
 

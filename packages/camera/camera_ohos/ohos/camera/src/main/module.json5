@@ -21,5 +21,13 @@
       "phone",
       "tablet"
     ],
+    "requestPermissions": [
+      {
+        "name": "ohos.permission.CAMERA"
+      },
+//      {
+//        "name": "ohos.permission.CAPTURE_VOICE_DOWNLINK_AUDIO"
+//      }
+    ]
   }
 }
