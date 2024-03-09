@@ -10,7 +10,7 @@ import { promptAction } from '@kit.ArkUI';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
 import { DartMessenger } from './DartMessenger';
 import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
-import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
+import CameraFeatureFactoryImpl from './features/CameraFeatureFactoryImpl';
 import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { CameraProperties } from './CameraProperties';
 import { HashMap } from '@kit.ArkTS';
@@ -66,14 +66,14 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           false,
           (errCode: string | null, errDesc: string | null) => {
             if (errCode == null) {
-              console.error("camera_ohos---onMethodCall---create---授权成功")
+              console.error("camera_ohos---create---授权成功")
               try {
                 this.instantiateCamera(call, result);
               } catch (e) {
                 handleException(e, result);
               }
             } else {
-              console.error("camera_ohos---onMethodCall---create---授权拒绝")
+              console.error("camera_ohos---create---授权拒绝")
               promptAction.showToast({ message: errDesc });
               result.error(errCode, errDesc, null);
             }
@@ -82,7 +82,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
         break;
       case 'initialize':
-        console.error("camera_ohos---initialize---",JSON.stringify(call))
+        console.error("camera_ohos---initialize---", JSON.stringify(call))
         if (this.camera != null) {
           try {
             this.camera.open(call.argument('imageFormatGroup'));
