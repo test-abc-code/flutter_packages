@@ -12,6 +12,9 @@ import Ability from '@ohos.app.ability.Ability';
 import { CaptureTimeoutsWrapper } from './types/CaptureTimeoutsWrapper';
 import { CameraCaptureProperties } from './types/CameraCaptureProperties';
 import image from '@ohos.multimedia.image';
+import { ResolutionFeature } from './features/resolution/ResolutionFeature';
+import camera from '@ohos.multimedia.camera';
+import { CameraUtils } from './CameraUtils';
 
 
 const supportedImageFormats = () => {
@@ -24,7 +27,7 @@ const supportedImageFormats = () => {
 export class Camera implements CameraCaptureStateListener {
   private static TAG: string = 'Camera';
   cameraFeatures: CameraFeatures;
-  // private imageFormatGroup: string;
+  private imageFormatGroup: string | null = null;
   // private videoRenderer: VideoRenderer;
   // private initialCameraFacing: number;
   private flutterTexture: SurfaceTextureEntry;
@@ -93,6 +96,22 @@ export class Camera implements CameraCaptureStateListener {
 
   private prepareMediaRecorder() {
 
+  }
+
+  public open(imageFormatGroup: string) {
+    this.imageFormatGroup = imageFormatGroup;
+    const resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
+
+    if (!resolutionFeature.checkIsSupported()) {
+      this.dartMessenger.sendCameraErrorEvent(
+        "Camera with name \""
+          + this.cameraProperties.getCameraName()
+          + "\" is not supported by this plugin.");
+      return;
+    }
+
+
+    const cameraManager: camera.CameraManager = CameraUtils.getCameraManager(this.applicationContext);
   }
 
   dispose() {

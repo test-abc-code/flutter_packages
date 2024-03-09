@@ -21,15 +21,9 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   private TAG: string = 'CameraPlugin';
   private flutterPluginBinding: FlutterPluginBinding | null = null;
   private methodCallHandler: MethodCallHandlerImpl | null = null;
-  private methodChannel: MethodChannel | null = null;
 
   constructor() {
   }
-
-  // registerWith(common:common.Context) {
-  //   let plugin: CameraPlugin = new CameraPlugin();
-  //   plugin.maybeStartListening();
-  // }
 
   getUniqueClassName(): string {
     return this.TAG;
@@ -57,4 +51,6 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
       this.methodCallHandler = null;
     }
   }
+
+
 }

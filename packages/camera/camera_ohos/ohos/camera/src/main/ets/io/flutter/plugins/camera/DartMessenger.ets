@@ -1,9 +1,16 @@
 import { MethodChannel, PlatformChannel } from '@ohos/flutter_ohos';
-import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
+// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel'; 这里要修改flutter_engine代码，没有export出来
 import { BinaryMessageHandler, BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
 import { HashMap } from '@kit.ArkTS';
 import { CameraUtils } from './CameraUtils';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
+
+enum DeviceOrientation {
+  PORTRAIT_UP = "DeviceOrientation.portraitUp",
+  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
+  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
+  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
+}
 
 enum DeviceEventType {
   ORIENTATION_CHANGED = "orientation_changed",
@@ -17,7 +24,7 @@ enum CameraEventType {
 }
 
 export class DartMessenger {
-  private handler: Function;// 这里是Handler类型，ohos上handler怎么实现还不知道，待完善
+  private handler: Function; // 这里是Handler类型，ohos上handler怎么实现还不知道，待完善
   cameraChannel: MethodChannel;
   deviceChannel: MethodChannel;
 
@@ -69,7 +76,7 @@ export class DartMessenger {
   error(
     result: MethodResult,
     errorCode: string,
-    errorMessage?:string,
-    errorDetails?:Object) {
+    errorMessage?: string,
+    errorDetails?: Object) {
   }
 }

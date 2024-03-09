@@ -8,10 +8,12 @@ export class Timeout {
 
   constructor(timeoutMs: number) {
     this.timeoutMs = timeoutMs;
-    this.timeStarted = SystemClock.elapsedRealtime();
+    // this.timeStarted = SystemClock.elapsedRealtime();
+    this.timeStarted = 1;
   }
 
   getIsExpired():boolean{
-    return (SystemClock.elapsedRealtime() - timeStarted) > timeoutMs;
+    // return (SystemClock.elapsedRealtime() - timeStarted) > timeoutMs;
+    return false;
   }
 }

@@ -65,8 +65,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.context,
           false,
           (errCode: string | null, errDesc: string | null) => {
-            console.error("camera_ohos---onMethodCall---create---授权成功")
             if (errCode == null) {
+              console.error("camera_ohos---onMethodCall---create---授权成功")
               try {
                 this.instantiateCamera(call, result);
               } catch (e) {
@@ -82,9 +82,10 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
         break;
       case 'initialize':
+        console.error("camera_ohos---initialize---",JSON.stringify(call))
         if (this.camera != null) {
           try {
-            this.camera.open();
+            this.camera.open(call.argument('imageFormatGroup'));
             result.success(null)
           } catch (e) {
             handleException(e, result)
