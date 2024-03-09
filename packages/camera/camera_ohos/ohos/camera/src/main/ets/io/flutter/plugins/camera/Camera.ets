@@ -11,22 +11,22 @@ import { CameraFeatures } from './features/CameraFeatures';
 import Ability from '@ohos.app.ability.Ability';
 import { CaptureTimeoutsWrapper } from './types/CaptureTimeoutsWrapper';
 import { CameraCaptureProperties } from './types/CameraCaptureProperties';
+import image from '@ohos.multimedia.image';
 
-export class Camera implements CameraCaptureStateListener, ImageReader.OnImageAvailableListener {
+
+const supportedImageFormats = () => {
+  const supportedImageFormats: HashMap<string, image.ImageFormat> = new HashMap();
+  supportedImageFormats.set("ycbr422sp", image.ImageFormat.YCBCR_422_SP);
+  supportedImageFormats.set("jpeg", image.ImageFormat.JPEG);
+  return supportedImageFormats;
+}
+
+export class Camera implements CameraCaptureStateListener {
   private static TAG: string = 'Camera';
-  private static supportedImageFormats: HashMap<string, number>;
-  static {
-    Camera.supportedImageFormats = new HashMap<string, number>();
-
-    Camera.supportedImageFormats.set("yuv420", ImageFormat.YUV_420_888);
-    Camera.supportedImageFormats.set("jpeg", ImageFormat.JPEG);
-    Camera.supportedImageFormats.set("nv21", ImageFormat.NV21);
-  }
-
   cameraFeatures: CameraFeatures;
-  private imageFormatGroup: string;
-  private videoRenderer: VideoRenderer;
-  private initialCameraFacing: number;
+  // private imageFormatGroup: string;
+  // private videoRenderer: VideoRenderer;
+  // private initialCameraFacing: number;
   private flutterTexture: SurfaceTextureEntry;
   private resolutionPreset: ResolutionPreset;
   private enableAudio: boolean;
@@ -36,20 +36,21 @@ export class Camera implements CameraCaptureStateListener, ImageReader.OnImageAv
   private cameraFeatureFactory: CameraFeatureFactory;
   private ability: Ability;
   private cameraCaptureCallback: CameraCaptureCallback;
-  backgroundHandler: Function;
-  private backgroundHandlerThread: Function;
-  cameraDevice: CameraDeviceWrapper;
-  captureSession: CameraCaptureSession;
-  private pictureImageReader: ImageReader;
-  imageStreamReader: ImageStreamReader;
-  previewRequestBuilder: CaptureRequest.Builder;
-  private mediaRecorder: MediaRecorder;
-  recordingVideo: boolean;
-  private pausedPreview: boolean;
-  private captureFile: File;
+  // backgroundHandler: Function;
+  // private backgroundHandlerThread: Function;
+  // cameraDevice: CameraDeviceWrapper;
+  // captureSession: CameraCaptureSession;
+  // private pictureImageReader: ImageReader;
+  // imageStreamReader: ImageStreamReader;
+  // previewRequestBuilder: CaptureRequest.Builder;
+  // private mediaRecorder: MediaRecorder;
+  // recordingVideo: boolean;
+  // private pausedPreview: boolean;
+  // private captureFile: File;
   private captureTimeouts: CaptureTimeoutsWrapper;
   private captureProps: CameraCaptureProperties;
-  flutterResult: MethodChannel.Result;
+
+  // flutterResult: MethodChannel.Result;
 
   constructor(
     ability: UIAbility,
@@ -84,14 +85,15 @@ export class Camera implements CameraCaptureStateListener, ImageReader.OnImageAv
     // startBackgroundThread();
   }
 
-  onConverged(): void {
-    throw new Error('Method not implemented.');
+  public onConverged(): void {
   }
 
-  onPrecapture(): void {
-    throw new Error('Method not implemented.');
+  public onPrecapture(): void {
   }
 
+  private prepareMediaRecorder() {
+
+  }
 
   dispose() {
     throw new Error('Method not implemented.');
@@ -143,10 +145,6 @@ export class Camera implements CameraCaptureStateListener, ImageReader.OnImageAv
 
   getExposureOffsetStepSize() {
     throw new Error('Method not implemented.');
-  }
-
-  open() {
-
   }
 
   takePicture(result: MethodResult) {

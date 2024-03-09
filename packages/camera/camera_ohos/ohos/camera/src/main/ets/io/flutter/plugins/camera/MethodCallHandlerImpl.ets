@@ -57,7 +57,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         break;
       case 'create': {
-        console.error("camera_ohos---onMethodCall---create")
         if (this.camera != null) {
           this.camera.close();
         }
@@ -68,10 +67,12 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           (errCode: string | null, errDesc: string | null) => {
             console.error("camera_ohos---onMethodCall---create---授权成功")
             if (errCode == null) {
-              // 授权成功
-              this.instantiateCamera(call, result);
+              try {
+                this.instantiateCamera(call, result);
+              } catch (e) {
+                handleException(e, result);
+              }
             } else {
-              // 授权拒绝
               console.error("camera_ohos---onMethodCall---create---授权拒绝")
               promptAction.showToast({ message: errDesc });
               result.error(errCode, errDesc, null);
@@ -242,15 +243,15 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
 
-    this.camera = new Camera(
-      this.ability,
-      flutterSurfaceTexture,
-      new CameraFeatureFactoryImpl(),
-      dartMessenger,
-      cameraProperties,
-      resolutionPreset,
-      enableAudio
-    );
+    this.camera =
+      new Camera(
+        this.ability,
+        flutterSurfaceTexture,
+        new CameraFeatureFactoryImpl(),
+        dartMessenger,
+        cameraProperties,
+        resolutionPreset,
+        enableAudio);
 
     const reply: HashMap<String, Object> = new HashMap();
     reply.set('cameraId', flutterSurfaceTexture.getTextureId());
