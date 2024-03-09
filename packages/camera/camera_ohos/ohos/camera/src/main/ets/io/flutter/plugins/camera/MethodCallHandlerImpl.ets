@@ -9,17 +9,19 @@ import { CameraPermissions } from './CameraPermissions';
 import { promptAction } from '@kit.ArkUI';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
 import { DartMessenger } from './DartMessenger';
-import { ResolutionPreset } from './types/ResolutionPreset';
+import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
 import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
 import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { CameraProperties } from './CameraProperties';
 import { HashMap } from '@kit.ArkTS';
+import UIAbility from '@ohos.app.ability.UIAbility';
 
 function handleException(error: Error, result: MethodResult) {
   result.error("CameraError", error.message, null);
 }
 
 export class MethodCallHandlerImpl implements MethodCallHandler {
+  private ability: UIAbility;
   private context: Context;
   private messenger: BinaryMessenger;
   private cameraPermissions: CameraPermissions;
@@ -29,11 +31,12 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private camera: Camera | null = null;
 
   constructor(
-    context: Context,
+    ability: UIAbility,
     messenger: BinaryMessenger,
     cameraPermissions: CameraPermissions,
     textureRegistry: TextureRegistry) {
-    this.context = context;
+    this.ability = ability;
+    this.context = ability.context;
     this.messenger = messenger
     this.cameraPermissions = cameraPermissions;
     this.textureRegistry = textureRegistry;
@@ -237,11 +240,10 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       });
     const cameraProperties: CameraProperties =
       new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
-    // const resolutionPreset: ResolutionPreset = ResolutionPreset.valueOf(preset);
-    const resolutionPreset: ResolutionPreset = ResolutionPreset.low;// ets不知道怎么匹配枚举类型，待完善
+    const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
 
     this.camera = new Camera(
-      this.context,
+      this.ability,
       flutterSurfaceTexture,
       new CameraFeatureFactoryImpl(),
       dartMessenger,
@@ -254,6 +256,4 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     reply.set('cameraId', flutterSurfaceTexture.getTextureId());
     result.success(reply);
   }
-
-
 }
