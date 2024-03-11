@@ -1,6 +1,13 @@
 import camera from '@ohos.multimedia.camera';
 import { BusinessError } from '@ohos.base';
-import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
+// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';这里要修改flutter_engine代码，没有export出来
+
+enum DeviceOrientation {
+  PORTRAIT_UP = "DeviceOrientation.portraitUp",
+  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
+  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
+  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
+}
 
 export class CameraUtils {
   constructor() {
