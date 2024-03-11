@@ -15,49 +15,61 @@ import { ZoomLevelFeature } from './zoomlevel/ZoomLevelFeature';
 import { ExposurePointFeature } from './exposurepoint/ExposurePointFeature';
 import { NoiseReductionFeature } from './noisereduction/NoiseReductionFeature';
 
-export  class CameraFeatureFactoryImpl implements CameraFeatureFactory{
-
-  createAutoFocusFeature(cameraProperties: CameraProperties, recordingVideo: boolean): AutoFocusFeature {
-    return new AutoFocusFeature(cameraProperties,recordingVideo);
+export class CameraFeatureFactoryImpl implements CameraFeatureFactory {
+  createAutoFocusFeature(
+    cameraProperties: CameraProperties, recordingVideo: boolean): AutoFocusFeature {
+    return new AutoFocusFeature(cameraProperties, recordingVideo);
   }
 
-  createExposureLockFeature(cameraProperties: CameraProperties): ExposureLockFeature {
-    throw new Error('Method not implemented.');
+  public createExposureLockFeature(cameraProperties: CameraProperties): ExposureLockFeature {
+    return new ExposureLockFeature(cameraProperties);
   }
 
-  createExposureOffsetFeature(cameraProperties: CameraProperties): ExposureOffsetFeature {
-    throw new Error('Method not implemented.');
+  public createExposureOffsetFeature(
+    cameraProperties: CameraProperties): ExposureOffsetFeature {
+    return new ExposureOffsetFeature(cameraProperties);
   }
 
-  createFlashFeature(cameraProperties: CameraProperties): FlashFeature {
-    throw new Error('Method not implemented.');
+  public createFlashFeature(cameraProperties: CameraProperties): FlashFeature {
+    return new FlashFeature(cameraProperties);
   }
 
-  createResolutionFeature(cameraProperties: CameraProperties, initialSetting: ResolutionPreset, cameraName: String): ResolutionFeature {
-    throw new Error('Method not implemented.');
+  public createResolutionFeature(
+    cameraProperties: CameraProperties,
+    initialSetting: ResolutionPreset,
+    cameraName: string): ResolutionFeature {
+    return new ResolutionFeature(cameraProperties, initialSetting, cameraName);
   }
 
-  createFocusPointFeature(cameraProperties: CameraProperties, sensorOrientationFeature: SensorOrientationFeature): FocusPointFeature {
-    throw new Error('Method not implemented.');
+  public createFocusPointFeature(
+    cameraProperties: CameraProperties,
+    sensorOrientationFeature: SensorOrientationFeature): FocusPointFeature {
+    return new FocusPointFeature(cameraProperties, sensorOrientationFeature);
   }
 
-  createFpsRangeFeature(cameraProperties: CameraProperties): FpsRangeFeature {
-    throw new Error('Method not implemented.');
+  public createFpsRangeFeature(cameraProperties: CameraProperties): FpsRangeFeature {
+    return new FpsRangeFeature(cameraProperties);
   }
 
-  createSensorOrientationFeature(cameraProperties: CameraProperties, ability: Ability, dartMessenger: DartMessenger): SensorOrientationFeature {
-    throw new Error('Method not implemented.');
+  public createSensorOrientationFeature(
+    cameraProperties: CameraProperties,
+    ability: Ability,
+    dartMessenger: DartMessenger): SensorOrientationFeature {
+    return new SensorOrientationFeature(cameraProperties, ability, dartMessenger);
   }
 
-  createZoomLevelFeature(cameraProperties: CameraProperties): ZoomLevelFeature {
-    throw new Error('Method not implemented.');
+  public createZoomLevelFeature(cameraProperties: CameraProperties): ZoomLevelFeature {
+    return new ZoomLevelFeature(cameraProperties);
   }
 
-  createExposurePointFeature(cameraProperties: CameraProperties, sensorOrientationFeature: SensorOrientationFeature): ExposurePointFeature {
-    throw new Error('Method not implemented.');
+  public createExposurePointFeature(
+    cameraProperties: CameraProperties,
+    sensorOrientationFeature: SensorOrientationFeature): ExposurePointFeature {
+    return new ExposurePointFeature(cameraProperties, sensorOrientationFeature);
   }
 
-  createNoiseReductionFeature(cameraProperties: CameraProperties): NoiseReductionFeature {
-    throw new Error('Method not implemented.');
+  public createNoiseReductionFeature(
+    cameraProperties: CameraProperties): NoiseReductionFeature {
+    return new NoiseReductionFeature(cameraProperties);
   }
 }

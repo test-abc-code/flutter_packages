@@ -1,20 +1,20 @@
+import { HashMap } from '@kit.ArkTS';
+import { promptAction } from '@kit.ArkUI';
+import UIAbility from '@ohos.app.ability.UIAbility';
 import { BinaryMessenger, EventChannel, JSONMethodCodec, MethodCall, TextureRegistry } from '@ohos/flutter_ohos';
 import MethodChannel, {
-  MethodCallHandler,
-  MethodResult
+MethodCallHandler,
+MethodResult
 } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { CameraUtils } from './CameraUtils';
 import { Camera } from './Camera';
 import { CameraPermissions } from './CameraPermissions';
-import { promptAction } from '@kit.ArkUI';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
 import { DartMessenger } from './DartMessenger';
 import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
-import CameraFeatureFactoryImpl from './features/CameraFeatureFactoryImpl';
 import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { CameraProperties } from './CameraProperties';
-import { HashMap } from '@kit.ArkTS';
-import UIAbility from '@ohos.app.ability.UIAbility';
+import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
 
 function handleException(error: Error, result: MethodResult) {
   result.error("CameraError", error.message, null);
