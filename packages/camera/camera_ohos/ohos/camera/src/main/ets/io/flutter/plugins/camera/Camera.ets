@@ -15,8 +15,12 @@ import image from '@ohos.multimedia.image';
 import { ResolutionFeature } from './features/resolution/ResolutionFeature';
 import camera from '@ohos.multimedia.camera';
 import { CameraUtils } from './CameraUtils';
+import { media } from '@kit.MediaKit';
+import { common } from '@kit.AbilityKit';
+import fs from '@ohos.file.fs';
+import { EventChannel, Log } from '@ohos/flutter_ohos';
 
-
+const TAG = "Camera";
 const supportedImageFormats = () => {
   const supportedImageFormats: HashMap<string, image.ImageFormat> = new HashMap();
   supportedImageFormats.set("ycbr422sp", image.ImageFormat.YCBCR_422_SP);
@@ -52,6 +56,25 @@ export class Camera implements CameraCaptureStateListener {
   // private captureFile: File;
   private captureTimeouts: CaptureTimeoutsWrapper;
   private captureProps: CameraCaptureProperties;
+
+  private cameraManager: camera.CameraManager| null = null;
+
+  private avRecorder: media.AVRecorder | null = null;
+
+  private videoOutput: camera.VideoOutput | null = null;
+
+  private recordingVideo : boolean = false;
+
+  private captureFile : fs.File | null = null;
+
+
+  private cameraOutputCapability: camera.CameraOutputCapability | null = null;
+
+  private initialCameraFacing : number = 0;
+
+  captureSession : camera.CaptureSession | undefined = undefined;
+
+  private cameras: Array<camera.CameraDevice> | null = null;
 
   // flutterResult: MethodChannel.Result;
 
@@ -92,10 +115,6 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   public onPrecapture(): void {
-  }
-
-  private prepareMediaRecorder() {
-
   }
 
   public open(imageFormatGroup: string) {
@@ -142,17 +161,6 @@ export class Camera implements CameraCaptureStateListener {
     throw new Error('Method not implemented.');
   }
 
-  resumeVideoRecording() {
-    throw new Error('Method not implemented.');
-  }
-
-  pauseVideoRecording() {
-    throw new Error('Method not implemented.');
-  }
-
-  stopVideoRecording() {
-    throw new Error('Method not implemented.');
-  }
 
   getMinExposureOffset() {
     throw new Error('Method not implemented.');
@@ -170,12 +178,150 @@ export class Camera implements CameraCaptureStateListener {
 
   }
 
-  startVideoRecording() {
-    throw new Error('Method not implemented.');
+  startVideoRecording(result: MethodResult,imageStreamChannel: EventChannel) {
+    this.prepareRecording(result);
+
+    if (imageStreamChannel != null) {
+      this.setStreamHandler(imageStreamChannel);
+    }
+
+    // todo 初始摄像头朝向 ,待实现
+    this.initialCameraFacing = this.cameraProperties.getLensFacing();
+    this.recordingVideo = true;
+
+    try {
+      // 开始录制
+      this.startCapture(true,imageStreamChannel != null);
+      result.success(null);
+    } catch ( e) {
+      this.recordingVideo = false;
+      this.captureFile = null;
+      result.error("videoRecordingFailed", e.getMessage(), null);
+    }
+
+
   }
+
+
+  async stopVideoRecording(result: MethodResult){
+
+  }
+
+  startPreview(){
+
+  }
+
+
+
+  async pauseVideoRecording(result: MethodResult){
+
+    if (!this.recordingVideo) {
+      result.success(null);
+      return;
+    }
+
+    try {
+      if (this.avRecorder != undefined && this.avRecorder.state === 'started') { // 仅在started状态下调用pause为合理状态切换
+        await this.avRecorder.pause();
+        await this.videoOutput?.stop(); // 停止相机出流
+      }
+
+    } catch (e) {
+      result.error("videoRecordingFailed", e.getMessage(), null);
+      return;
+    }
+    result.success(null);
+  }
+
+  async resumeVideoRecording(result: MethodResult){
+
+  }
+
+  prepareRecording(result: MethodResult) {
+    let outputDir =this.applicationContext.cacheDir;
+    let url : string;
+    try {
+      // 生成临时文件
+      this.captureFile = fs.openSync(outputDir + '/test.mp4', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      url = this.captureFile.path;
+    } catch (e) {
+      result.error("cannotCreateFile", e.getMessage(), null);
+      return;
+    }
+    try {
+      this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
+      this.cameraOutputCapability =  CameraUtils.getSupportedOutputCapability(this.cameraManager)
+      // 准备媒体录像机
+      this.prepareMediaRecorder(this.cameraManager,this.cameraOutputCapability,url);
+    } catch (e) {
+      this.recordingVideo = false;
+      this.captureFile = null;
+      result.error("videoRecordingFailed", e.getMessage(), null);
+      return;
+    }
+  }
+
+
+  async prepareMediaRecorder(cameraManager: camera.CameraManager,
+                             cameraOutputCapability: camera.CameraOutputCapability,url: string) {
+    Log.i(TAG, "prepareMediaRecorder");
+    if (this.avRecorder != null) {
+      this.avRecorder.release();
+    }
+
+    // let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
+
+
+    let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
+    let aVRecorderProfile: media.AVRecorderProfile = {
+      fileFormat : media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
+      videoBitrate : 100000, // 视频比特率
+      videoCodec : media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
+      videoFrameWidth : 640,  // 视频分辨率的宽
+      videoFrameHeight : 480, // 视频分辨率的高
+      videoFrameRate : 30 // 视频帧率
+    };
+    let aVRecorderConfig: media.AVRecorderConfig = {
+      videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
+      profile: aVRecorderProfile,
+      url: url,
+      rotation: 90 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
+    };
+
+    this.avRecorder = await media.createAVRecorder();
+    // 设置视频录制的参数
+    this.avRecorder.prepare(aVRecorderConfig);
+
+    this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
+
+  }
+
+  setStreamHandler(imageStreamChannel: EventChannel){
+
+  }
+
+  async startCapture(record : boolean, stream : boolean){
+
+    if (record) {
+      await this.videoOutput?.start()
+      await this.avRecorder?.start();
+    }
+
+    this.createCaptureSession();
+  }
+
+
+  createCaptureSession() {
+    //this.captureSession = null;
+
+    /*this.cameras= this.cameraManager.getSupportedCameras();
+    let cameraDevice: camera.CameraDevice = this.cameras[0];
+    let cameraModes: Array<camera.CameraMode> = this.modeManager.getSupportedModes(cameraDevice);*/
+    this.captureSession = this.cameraManager?.createCaptureSession()
+  }
+
 
   close() {
     console.error("camera_ohos ::: Camera close :::");
-
   }
 }

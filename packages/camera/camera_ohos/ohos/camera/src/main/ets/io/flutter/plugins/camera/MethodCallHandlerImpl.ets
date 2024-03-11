@@ -107,19 +107,19 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         break;
       case 'startVideoRecording':
         if (this.camera != null) {
-          this.camera.startVideoRecording();
+          this.camera.startVideoRecording(result, this.imageStreamChannel);
         }
         break;
       case 'stopVideoRecording':
         if (this.camera != null) {
-          this.camera.stopVideoRecording();
+          this.camera.stopVideoRecording(result);
         }
         break;
       case 'pauseVideoRecording':
-        this.camera?.pauseVideoRecording();
+        this.camera?.pauseVideoRecording(result);
         break;
       case 'resumeVideoRecording':
-        this.camera?.resumeVideoRecording();
+        this.camera?.resumeVideoRecording(result);
         break;
       case 'setFlashMode':
         try {

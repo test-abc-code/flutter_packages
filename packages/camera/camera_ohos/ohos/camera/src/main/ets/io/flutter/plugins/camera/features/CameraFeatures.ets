@@ -6,6 +6,7 @@ import { ResolutionPreset } from './resolution/ResolutionPreset';
 import { HashMap } from '@kit.ArkTS';
 import { CameraFeature } from './CameraFeature';
 import { ResolutionFeature } from './resolution/ResolutionFeature';
+import { AutoFocusFeature } from './autofocus/AutoFocusFeature';
 
 
 const AUTO_FOCUS: string = "AUTO_FOCUS";
@@ -34,9 +35,18 @@ export class CameraFeatures {
     return cameraFeatures;
   }
 
-  private featureMap: HashMap<string, string> = new HashMap();
+  private featureMap: HashMap<string, ESObject> = new HashMap();
 
   public getResolution(): ResolutionFeature {
     return this.featureMap[RESOLUTION] as ResolutionFeature;
   }
+
+  public setAutoFocus(autoFocus : AutoFocusFeature) : void {
+    this.featureMap.set(AUTO_FOCUS,autoFocus)
+  }
+
+  public getAutoFocus() : AutoFocusFeature {
+    return this.featureMap.get(AUTO_FOCUS);
+  }
+
 }

@@ -18,7 +18,7 @@ import { NoiseReductionFeature } from './noisereduction/NoiseReductionFeature';
 export  class CameraFeatureFactoryImpl implements CameraFeatureFactory{
 
   createAutoFocusFeature(cameraProperties: CameraProperties, recordingVideo: boolean): AutoFocusFeature {
-    throw new Error('Method not implemented.');
+    return new AutoFocusFeature(cameraProperties,recordingVideo);
   }
 
   createExposureLockFeature(cameraProperties: CameraProperties): ExposureLockFeature {

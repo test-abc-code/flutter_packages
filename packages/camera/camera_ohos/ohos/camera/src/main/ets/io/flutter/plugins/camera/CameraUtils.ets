@@ -69,4 +69,11 @@ export class CameraUtils {
     }
     return cameraArray;
   }
+
+  static getSupportedOutputCapability(cameraManager: camera.CameraManager): camera.CameraOutputCapability {
+    let cameras: Array<camera.CameraDevice> = [];
+    cameras = cameraManager.getSupportedCameras();
+    let cameraOutputCapability: camera.CameraOutputCapability = cameraManager.getSupportedOutputCapability(cameras[0]);
+    return cameraOutputCapability;
+  }
 }
