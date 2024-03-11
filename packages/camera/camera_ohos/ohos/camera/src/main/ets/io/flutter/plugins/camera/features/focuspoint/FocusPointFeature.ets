@@ -4,6 +4,8 @@ import { Point } from '../Point';
 import { SensorOrientationFeature } from '../sensororientation/SensorOrientationFeature';
 import { Size } from '@kit.ArkUI';
 import { PlatformChannel } from '@ohos/flutter_ohos';
+import { CameraRegionUtils } from '../../CameraRegionUtils';
+
 // import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 
 
@@ -16,9 +18,9 @@ export enum DeviceOrientation {
 
 
 export class FocusPointFeature extends CameraFeature<Point> {
-  private cameraBoundaries: Size;
+  private cameraBoundaries: Size | null = null;
   private focusPoint: Point | null = null;
-  private focusRectangle: MeteringRectangle;
+  // private focusRectangle: MeteringRectangle;
   private readonly sensorOrientationFeature: SensorOrientationFeature;
 
   constructor(cameraProperties: CameraProperties, sensorOrientationFeature: SensorOrientationFeature) {
@@ -36,7 +38,7 @@ export class FocusPointFeature extends CameraFeature<Point> {
   }
 
   public getValue(): Point {
-    return this.focusPoint == null ? new Point(undefined, undefined) : this.focusPoint;// 待完善?
+    return this.focusPoint == null ? new Point(undefined, undefined) : this.focusPoint; // 待完善?
   }
 
   public setValue(value: Point): void {
@@ -55,17 +57,17 @@ export class FocusPointFeature extends CameraFeature<Point> {
         "The cameraBoundaries should be set (using `FocusPointFeature.setCameraBoundaries(Size)`) before updating the focus point.");
     }
     if (this.focusPoint == null) {
-      this.focusRectangle = null;
+      // this.focusRectangle = null;
     } else {
-      let orientation: DeviceOrientation =
+      let orientation: DeviceOrientation | null =
         this.sensorOrientationFeature.getLockedCaptureOrientation();
       if (orientation == null) {
         orientation =
           this.sensorOrientationFeature.getDeviceOrientationManager().getLastUIOrientation();
       }
-      this.focusRectangle =
-        CameraRegionUtils.convertPointToMeteringRectangle(
-          this.cameraBoundaries, this.focusPoint.x, this.focusPoint.y, orientation);
+      // this.focusRectangle =
+      //   CameraRegionUtils.convertPointToMeteringRectangle(
+      //     this.cameraBoundaries, this.focusPoint.x, this.focusPoint.y, orientation);
     }
   }
 }

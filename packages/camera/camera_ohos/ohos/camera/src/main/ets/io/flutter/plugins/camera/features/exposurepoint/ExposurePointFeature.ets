@@ -62,7 +62,7 @@ export class ExposurePointFeature extends CameraFeature<Point> {
     if (this.exposurePoint == null) {
       // this.exposureRectangle = null;
     } else {
-      let orientation: DeviceOrientation =
+      let orientation: DeviceOrientation | null =
         this.sensorOrientationFeature.getLockedCaptureOrientation();
       if (orientation == null) {
         orientation =
