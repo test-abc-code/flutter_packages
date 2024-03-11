@@ -19,6 +19,7 @@ import { media } from '@kit.MediaKit';
 import { common } from '@kit.AbilityKit';
 import fs from '@ohos.file.fs';
 import { EventChannel, Log } from '@ohos/flutter_ohos';
+import { VideoRenderer } from './VideoRenderer';
 
 const TAG = "Camera";
 const supportedImageFormats = () => {
@@ -32,7 +33,7 @@ export class Camera implements CameraCaptureStateListener {
   private static TAG: string = 'Camera';
   cameraFeatures: CameraFeatures;
   private imageFormatGroup: string | null = null;
-  // private videoRenderer: VideoRenderer;
+  private videoRenderer: VideoRenderer | null = null;
   // private initialCameraFacing: number;
   private flutterTexture: SurfaceTextureEntry;
   private resolutionPreset: ResolutionPreset;
@@ -205,12 +206,51 @@ export class Camera implements CameraCaptureStateListener {
 
   async stopVideoRecording(result: MethodResult){
 
+    if (!this.recordingVideo) {
+      result.success(null);
+      return;
+    }
+
+    this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
+    this.recordingVideo = false;
+    try {
+
+      await this.avRecorder?.stop();
+      this.videoOutput?.stop();
+    } catch (e) {
+      // Ignore exceptions and try to continue (changes are camera session already aborted capture).
+    }
+    await this.avRecorder?.reset();
+
+    try {
+      this.startPreview();
+    } catch (e) {
+      result.error("videoRecordingFailed", e.getMessage(), null);
+      return;
+    }
+
+    result.success(this.captureFile?.path);
+    this.captureFile = null;
   }
 
   startPreview(){
-
+    if (this.recordingVideo) {
+      this.startPreviewWithVideoRendererStream();
+    } else {
+      this.startRegularPreview();
+    }
   }
 
+
+  startPreviewWithVideoRendererStream(){
+
+    // todo
+  }
+
+  startRegularPreview(){
+
+    // todo
+  }
 
 
   async pauseVideoRecording(result: MethodResult){
@@ -234,7 +274,25 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   async resumeVideoRecording(result: MethodResult){
+    if (!this.recordingVideo) {
+      result.success(null);
+      return;
+    }
+    try {
+      if (this.avRecorder != undefined && this.avRecorder.state === 'paused') { // 仅在paused状态下调用resume为合理状态切换
+        await this.videoOutput?.start();  // 启动相机出流
+        await this.avRecorder.resume();
+      }else {
+        result.error(
+          "videoRecordingFailed", "resumeVideoRecording requires Android API +24.", null);
+        return;
+      }
+    } catch (e) {
+      result.error("videoRecordingFailed", e.getMessage(), null);
+      return;
+    }
 
+    result.success(null);
   }
 
   prepareRecording(result: MethodResult) {
@@ -259,6 +317,8 @@ export class Camera implements CameraCaptureStateListener {
       result.error("videoRecordingFailed", e.getMessage(), null);
       return;
     }
+
+    this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
   }
 
 
@@ -269,7 +329,9 @@ export class Camera implements CameraCaptureStateListener {
       this.avRecorder.release();
     }
 
-    // let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
+    this.closeRenderer();
+
+    //let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
 
 
     let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
@@ -293,6 +355,15 @@ export class Camera implements CameraCaptureStateListener {
     this.avRecorder.prepare(aVRecorderConfig);
 
     this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
+
+  }
+
+  closeRenderer() {
+
+    if (this.videoRenderer != null) {
+      this.videoRenderer.close();
+      this.videoRenderer = null;
+    }
 
   }
 
