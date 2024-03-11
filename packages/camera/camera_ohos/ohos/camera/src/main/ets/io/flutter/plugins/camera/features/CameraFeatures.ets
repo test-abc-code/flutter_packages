@@ -32,6 +32,7 @@ const SENSOR_ORIENTATION: string = "SENSOR_ORIENTATION";
 const ZOOM_LEVEL: string = "ZOOM_LEVEL";
 
 export class CameraFeatures {
+
   static init(
     cameraFeatureFactory: CameraFeatureFactory,
     cameraProperties: CameraProperties,
@@ -40,19 +41,31 @@ export class CameraFeatures {
     resolutionPreset: ResolutionPreset
   ): CameraFeatures {
     const cameraFeatures: CameraFeatures = new CameraFeatures();
-    cameraFeatures.setAutoFocus(cameraFeatureFactory.createAutoFocusFeature(cameraProperties, false))
+    cameraFeatures.setAutoFocus(
+      cameraFeatureFactory.createAutoFocusFeature(cameraProperties, false));
+    cameraFeatures.setExposureLock(
+      cameraFeatureFactory.createExposureLockFeature(cameraProperties));
+    cameraFeatures.setExposureOffset(
+      cameraFeatureFactory.createExposureOffsetFeature(cameraProperties));
+    let sensorOrientationFeature: SensorOrientationFeature =
+      cameraFeatureFactory.createSensorOrientationFeature(
+        cameraProperties, ability, dartMessenger);
+    cameraFeatures.setExposurePoint(
+      cameraFeatureFactory.createExposurePointFeature(
+        cameraProperties, sensorOrientationFeature));
+    cameraFeatures.setFlash(cameraFeatureFactory.createFlashFeature(cameraProperties));
+    cameraFeatures.setFocusPoint(
+      cameraFeatureFactory.createFocusPointFeature(cameraProperties, sensorOrientationFeature));
+    cameraFeatures.setNoiseReduction(
+      cameraFeatureFactory.createNoiseReductionFeature(cameraProperties));
+    cameraFeatures.setResolution(cameraFeatureFactory.createResolutionFeature(
+      cameraProperties, resolutionPreset, cameraProperties.getCameraName()));
+    cameraFeatures.setZoomLevel(cameraFeatureFactory.createZoomLevelFeature(cameraProperties));
     return cameraFeatures;
   }
 
   private featureMap: HashMap<string, ESObject> = new HashMap();
 
-  public getResolution(): ResolutionFeature {
-    return this.featureMap[RESOLUTION] as ResolutionFeature;
-  }
-
-  public setResolution(resolution : ResolutionFeature){
-    this.featureMap.set(RESOLUTION,resolution)
-  }
 
   public setAutoFocus(autoFocus : AutoFocusFeature) : void {
     this.featureMap.set(AUTO_FOCUS,autoFocus)
@@ -133,6 +146,15 @@ export class CameraFeatures {
 
   public setZoomLevel(zoomLevel : ZoomLevelFeature){
     this.featureMap.set(ZOOM_LEVEL,zoomLevel)
+  }
+
+  public getResolution(): ResolutionFeature {
+    return this.featureMap.get(RESOLUTION);
+  }
+
+
+  public setResolution(resolution: ResolutionFeature) {
+    this.featureMap[RESOLUTION] = resolution;
   }
 
 }

@@ -7,4 +7,13 @@ export abstract class CameraFeature<T> {
     this.cameraProperties = cameraProperties;
   }
 
+  public abstract getDebugName(): string;
+
+  public abstract getValue(): T;
+
+  public abstract setValue(value: T);
+
+  public abstract checkIsSupported(): boolean;
+
+  // public abstract updateBuilder(requestBuilder: CaptureRequest.Builder);
 }

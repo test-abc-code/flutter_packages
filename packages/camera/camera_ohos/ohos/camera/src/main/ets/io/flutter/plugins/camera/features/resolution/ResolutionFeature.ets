@@ -4,9 +4,15 @@ import { CameraFeature } from '../CameraFeature';
 import { ResolutionPreset } from './ResolutionPreset';
 import { Size } from '@kit.ArkUI';
 
+const computeBestPreviewSize =
+  (cameraId: number, preset: ResolutionPreset): Size => {
+
+    return { width: 1, height: 1 } as Size;
+  }
+
 export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
-  // private captureSize: Size;
-  // private previewSize: Size;
+  private captureSize: Size | null = null;
+  private previewSize: Size | null = null;
   // private recordingProfileLegacy: CamcorderProfile;
   // private recordingProfile: EncoderProfiles;
   private currentSetting: ResolutionPreset;
@@ -27,9 +33,53 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
     this.configureResolution(resolutionPreset, this.cameraId);
   }
 
+  // public getRecordingProfileLegacy(): CamcorderProfile {
+  //   this.recordingProfileLegacy;
+  // }
+  //
+  // public getRecordingProfile(): EncoderProfiles {
+  //   return this.recordingProfile;
+  // }
+
+  public getPreviewSize(): Size | null {
+    return this.previewSize;
+  }
+
+  public getCaptureSize(): Size | null {
+    return this.captureSize;
+  }
+
+  public getDebugName(): string {
+    return "ResolutionFeature";
+
+  }
+
+  public setValue(value: ResolutionPreset): void {
+    this.currentSetting = value;
+    // configureResolution(this.currentSetting, this.cameraId);
+  }
+
+  public getValue(): ResolutionPreset {
+    return this.currentSetting;
+  }
+
   public checkIsSupported(): boolean {
     return this.cameraId >= 0;
   }
+
+  // public static getBestAvailableCamcorderProfileForResolutionPreset(
+  //   cameraId: number, preset: ResolutionPreset): EncoderProfiles {
+  //
+  //   if (cameraId < 0) {
+  //     throw new Error(
+  //       "getBestAvailableCamcorderProfileForResolutionPreset can only be used with valid (>=0) camera identifiers.");
+  //   }
+  //
+  //   let cameraIdString: string = String(cameraId);
+  //
+  //
+  // }
+
 
   private configureResolution(resolutionPreset: ResolutionPreset, cameraId: number) {
     if (!this.checkIsSupported()) {
@@ -38,6 +88,8 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
     let captureSizeCalculated: boolean = false;
 
     if (SdkCapabilityChecker.supportsEncoderProfiles()) {
+      // this.recordingProfileLegacy = null;
+
     }
   }
 }
