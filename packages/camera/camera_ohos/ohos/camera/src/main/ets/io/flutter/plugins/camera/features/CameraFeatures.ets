@@ -7,6 +7,15 @@ import { HashMap } from '@kit.ArkTS';
 import { CameraFeature } from './CameraFeature';
 import { ResolutionFeature } from './resolution/ResolutionFeature';
 import { AutoFocusFeature } from './autofocus/AutoFocusFeature';
+import { SensorOrientationFeature } from './sensororientation/SensorOrientationFeature';
+import { ZoomLevelFeature } from './zoomlevel/ZoomLevelFeature';
+import { NoiseReductionFeature } from './noisereduction/NoiseReductionFeature';
+import { FpsRangeFeature } from './fpsrange/FpsRangeFeature';
+import { FocusPointFeature } from './focuspoint/FocusPointFeature';
+import { FlashFeature } from './flash/FlashFeature';
+import { ExposurePointFeature } from './exposurepoint/ExposurePointFeature';
+import { ExposureOffsetFeature } from './exposureoffset/ExposureOffsetFeature';
+import { ExposureLockFeature } from './exposurelock/ExposureLockFeature';
 
 
 const AUTO_FOCUS: string = "AUTO_FOCUS";
@@ -31,7 +40,7 @@ export class CameraFeatures {
     resolutionPreset: ResolutionPreset
   ): CameraFeatures {
     const cameraFeatures: CameraFeatures = new CameraFeatures();
-
+    cameraFeatures.setAutoFocus(cameraFeatureFactory.createAutoFocusFeature(cameraProperties, false))
     return cameraFeatures;
   }
 
@@ -41,12 +50,89 @@ export class CameraFeatures {
     return this.featureMap[RESOLUTION] as ResolutionFeature;
   }
 
+  public setResolution(resolution : ResolutionFeature){
+    this.featureMap.set(RESOLUTION,resolution)
+  }
+
   public setAutoFocus(autoFocus : AutoFocusFeature) : void {
     this.featureMap.set(AUTO_FOCUS,autoFocus)
   }
 
   public getAutoFocus() : AutoFocusFeature {
     return this.featureMap.get(AUTO_FOCUS);
+  }
+
+  public getExposureLock() : ExposureLockFeature{
+    return this.featureMap.get(EXPOSURE_LOCK)
+  }
+
+  public setExposureLock(exposureLock : ExposureLockFeature){
+    this.featureMap.set(EXPOSURE_LOCK,exposureLock)
+  }
+
+
+  public getExposureOffset() : ExposureOffsetFeature{
+    return this.featureMap.get(EXPOSURE_OFFSET)
+  }
+
+  public setExposureOffset(exposureOffset : ExposureOffsetFeature){
+    this.featureMap.set(EXPOSURE_OFFSET,exposureOffset)
+  }
+
+  public getExposurePoint() : ExposurePointFeature{
+    return this.featureMap.get(EXPOSURE_POINT)
+  }
+
+  public setExposurePoint(exposurePoint : ExposurePointFeature){
+    this.featureMap.set(EXPOSURE_POINT,exposurePoint)
+  }
+
+  public getFlash() : FlashFeature{
+    return this.featureMap.get(FLASH)
+  }
+
+  public setFlash(flash : FlashFeature){
+    this.featureMap.set(FLASH,flash)
+  }
+
+  public getFocusPoint() : FocusPointFeature{
+    return this.featureMap.get(FOCUS_POINT)
+  }
+
+  public setFocusPoint(focusPoint : FocusPointFeature){
+    this.featureMap.set(FOCUS_POINT,focusPoint)
+  }
+
+  public getFpsRange() : FpsRangeFeature{
+    return this.featureMap.get(FPS_RANGE)
+  }
+
+  public setFpsRange(fpsRange : FpsRangeFeature){
+    this.featureMap.set(FPS_RANGE,fpsRange)
+  }
+
+  public getNoiseReduction() : NoiseReductionFeature{
+    return this.featureMap.get(NOISE_REDUCTION)
+  }
+
+  public setNoiseReduction(noiseReduction : NoiseReductionFeature){
+    this.featureMap.set(NOISE_REDUCTION,noiseReduction)
+  }
+
+  public getSensorOrientation() : SensorOrientationFeature{
+    return this.featureMap.get(SENSOR_ORIENTATION)
+  }
+
+  public setSensorOrientation(sensorOrientation : SensorOrientationFeature){
+    this.featureMap.set(SENSOR_ORIENTATION,sensorOrientation)
+  }
+
+  public getZoomLevel() : ZoomLevelFeature{
+    return this.featureMap.get(ZOOM_LEVEL)
+  }
+
+  public setZoomLevel(zoomLevel : ZoomLevelFeature){
+    this.featureMap.set(ZOOM_LEVEL,zoomLevel)
   }
 
 }
