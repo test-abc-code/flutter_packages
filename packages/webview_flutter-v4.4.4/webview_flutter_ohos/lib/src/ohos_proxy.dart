@@ -54,7 +54,17 @@ class OhosWebViewProxy {
               ohos_webview.GeolocationPermissionsCallback callback)?
           onGeolocationPermissionsShowPrompt,
       void Function(ohos_webview.WebChromeClient instance)?
-          onGeolocationPermissionsHidePrompt}) createOhosWebChromeClient;
+      onGeolocationPermissionsHidePrompt,
+      void Function(ohos_webview.WebChromeClient instance,
+          ohos_webview.ConsoleMessage message)?
+      onConsoleMessage,
+      void Function(
+          ohos_webview.WebChromeClient instance,
+          ohos_webview.View view,
+          ohos_webview.CustomViewCallback callback)?
+      onShowCustomView,
+      void Function(ohos_webview.WebChromeClient instance)? onHideCustomView,
+      }) createOhosWebChromeClient;
 
   /// Constructs a [ohos_webview.WebViewClient].
   final ohos_webview.WebViewClient Function({
@@ -79,6 +89,12 @@ class OhosWebViewProxy {
     void Function(ohos_webview.WebView webView, String url)? urlLoading,
     void Function(ohos_webview.WebView webView, String url, bool isReload)?
         doUpdateVisitedHistory,
+    void Function(
+        ohos_webview.WebView webView,
+        ohos_webview.HttpAuthHandler handler,
+        String host,
+        String realm,
+      )? onReceivedHttpAuthRequest,
   }) createOhosWebViewClient;
 
   /// Constructs a [ohos_webview.FlutterAssetManager].
