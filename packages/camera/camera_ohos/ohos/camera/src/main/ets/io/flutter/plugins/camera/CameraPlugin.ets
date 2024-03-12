@@ -21,6 +21,9 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   private TAG: string = 'CameraPlugin';
   private flutterPluginBinding: FlutterPluginBinding | null = null;
   private methodCallHandler: MethodCallHandlerImpl | null = null;
+  private textureRegistry : TextureRegistry  | null = null
+
+
 
   constructor() {
   }
@@ -31,6 +34,7 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
     this.flutterPluginBinding = binding;
+    this.textureRegistry =  binding.getTextureRegistry();
   }
 
   onDetachedFromEngine(binding: FlutterPluginBinding): void {
