@@ -1,20 +1,29 @@
+import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
 import { ExposureMode } from './ExposureMode';
 
 export class ExposureLockFeature extends CameraFeature<ExposureMode>{
+
+  private currentSetting : ExposureMode = ExposureMode.auto;
+
+  constructor(cameraProperties : CameraProperties ) {
+    super(cameraProperties)
+  }
+
   public getDebugName(): string {
-    throw new Error('Method not implemented.');
+    return "ExposureLockFeature";
   }
 
   public getValue(): ExposureMode {
-    throw new Error('Method not implemented.');
+    return this.currentSetting;
   }
 
   public setValue(value: ExposureMode): void {
-    throw new Error('Method not implemented.');
+    this.currentSetting = value;
   }
 
   public checkIsSupported(): boolean {
-    throw new Error('Method not implemented.');
+    return true;
   }
+
 }

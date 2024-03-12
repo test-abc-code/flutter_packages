@@ -1,20 +1,29 @@
+import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
 import { FlashMode } from './FlashMode';
 
 export class FlashFeature extends CameraFeature<FlashMode>{
+
+  private currentSetting : FlashMode  = FlashMode.auto;
+
+  constructor(cameraProperties : CameraProperties ) {
+    super(cameraProperties)
+  }
+
   public getDebugName(): string {
-    throw new Error('Method not implemented.');
+    return "FlashFeature";
   }
 
   public getValue(): FlashMode {
-    throw new Error('Method not implemented.');
+    return this.currentSetting;
   }
 
   public setValue(value: FlashMode): void {
-    throw new Error('Method not implemented.');
+    this.currentSetting = value;
   }
 
   public checkIsSupported(): boolean {
-    throw new Error('Method not implemented.');
+    let available = super.cameraProperties.getFlashInfoAvailable()
+    return available != null && available;
   }
 }

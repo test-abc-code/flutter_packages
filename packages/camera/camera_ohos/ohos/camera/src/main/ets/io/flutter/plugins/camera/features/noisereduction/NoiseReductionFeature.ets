@@ -1,20 +1,29 @@
+import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
 import { NoiseReductionMode } from './NoiseReductionMode';
 
 export class NoiseReductionFeature extends CameraFeature<NoiseReductionMode>{
+
+  private currentSetting : NoiseReductionMode = NoiseReductionMode.fast;
+
+  constructor(cameraProperties : CameraProperties ) {
+    super(cameraProperties)
+  }
+
   public getDebugName(): string {
-    throw new Error('Method not implemented.');
+    return "NoiseReductionFeature";
   }
 
   public getValue(): NoiseReductionMode {
-    throw new Error('Method not implemented.');
+    return this.currentSetting;
   }
 
   public setValue(value: NoiseReductionMode): void {
-    throw new Error('Method not implemented.');
+    this.currentSetting = value;
   }
 
   public checkIsSupported(): boolean {
-    throw new Error('Method not implemented.');
+    let modes = super.cameraProperties.getAvailableNoiseReductionModes();
+    return modes != null && modes.length > 0;
   }
 }
