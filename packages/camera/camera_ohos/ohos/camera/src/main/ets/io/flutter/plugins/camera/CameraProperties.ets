@@ -1,5 +1,7 @@
 export interface CameraProperties {
 
+  getCameraId(): number;
+
   getCameraName(): string;
 
   // getControlAutoExposureAvailableTargetFpsRanges(): Range<number>[];

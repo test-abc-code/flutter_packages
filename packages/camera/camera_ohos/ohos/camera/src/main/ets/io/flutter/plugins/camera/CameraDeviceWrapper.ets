@@ -1,13 +1,13 @@
+import { List } from '@kit.ArkTS';
+import { camera } from '@kit.CameraKit';
+
 export interface CameraDeviceWrapper {
 
-  // createCaptureRequest(templateType: number): CaptureRequest.Builder;
-  //
+  createCaptureRequest(templateType: number): void;
+
   // createCaptureSession(config: SessionConfiguration): void;
-  //
-  // createCaptureSession(
-  //   outputs: List<Surface>,
-  //   callback: CameraCaptureSession.StateCallback,
-  //   handler: Handler): void;
+
+  createCaptureSession(): void;
 
   close(): void;
 }

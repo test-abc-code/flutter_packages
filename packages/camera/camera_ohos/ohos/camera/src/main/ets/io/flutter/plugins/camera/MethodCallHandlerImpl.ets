@@ -3,8 +3,8 @@ import { promptAction } from '@kit.ArkUI';
 import UIAbility from '@ohos.app.ability.UIAbility';
 import { BinaryMessenger, EventChannel, JSONMethodCodec, MethodCall, TextureRegistry } from '@ohos/flutter_ohos';
 import MethodChannel, {
-MethodCallHandler,
-MethodResult
+  MethodCallHandler,
+  MethodResult
 } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { CameraUtils } from './CameraUtils';
 import { Camera } from './Camera';
@@ -241,7 +241,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         this.messenger, flutterSurfaceTexture.getTextureId(), () => {
       });
     const cameraProperties: CameraProperties =
-      new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
+      new CameraPropertiesImpl(cameraName, flutterSurfaceTexture.getTextureId(), CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
 
     this.camera =

@@ -20,12 +20,11 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
 
   constructor(
     cameraProperties: CameraProperties,
-    resolutionPreset: ResolutionPreset,
-    cameraName: string) {
+    resolutionPreset: ResolutionPreset) {
     super(cameraProperties);
     this.currentSetting = resolutionPreset;
     try {
-      this.cameraId = Number.parseInt(cameraName, 10);
+      this.cameraId = cameraProperties.getCameraId();
     } catch (e) {
       this.cameraId = -1;
       return;

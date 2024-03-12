@@ -4,7 +4,7 @@ import Ability from '@ohos.app.ability.Ability';
 import UIAbility from '@ohos.app.ability.UIAbility';
 import camera from '@ohos.multimedia.camera';
 import image from '@ohos.multimedia.image';
-import { HashMap } from '@kit.ArkTS';
+import { HashMap, List } from '@kit.ArkTS';
 import { EventChannel, Log } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
@@ -21,6 +21,7 @@ import { CameraUtils } from './CameraUtils';
 import { VideoRenderer } from './VideoRenderer';
 import { ImageStreamReader } from './media/ImageStreamReader';
 import { BusinessError } from '@kit.BasicServicesKit';
+import { CameraDeviceWrapper } from './CameraDeviceWrapper';
 
 const TAG = "Camera";
 
@@ -45,10 +46,12 @@ export class Camera implements CameraCaptureStateListener {
   private cameraCaptureCallback: CameraCaptureCallback;
   // backgroundHandler: Function;
   // private backgroundHandlerThread: Function;
-  // cameraDevice: CameraDeviceWrapper;
+  cameraDevice: camera.CameraDevice;
+  cameraInput: camera.CameraInput;
   // captureSession: CameraCaptureSession;
   private imageReceiver: image.ImageReceiver | null = null;
   imageStreamReader: ImageStreamReader | null = null;
+  private previewOutput: camera.PreviewOutput | undefined = undefined;
   // previewRequestBuilder: CaptureRequest.Builder;
   // private mediaRecorder: MediaRecorder;
   // recordingVideo: boolean;
@@ -56,14 +59,14 @@ export class Camera implements CameraCaptureStateListener {
   // private captureFile: File;
   private captureTimeouts: CaptureTimeoutsWrapper;
   private captureProps: CameraCaptureProperties;
-  private cameraManager: camera.CameraManager | null = null;
+  private cameraManager: camera.CameraManager;
   private avRecorder: media.AVRecorder | null = null;
   private videoOutput: camera.VideoOutput | null = null;
   private recordingVideo: boolean = false;
   private captureFile: fs.File | null = null;
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
-  captureSession: camera.CaptureSession | undefined = undefined;
+  session: camera.Session | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
 
   // flutterResult: MethodChannel.Result;
@@ -98,6 +101,10 @@ export class Camera implements CameraCaptureStateListener {
     this.captureProps = new CameraCaptureProperties();
     this.cameraCaptureCallback = CameraCaptureCallback.create(this, this.captureTimeouts, this.captureProps);
 
+    this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
+    this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
+    this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
+
     // startBackgroundThread();
   }
 
@@ -124,6 +131,7 @@ export class Camera implements CameraCaptureStateListener {
       image.ImageFormat.JPEG,
       1);
 
+
     let imageFormat: number = supportedImageFormats.get(imageFormatGroup);
     if (imageFormat == null) {
       imageFormat = image.ImageFormat.YCBCR_422_SP;
@@ -135,24 +143,16 @@ export class Camera implements CameraCaptureStateListener {
         imageFormat,
         1);
 
+    this.cameraInput.open((err: BusinessError) => {
+      if (err) {
+        console.error(`Failed to open the camera. ${err.code}`);
+        return;
+      } else {
+        console.info('Callback returned with camera opened.');
 
-    const cameraManager: camera.CameraManager = CameraUtils.getCameraManager(this.applicationContext);
-    const cameraDevice: camera.CameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), cameraManager);
-
-    if (cameraDevice == undefined) {
-      return;
-    }
-    const cameraInput: camera.CameraInput | undefined = CameraUtils.getCameraInput(cameraDevice, cameraManager);
-    if (cameraInput != null) {
-      cameraInput.open((err: BusinessError) => {
-        if (err) {
-          console.error(`Failed to open the camera. ${err.code}`);
-          return;
-        } else {
-          console.info('Callback returned with camera opened.');
-        }
-      })
-    }
+        this.startPreview();
+      }
+    })
   }
 
   dispose() {
@@ -269,10 +269,22 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   startRegularPreview() {
-
-    // todo
+    this.imageReceiver?.getReceivingSurfaceId(async (err: BusinessError, id: string) => {
+      this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+      let previewProfile: camera.Profile = this.cameraOutputCapability.previewProfiles[0];
+      let photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
+      this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, id);
+      const cameraInput: camera.CameraInput = this.cameraManager.createCameraInput(this.cameraDevice)
+      const photoOutput: camera.PhotoOutput = this.cameraManager.createPhotoOutput(photoProfile);
+      this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
+      this.session.beginConfig();
+      this.session.addInput(cameraInput);
+      this.session.addOutput(this.previewOutput);
+      this.session.addOutput(photoOutput);
+      await this.session.commitConfig();
+      await this.session.start();
+    });
   }
-
 
   async pauseVideoRecording(result: MethodResult) {
 
@@ -404,12 +416,20 @@ export class Camera implements CameraCaptureStateListener {
 
 
   createCaptureSession() {
-    //this.captureSession = null;
+    // Close any existing capture session.
+    this.session = null;
+
+    // Create a new capture builder.
+    // this.previewRequestBuilder = cameraDevice.createCaptureRequest(templateType);
+
+    let resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
+    this.flutterTexture.getTextureId();
 
     /*this.cameras= this.cameraManager.getSupportedCameras();
     let cameraDevice: camera.CameraDevice = this.cameras[0];
     let cameraModes: Array<camera.CameraMode> = this.modeManager.getSupportedModes(cameraDevice);*/
-    this.captureSession = this.cameraManager?.createCaptureSession()
+
+
   }
 
 
