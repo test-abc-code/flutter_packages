@@ -32,7 +32,6 @@ const SENSOR_ORIENTATION: string = "SENSOR_ORIENTATION";
 const ZOOM_LEVEL: string = "ZOOM_LEVEL";
 
 export class CameraFeatures {
-
   static init(
     cameraFeatureFactory: CameraFeatureFactory,
     cameraProperties: CameraProperties,
@@ -66,86 +65,85 @@ export class CameraFeatures {
 
   private featureMap: HashMap<string, ESObject> = new HashMap();
 
-
-  public setAutoFocus(autoFocus : AutoFocusFeature) : void {
-    this.featureMap.set(AUTO_FOCUS,autoFocus)
+  public setAutoFocus(autoFocus: AutoFocusFeature): void {
+    this.featureMap.set(AUTO_FOCUS, autoFocus)
   }
 
-  public getAutoFocus() : AutoFocusFeature {
+  public getAutoFocus(): AutoFocusFeature {
     return this.featureMap.get(AUTO_FOCUS);
   }
 
-  public getExposureLock() : ExposureLockFeature{
+  public getExposureLock(): ExposureLockFeature {
     return this.featureMap.get(EXPOSURE_LOCK)
   }
 
-  public setExposureLock(exposureLock : ExposureLockFeature){
-    this.featureMap.set(EXPOSURE_LOCK,exposureLock)
+  public setExposureLock(exposureLock: ExposureLockFeature) {
+    this.featureMap.set(EXPOSURE_LOCK, exposureLock)
   }
 
 
-  public getExposureOffset() : ExposureOffsetFeature{
+  public getExposureOffset(): ExposureOffsetFeature {
     return this.featureMap.get(EXPOSURE_OFFSET)
   }
 
-  public setExposureOffset(exposureOffset : ExposureOffsetFeature){
-    this.featureMap.set(EXPOSURE_OFFSET,exposureOffset)
+  public setExposureOffset(exposureOffset: ExposureOffsetFeature) {
+    this.featureMap.set(EXPOSURE_OFFSET, exposureOffset)
   }
 
-  public getExposurePoint() : ExposurePointFeature{
+  public getExposurePoint(): ExposurePointFeature {
     return this.featureMap.get(EXPOSURE_POINT)
   }
 
-  public setExposurePoint(exposurePoint : ExposurePointFeature){
-    this.featureMap.set(EXPOSURE_POINT,exposurePoint)
+  public setExposurePoint(exposurePoint: ExposurePointFeature) {
+    this.featureMap.set(EXPOSURE_POINT, exposurePoint)
   }
 
-  public getFlash() : FlashFeature{
+  public getFlash(): FlashFeature {
     return this.featureMap.get(FLASH)
   }
 
-  public setFlash(flash : FlashFeature){
-    this.featureMap.set(FLASH,flash)
+  public setFlash(flash: FlashFeature) {
+    this.featureMap.set(FLASH, flash)
   }
 
-  public getFocusPoint() : FocusPointFeature{
+  public getFocusPoint(): FocusPointFeature {
     return this.featureMap.get(FOCUS_POINT)
   }
 
-  public setFocusPoint(focusPoint : FocusPointFeature){
-    this.featureMap.set(FOCUS_POINT,focusPoint)
+  public setFocusPoint(focusPoint: FocusPointFeature) {
+    this.featureMap.set(FOCUS_POINT, focusPoint)
   }
 
-  public getFpsRange() : FpsRangeFeature{
+  public getFpsRange(): FpsRangeFeature {
     return this.featureMap.get(FPS_RANGE)
   }
 
-  public setFpsRange(fpsRange : FpsRangeFeature){
-    this.featureMap.set(FPS_RANGE,fpsRange)
+  public setFpsRange(fpsRange: FpsRangeFeature) {
+    this.featureMap.set(FPS_RANGE, fpsRange)
   }
 
-  public getNoiseReduction() : NoiseReductionFeature{
+  public getNoiseReduction(): NoiseReductionFeature {
     return this.featureMap.get(NOISE_REDUCTION)
   }
 
-  public setNoiseReduction(noiseReduction : NoiseReductionFeature){
-    this.featureMap.set(NOISE_REDUCTION,noiseReduction)
+  public setNoiseReduction(noiseReduction: NoiseReductionFeature) {
+    this.featureMap.set(NOISE_REDUCTION, noiseReduction)
   }
 
-  public getSensorOrientation() : SensorOrientationFeature{
+  public getSensorOrientation(): SensorOrientationFeature {
     return this.featureMap.get(SENSOR_ORIENTATION)
   }
 
-  public setSensorOrientation(sensorOrientation : SensorOrientationFeature){
-    this.featureMap.set(SENSOR_ORIENTATION,sensorOrientation)
+  public setSensorOrientation(sensorOrientation: SensorOrientationFeature) {
+    this.featureMap.set(SENSOR_ORIENTATION, sensorOrientation)
   }
 
-  public getZoomLevel() : ZoomLevelFeature{
+  public getZoomLevel(): ZoomLevelFeature {
     return this.featureMap.get(ZOOM_LEVEL)
   }
 
-  public setZoomLevel(zoomLevel : ZoomLevelFeature){
-    this.featureMap.set(ZOOM_LEVEL,zoomLevel)
+  public setZoomLevel(zoomLevel: ZoomLevelFeature) {
+    this.featureMap.set(ZOOM_LEVEL, zoomLevel)
   }
 
   public getResolution(): ResolutionFeature {
@@ -154,7 +152,6 @@ export class CameraFeatures {
 
 
   public setResolution(resolution: ResolutionFeature) {
-    this.featureMap[RESOLUTION] = resolution;
+    this.featureMap.set(RESOLUTION, resolution);
   }
-
 }

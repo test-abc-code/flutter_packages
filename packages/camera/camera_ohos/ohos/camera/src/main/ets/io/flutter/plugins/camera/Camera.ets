@@ -1,33 +1,32 @@
+import { media } from '@kit.MediaKit';
+import fs from '@ohos.file.fs';
+import Ability from '@ohos.app.ability.Ability';
+import UIAbility from '@ohos.app.ability.UIAbility';
+import camera from '@ohos.multimedia.camera';
+import image from '@ohos.multimedia.image';
+import { HashMap } from '@kit.ArkTS';
+import { EventChannel, Log } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
 import { CameraFeatureFactory } from './features/CameraFeatureFactory';
 import { DartMessenger } from './DartMessenger';
 import { CameraProperties } from './CameraProperties';
-import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
-import UIAbility from '@ohos.app.ability.UIAbility';
+import { ResolutionPreset } from './types/ResolutionPreset';
 import { CameraCaptureCallback, CameraCaptureStateListener } from './CameraCaptureCallback';
-import { HashMap } from '@kit.ArkTS';
 import { CameraFeatures } from './features/CameraFeatures';
-import Ability from '@ohos.app.ability.Ability';
 import { CaptureTimeoutsWrapper } from './types/CaptureTimeoutsWrapper';
 import { CameraCaptureProperties } from './types/CameraCaptureProperties';
-import image from '@ohos.multimedia.image';
 import { ResolutionFeature } from './features/resolution/ResolutionFeature';
-import camera from '@ohos.multimedia.camera';
 import { CameraUtils } from './CameraUtils';
-import { media } from '@kit.MediaKit';
-import { common } from '@kit.AbilityKit';
-import fs from '@ohos.file.fs';
-import { EventChannel, Log } from '@ohos/flutter_ohos';
 import { VideoRenderer } from './VideoRenderer';
+import { ImageStreamReader } from './media/ImageStreamReader';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 const TAG = "Camera";
-const supportedImageFormats = () => {
-  const supportedImageFormats: HashMap<string, image.ImageFormat> = new HashMap();
-  supportedImageFormats.set("ycbr422sp", image.ImageFormat.YCBCR_422_SP);
-  supportedImageFormats.set("jpeg", image.ImageFormat.JPEG);
-  return supportedImageFormats;
-}
+
+const supportedImageFormats: HashMap<string, image.ImageFormat> = new HashMap();
+supportedImageFormats.set("ycbr422sp", image.ImageFormat.YCBCR_422_SP);
+supportedImageFormats.set("jpeg", image.ImageFormat.JPEG);
 
 export class Camera implements CameraCaptureStateListener {
   private static TAG: string = 'Camera';
@@ -48,8 +47,8 @@ export class Camera implements CameraCaptureStateListener {
   // private backgroundHandlerThread: Function;
   // cameraDevice: CameraDeviceWrapper;
   // captureSession: CameraCaptureSession;
-  // private pictureImageReader: ImageReader;
-  // imageStreamReader: ImageStreamReader;
+  private imageReceiver: image.ImageReceiver | null = null;
+  imageStreamReader: ImageStreamReader | null = null;
   // previewRequestBuilder: CaptureRequest.Builder;
   // private mediaRecorder: MediaRecorder;
   // recordingVideo: boolean;
@@ -57,24 +56,14 @@ export class Camera implements CameraCaptureStateListener {
   // private captureFile: File;
   private captureTimeouts: CaptureTimeoutsWrapper;
   private captureProps: CameraCaptureProperties;
-
-  private cameraManager: camera.CameraManager| null = null;
-
+  private cameraManager: camera.CameraManager | null = null;
   private avRecorder: media.AVRecorder | null = null;
-
   private videoOutput: camera.VideoOutput | null = null;
-
-  private recordingVideo : boolean = false;
-
-  private captureFile : fs.File | null = null;
-
-
+  private recordingVideo: boolean = false;
+  private captureFile: fs.File | null = null;
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
-
-  private initialCameraFacing : number = 0;
-
-  captureSession : camera.CaptureSession | undefined = undefined;
-
+  private initialCameraFacing: number = 0;
+  captureSession: camera.CaptureSession | undefined = undefined;
   private cameras: Array<camera.CameraDevice> | null = null;
 
   // flutterResult: MethodChannel.Result;
@@ -130,8 +119,40 @@ export class Camera implements CameraCaptureStateListener {
       return;
     }
 
+    this.imageReceiver = image.createImageReceiver(
+      resolutionFeature.getCaptureSize(),
+      image.ImageFormat.JPEG,
+      1);
+
+    let imageFormat: number = supportedImageFormats.get(imageFormatGroup);
+    if (imageFormat == null) {
+      imageFormat = image.ImageFormat.YCBCR_422_SP;
+    }
+
+    this.imageStreamReader =
+      new ImageStreamReader(
+        resolutionFeature.getPreviewSize(),
+        imageFormat,
+        1);
+
 
     const cameraManager: camera.CameraManager = CameraUtils.getCameraManager(this.applicationContext);
+    const cameraDevice: camera.CameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), cameraManager);
+
+    if (cameraDevice == undefined) {
+      return;
+    }
+    const cameraInput: camera.CameraInput | undefined = CameraUtils.getCameraInput(cameraDevice, cameraManager);
+    if (cameraInput != null) {
+      cameraInput.open((err: BusinessError) => {
+        if (err) {
+          console.error(`Failed to open the camera. ${err.code}`);
+          return;
+        } else {
+          console.info('Callback returned with camera opened.');
+        }
+      })
+    }
   }
 
   dispose() {
@@ -179,7 +200,7 @@ export class Camera implements CameraCaptureStateListener {
 
   }
 
-  startVideoRecording(result: MethodResult,imageStreamChannel: EventChannel) {
+  startVideoRecording(result: MethodResult, imageStreamChannel: EventChannel) {
     this.prepareRecording(result);
 
     if (imageStreamChannel != null) {
@@ -192,9 +213,9 @@ export class Camera implements CameraCaptureStateListener {
 
     try {
       // 开始录制
-      this.startCapture(true,imageStreamChannel != null);
+      this.startCapture(true, imageStreamChannel != null);
       result.success(null);
-    } catch ( e) {
+    } catch (e) {
       this.recordingVideo = false;
       this.captureFile = null;
       result.error("videoRecordingFailed", e.getMessage(), null);
@@ -204,7 +225,7 @@ export class Camera implements CameraCaptureStateListener {
   }
 
 
-  async stopVideoRecording(result: MethodResult){
+  async stopVideoRecording(result: MethodResult) {
 
     if (!this.recordingVideo) {
       result.success(null);
@@ -233,7 +254,7 @@ export class Camera implements CameraCaptureStateListener {
     this.captureFile = null;
   }
 
-  startPreview(){
+  startPreview() {
     if (this.recordingVideo) {
       this.startPreviewWithVideoRendererStream();
     } else {
@@ -242,18 +263,18 @@ export class Camera implements CameraCaptureStateListener {
   }
 
 
-  startPreviewWithVideoRendererStream(){
+  startPreviewWithVideoRendererStream() {
 
     // todo
   }
 
-  startRegularPreview(){
+  startRegularPreview() {
 
     // todo
   }
 
 
-  async pauseVideoRecording(result: MethodResult){
+  async pauseVideoRecording(result: MethodResult) {
 
     if (!this.recordingVideo) {
       result.success(null);
@@ -273,16 +294,16 @@ export class Camera implements CameraCaptureStateListener {
     result.success(null);
   }
 
-  async resumeVideoRecording(result: MethodResult){
+  async resumeVideoRecording(result: MethodResult) {
     if (!this.recordingVideo) {
       result.success(null);
       return;
     }
     try {
       if (this.avRecorder != undefined && this.avRecorder.state === 'paused') { // 仅在paused状态下调用resume为合理状态切换
-        await this.videoOutput?.start();  // 启动相机出流
+        await this.videoOutput?.start(); // 启动相机出流
         await this.avRecorder.resume();
-      }else {
+      } else {
         result.error(
           "videoRecordingFailed", "resumeVideoRecording requires Android API +24.", null);
         return;
@@ -296,8 +317,8 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   prepareRecording(result: MethodResult) {
-    let outputDir =this.applicationContext.cacheDir;
-    let url : string;
+    let outputDir = this.applicationContext.cacheDir;
+    let url: string;
     try {
       // 生成临时文件
       this.captureFile = fs.openSync(outputDir + '/test.mp4', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
@@ -308,9 +329,9 @@ export class Camera implements CameraCaptureStateListener {
     }
     try {
       this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
-      this.cameraOutputCapability =  CameraUtils.getSupportedOutputCapability(this.cameraManager)
+      this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
       // 准备媒体录像机
-      this.prepareMediaRecorder(this.cameraManager,this.cameraOutputCapability,url);
+      this.prepareMediaRecorder(this.cameraManager, this.cameraOutputCapability, url);
     } catch (e) {
       this.recordingVideo = false;
       this.captureFile = null;
@@ -323,7 +344,7 @@ export class Camera implements CameraCaptureStateListener {
 
 
   async prepareMediaRecorder(cameraManager: camera.CameraManager,
-                             cameraOutputCapability: camera.CameraOutputCapability,url: string) {
+                             cameraOutputCapability: camera.CameraOutputCapability, url: string) {
     Log.i(TAG, "prepareMediaRecorder");
     if (this.avRecorder != null) {
       this.avRecorder.release();
@@ -336,12 +357,12 @@ export class Camera implements CameraCaptureStateListener {
 
     let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
     let aVRecorderProfile: media.AVRecorderProfile = {
-      fileFormat : media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
-      videoBitrate : 100000, // 视频比特率
-      videoCodec : media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
-      videoFrameWidth : 640,  // 视频分辨率的宽
-      videoFrameHeight : 480, // 视频分辨率的高
-      videoFrameRate : 30 // 视频帧率
+      fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
+      videoBitrate: 100000, // 视频比特率
+      videoCodec: media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
+      videoFrameWidth: 640, // 视频分辨率的宽
+      videoFrameHeight: 480, // 视频分辨率的高
+      videoFrameRate: 30 // 视频帧率
     };
     let aVRecorderConfig: media.AVRecorderConfig = {
       videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
@@ -367,11 +388,11 @@ export class Camera implements CameraCaptureStateListener {
 
   }
 
-  setStreamHandler(imageStreamChannel: EventChannel){
+  setStreamHandler(imageStreamChannel: EventChannel) {
 
   }
 
-  async startCapture(record : boolean, stream : boolean){
+  async startCapture(record: boolean, stream: boolean) {
 
     if (record) {
       await this.videoOutput?.start()

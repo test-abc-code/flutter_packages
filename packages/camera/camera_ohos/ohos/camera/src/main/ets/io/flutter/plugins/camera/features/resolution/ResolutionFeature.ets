@@ -12,7 +12,7 @@ const computeBestPreviewSize =
 
 export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   private captureSize: Size | null = null;
-  private previewSize: Size | null = null;
+  private previewSize: Size = { width: 0, height: 0 };
   // private recordingProfileLegacy: CamcorderProfile;
   // private recordingProfile: EncoderProfiles;
   private currentSetting: ResolutionPreset;
@@ -41,7 +41,7 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   //   return this.recordingProfile;
   // }
 
-  public getPreviewSize(): Size | null {
+  public getPreviewSize(): Size {
     return this.previewSize;
   }
 

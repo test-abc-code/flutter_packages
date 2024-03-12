@@ -1,5 +1,7 @@
 import camera from '@ohos.multimedia.camera';
 import { BusinessError } from '@ohos.base';
+import { HashMap } from '@kit.ArkTS';
+
 // import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';这里要修改flutter_engine代码，没有export出来
 
 enum DeviceOrientation {
@@ -9,6 +11,21 @@ enum DeviceOrientation {
   LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
 }
 
+const CameraDeviceMap = (cameraManager: camera.CameraManager): HashMap<string, camera.CameraDevice> => {
+  const deviceMap: HashMap<string, camera.CameraDevice> = new HashMap();
+  try {
+    let cameras: Array<camera.CameraDevice> = [];
+    cameras = cameraManager.getSupportedCameras();
+    for (let element of cameras) {
+      deviceMap.set(element.cameraId, element);
+    }
+  } catch (error) {
+    let err = error as BusinessError;
+    console.error(`The getSupportedCameras call failed. error code: ${err.code}`);
+  }
+  return deviceMap;
+}
+
 export class CameraUtils {
   constructor() {
   }
@@ -16,6 +33,22 @@ export class CameraUtils {
   static getCameraManager(context: Context): camera.CameraManager {
     return camera.getCameraManager(context);
   }
+
+  static getCameraDevice(cameraId: string, cameraManager: camera.CameraManager): camera.CameraDevice {
+    return CameraDeviceMap(cameraManager).get(cameraId);
+  }
+
+  static getCameraInput(cameraDevice: camera.CameraDevice | undefined, cameraManager: camera.CameraManager): camera.CameraInput | undefined {
+    let cameraInput: camera.CameraInput | undefined = undefined;
+    try {
+      cameraInput = cameraManager.createCameraInput(cameraDevice);
+    } catch (error) {
+      let err = error as BusinessError;
+      console.error(`The createCameraInput call failed. error code: ${err.code}`);
+    }
+    return cameraInput;
+  }
+
 
   static serializeDeviceOrientation(orientation: DeviceOrientation): string {
     if (orientation == null)
@@ -45,6 +78,7 @@ export class CameraUtils {
       for (let element of cameras) {
         const details: Map<String, Object> = new Map<String, Object>();
         details.set('name', element.cameraId);
+        details.set('cameraId', element.cameraId);
         details.set('sensorOrientation', 0);
         let position: camera.CameraPosition = element.cameraPosition;
         switch (position) {

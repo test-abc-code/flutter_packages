@@ -10,6 +10,10 @@ export class CameraPropertiesImpl implements CameraProperties {
     // this.cameraCharacteristics = cameraManager.getCameraCharacteristics(cameraName);//未找到对应ohos实现，待完善
   }
 
+  getCameraName(): string {
+    return this.cameraName;
+  }
+
   getControlAutoExposureCompensationStep(): number {
     throw new Error('Method not implemented.');
   }
@@ -35,7 +39,7 @@ export class CameraPropertiesImpl implements CameraProperties {
   }
 
   getLensFacing(): number {
-    throw new Error('Method not implemented.');
+    return 0;
   }
 
   getLensInfoMinimumFocusDistance(): number {
@@ -66,7 +70,4 @@ export class CameraPropertiesImpl implements CameraProperties {
     throw new Error('Method not implemented.');
   }
 
-  getCameraName(): string {
-    return this.cameraName;
-  }
 }
