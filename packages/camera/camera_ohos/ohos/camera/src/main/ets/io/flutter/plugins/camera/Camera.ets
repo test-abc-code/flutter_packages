@@ -29,6 +29,10 @@ import { FocusMode } from './features/autofocus/FocusMode';
 
 const TAG = "Camera";
 
+const FOUR = 4; // format
+const EIGHT = 8; // capacity
+const FOUR_THOUSAND_AND_SIXTY_NINE = 4096; // buffer大小
+
 const supportedImageFormats: HashMap<string, image.ImageFormat> = new HashMap();
 supportedImageFormats.set("ycbr422sp", image.ImageFormat.YCBCR_422_SP);
 supportedImageFormats.set("jpeg", image.ImageFormat.JPEG);
@@ -194,55 +198,70 @@ export class Camera implements CameraCaptureStateListener {
     throw new Error('Method not implemented.');
   }
 
-  takePicture(result: MethodResult) {
+  async takePicture(result: MethodResult) {
     if (this.cameraCaptureCallback.getCameraState() != CameraState.STATE_PREVIEW) {
       result.error("captureAlreadyActive", "Picture is currently already being captured", null);
       return;
     }
 
-    // // Create temporary file
-    // const outputDir: string = this.applicationContext.cacheDir;
-    //
-    // fs.mkdtemp(outputDir + "/jpg").then((dir: string) => {
-    //   this.imageReceiver?.readLatestImage().then((image: image.Image) => {
-    //
-    //   }).catch((err: BusinessError) => {
-    //
-    //   });
-    // }).catch((err: BusinessError) => {
-    //   console.error("mkdtemp failed with error message: " + err.message + ", error code: " + err.code);
-    //   this.dartMessenger.error(this.flutterResult, err.name, err.message, undefined);
-    // });
+    this.imageReceiver?.on('imageArrival', () => {
+      this.imageReceiver?.readNextImage((err, _image) => {
+        if (err || _image === undefined) {
+          return;
+        }
+        _image.getComponent(image.ComponentType.JPEG, (errMsg, img) => {
+          if (errMsg || img === undefined) {
+            return;
+          }
+          let buffer = new ArrayBuffer(FOUR_THOUSAND_AND_SIXTY_NINE);
+          if (img.byteBuffer) {
+            buffer = img.byteBuffer;
+          } else {
+            console.error(TAG, 'img.byteBuffer is undefined');
+          }
+          this.saveImage(buffer, _image);
+        })
+      });
+    })
 
-    const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
-    const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
-    if (isAutoFocusSupported && autoFocusFeature.getValue() == FocusMode.auto) {
-      this.runPictureAutoFocus();
-    } else {
-      this.runPrecaptureSequence();
-    }
+    // 触发拍照
+    await this.photoOutPut?.capture();
+
+
+    // const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
+    // const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
+    // if (isAutoFocusSupported && autoFocusFeature.getValue() == FocusMode.auto) {
+    //   this.runPictureAutoFocus();
+    // } else {
+    //   this.runPrecaptureSequence();
+    // }
   }
+
+  /**
+   * 保存图片
+   * @param buffer
+   * @param img
+   */
+  async saveImage(buffer: ArrayBuffer, img: image.Image): Promise<void> {
+    // this.fileAsset = await this.mediaModel.createAndGetUri(mediaLibrary.MediaType.IMAGE);
+    // this.photoPath = this.fileAsset.uri;
+    // this.fd = await this.mediaModel.getFdPath(this.fileAsset);
+    // await fileIo.write(this.fd, buffer);
+    // await this.fileAsset.close(this.fd);
+    // await img.release();
+    // if (this.takePictureHandle) {
+    //   this.takePictureHandle(this.photoPath);
+    // }
+  }
+
 
   /** Start capturing a picture, doing autofocus first. */
   private runPictureAutoFocus() {
-    this.cameraCaptureCallback.setCameraState(CameraState.STATE_WAITING_FOCUS);
-    this.lockAutoFocus();
+
   }
 
   private runPrecaptureSequence() {
-    // 触发拍照
-    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-    const photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
-    const photoOutput: camera.PhotoOutput = this.cameraManager.createPhotoOutput(photoProfile);
-    photoOutput.capture((err: BusinessError) => {
-      if (err) {
-        console.error(`Failed to capture the photo ${err.code}`);
-        this.dartMessenger.sendCameraErrorEvent(err.message);
-        return;
-      }
-      // 拍照成功，获取图片
 
-    });
   }
 
   async lockAutoFocus(): Promise<void> {
