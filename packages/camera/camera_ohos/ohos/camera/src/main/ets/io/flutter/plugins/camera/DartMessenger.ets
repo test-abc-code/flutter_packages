@@ -73,10 +73,11 @@ export class DartMessenger {
 
   }
 
-  error(
+  public error(
     result: MethodResult,
     errorCode: string,
     errorMessage?: string,
     errorDetails?: Object) {
+    result.error(errorCode, errorMessage, errorDetails);
   }
 }

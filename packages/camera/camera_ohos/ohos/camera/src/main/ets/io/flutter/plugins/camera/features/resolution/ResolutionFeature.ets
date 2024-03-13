@@ -3,12 +3,17 @@ import { SdkCapabilityChecker } from '../../SdkCapabilityChecker';
 import { CameraFeature } from '../CameraFeature';
 import { ResolutionPreset } from './ResolutionPreset';
 import { Size } from '@kit.ArkUI';
+import media from '@ohos.multimedia.media';
+import { BusinessError } from '@kit.BasicServicesKit';
 
-const computeBestPreviewSize =
-  (cameraId: number, preset: ResolutionPreset): Size => {
-
-    return { width: 1, height: 1 } as Size;
+const computeBestPreviewSize = (cameraId: number, preset: ResolutionPreset): Size => {
+  if (preset > ResolutionPreset.high) {
+    preset = ResolutionPreset.high;
   }
+
+
+  return { width: 1, height: 1 } as Size;
+}
 
 export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   private captureSize: Size | null = null;
@@ -68,27 +73,50 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
 
   // public static getBestAvailableCamcorderProfileForResolutionPreset(
   //   cameraId: number, preset: ResolutionPreset): EncoderProfiles {
-  //
   //   if (cameraId < 0) {
   //     throw new Error(
   //       "getBestAvailableCamcorderProfileForResolutionPreset can only be used with valid (>=0) camera identifiers.");
   //   }
-  //
   //   let cameraIdString: string = String(cameraId);
+  //   switch (preset) {
+  //     case ResolutionPreset.max:
   //
+  //       return;
+  //     case ResolutionPreset.ultraHigh:
   //
+  //       return;
+  //     case ResolutionPreset.veryHigh:
+  //
+  //       return;
+  //     case ResolutionPreset.high:
+  //
+  //       return;
+  //     case ResolutionPreset.medium:
+  //
+  //       return;
+  //     case ResolutionPreset.low:
+  //
+  //       return;
+  //     default:
+  //       return;
+  //   }
   // }
 
 
-  private configureResolution(resolutionPreset: ResolutionPreset, cameraId: number) {
+  // 配置分辨率
+  private async configureResolution(resolutionPreset: ResolutionPreset, cameraId: number) {
     if (!this.checkIsSupported()) {
       return;
     }
-    let captureSizeCalculated: boolean = false;
-
-    if (SdkCapabilityChecker.supportsEncoderProfiles()) {
-      // this.recordingProfileLegacy = null;
-
-    }
+    await media.createAVRecorder().then((recorder: media.AVRecorder) => {
+      recorder.getAVRecorderConfig().then((config: media.AVRecorderConfig) => {
+        let size: Size = {
+          width: config.profile.videoFrameWidth,
+          height: config.profile.videoFrameHeight
+        } as Size;
+        this.captureSize = size;
+        this.previewSize = size;
+      })
+    });
   }
 }

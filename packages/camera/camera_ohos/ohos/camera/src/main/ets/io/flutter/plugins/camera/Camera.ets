@@ -22,6 +22,10 @@ import { VideoRenderer } from './VideoRenderer';
 import { ImageStreamReader } from './media/ImageStreamReader';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { CameraDeviceWrapper } from './CameraDeviceWrapper';
+import { CameraState } from './CameraState';
+import File from '@system.file';
+import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
+import { FocusMode } from './features/autofocus/FocusMode';
 
 const TAG = "Camera";
 
@@ -46,10 +50,10 @@ export class Camera implements CameraCaptureStateListener {
   private cameraCaptureCallback: CameraCaptureCallback;
   // backgroundHandler: Function;
   // private backgroundHandlerThread: Function;
-  cameraDevice: camera.CameraDevice;
-  cameraInput: camera.CameraInput;
+  private cameraDevice: camera.CameraDevice | undefined = undefined;
+  private cameraInput: camera.CameraInput | undefined = undefined;
   // captureSession: CameraCaptureSession;
-  private imageReceiver: image.ImageReceiver | null = null;
+  private imageReceiver: image.ImageReceiver | undefined = undefined;
   imageStreamReader: ImageStreamReader | null = null;
   private previewOutput: camera.PreviewOutput | undefined = undefined;
   // previewRequestBuilder: CaptureRequest.Builder;
@@ -66,10 +70,9 @@ export class Camera implements CameraCaptureStateListener {
   private captureFile: fs.File | null = null;
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
-  session: camera.Session | null = null;
+  private session: camera.Session | undefined = undefined;
   private cameras: Array<camera.CameraDevice> | null = null;
-
-  // flutterResult: MethodChannel.Result;
+  private photoOutPut: camera.PhotoOutput | undefined = undefined;
 
   constructor(
     ability: UIAbility,
@@ -96,17 +99,16 @@ export class Camera implements CameraCaptureStateListener {
       CameraFeatures.init(
         cameraFeatureFactory, cameraProperties, ability, dartMessenger, resolutionPreset);
 
+    this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
     // Create capture callback.
     this.captureTimeouts = new CaptureTimeoutsWrapper(3000, 3000);
     this.captureProps = new CameraCaptureProperties();
     this.cameraCaptureCallback = CameraCaptureCallback.create(this, this.captureTimeouts, this.captureProps);
 
-    this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
-    this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
-    this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
 
     // startBackgroundThread();
   }
+
 
   public onConverged(): void {
   }
@@ -114,7 +116,7 @@ export class Camera implements CameraCaptureStateListener {
   public onPrecapture(): void {
   }
 
-  public open(imageFormatGroup: string) {
+  public async open(imageFormatGroup: string): Promise<void> {
     this.imageFormatGroup = imageFormatGroup;
     const resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
 
@@ -127,32 +129,28 @@ export class Camera implements CameraCaptureStateListener {
     }
 
     this.imageReceiver = image.createImageReceiver(
-      resolutionFeature.getCaptureSize(),
+      resolutionFeature.getCaptureSize(), // todo:待完善
       image.ImageFormat.JPEG,
       1);
 
+    this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
+    this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
+    this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
+    this.cameraInput.open();
 
-    let imageFormat: number = supportedImageFormats.get(imageFormatGroup);
-    if (imageFormat == null) {
-      imageFormat = image.ImageFormat.YCBCR_422_SP;
-    }
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+    let previewProfile = this.cameraOutputCapability.previewProfiles[0];
+    let rSurfaceId = await this.imageReceiver.getReceivingSurfaceId();
+    this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, rSurfaceId);
+    let photoProfile = this.cameraOutputCapability.photoProfiles[0];
+    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
 
-    this.imageStreamReader =
-      new ImageStreamReader(
-        resolutionFeature.getPreviewSize(),
-        imageFormat,
-        1);
-
-    this.cameraInput.open((err: BusinessError) => {
-      if (err) {
-        console.error(`Failed to open the camera. ${err.code}`);
-        return;
-      } else {
-        console.info('Callback returned with camera opened.');
-
-        this.startPreview();
-      }
-    })
+    this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
+    this.session.addInput(this.cameraInput);
+    this.session.addOutput(this.previewOutput);
+    this.session.addOutput(this.photoOutPut);
+    await this.session.commitConfig();
+    await this.session.start();
   }
 
   dispose() {
@@ -197,6 +195,70 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   takePicture(result: MethodResult) {
+    if (this.cameraCaptureCallback.getCameraState() != CameraState.STATE_PREVIEW) {
+      result.error("captureAlreadyActive", "Picture is currently already being captured", null);
+      return;
+    }
+
+    // // Create temporary file
+    // const outputDir: string = this.applicationContext.cacheDir;
+    //
+    // fs.mkdtemp(outputDir + "/jpg").then((dir: string) => {
+    //   this.imageReceiver?.readLatestImage().then((image: image.Image) => {
+    //
+    //   }).catch((err: BusinessError) => {
+    //
+    //   });
+    // }).catch((err: BusinessError) => {
+    //   console.error("mkdtemp failed with error message: " + err.message + ", error code: " + err.code);
+    //   this.dartMessenger.error(this.flutterResult, err.name, err.message, undefined);
+    // });
+
+    const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
+    const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
+    if (isAutoFocusSupported && autoFocusFeature.getValue() == FocusMode.auto) {
+      this.runPictureAutoFocus();
+    } else {
+      this.runPrecaptureSequence();
+    }
+  }
+
+  /** Start capturing a picture, doing autofocus first. */
+  private runPictureAutoFocus() {
+    this.cameraCaptureCallback.setCameraState(CameraState.STATE_WAITING_FOCUS);
+    this.lockAutoFocus();
+  }
+
+  private runPrecaptureSequence() {
+    // 触发拍照
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+    const photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
+    const photoOutput: camera.PhotoOutput = this.cameraManager.createPhotoOutput(photoProfile);
+    photoOutput.capture((err: BusinessError) => {
+      if (err) {
+        console.error(`Failed to capture the photo ${err.code}`);
+        this.dartMessenger.sendCameraErrorEvent(err.message);
+        return;
+      }
+      // 拍照成功，获取图片
+
+    });
+  }
+
+  async lockAutoFocus(): Promise<void> {
+    // 触发拍照
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+    const photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
+    const photoOutput: camera.PhotoOutput = this.cameraManager.createPhotoOutput(photoProfile);
+    photoOutput.capture((err: BusinessError) => {
+      if (err) {
+        console.error(`Failed to capture the photo ${err.code}`);
+        this.dartMessenger.sendCameraErrorEvent(err.message);
+        return;
+      }
+      // 拍照成功，获取图片
+
+    });
 
   }
 
@@ -220,8 +282,6 @@ export class Camera implements CameraCaptureStateListener {
       this.captureFile = null;
       result.error("videoRecordingFailed", e.getMessage(), null);
     }
-
-
   }
 
 
@@ -366,7 +426,6 @@ export class Camera implements CameraCaptureStateListener {
 
     //let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
 
-
     let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
     let aVRecorderProfile: media.AVRecorderProfile = {
       fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
@@ -417,7 +476,7 @@ export class Camera implements CameraCaptureStateListener {
 
   createCaptureSession() {
     // Close any existing capture session.
-    this.session = null;
+    this.session = undefined;
 
     // Create a new capture builder.
     // this.previewRequestBuilder = cameraDevice.createCaptureRequest(templateType);
@@ -435,5 +494,26 @@ export class Camera implements CameraCaptureStateListener {
 
   close() {
     console.error("camera_ohos ::: Camera close :::");
+  }
+
+  /**
+   * 释放资源
+   */
+  async cameraRelease(): Promise<void> {
+    if (this.cameraInput) {
+      await this.cameraInput.close();
+    }
+    if (this.previewOutput) {
+      await this.previewOutput.release();
+    }
+    if (this.photoOutPut) {
+      await this.photoOutPut.release();
+    }
+    if (this.videoOutput) {
+      await this.videoOutput.release();
+    }
+    if (this.session) {
+      await this.session.release();
+    }
   }
 }
