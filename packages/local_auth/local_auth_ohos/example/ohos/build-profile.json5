@@ -14,7 +14,21 @@
  */
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\lihui\\.ohos\\config\\default_ohos_w6a2xWcCBglyYDGGCzYIratd_0zJsx8sbNeQcH96HSY=.cer",
+          "storePassword": "0000001AE8B740281C091B7DBDAF2F001CE64F8E76C6129A711DBE09BD8ADCC344DE6E278E6435A67A3E",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001AE49CA8D613E50BCA6BAF33957A2B221367BFA87F88A26408BD233B3F3115664FF7DC658A4CBD",
+          "profile": "C:\\Users\\lihui\\.ohos\\config\\default_ohos_w6a2xWcCBglyYDGGCzYIratd_0zJsx8sbNeQcH96HSY=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\lihui\\.ohos\\config\\default_ohos_w6a2xWcCBglyYDGGCzYIratd_0zJsx8sbNeQcH96HSY=.p12"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",

@@ -21,7 +21,7 @@
   main: '',
   version: '1.0.0',
   dependencies: {
-    '@ohos/flutter_embedding': 'file:../har/flutter_embedding.har',
-    '@ohos/local_auth_ohos': 'file:../har/local_auth_ohos.har',
+    '@ohos/flutter_ohos': "file:../har/flutter.har",
+    '@ohos/local_auth_ohos': 'file:./har/local_auth_ohos.har'
   },
 }
