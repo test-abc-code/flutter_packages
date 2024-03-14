@@ -57,8 +57,9 @@ export class CameraFeatures {
       cameraFeatureFactory.createFocusPointFeature(cameraProperties, sensorOrientationFeature));
     cameraFeatures.setNoiseReduction(
       cameraFeatureFactory.createNoiseReductionFeature(cameraProperties));
-    cameraFeatures.setResolution(cameraFeatureFactory.createResolutionFeature(
-      cameraProperties, resolutionPreset));
+    cameraFeatures.setResolution(
+      cameraFeatureFactory.createResolutionFeature(
+        cameraProperties, resolutionPreset, cameraProperties.getCameraName()));
     cameraFeatures.setZoomLevel(cameraFeatureFactory.createZoomLevelFeature(cameraProperties));
     return cameraFeatures;
   }

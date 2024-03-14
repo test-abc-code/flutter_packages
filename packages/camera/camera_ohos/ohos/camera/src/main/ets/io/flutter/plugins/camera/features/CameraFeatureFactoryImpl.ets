@@ -36,8 +36,9 @@ export class CameraFeatureFactoryImpl implements CameraFeatureFactory {
 
   public createResolutionFeature(
     cameraProperties: CameraProperties,
-    initialSetting: ResolutionPreset): ResolutionFeature {
-    return new ResolutionFeature(cameraProperties, initialSetting);
+    initialSetting: ResolutionPreset,
+    cameraName: string): ResolutionFeature {
+    return new ResolutionFeature(cameraProperties, initialSetting,cameraName);
   }
 
   public createFocusPointFeature(

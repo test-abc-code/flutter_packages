@@ -21,19 +21,21 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   // private recordingProfileLegacy: CamcorderProfile;
   // private recordingProfile: EncoderProfiles;
   private currentSetting: ResolutionPreset;
-  private cameraId: number;
+  private cameraId: string | null;
 
   constructor(
     cameraProperties: CameraProperties,
-    resolutionPreset: ResolutionPreset) {
+    resolutionPreset: ResolutionPreset,
+    cameraName: string) {
     super(cameraProperties);
     this.currentSetting = resolutionPreset;
-    try {
-      this.cameraId = cameraProperties.getCameraId();
-    } catch (e) {
-      this.cameraId = -1;
+
+    if (cameraName == null) {
+      this.cameraId = null;
       return;
     }
+
+    this.cameraId = cameraName;
     this.configureResolution(resolutionPreset, this.cameraId);
   }
 
@@ -72,7 +74,7 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   }
 
   public checkIsSupported(): boolean {
-    return this.cameraId >= 0;
+    return this.cameraId != null;
   }
 
   // public static getBestAvailableCamcorderProfileForResolutionPreset(
@@ -108,7 +110,7 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
 
 
   // 配置分辨率
-  private async configureResolution(resolutionPreset: ResolutionPreset, cameraId: number) {
+  private async configureResolution(resolutionPreset: ResolutionPreset, cameraId: string) {
     if (!this.checkIsSupported()) {
       return;
     }

@@ -64,7 +64,8 @@ export interface CameraFeatureFactory {
    */
   createResolutionFeature(
     cameraProperties: CameraProperties,
-    initialSetting: ResolutionPreset): ResolutionFeature;
+    initialSetting: ResolutionPreset,
+    cameraName: string): ResolutionFeature;
 
   /**
    * Creates a new instance of the focus point feature.
