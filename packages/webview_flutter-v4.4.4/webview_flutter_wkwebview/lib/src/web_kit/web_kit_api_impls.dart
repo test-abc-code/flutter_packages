@@ -22,18 +22,25 @@ Iterable<WKWebsiteDataTypeEnumData> _toWKWebsiteDataTypeEnumData(
     switch (type) {
       case WKWebsiteDataType.cookies:
         value = WKWebsiteDataTypeEnum.cookies;
+        break;
       case WKWebsiteDataType.memoryCache:
         value = WKWebsiteDataTypeEnum.memoryCache;
+        break;
       case WKWebsiteDataType.diskCache:
         value = WKWebsiteDataTypeEnum.diskCache;
+        break;
       case WKWebsiteDataType.offlineWebApplicationCache:
         value = WKWebsiteDataTypeEnum.offlineWebApplicationCache;
+        break;
       case WKWebsiteDataType.localStorage:
         value = WKWebsiteDataTypeEnum.localStorage;
+        break;
       case WKWebsiteDataType.sessionStorage:
         value = WKWebsiteDataTypeEnum.sessionStorage;
+        break;
       case WKWebsiteDataType.webSQLDatabases:
         value = WKWebsiteDataTypeEnum.webSQLDatabases;
+        break;
       case WKWebsiteDataType.indexedDBDatabases:
         value = WKWebsiteDataTypeEnum.indexedDBDatabases;
     }
@@ -74,30 +81,43 @@ extension _NSHttpCookiePropertyKeyConverter on NSHttpCookiePropertyKey {
     switch (this) {
       case NSHttpCookiePropertyKey.comment:
         value = NSHttpCookiePropertyKeyEnum.comment;
+        break;
       case NSHttpCookiePropertyKey.commentUrl:
         value = NSHttpCookiePropertyKeyEnum.commentUrl;
+        break;
       case NSHttpCookiePropertyKey.discard:
         value = NSHttpCookiePropertyKeyEnum.discard;
+        break;
       case NSHttpCookiePropertyKey.domain:
         value = NSHttpCookiePropertyKeyEnum.domain;
+        break;
       case NSHttpCookiePropertyKey.expires:
         value = NSHttpCookiePropertyKeyEnum.expires;
+        break;
       case NSHttpCookiePropertyKey.maximumAge:
         value = NSHttpCookiePropertyKeyEnum.maximumAge;
+        break;
       case NSHttpCookiePropertyKey.name:
         value = NSHttpCookiePropertyKeyEnum.name;
+        break;
       case NSHttpCookiePropertyKey.originUrl:
         value = NSHttpCookiePropertyKeyEnum.originUrl;
+        break;
       case NSHttpCookiePropertyKey.path:
         value = NSHttpCookiePropertyKeyEnum.path;
+        break;
       case NSHttpCookiePropertyKey.port:
         value = NSHttpCookiePropertyKeyEnum.port;
+        break;
       case NSHttpCookiePropertyKey.sameSitePolicy:
         value = NSHttpCookiePropertyKeyEnum.sameSitePolicy;
+        break;
       case NSHttpCookiePropertyKey.secure:
         value = NSHttpCookiePropertyKeyEnum.secure;
+        break;
       case NSHttpCookiePropertyKey.value:
         value = NSHttpCookiePropertyKeyEnum.value;
+        break;
       case NSHttpCookiePropertyKey.version:
         value = NSHttpCookiePropertyKeyEnum.version;
     }
@@ -112,6 +132,7 @@ extension _WKUserScriptInjectionTimeConverter on WKUserScriptInjectionTime {
     switch (this) {
       case WKUserScriptInjectionTime.atDocumentStart:
         value = WKUserScriptInjectionTimeEnum.atDocumentStart;
+        break;
       case WKUserScriptInjectionTime.atDocumentEnd:
         value = WKUserScriptInjectionTimeEnum.atDocumentEnd;
     }
@@ -129,10 +150,13 @@ Iterable<WKAudiovisualMediaTypeEnumData> _toWKAudiovisualMediaTypeEnumData(
     switch (type) {
       case WKAudiovisualMediaType.none:
         value = WKAudiovisualMediaTypeEnum.none;
+        break;
       case WKAudiovisualMediaType.audio:
         value = WKAudiovisualMediaTypeEnum.audio;
+        break;
       case WKAudiovisualMediaType.video:
         value = WKAudiovisualMediaTypeEnum.video;
+        break;
       case WKAudiovisualMediaType.all:
         value = WKAudiovisualMediaTypeEnum.all;
     }

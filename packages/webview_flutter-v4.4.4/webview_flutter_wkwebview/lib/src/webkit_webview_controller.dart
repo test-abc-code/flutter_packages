@@ -192,15 +192,18 @@ class WebKitWebViewController extends PlatformWebViewController {
               types = <WebViewPermissionResourceType>{
                 WebViewPermissionResourceType.camera
               };
+              break;
             case WKMediaCaptureType.cameraAndMicrophone:
               types = <WebViewPermissionResourceType>{
                 WebViewPermissionResourceType.camera,
                 WebViewPermissionResourceType.microphone
               };
+              break;
             case WKMediaCaptureType.microphone:
               types = <WebViewPermissionResourceType>{
                 WebViewPermissionResourceType.microphone
               };
+              break;
             case WKMediaCaptureType.unknown:
               // The default response for iOS is to prompt. See
               // https://developer.apple.com/documentation/webkit/wkuidelegate/3763087-webview?language=objc
@@ -250,6 +253,7 @@ class WebKitWebViewController extends PlatformWebViewController {
                   change[NSKeyValueChangeKey.newValue]! as double;
               progressCallback((progress * 100).round());
             }
+            break;
           case 'URL':
             final UrlChangeCallback? urlChangeCallback =
                 controller._currentNavigationDelegate?._onUrlChange;
@@ -545,12 +549,16 @@ class WebKitWebViewController extends PlatformWebViewController {
           switch (consoleLog['level']) {
             case 'error':
               level = JavaScriptLogLevel.error;
+              break;
             case 'warning':
               level = JavaScriptLogLevel.warning;
+              break;
             case 'debug':
               level = JavaScriptLogLevel.debug;
+              break;
             case 'info':
               level = JavaScriptLogLevel.info;
+              break;
             case 'log':
             default:
               level = JavaScriptLogLevel.log;
