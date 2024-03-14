@@ -197,17 +197,21 @@ class AndroidWebViewController extends PlatformWebViewController {
           final void Function(JavaScriptConsoleMessage)? callback =
               weakReference.target?._onConsoleLogCallback;
           if (callback != null) {
-            JavaScriptLogLevel logLevel;
+            JavaScriptLogLevel logLevel = JavaScriptLogLevel.warning;
             switch (consoleMessage.level) {
               // Android maps `console.debug` to `MessageLevel.TIP`, it seems
               // `MessageLevel.DEBUG` if not being used.
               case ConsoleMessageLevel.debug:
+                break;
               case ConsoleMessageLevel.tip:
                 logLevel = JavaScriptLogLevel.debug;
+                break;
               case ConsoleMessageLevel.error:
                 logLevel = JavaScriptLogLevel.error;
+                break;
               case ConsoleMessageLevel.warning:
                 logLevel = JavaScriptLogLevel.warning;
+                break;
               case ConsoleMessageLevel.unknown:
               case ConsoleMessageLevel.log:
                 logLevel = JavaScriptLogLevel.log;
@@ -732,8 +736,10 @@ class FileSelectorParams {
     switch (params.mode) {
       case android_webview.FileChooserMode.open:
         mode = FileSelectorMode.open;
+        break;
       case android_webview.FileChooserMode.openMultiple:
         mode = FileSelectorMode.openMultiple;
+        break;
       case android_webview.FileChooserMode.save:
         mode = FileSelectorMode.save;
     }
