@@ -49,8 +49,12 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
     return this.previewSize;
   }
 
-  public getCaptureSize(): Size | null {
-    return this.captureSize;
+  // todo:待完善
+  public getCaptureSize(): Size {
+    return {
+      width: 480,
+      height: 360,
+    };
   }
 
   public getDebugName(): string {

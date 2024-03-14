@@ -57,9 +57,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         break;
       case 'create': {
-        if (this.camera != null) {
-          this.camera.close();
-        }
+        this.camera?.close();
         // 检查权限
         this.cameraPermissions.requestPermissions(
           this.context,
@@ -98,22 +96,16 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         break;
       case 'takePicture':
-        if (this.camera != null) {
-          this.camera.takePicture(result);
-        }
+        this.camera?.takePicture(result);
         break;
       case 'prepareForVideoRecording':
         result.success(null);
         break;
       case 'startVideoRecording':
-        if (this.camera != null) {
-          this.camera.startVideoRecording(result, this.imageStreamChannel);
-        }
+        this.camera?.startVideoRecording(result, this.imageStreamChannel);
         break;
       case 'stopVideoRecording':
-        if (this.camera != null) {
-          this.camera.stopVideoRecording(result);
-        }
+        this.camera?.stopVideoRecording(result);
         break;
       case 'pauseVideoRecording':
         this.camera?.pauseVideoRecording(result);

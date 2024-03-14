@@ -26,6 +26,8 @@ import { CameraState } from './CameraState';
 import File from '@system.file';
 import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
 import { FocusMode } from './features/autofocus/FocusMode';
+import mediaLibrary from '@ohos.multimedia.mediaLibrary';
+import fileIO from '@ohos.fileio';
 
 const TAG = "Camera";
 
@@ -140,21 +142,12 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
     this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
     this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
-    this.cameraInput.open();
-
-    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-    let previewProfile = this.cameraOutputCapability.previewProfiles[0];
-    let rSurfaceId = await this.imageReceiver.getReceivingSurfaceId();
-    this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, rSurfaceId);
-    let photoProfile = this.cameraOutputCapability.photoProfiles[0];
-    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
-
-    this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
-    this.session.addInput(this.cameraInput);
-    this.session.addOutput(this.previewOutput);
-    this.session.addOutput(this.photoOutPut);
-    await this.session.commitConfig();
-    await this.session.start();
+    this.cameraInput.open((err: BusinessError) => {
+      if (err) {
+        return;
+      }
+      this.startPreview();
+    });
   }
 
   dispose() {
@@ -204,6 +197,7 @@ export class Camera implements CameraCaptureStateListener {
       return;
     }
 
+    //接收图片时注册回调
     this.imageReceiver?.on('imageArrival', () => {
       this.imageReceiver?.readNextImage((err, _image) => {
         if (err || _image === undefined) {
@@ -219,22 +213,18 @@ export class Camera implements CameraCaptureStateListener {
           } else {
             console.error(TAG, 'img.byteBuffer is undefined');
           }
-          this.saveImage(buffer, _image);
+          result.success(this.saveImage(buffer, _image));
         })
       });
     })
 
-    // 触发拍照
-    await this.photoOutPut?.capture();
-
-
-    // const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
-    // const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
-    // if (isAutoFocusSupported && autoFocusFeature.getValue() == FocusMode.auto) {
-    //   this.runPictureAutoFocus();
-    // } else {
-    //   this.runPrecaptureSequence();
-    // }
+    const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
+    const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
+    if (isAutoFocusSupported && autoFocusFeature.getValue() == FocusMode.auto) {
+      this.runPictureAutoFocus();
+    } else {
+      this.runPrecaptureSequence();
+    }
   }
 
   /**
@@ -242,29 +232,34 @@ export class Camera implements CameraCaptureStateListener {
    * @param buffer
    * @param img
    */
-  async saveImage(buffer: ArrayBuffer, img: image.Image): Promise<void> {
-    // this.fileAsset = await this.mediaModel.createAndGetUri(mediaLibrary.MediaType.IMAGE);
-    // this.photoPath = this.fileAsset.uri;
-    // this.fd = await this.mediaModel.getFdPath(this.fileAsset);
-    // await fileIo.write(this.fd, buffer);
-    // await this.fileAsset.close(this.fd);
-    // await img.release();
-    // if (this.takePictureHandle) {
-    //   this.takePictureHandle(this.photoPath);
-    // }
+  async saveImage(buffer: ArrayBuffer, img: image.Image): Promise<string> {
+    let fileAsset: mediaLibrary.FileAsset = await CameraUtils.createAndGetUri(mediaLibrary.MediaType.IMAGE);
+    let photoPath: string = fileAsset.uri;
+    let fd: number = await fileAsset.open('Rw');
+    await fileIO.write(fd, buffer);
+    await fileAsset.close(fd);
+    await img.release();
+    return photoPath;
   }
 
 
   /** Start capturing a picture, doing autofocus first. */
   private runPictureAutoFocus() {
-
+    this.cameraCaptureCallback.setCameraState(CameraState.STATE_WAITING_FOCUS);
+    this.lockAutoFocus();
   }
 
+  // todo:
   private runPrecaptureSequence() {
 
   }
 
   async lockAutoFocus(): Promise<void> {
+    if (this.session == null) {
+      console.error(TAG, "[unlockAutoFocus] captureSession null, returning");
+      return;
+    }
+
     // 触发拍照
     this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
     const photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
@@ -275,8 +270,7 @@ export class Camera implements CameraCaptureStateListener {
         this.dartMessenger.sendCameraErrorEvent(err.message);
         return;
       }
-      // 拍照成功，获取图片
-
+      // 拍照成功
     });
 
   }
@@ -347,22 +341,21 @@ export class Camera implements CameraCaptureStateListener {
     // todo
   }
 
-  startRegularPreview() {
-    this.imageReceiver?.getReceivingSurfaceId(async (err: BusinessError, id: string) => {
-      this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-      let previewProfile: camera.Profile = this.cameraOutputCapability.previewProfiles[0];
-      let photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
-      this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, id);
-      const cameraInput: camera.CameraInput = this.cameraManager.createCameraInput(this.cameraDevice)
-      const photoOutput: camera.PhotoOutput = this.cameraManager.createPhotoOutput(photoProfile);
-      this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
-      this.session.beginConfig();
-      this.session.addInput(cameraInput);
-      this.session.addOutput(this.previewOutput);
-      this.session.addOutput(photoOutput);
-      await this.session.commitConfig();
-      await this.session.start();
-    });
+  async startRegularPreview() {
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+    let previewProfile = this.cameraOutputCapability.previewProfiles[0];
+    let rSurfaceId = await this.imageReceiver?.getReceivingSurfaceId();
+    this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, rSurfaceId);
+    let photoProfile = this.cameraOutputCapability.photoProfiles[0];
+    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+
+    this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
+    this.session.beginConfig();
+    this.session.addInput(this.cameraInput);
+    this.session.addOutput(this.previewOutput);
+    this.session.addOutput(this.photoOutPut);
+    await this.session.commitConfig();
+    await this.session.start();
   }
 
   async pauseVideoRecording(result: MethodResult) {
