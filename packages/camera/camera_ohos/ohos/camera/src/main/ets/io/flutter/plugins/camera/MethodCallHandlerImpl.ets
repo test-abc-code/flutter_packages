@@ -204,12 +204,18 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
         break;
       case 'setDescriptionWhileRecording':
-
+        try {
+          let cameraName: string = call.argument('cameraName');
+          let cameraProperties: CameraProperties =
+            new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
+          this.camera?.setDescriptionWhileRecording(result, cameraProperties);
+        } catch (e) {
+          handleException(e, result);
+        }
         break;
       case 'dispose':
-        if (this.camera != null) {
-          this.camera.dispose();
-        }
+        this.camera?.dispose();
+        result.success(null);
         break;
       default:
         result.notImplemented();
@@ -233,7 +239,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         this.messenger, flutterSurfaceTexture.getTextureId(), () => {
       });
     const cameraProperties: CameraProperties =
-      new CameraPropertiesImpl(cameraName, flutterSurfaceTexture.getTextureId(), CameraUtils.getCameraManager(this.context));
+      new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
 
     this.camera =

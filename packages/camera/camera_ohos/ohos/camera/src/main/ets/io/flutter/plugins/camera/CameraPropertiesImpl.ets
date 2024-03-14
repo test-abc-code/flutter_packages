@@ -4,16 +4,10 @@ import { camera } from '@kit.CameraKit';
 export class CameraPropertiesImpl implements CameraProperties {
   // private cameraCharacteristics: CameraCharacteristics; //未找到对应ohos实现，待完善
   private cameraName: string;
-  private cameraId: number;
 
-  constructor(cameraName: string, cameraId: number, cameraManager: camera.CameraManager) {
+  constructor(cameraName: string, cameraManager: camera.CameraManager) {
     this.cameraName = cameraName;
-    this.cameraId = cameraId;
     // this.cameraCharacteristics = cameraManager.getCameraCharacteristics(cameraName);//未找到对应ohos实现，待完善
-  }
-
-  getCameraId(): number {
-    return this.cameraId;
   }
 
   getCameraName(): string {

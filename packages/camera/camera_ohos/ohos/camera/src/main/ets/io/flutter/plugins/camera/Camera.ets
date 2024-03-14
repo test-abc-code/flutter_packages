@@ -28,6 +28,7 @@ import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
 import { FocusMode } from './features/autofocus/FocusMode';
 import mediaLibrary from '@ohos.multimedia.mediaLibrary';
 import fileIO from '@ohos.fileio';
+import { DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
 
 const TAG = "Camera";
 
@@ -56,12 +57,12 @@ export class Camera implements CameraCaptureStateListener {
   private cameraCaptureCallback: CameraCaptureCallback;
   // backgroundHandler: Function;
   // private backgroundHandlerThread: Function;
-  private cameraDevice: camera.CameraDevice | undefined = undefined;
-  private cameraInput: camera.CameraInput | undefined = undefined;
+  private cameraDevice: camera.CameraDevice | null = null;
+  private cameraInput: camera.CameraInput | null = null;
   // captureSession: CameraCaptureSession;
-  private imageReceiver: image.ImageReceiver | undefined = undefined;
+  private imageReceiver: image.ImageReceiver | null = null;
   imageStreamReader: ImageStreamReader | null = null;
-  private previewOutput: camera.PreviewOutput | undefined = undefined;
+  private previewOutput: camera.PreviewOutput | null = null;
   // previewRequestBuilder: CaptureRequest.Builder;
   // private mediaRecorder: MediaRecorder;
   // recordingVideo: boolean;
@@ -76,7 +77,7 @@ export class Camera implements CameraCaptureStateListener {
   private captureFile: fs.File | null = null;
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
-  private session: camera.Session | undefined = undefined;
+  private session: camera.Session | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
 
@@ -122,7 +123,7 @@ export class Camera implements CameraCaptureStateListener {
   public onPrecapture(): void {
   }
 
-  public async open(imageFormatGroup: string): Promise<void> {
+  public async open(imageFormatGroup: string | null): Promise<void> {
     this.imageFormatGroup = imageFormatGroup;
     const resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
 
@@ -150,9 +151,45 @@ export class Camera implements CameraCaptureStateListener {
     });
   }
 
-  dispose() {
-    throw new Error('Method not implemented.');
+  private prepareVideoRenderer() {
+    // todo:
   }
+
+  public setDescriptionWhileRecording(result: MethodResult, properties: CameraProperties) {
+    if (!this.recordingVideo) {
+      result.error("setDescriptionWhileRecordingFailed", "Device was not recording", null);
+      return;
+    }
+
+    this.stopAndReleaseCamera();
+    this.prepareVideoRenderer();
+
+    this.cameraProperties = properties;
+    this.cameraFeatures =
+      CameraFeatures.init(
+        this.cameraFeatureFactory, this.cameraProperties, this.ability, this.dartMessenger, this.resolutionPreset);
+    this.cameraFeatures.setAutoFocus(
+      this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
+
+    try {
+      this.open(this.imageFormatGroup);
+    } catch (e) {
+      result.error("setDescriptionWhileRecordingFailed", e.getMessage(), null);
+    }
+    result.success(null);
+  }
+
+  dispose() {
+    console.error(TAG, 'dispose');
+    this.close();
+    this.flutterTexture.release();
+    this.getDeviceOrientationManager().stop();
+  }
+
+  getDeviceOrientationManager(): DeviceOrientationManager {
+    return this.cameraFeatures?.getSensorOrientation().getDeviceOrientationManager();
+  }
+
 
   setFocusPoint(result: MethodResult) {
     throw new Error('Method not implemented.');
@@ -488,7 +525,7 @@ export class Camera implements CameraCaptureStateListener {
 
   createCaptureSession() {
     // Close any existing capture session.
-    this.session = undefined;
+    this.session = null;
 
     // Create a new capture builder.
     // this.previewRequestBuilder = cameraDevice.createCaptureRequest(templateType);
@@ -503,9 +540,39 @@ export class Camera implements CameraCaptureStateListener {
 
   }
 
-
   close() {
-    console.error("camera_ohos ::: Camera close :::");
+    console.info(TAG, 'close');
+
+    this.stopAndReleaseCamera();
+
+    this.imageReceiver?.release();
+    this.imageReceiver = null;
+
+    this.avRecorder?.reset();
+    this.avRecorder?.release();
+    this.avRecorder = null;
+
+    this.stopBackgroundThread();
+  }
+
+  public stopBackgroundThread() {
+    // todo:
+  }
+
+  private stopAndReleaseCamera() {
+    if (this.cameraDevice) {
+      // this.cameraDevice.close();
+      this.cameraDevice = null;
+      this.session = null;
+    } else {
+      this.closeCaptureSession();
+    }
+  }
+
+  private closeCaptureSession() {
+    this.session?.stop();
+    this.session?.release();
+    this.session = null;
   }
 
   /**

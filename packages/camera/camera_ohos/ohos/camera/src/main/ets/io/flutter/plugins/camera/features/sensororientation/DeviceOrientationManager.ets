@@ -1,6 +1,10 @@
 import Ability from '@ohos.app.ability.Ability';
 import { DartMessenger } from '../../DartMessenger';
+// import screen from '@ohos.screen';  // todo:screen模块找不到
+
 import Device from '@system.device';
+import UIAbility from '@ohos.app.ability.UIAbility';
+import { BusinessError } from '@ohos.base';
 
 // import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 
@@ -29,7 +33,8 @@ export class DeviceOrientationManager {
   private readonly isFrontFacing: boolean;
   private readonly sensorOrientation: number;
   private lastOrientation: DeviceOrientation = DeviceOrientation.PORTRAIT_UP;
-  // private broadcastReceiver: BroadcastReceiver | null = null;
+  // private screenClass: screen.Screen | null = null;  // todo:screen模块找不到
+
 
   public static create(
     ability: Ability,
@@ -51,27 +56,27 @@ export class DeviceOrientationManager {
     this.sensorOrientation = sensorOrientation;
   }
 
+  // todo:screen模块找不到
   public start() {
-    // if (this.broadcastReceiver != null) {
-    //   return;
-    // }
-    //  broadcastReceiver =
-    //     new BroadcastReceiver() {
-    //       @Override
-    //       public void onReceive(Context context, Intent intent) {
-    //         handleUIOrientationChange();
-    //       }
-    //     };
-    // ability.registerReceiver(broadcastReceiver, orientationIntentFilter);
-    // broadcastReceiver.onReceive(ability, null);
+    // screen.getAllScreens((err: BusinessError, data: Array<screen.Screen>) => {
+    //   const errCode: number = err.code;
+    //   if (errCode) {
+    //     console.error('Failed to get all screens. Cause:  ' + JSON.stringify(err));
+    //     return;
+    //   }
+    //   console.info('Succeeded in getting all screens. Data:' + JSON.stringify(data));
+    //   this.screenClass = data[0];
+    // });
+    //
+    // // 屏幕方向改变监听 模块import screen from '@ohos.screen';sdk找不到
+    // screen.on('change', this.handleUIOrientationChange)
+
   }
 
+  // todo:screen模块找不到
   public stop() {
-    // if (this.broadcastReceiver == null) {
-    //   return;
-    // }
-    // activity.unregisterReceiver(broadcastReceiver);
-    // broadcastReceiver = null;
+    // screen.off('connect');
+    // this.screenClass = null;
   }
 
   public getPhotoOrientation(orientation?: DeviceOrientation) {

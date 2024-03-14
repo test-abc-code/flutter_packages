@@ -89,7 +89,6 @@ export class CameraUtils {
       for (let element of cameras) {
         const details: Map<String, Object> = new Map<String, Object>();
         details.set('name', element.cameraId);
-        details.set('cameraId', element.cameraId);
         details.set('sensorOrientation', 0);
         let position: camera.CameraPosition = element.cameraPosition;
         switch (position) {
