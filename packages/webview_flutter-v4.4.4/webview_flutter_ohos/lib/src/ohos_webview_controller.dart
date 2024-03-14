@@ -344,11 +344,14 @@ class OhosWebViewController extends PlatformWebViewController {
   ) async {
     final String assetFilePath =
         await _flutterAssetManager.getAssetFilePathByName(key);
+    print("assetFilePath is: "+assetFilePath);
     final List<String> pathElements = assetFilePath.split('/');
+    print("pathElements is: "+pathElements.toString());
     final String fileName = pathElements.removeLast();
+    print("fileName is: "+fileName);
     final List<String?> paths =
         await _flutterAssetManager.list(pathElements.join('/'));
-
+    print("paths is: "+paths.toString());
     if (!paths.contains(fileName)) {
       throw ArgumentError(
         'Asset for key "$key" not found.',
@@ -358,6 +361,7 @@ class OhosWebViewController extends PlatformWebViewController {
 
     _webView.settings.setAllowFileAccess(true);
     final String  url = "resources/rawfile/" + assetFilePath;
+    print("url is: "+url);
     return _webView.loadUrl(url, <String, String>{});
   }
 
