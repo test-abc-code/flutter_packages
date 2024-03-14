@@ -368,7 +368,7 @@ export class WebViewPlatformView extends PlatformView {
 
   private onConsoleMessage = (event: ESObject) => {
     if (this.webChromeClient) {
-      return this.webChromeClient.onConsoleMessage(event.request);
+      return this.webChromeClient.onConsoleMessage(event.message);
     }
     return false;
   }
