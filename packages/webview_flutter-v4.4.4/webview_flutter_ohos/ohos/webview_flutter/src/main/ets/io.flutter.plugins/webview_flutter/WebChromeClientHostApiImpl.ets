@@ -20,7 +20,7 @@ import { OhosWebView } from './OhosWebView';
 import { WebChromeClientFlutterApiImpl } from './WebChromeClientFlutterApiImpl';
 import { WebViewPlatformView } from './WebViewHostApiImpl'
 import { WebViewClient } from './WebViewClientHostApiImpl';
-import { BuilderParams, DVModelParameters } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView'
+import { BuilderParams, DVModel, DVModelParameters } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView'
 import web_webview from '@ohos.web.webview'
 import { CustomViewCallback } from './CustomViewCallbackFlutterApiImpl';
 
@@ -39,7 +39,7 @@ export interface WebChromeClient {
 
   onPermissionRequest(request: PermissionRequest) : void;
 
-  onConsoleMessage(message: ConsoleMessage) : void;
+  onConsoleMessage(message: ConsoleMessage) : boolean;
 
   onCreateWindow(webView: WebViewPlatformView, isDialog: boolean, isUserGesture: boolean, handler: ControllerHandler) : void;
 }
@@ -167,7 +167,7 @@ class WebChromeClientImpl extends SecureWebChromeClient {
     )
   }
 
-  onShowCustomView(view: View, callback: CustomViewCallback) {
+  onShowCustomView(view: DVModel, callback: CustomViewCallback) {
     this.flutterApi.onShowCustomViewImpl(this, view, callback, this.emptyReply);
   }
 

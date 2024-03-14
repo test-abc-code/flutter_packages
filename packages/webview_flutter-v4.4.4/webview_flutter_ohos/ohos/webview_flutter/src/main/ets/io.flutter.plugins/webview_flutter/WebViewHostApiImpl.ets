@@ -77,13 +77,28 @@ export class WebViewHostApiImpl extends WebViewHostApi {
     instanceId: number, baseUrl: string, data: string, mimeType: string, encoding: string, historyUrl: string
   ): void {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
-    webView.getController().loadData(data, mimeType, encoding, baseUrl, historyUrl);
+
+    try {
+      webView.getController().loadData(data, mimeType, encoding, baseUrl, historyUrl);
+    } catch (err) {
+      Log.e(TAG, "loadDataWithBaseUrl err = " + err);
+      setTimeout(
+        () => {
+          this.loadDataWithBaseUrl(instanceId,baseUrl, data, mimeType, encoding, historyUrl);
+        }, 500
+      )
+    }
+
   }
 
   loadUrl(instanceId: number, url: string, headers: Map<string, string>): void {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
     try {
-      webView.getController().loadUrl(url, this.toWebHeaders(headers));
+      if (url.startsWith("resources/rawfile/")) {
+        webView.getController().loadUrl($rawfile(url.replace("resources/rawfile/","")), this.toWebHeaders(headers));
+      }else {
+        webView.getController().loadUrl(url, this.toWebHeaders(headers));
+      }
     } catch (err) {
       Log.e(TAG, "loadUrl err = " + err);
       setTimeout(
@@ -351,6 +366,13 @@ export class WebViewPlatformView extends PlatformView {
     }
   }
 
+  private onConsoleMessage = (event: ESObject) => {
+    if (this.webChromeClient) {
+      return this.webChromeClient.onConsoleMessage(event.request);
+    }
+    return false;
+  }
+
   private onWindowNew = (event: ESObject) => {
     if (this.webChromeClient) {
       this.webChromeClient.onCreateWindow(this, event.isAlert, event.isUserTrigger, event.handler)
@@ -385,6 +407,7 @@ export class WebViewPlatformView extends PlatformView {
       onGeolocationHide: this.onGeolocationHide,
       onShowFileSelector: this.onShowFileSelector,
       onPermissionRequest: this.onPermissionRequest,
+      onConsoleMessage: this.onConsoleMessage,
       onWindowNew: this.onWindowNew,
       onWindowExit: this.onWindowExit,
       onScroll: this.onScroll

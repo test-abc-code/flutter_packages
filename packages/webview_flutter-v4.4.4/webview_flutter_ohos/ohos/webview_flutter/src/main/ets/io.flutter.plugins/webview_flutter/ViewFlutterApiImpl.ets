@@ -17,7 +17,7 @@ export class ViewFlutterApiImpl {
     this.api = new ViewFlutterApi(binaryMessenger);
   }
 
-  create(instance: View, callback: Reply<void>): void {
+  create(instance: DVModel, callback: Reply<void>): void {
     if (!this.instanceManager.containsInstance(instance)) {
       this.api.create(this.instanceManager.addHostCreatedInstance(instance), callback);
     }

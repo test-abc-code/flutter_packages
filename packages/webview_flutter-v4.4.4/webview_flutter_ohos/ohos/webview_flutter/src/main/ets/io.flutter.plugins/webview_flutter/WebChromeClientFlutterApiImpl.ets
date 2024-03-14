@@ -14,6 +14,7 @@
 */
 
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+import { DVModel } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView';
 import { CustomViewCallback, CustomViewCallbackFlutterApiImpl } from './CustomViewCallbackFlutterApiImpl';
 import { FileChooserParamsFlutterApiImpl } from './FileChooserParamsFlutterApiImpl';
 import GeneratedOhosWebView, {
@@ -146,7 +147,7 @@ export class WebChromeClientFlutterApiImpl extends WebChromeClientFlutterApi {
 
   onShowCustomViewImpl(
     instance: WebChromeClient,
-    view: View,
+    view: DVModel,
     customViewCallback: CustomViewCallback,
     callback: Reply<void>
   ) {

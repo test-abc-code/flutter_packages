@@ -41,6 +41,7 @@ export struct OhosWebView {
         .onGeolocationHide(DynamicUtils.getParams(this.params, "onGeolocationHide"))
         .onShowFileSelector(DynamicUtils.getParams(this.params, "onShowFileSelector"))
         .onPermissionRequest(DynamicUtils.getParams(this.params, "onPermissionRequest"))
+        .onConsole(DynamicUtils.getParams(this.params, "onConsoleMessage"))
         // .onWindowNew(DynamicUtils.getParams(this.params, "onWindowNew"))
         .onWindowExit(DynamicUtils.getParams(this.params, "onWindowExit"))
         .domStorageAccess(DynamicUtils.getParams(this.params, "domStorageAccess"))
