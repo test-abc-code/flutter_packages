@@ -15,7 +15,8 @@
 
 import { InstanceManager } from './InstanceManager'
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
-import { Reply, DownloadListenerFlutterApi, FileChooserMode } from "./GeneratedOhosWebView"
+import { DownloadListenerFlutterApi, FileChooserMode } from "./GeneratedOhosWebView"
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 export class DownloadListenerFlutterApiImpl extends DownloadListenerFlutterApi {
   private instanceManager: InstanceManager;
@@ -54,5 +55,5 @@ export class DownloadListenerFlutterApiImpl extends DownloadListenerFlutterApi {
 }
 
 export interface DownloadListener {
-  onDownloadStart(url: string, userAgent: string, contentDisposition: string, mimeType: string, contentLength: number);
+  onDownloadStart(url: string, userAgent: string, contentDisposition: string, mimeType: string, contentLength: number): void;
 }

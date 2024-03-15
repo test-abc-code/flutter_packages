@@ -14,9 +14,10 @@
 */
 
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
-import { Reply, WebViewFlutterApi } from './GeneratedOhosWebView';
+import { WebViewFlutterApi } from './GeneratedOhosWebView';
 import { InstanceManager } from './InstanceManager';
 import { WebViewPlatformView } from './WebViewHostApiImpl';
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 export class WebViewFlutterApiImpl {
   private binaryMessenger: BinaryMessenger;

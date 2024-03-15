@@ -18,7 +18,7 @@ import StandardMessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/
 import { ByteBuffer } from '@ohos/flutter_ohos/src/main/ets/util/ByteBuffer';
 import MessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/MessageCodec';
 import { BinaryMessenger } from "@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger"
-import BasicMessageChannel, { MessageHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
+import BasicMessageChannel, { MessageHandler, Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 import { CookieManagerHostApiImpl } from './CookieManagerHostApiImpl';
 
 export default class GeneratedOhosWebView {
@@ -301,8 +301,6 @@ export abstract class WebViewHostApi {
   abstract setDownloadListener(instanceId: number, listenerInstanceId: number);
 
   abstract setWebChromeClient(instanceId: number, clientInstanceId: number);
-
-  abstract setBackgroundColor(instanceId: number, color: number);
 
   static getCodec(): MessageCodec<ESObject> {
     return WebViewHostApiCodec.INSTANCE;
@@ -1065,48 +1063,7 @@ export abstract class WebViewHostApi {
         channel.setMessageHandler(null);
       }
     }
-    {
-      const channel: BasicMessageChannel<ESObject> =
-      new BasicMessageChannel<ESObject>(
-        binaryMessenger, "dev.flutter.pigeon.webview_flutter_ohos.WebViewHostApi.setBackgroundColor",
-        WebViewHostApi.getCodec()
-      );
-      if (api != null) {
-        channel.setMessageHandler(
-          {
-            onMessage: (message: ESObject, reply: Reply<ESObject>) => {
-              let wrapped: ArrayList<ESObject> = new ArrayList<ESObject>();
-              const args: Array<ESObject> = message;
-              const instanceIdArg: number = args[0];
-              const colorArg: number = args[1];
-              try {
-                api.setBackgroundColor(
-                  instanceIdArg,
-                  colorArg
-                );
-                wrapped.insert(null, 0);
-              } catch (err) {
-                const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
-                wrapped = wrappedError;
-              }
-              reply.reply(wrapped.convertToArray());
-            }
-          }
-        )
-      } else {
-        channel.setMessageHandler(null);
-      }
-    }
   }
-}
-
-export interface Reply<T> {
-  /**
-   * Handles the specified message reply.
-   *
-   * @param reply the reply, possibly null.
-   */
-  reply: (reply: T) => void;
 }
 
 export class WebViewFlutterApi {
@@ -1942,6 +1899,8 @@ export abstract class WebSettingsHostApi {
 
   abstract setSupportMultipleWindows(instanceId: number, support: boolean): void;
 
+  abstract setBackgroundColor(instanceId: number, color: number);
+
   abstract setJavaScriptEnabled(instanceId: number, flag: boolean): void;
 
   abstract setUserAgentString(instanceId: number, userAgentString: string): void;
@@ -2088,6 +2047,38 @@ export abstract class WebSettingsHostApi {
             }
           }
         );
+      } else {
+        channel.setMessageHandler(null);
+      }
+    }
+    {
+      const channel: BasicMessageChannel<ESObject> =
+        new BasicMessageChannel<ESObject>(
+          binaryMessenger, "dev.flutter.pigeon.webview_flutter_ohos.WebSettingsHostApi.setBackgroundColor",
+          WebSettingsHostApi.getCodec()
+        );
+      if (api != null) {
+        channel.setMessageHandler(
+          {
+            onMessage: (message: ESObject, reply: Reply<ESObject>) => {
+              let wrapped: ArrayList<ESObject> = new ArrayList<ESObject>();
+              const args: Array<ESObject> = message;
+              const instanceIdArg: number = args[0];
+              const colorArg: number = args[1];
+              try {
+                api.setBackgroundColor(
+                  instanceIdArg,
+                  colorArg
+                );
+                wrapped.insert(null, 0);
+              } catch (err) {
+                const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
+                wrapped = wrappedError;
+              }
+              reply.reply(wrapped.convertToArray());
+            }
+          }
+        )
       } else {
         channel.setMessageHandler(null);
       }

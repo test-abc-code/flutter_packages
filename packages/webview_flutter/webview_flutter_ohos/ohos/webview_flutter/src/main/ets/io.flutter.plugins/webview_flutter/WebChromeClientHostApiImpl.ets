@@ -14,7 +14,7 @@
 */
 
 import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
-import { Reply, WebChromeClientHostApi } from './GeneratedOhosWebView';
+import { WebChromeClientHostApi } from './GeneratedOhosWebView';
 import { InstanceManager } from './InstanceManager';
 import { OhosWebView } from './OhosWebView';
 import { WebChromeClientFlutterApiImpl } from './WebChromeClientFlutterApiImpl';
@@ -22,25 +22,26 @@ import { WebViewPlatformView } from './WebViewHostApiImpl'
 import { WebViewClient } from './WebViewClientHostApiImpl';
 import { BuilderParams, DVModelParameters } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView'
 import web_webview from '@ohos.web.webview'
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 const TAG: string = "WebChromeClientHostApiImpl";
 
 export interface WebChromeClient {
-  onProgressChanged(view: WebViewPlatformView, progress: number);
+  onProgressChanged(view: WebViewPlatformView, progress: number): void;
 
-  onGeolocationPermissionsShowPrompt(origin: string, callback: JsGeolocation);
+  onGeolocationPermissionsShowPrompt(origin: string, callback: JsGeolocation): void;
 
-  onGeolocationPermissionsHidePrompt();
+  onGeolocationPermissionsHidePrompt(): void;
 
   onShowFileChooser(
     webView: WebViewPlatformView, filePathCallback: FileSelectorResult, fileChooserParams: FileSelectorParam
   ): boolean;
 
-  onPermissionRequest(request: PermissionRequest);
+  onPermissionRequest(request: PermissionRequest): void;
 
-  onConsoleMessage(message: ConsoleMessage);
+  onConsoleMessage(message: ConsoleMessage): void;
 
-  onCreateWindow(webView: WebViewPlatformView, isDialog: boolean, isUserGesture: boolean, handler: ControllerHandler);
+  onCreateWindow(webView: WebViewPlatformView, isDialog: boolean, isUserGesture: boolean, handler: ControllerHandler): void;
 }
 
 export class WebChromeClientHostApiImpl extends WebChromeClientHostApi {

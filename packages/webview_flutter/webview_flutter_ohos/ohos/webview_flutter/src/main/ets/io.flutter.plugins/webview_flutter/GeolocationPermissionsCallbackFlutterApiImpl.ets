@@ -15,7 +15,8 @@
 
 import { InstanceManager } from './InstanceManager'
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
-import { Reply, GeolocationPermissionsCallbackFlutterApi } from "./GeneratedOhosWebView"
+import { GeolocationPermissionsCallbackFlutterApi } from "./GeneratedOhosWebView"
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 export class GeolocationPermissionsCallbackFlutterApiImpl {
   private binaryMessenger: BinaryMessenger;

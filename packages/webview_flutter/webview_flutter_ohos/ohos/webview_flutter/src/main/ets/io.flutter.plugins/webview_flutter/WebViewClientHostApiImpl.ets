@@ -13,21 +13,22 @@
 * limitations under the License.
 */
 
-import { Reply, WebViewClientHostApi } from './GeneratedOhosWebView';
+import { WebViewClientHostApi } from './GeneratedOhosWebView';
 import { InstanceManager } from './InstanceManager';
 import { WebViewClientFlutterApiImpl } from './WebViewClientFlutterApiImpl';
 import { WebViewPlatformView } from './WebViewHostApiImpl';
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 export interface WebViewClient {
-  onPageStarted(view: WebViewPlatformView, url: string);
+  onPageStarted(view: WebViewPlatformView, url: string): void;
 
-  onPageFinished(view: WebViewPlatformView, url: string);
+  onPageFinished(view: WebViewPlatformView, url: string): void;
 
-  onReceivedError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError);
+  onReceivedError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError): void;
 
   shouldOverrideUrlLoading(view: WebViewPlatformView, request: WebResourceRequest): boolean;
 
-  doUpdateVisitedHistory(view: WebViewPlatformView, url: string, isReload: boolean);
+  doUpdateVisitedHistory(view: WebViewPlatformView, url: string, isReload: boolean): void;
 }
 
 export class WebViewClientImpl implements WebViewClient {

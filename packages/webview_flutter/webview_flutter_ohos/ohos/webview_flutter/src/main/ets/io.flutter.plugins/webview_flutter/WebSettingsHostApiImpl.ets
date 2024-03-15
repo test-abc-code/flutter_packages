@@ -18,31 +18,33 @@ import { InstanceManager } from './InstanceManager';
 import { WebViewPlatformView } from './WebViewHostApiImpl';
 
 export interface WebSettings {
-  setDomStorageEnabled(flag: boolean);
+  setDomStorageEnabled(flag: boolean): void;
 
-  setJavaScriptCanOpenWindowsAutomatically(flag: boolean);
+  setJavaScriptCanOpenWindowsAutomatically(flag: boolean): void;
 
-  setSupportMultipleWindows(support: boolean);
+  setSupportMultipleWindows(support: boolean): void;
 
-  setJavaScriptEnabled(flag: boolean);
+  setBackgroundColor(color: number): void;
 
-  setUserAgentString(userAgentString: string);
+  setJavaScriptEnabled(flag: boolean): void;
 
-  setMediaPlaybackRequiresUserGesture(require: boolean);
+  setUserAgentString(userAgentString: string): void;
 
-  setSupportZoom(support: boolean);
+  setMediaPlaybackRequiresUserGesture(require: boolean): void;
 
-  setLoadWithOverviewMode(overview: boolean);
+  setSupportZoom(support: boolean): void;
 
-  setUseWideViewPort(use: boolean);
+  setLoadWithOverviewMode(overview: boolean): void;
 
-  setDisplayZoomControls(enabled: boolean);
+  setUseWideViewPort(use: boolean): void;
 
-  setBuiltInZoomControls(enabled: boolean);
+  setDisplayZoomControls(enabled: boolean): void;
 
-  setAllowFileAccess(enabled: boolean);
+  setBuiltInZoomControls(enabled: boolean): void;
 
-  setTextZoom(textZoom: number);
+  setAllowFileAccess(enabled: boolean): void;
+
+  setTextZoom(textZoom: number): void;
 }
 
 export class WebSettingsCreator {
@@ -80,6 +82,11 @@ export class WebSettingsHostApiImpl extends WebSettingsHostApi {
   setSupportMultipleWindows(instanceId: number, support: boolean) {
     const webSettings:WebSettings = this.instanceManager.getInstance(instanceId);
     webSettings.setSupportMultipleWindows(support);
+  }
+
+  setBackgroundColor(instanceId: number, color: number) {
+    const webSettings:WebSettings = this.instanceManager.getInstance(instanceId);
+    webSettings.setBackgroundColor(color);
   }
 
   setJavaScriptEnabled(instanceId: number, flag: boolean) {
