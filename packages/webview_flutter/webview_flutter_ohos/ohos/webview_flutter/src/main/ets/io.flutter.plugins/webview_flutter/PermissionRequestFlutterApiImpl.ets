@@ -15,7 +15,8 @@
 
 import {InstanceManager} from './InstanceManager'
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
-import {PermissionRequestFlutterApi,Reply} from "./GeneratedOhosWebView"
+import {PermissionRequestFlutterApi} from "./GeneratedOhosWebView"
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 export class PermissionRequestFlutterApiImpl {
   private binaryMessenger:BinaryMessenger ;
   private instanceManager:InstanceManager;

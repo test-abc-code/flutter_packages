@@ -14,8 +14,8 @@
 */
 
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 import {
-  Reply,
   WebResourceErrorData,
   WebResourceRequestData,
   WebViewClientFlutterApi,

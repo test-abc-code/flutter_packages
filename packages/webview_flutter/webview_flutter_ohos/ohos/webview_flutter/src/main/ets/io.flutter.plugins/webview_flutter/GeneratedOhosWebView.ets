@@ -18,7 +18,7 @@ import StandardMessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/
 import { ByteBuffer } from '@ohos/flutter_ohos/src/main/ets/util/ByteBuffer';
 import MessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/MessageCodec';
 import { BinaryMessenger } from "@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger"
-import BasicMessageChannel, { MessageHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
+import BasicMessageChannel, { MessageHandler, Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 import { CookieManagerHostApiImpl } from './CookieManagerHostApiImpl';
 
 export default class GeneratedOhosWebView {
@@ -1064,15 +1064,6 @@ export abstract class WebViewHostApi {
       }
     }
   }
-}
-
-export interface Reply<T> {
-  /**
-   * Handles the specified message reply.
-   *
-   * @param reply the reply, possibly null.
-   */
-  reply: (reply: T) => void;
 }
 
 export class WebViewFlutterApi {

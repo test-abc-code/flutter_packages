@@ -15,8 +15,9 @@
 
 import {InstanceManager} from './InstanceManager'
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
-import {Reply, JavaScriptChannelFlutterApi} from "./GeneratedOhosWebView"
+import {JavaScriptChannelFlutterApi} from "./GeneratedOhosWebView"
 import { JavaScriptChannel } from './JavaScriptChannel';
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 export class JavaScriptChannelFlutterApiImpl extends JavaScriptChannelFlutterApi {
   private  instanceManager : InstanceManager;

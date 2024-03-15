@@ -18,7 +18,6 @@ import { FileChooserParamsFlutterApiImpl } from './FileChooserParamsFlutterApiIm
 import GeneratedOhosWebView, {
   ConsoleMessageLevel,
   ConsoleMessage as FlutterConsoleMessage,
-  Reply,
   WebChromeClientFlutterApi
 } from './GeneratedOhosWebView';
 import { GeolocationPermissionsCallbackFlutterApiImpl } from './GeolocationPermissionsCallbackFlutterApiImpl';
@@ -27,6 +26,7 @@ import { PermissionRequestFlutterApiImpl } from './PermissionRequestFlutterApiIm
 import { WebChromeClient } from './WebChromeClientHostApiImpl';
 import { WebViewFlutterApiImpl } from './WebViewFlutterApiImpl';
 import { WebViewPlatformView } from './WebViewHostApiImpl';
+import { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 
 const TAG: string = "WebChromeClientFlutterApiImpl";
 
