@@ -34,6 +34,7 @@ import { VideoPlayerApiCodec } from './VideoPlayerApiCodec';
 import { FlutterState } from './VideoPlayerPlugin';
 import resourceManager from '@ohos.resourceManager';
 import common from '@ohos.app.ability.common';
+import { media } from '@kit.MediaKit';
 
 const TAG: string = "VideoPlayerApiImpl";
 export class VideoPlayerApiImpl {
@@ -70,17 +71,21 @@ export class VideoPlayerApiImpl {
     }
     let playerModel = new PlayerModel();
     let flutterRenderer = this.flutterState.getTextureRegistry();
-    //todo 传入CreateMessage参数
     let uri: string = arg.getUri();
-    // src: resourceManager.RawFileDescriptor = await getContext().resourceManager.getRawFd(uri);
+    let asset: string = arg.getAsset();
     let textureId: number = flutterRenderer.getTextureId();
     Log.i(TAG, "enter getRawFd, textureId=" + textureId);
     let surfaceTextureEntry: SurfaceTextureEntry  = flutterRenderer.registerTexture(textureId);
-    this.getContext().resourceManager.getRawFd("video1.mp4").then((rawFileDescriptor) => {
-      let videoPlayer = new VideoPlayer(playerModel, surfaceTextureEntry, rawFileDescriptor);
+
+    if (asset != null) {
+      this.getContext().resourceManager.getRawFd("flutter_assets/" + asset).then((rawFileDescriptor) => {
+        let videoPlayer = new VideoPlayer(playerModel, surfaceTextureEntry, rawFileDescriptor, null);
+        this.videoPlayers.set(textureId.toString(), videoPlayer);
+      });
+    } else if (uri != null) {
+      let videoPlayer = new VideoPlayer(playerModel, surfaceTextureEntry, null, uri);
       this.videoPlayers.set(textureId.toString(), videoPlayer);
-      this.printPlayers();
-    });
+    }
 
     let textureMessage = new TextureMessage();
     textureMessage.setTextureId(textureId);
@@ -117,9 +122,12 @@ export class VideoPlayerApiImpl {
   setPlaybackSpeed(arg: PlaybackSpeedMessage) {
     let videoPlayer = this.videoPlayers.get(arg.getTextureId().toString());
     Log.d(TAG, "setPlaybackSpeed, id=" + arg.getTextureId() + ", videoPlayer=" + videoPlayer);
-    this.printPlayers();
-    //todo PlaybackSpeedMessage中使用media.PlaybackSpeed，是否需要从外部转换？
-    videoPlayer?.setSpeed(arg.getSpeed());
+    let speed: media.PlaybackSpeed | null = arg.getSpeed();
+    if (speed != null) {
+      videoPlayer?.setSpeed(speed);
+    } else {
+      Log.w(TAG, "unsupported playBackSpeed!");
+    }
   }
 
   play(arg: TextureMessage) {

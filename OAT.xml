@@ -236,6 +236,7 @@
                 <filteritem type='filepath' name="packages/video_player/video_player_ohos/example/ohos/hvigor/hvigor-wrapper.js" desc='编译文件,不影响兼容性'/>
                 <filteritem type='filepath' name="packages/video_player/video_player_ohos/ohos/dta/" desc='二进制文件,不影响兼容性'/>
                 <filteritem type='filepath' name="packages/video_player/video_player_ohos/example/assets/Butterfly-209.mp4" desc='二进制文件,不影响兼容性'/>
+                <filteritem type='filepath' name="packages/video_player/video_player_ohos/example/assets/video1.mp4" desc='二进制文件,不影响兼容性'/>
                 <filteritem type='filepath' name="packages/video_player/video_player_ohos/example/ohos/entry/src/main/resources/rawfile/video1.mp4" desc='二进制文件,不影响兼容性'/>
                 <filteritem type='filepath' name="packages/webview_flutter-v4.4.4/webview_flutter_ohos/example/ohos/entry/src/main/resources/rawfile/flutter_assets/fonts/MaterialIcons-Regular.otf" desc='二进制文件,不影响兼容性'/>
                 <filteritem type='filepath' name="packages/webview_flutter-v4.4.4/webview_flutter_ohos/example/ohos/har/har_product/flutter_embedding.har.debug.11" desc='二进制文件,不影响兼容性'/>

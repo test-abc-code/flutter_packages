@@ -48,13 +48,13 @@ export function wrapError(exception: Error): Array<Object> {
 export class CreateMessage {
   constructor() {
   }
-  private asset: String = "";
+  private asset: string = "";
 
-  public getAsset(): String {
+  public getAsset(): string {
     return this.asset;
   }
 
-  public setAsset(setterArg: String): void {
+  public setAsset(setterArg: string): void {
   this.asset = setterArg;
   }
 
@@ -115,7 +115,7 @@ export class CreateMessage {
 
   static fromList(list: Array<Object>): CreateMessage {
     let pigeonResult: CreateMessage = new CreateMessage();
-    pigeonResult.setAsset(list[0] as String);
+    pigeonResult.setAsset(list[0] as string);
     pigeonResult.setUri(list[1] as string);
     pigeonResult.setPackageName(list[2] as String);
     pigeonResult.setFormatHint(list[3] as String);
@@ -221,13 +221,25 @@ export class PlaybackSpeedMessage {
     }
   }
 
-  private speed: media.PlaybackSpeed = media.PlaybackSpeed.SPEED_FORWARD_1_00_X;
+  private speed: Number= 1.0;
 
-  public getSpeed(): media.PlaybackSpeed {
-    return this.speed;
+  public getSpeed(): media.PlaybackSpeed | null {
+    if (this.speed == 0.75) {
+      return media.PlaybackSpeed.SPEED_FORWARD_0_75_X;
+    } else if (this.speed == 1.0) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_00_X;
+    } else if (this.speed == 1.25) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_25_X;
+    } else if (this.speed == 1.75) {
+      return media.PlaybackSpeed.SPEED_FORWARD_1_75_X;
+    } else if (this.speed == 2.0) {
+      return media.PlaybackSpeed.SPEED_FORWARD_2_00_X;
+    } else {
+      return null;
+    }
   }
 
-  public setSpeed(setterArg: media.PlaybackSpeed): void {
+  public setSpeed(setterArg: Number): void {
     this.speed = setterArg;
   }
 
