@@ -28,7 +28,10 @@ import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
 import { FocusMode } from './features/autofocus/FocusMode';
 import mediaLibrary from '@ohos.multimedia.mediaLibrary';
 import fileIO from '@ohos.fileio';
-import { DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
+import { DeviceOrientation, DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
+import { FlashMode } from './features/flash/FlashMode';
+import { ExposureMode } from './features/exposurelock/ExposureMode';
+import { Point } from './features/Point';
 
 const TAG = "Camera";
 
@@ -151,81 +154,77 @@ export class Camera implements CameraCaptureStateListener {
     });
   }
 
-  private prepareVideoRenderer() {
-    // todo:
-  }
-
-  public setDescriptionWhileRecording(result: MethodResult, properties: CameraProperties) {
-    if (!this.recordingVideo) {
-      result.error("setDescriptionWhileRecordingFailed", "Device was not recording", null);
-      return;
-    }
-
-    this.stopAndReleaseCamera();
-    this.prepareVideoRenderer();
-
-    this.cameraProperties = properties;
-    this.cameraFeatures =
-      CameraFeatures.init(
-        this.cameraFeatureFactory, this.cameraProperties, this.ability, this.dartMessenger, this.resolutionPreset);
-    this.cameraFeatures.setAutoFocus(
-      this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
-
-    try {
-      this.open(this.imageFormatGroup);
-    } catch (e) {
-      result.error("setDescriptionWhileRecordingFailed", e.getMessage(), null);
-    }
-    result.success(null);
-  }
-
-  dispose() {
-    console.error(TAG, 'dispose');
-    this.close();
-    this.flutterTexture.release();
-    this.getDeviceOrientationManager().stop();
-  }
 
   getDeviceOrientationManager(): DeviceOrientationManager {
     return this.cameraFeatures?.getSensorOrientation().getDeviceOrientationManager();
   }
 
 
-  setFocusPoint(result: MethodResult) {
-    throw new Error('Method not implemented.');
+  setFocusPoint(result: MethodResult, point: Point) {
+    // todo:
   }
 
   setFocusMode(result: MethodResult) {
     throw new Error('Method not implemented.');
   }
 
-  setExposureOffset(result: MethodResult) {
-    throw new Error('Method not implemented.');
+  setExposureOffset(result: MethodResult, offset: number) {
+    // todo:
   }
 
-  setExposurePoint() {
-    throw new Error('Method not implemented.');
+  public getMaxZoomLevel(): number {
+    // todo:
+    return -1;
   }
 
-  setExposureMode() {
-    throw new Error('Method not implemented.');
+  public getMinZoomLevel(): number {
+    // todo:
+    return -1;
   }
 
-  setFlashMode() {
-    throw new Error('Method not implemented.');
+  public setZoomLevel(result: MethodResult, zoom: number): void {
+    // todo:
   }
 
+  public lockCaptureOrientation(orientation: DeviceOrientation): void {
+    this.cameraFeatures.getSensorOrientation().lockCaptureOrientation(orientation);
+  }
+
+  public unlockCaptureOrientation(): void {
+    this.cameraFeatures.getSensorOrientation().unlockCaptureOrientation();
+  }
+
+  public pausePreview(): void {
+    // todo:
+  }
+
+  public resumePreview(): void {
+    // todo:
+
+  }
+
+  setExposurePoint(result: MethodResult, point: Point) {
+  }
+
+  setExposureMode(result: MethodResult, newMode: ExposureMode) {
+    // todo:
+  }
+
+  setFlashMode(result: MethodResult, newMode: FlashMode) {
+    // todo:
+  }
 
   getMinExposureOffset() {
-    throw new Error('Method not implemented.');
+    // todo:
+
   }
 
   getMaxExposureOffset() {
-    throw new Error('Method not implemented.');
+    // todo:
   }
 
   getExposureOffsetStepSize() {
-    throw new Error('Method not implemented.');
+    // todo:
   }
 
   async takePicture(result: MethodResult) {
@@ -437,30 +436,8 @@ export class Camera implements CameraCaptureStateListener {
     result.success(null);
   }
 
-  prepareRecording(result: MethodResult) {
-    let outputDir = this.applicationContext.cacheDir;
-    let url: string;
-    try {
-      // 生成临时文件
-      this.captureFile = fs.openSync(outputDir + '/test.mp4', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-      url = this.captureFile.path;
-    } catch (e) {
-      result.error("cannotCreateFile", e.getMessage(), null);
-      return;
-    }
-    try {
-      this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
-      this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-      // 准备媒体录像机
-      this.prepareMediaRecorder(this.cameraManager, this.cameraOutputCapability, url);
-    } catch (e) {
-      this.recordingVideo = false;
-      this.captureFile = null;
-      result.error("videoRecordingFailed", e.getMessage(), null);
-      return;
-    }
-
-    this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
+  startPreviewWithImageStream(channel: EventChannel) {
+    // todo:
   }
 
 
@@ -540,7 +517,44 @@ export class Camera implements CameraCaptureStateListener {
 
   }
 
-  close() {
+
+  public stopBackgroundThread() {
+    // todo:
+  }
+
+  prepareRecording(result: MethodResult): void {
+    let outputDir = this.applicationContext.cacheDir;
+    let url: string;
+    try {
+      // 生成临时文件
+      this.captureFile = fs.openSync(outputDir + '/test.mp4', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      url = this.captureFile.path;
+    } catch (e) {
+      result.error("cannotCreateFile", e.getMessage(), null);
+      return;
+    }
+    try {
+      this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
+      this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+      // 准备媒体录像机
+      this.prepareMediaRecorder(this.cameraManager, this.cameraOutputCapability, url);
+    } catch (e) {
+      this.recordingVideo = false;
+      this.captureFile = null;
+      result.error("videoRecordingFailed", e.getMessage(), null);
+      return;
+    }
+
+    this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
+  }
+
+  closeCaptureSession(): void {
+    this.session?.stop();
+    this.session?.release();
+    this.session = null;
+  }
+
+  public close(): void {
     console.info(TAG, 'close');
 
     this.stopAndReleaseCamera();
@@ -555,10 +569,6 @@ export class Camera implements CameraCaptureStateListener {
     this.stopBackgroundThread();
   }
 
-  public stopBackgroundThread() {
-    // todo:
-  }
-
   private stopAndReleaseCamera() {
     if (this.cameraDevice) {
       // this.cameraDevice.close();
@@ -569,30 +579,38 @@ export class Camera implements CameraCaptureStateListener {
     }
   }
 
-  private closeCaptureSession() {
-    this.session?.stop();
-    this.session?.release();
-    this.session = null;
+  private prepareVideoRenderer() {
+    // todo:
   }
 
-  /**
-   * 释放资源
-   */
-  async cameraRelease(): Promise<void> {
-    if (this.cameraInput) {
-      await this.cameraInput.close();
+  public setDescriptionWhileRecording(result: MethodResult, properties: CameraProperties) {
+    if (!this.recordingVideo) {
+      result.error("setDescriptionWhileRecordingFailed", "Device was not recording", null);
+      return;
     }
-    if (this.previewOutput) {
-      await this.previewOutput.release();
+
+    this.stopAndReleaseCamera();
+    this.prepareVideoRenderer();
+
+    this.cameraProperties = properties;
+    this.cameraFeatures =
+      CameraFeatures.init(
+        this.cameraFeatureFactory, this.cameraProperties, this.ability, this.dartMessenger, this.resolutionPreset);
+    this.cameraFeatures.setAutoFocus(
+      this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
+
+    try {
+      this.open(this.imageFormatGroup);
+    } catch (e) {
+      result.error("setDescriptionWhileRecordingFailed", e.getMessage(), null);
     }
-    if (this.photoOutPut) {
-      await this.photoOutPut.release();
-    }
-    if (this.videoOutput) {
-      await this.videoOutput.release();
-    }
-    if (this.session) {
-      await this.session.release();
-    }
+    result.success(null);
+  }
+
+  dispose() {
+    console.error(TAG, 'dispose');
+    this.close();
+    this.flutterTexture.release();
+    this.getDeviceOrientationManager().stop();
   }
 }

@@ -1,24 +1,29 @@
+import camera from '@ohos.multimedia.camera';
+import UIAbility from '@ohos.app.ability.UIAbility';
 import { HashMap } from '@kit.ArkTS';
 import { promptAction } from '@kit.ArkUI';
-import UIAbility from '@ohos.app.ability.UIAbility';
-import { BinaryMessenger, EventChannel, JSONMethodCodec, MethodCall, TextureRegistry } from '@ohos/flutter_ohos';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { BinaryMessenger, EventChannel, MethodCall, TextureRegistry } from '@ohos/flutter_ohos';
 import MethodChannel, {
   MethodCallHandler,
   MethodResult
 } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
-import { CameraUtils } from './CameraUtils';
-import { Camera } from './Camera';
-import { CameraPermissions } from './CameraPermissions';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
+import { Camera } from './Camera';
+import { Point } from './features/Point';
+import { CameraUtils } from './CameraUtils';
 import { DartMessenger } from './DartMessenger';
-import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
-import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { CameraProperties } from './CameraProperties';
+import { CameraPermissions } from './CameraPermissions';
+import { CameraPropertiesImpl } from './CameraPropertiesImpl';
+import { FlashMode, getFlashModeForString } from './features/flash/FlashMode';
 import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
+import { FocusMode, getFocusModeForString } from './features/autofocus/FocusMode';
+import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
+import { ExposureMode, getExposureModeForString } from './features/exposurelock/ExposureMode';
+import { DeviceOrientation } from './features/sensororientation/DeviceOrientationManager';
 
-function handleException(error: Error, result: MethodResult) {
-  result.error("CameraError", error.message, null);
-}
+const TAG: string = "MethodCallHandlerImpl";
 
 export class MethodCallHandlerImpl implements MethodCallHandler {
   private ability: UIAbility;
@@ -40,20 +45,21 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.messenger = messenger
     this.cameraPermissions = cameraPermissions;
     this.textureRegistry = textureRegistry;
+
     this.methodChannel = new MethodChannel(messenger, 'plugins.flutter.io/camera_ohos');
-    this.imageStreamChannel = new EventChannel(messenger, 'plugins.flutter.io/camera_android/imageStream');
+    this.imageStreamChannel =
+      new EventChannel(messenger, 'plugins.flutter.io/camera_android/imageStream');
     this.methodChannel.setMethodCallHandler(this);
   }
 
-  onMethodCall(call: MethodCall, result: MethodResult): void {
-    console.error("camera_ohos---onMethodCall---call.method---", call.method)
-
+  public onMethodCall(call: MethodCall, result: MethodResult): void {
+    console.info(TAG, 'onMethodCall', call.method);
     switch (call.method) {
       case 'availableCameras':
         try {
           result.success(CameraUtils.getSupportedCameras(this.context))
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'create': {
@@ -64,14 +70,14 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           false,
           (errCode: string | null, errDesc: string | null) => {
             if (errCode == null) {
-              console.error("camera_ohos---create---授权成功")
+              console.info(TAG, 'onMethodCall', call.method, '授权成功');
               try {
                 this.instantiateCamera(call, result);
               } catch (e) {
-                handleException(e, result);
+                this.handleException(e, result);
               }
             } else {
-              console.error("camera_ohos---create---授权拒绝")
+              console.info(TAG, 'onMethodCall', call.method, '授权拒绝');
               promptAction.showToast({ message: errDesc });
               result.error(errCode, errDesc, null);
             }
@@ -86,7 +92,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
             this.camera.open(call.argument('imageFormatGroup'));
             result.success(null)
           } catch (e) {
-            handleException(e, result)
+            this.handleException(e, result)
           }
         } else {
           result.error(
@@ -98,110 +104,213 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       case 'takePicture':
         this.camera?.takePicture(result);
         break;
-      case 'prepareForVideoRecording':
+      case 'prepareForVideoRecording': {
         result.success(null);
         break;
-      case 'startVideoRecording':
-        this.camera?.startVideoRecording(result, this.imageStreamChannel);
+      }
+      case 'startVideoRecording': {
+        this.camera!.startVideoRecording(result, this.imageStreamChannel);
         break;
-      case 'stopVideoRecording':
-        this.camera?.stopVideoRecording(result);
+      }
+      case 'stopVideoRecording': {
+        this.camera!.stopVideoRecording(result);
         break;
-      case 'pauseVideoRecording':
-        this.camera?.pauseVideoRecording(result);
+      }
+      case 'pauseVideoRecording': {
+        this.camera!.pauseVideoRecording(result);
         break;
-      case 'resumeVideoRecording':
-        this.camera?.resumeVideoRecording(result);
-        break;
-      case 'setFlashMode':
+      }
+      case 'resumeVideoRecording': {
+        {
+          this.camera?.resumeVideoRecording(result);
+          break;
+        }
+      }
+      case 'setFlashMode': {
+        let modeStr: string = call.argument("mode");
+
+        let mode: FlashMode | null = getFlashModeForString(modeStr);
+        if (mode == null) {
+          result.error("setFlashModeFailed", "Unknown flash mode " + modeStr, null);
+          return;
+        }
         try {
-          this.camera?.setFlashMode();
+          this.camera!.setFlashMode(result, mode);
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
-      case 'setExposureMode':
+      }
+      case 'setExposureMode': {
+        let modeStr: string = call.argument('mode');
+        let mode: ExposureMode | null = getExposureModeForString(modeStr);
+        if (mode == null) {
+          result.error("setExposureModeFailed", "Unknown exposure mode " + modeStr, null);
+          return;
+        }
         try {
-          this.camera?.setExposureMode();
+          this.camera!.setExposureMode(result, mode);
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
-      case 'setExposurePoint':
+      }
+      case 'setExposurePoint': {
+        let reset: number = call.argument('reset');
+        let x: number | null = null;
+        let y: number | null = null;
+
+        if (reset == null || !reset) {
+          x = call.argument("x");
+          y = call.argument("y");
+        }
         try {
-          this.camera?.setExposurePoint();
+          this.camera!.setExposurePoint(result, new Point(x, y));
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
+      }
       case 'getMinExposureOffset':
         try {
-          result.success(this.camera?.getMinExposureOffset());
+          result.success(this.camera!.getMinExposureOffset());
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'getMaxExposureOffset':
         try {
-          result.success(this.camera?.getMaxExposureOffset());
+          result.success(this.camera!.getMaxExposureOffset());
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'getExposureOffsetStepSize':
         try {
-          result.success(this.camera?.getExposureOffsetStepSize());
+          result.success(this.camera!.getExposureOffsetStepSize());
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'setExposureOffset':
         try {
-          this.camera?.setExposureOffset(result);
+          this.camera!.setExposureOffset(result, call.argument("offset"));
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'setFocusMode':
+        let modeStr: string = call.argument('mode');
+        let mode: FocusMode | null = getFocusModeForString(modeStr);
+        if (mode == null) {
+          result.error("setFocusModeFailed", "Unknown focus mode " + modeStr, null);
+          return;
+        }
         try {
-          this.camera?.setFocusMode(result);
+          this.camera!.setFocusMode(result);
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'setFocusPoint':
+        let reset: number = call.argument('reset');
+        let x: number | null = null;
+        let y: number | null = null;
+        if (reset == null || !reset) {
+          x = call.argument('x');
+          y = call.argument('y');
+        }
         try {
-          this.camera?.setFocusPoint(result);
+          this.camera!.setFocusPoint(result, new Point(x, y));
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'startImageStream':
-
+        try {
+          this.camera!.startPreviewWithImageStream(this.imageStreamChannel);
+          result.success(null);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'stopImageStream':
-
+        try {
+          this.camera!.startPreview();
+          result.success(null);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'getMaxZoomLevel':
-
+        if (this.camera == null) {
+          return;
+        }
+        try {
+          let maxZoomLevel: number = this.camera!.getMaxZoomLevel();
+          result.success(maxZoomLevel);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'getMinZoomLevel':
-
+        if (this.camera == null) {
+          return;
+        }
+        try {
+          let minZoomLevel: number = this.camera!.getMinZoomLevel();
+          result.success(minZoomLevel);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'setZoomLevel':
+        if (this.camera == null) {
+          return;
+        }
+        let zoom: number | null = call.argument('zoom');
+        if (zoom == null) {
+          result.error(
+            "ZOOM_ERROR", "setZoomLevel is called without specifying a zoom level.", null);
+          return;
+        }
+
+        try {
+          this.camera.setZoomLevel(result, zoom);
+        } catch (e) {
+          this.handleException(e, result);
+        }
 
         break;
       case 'lockCaptureOrientation':
-
+        let orientation: DeviceOrientation =
+          CameraUtils.deserializeDeviceOrientation(call.argument("orientation"));
+        try {
+          this.camera!.lockCaptureOrientation(orientation);
+          result.success(null);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'unlockCaptureOrientation':
-
+        try {
+          this.camera!.unlockCaptureOrientation();
+          result.success(null);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'pausePreview':
-
+        try {
+          this.camera!.pausePreview();
+          result.success(null);
+        } catch (e) {
+          this.handleException(e, result);
+        }
         break;
       case 'resumePreview':
-
+        this.camera!.resumePreview();
+        result.success(null);
         break;
       case 'setDescriptionWhileRecording':
         try {
@@ -210,7 +319,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
             new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
           this.camera?.setDescriptionWhileRecording(result, cameraProperties);
         } catch (e) {
-          handleException(e, result);
+          this.handleException(e, result);
         }
         break;
       case 'dispose':
@@ -223,11 +332,11 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     }
   }
 
-  stopListening() {
+  stopListening(): void {
     this.methodChannel.setMethodCallHandler(null);
   }
 
-  instantiateCamera(call: MethodCall, result: MethodResult) {
+  private instantiateCamera(call: MethodCall, result: MethodResult): void {
     let cameraName: string = call.argument('cameraName');
     let preset: string = call.argument('resolutionPreset');
     let enableAudio: boolean = call.argument('enableAudio');
@@ -253,7 +362,15 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         enableAudio);
 
     const reply: HashMap<String, Object> = new HashMap();
-    reply.set('cameraId', flutterSurfaceTexture.getTextureId());
+    reply.set('cameraId', flutterSurfaceTexture.getTextureId()); // todo:返回的这个cameraId到底是用于做什么的，是否需要和android一样取flutterSurfaceTexture.id?
     result.success(reply);
+  }
+
+  private handleException(error: BusinessError, result: MethodResult): void {
+    if (Object.values(camera.CameraErrorCode).includes(error.code)) {
+      result.error("CameraError", error.message, null);
+      return;
+    }
+    throw error as Error;
   }
 }

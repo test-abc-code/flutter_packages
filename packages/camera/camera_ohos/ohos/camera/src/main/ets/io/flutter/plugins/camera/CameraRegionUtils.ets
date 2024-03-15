@@ -1,15 +1,5 @@
 import { Size } from '@kit.ArkUI';
 
-// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
-
-
-export enum DeviceOrientation {
-  PORTRAIT_UP = "DeviceOrientation.portraitUp",
-  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
-  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
-  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
-} // 等flutter embedding修改后，使用flutter里的
-
 
 export class CameraRegionUtils {
   // public static convertPointToMeteringRectangle(

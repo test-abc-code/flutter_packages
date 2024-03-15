@@ -1,21 +1,9 @@
-import { CameraProperties } from '../../CameraProperties';
-import { CameraFeature } from '../CameraFeature';
-import { Point } from '../Point';
-import { SensorOrientationFeature } from '../sensororientation/SensorOrientationFeature';
 import { Size } from '@kit.ArkUI';
-import { PlatformChannel } from '@ohos/flutter_ohos';
-import { CameraRegionUtils } from '../../CameraRegionUtils';
-
-// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
-
-
-export enum DeviceOrientation {
-  PORTRAIT_UP = "DeviceOrientation.portraitUp",
-  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
-  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
-  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
-} // 等flutter embedding修改后，使用flutter里的
-
+import { Point } from '../Point';
+import { CameraFeature } from '../CameraFeature';
+import { CameraProperties } from '../../CameraProperties';
+import { DeviceOrientation } from '../sensororientation/DeviceOrientationManager';
+import { SensorOrientationFeature } from '../sensororientation/SensorOrientationFeature';
 
 export class FocusPointFeature extends CameraFeature<Point> {
   private cameraBoundaries: Size | null = null;
@@ -38,7 +26,7 @@ export class FocusPointFeature extends CameraFeature<Point> {
   }
 
   public getValue(): Point {
-    return this.focusPoint == null ? new Point(undefined, undefined) : this.focusPoint; // 待完善?
+    return this.focusPoint == null ? new Point(null, null) : this.focusPoint; // todo:
   }
 
   public setValue(value: Point): void {

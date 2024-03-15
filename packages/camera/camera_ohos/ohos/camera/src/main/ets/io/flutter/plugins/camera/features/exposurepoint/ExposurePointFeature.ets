@@ -3,22 +3,11 @@ import { CameraFeature } from '../CameraFeature';
 import { Point } from '../Point';
 import { SensorOrientationFeature } from '../sensororientation/SensorOrientationFeature';
 import { Size } from '@kit.ArkUI';
-import { CameraRegionUtils } from '../../CameraRegionUtils';
-
-// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
-
-
-export enum DeviceOrientation {
-  PORTRAIT_UP = "DeviceOrientation.portraitUp",
-  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
-  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
-  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
-} // 等flutter embedding修改后，使用flutter里的
-
+import { DeviceOrientation } from '../sensororientation/DeviceOrientationManager';
 
 export class ExposurePointFeature extends CameraFeature<Point> {
   private cameraBoundaries: Size | null = null;
-  private exposurePoint: Point = new Point(undefined, undefined);
+  private exposurePoint: Point = new Point(null, null);
   // private exposureRectangle: MeteringRectangle;
   private readonly sensorOrientationFeature: SensorOrientationFeature;
   private defaultRegionsHasBeenSet: boolean = false;
@@ -46,7 +35,7 @@ export class ExposurePointFeature extends CameraFeature<Point> {
   }
 
   public setValue(value: Point): void {
-    this.exposurePoint = (value == null || value.x == null || value.y == null) ? new Point(undefined, undefined) : value;
+    this.exposurePoint = (value == null || value.x == null || value.y == null) ? new Point(null, null) : value;
     this.buildExposureRectangle();
   }
 

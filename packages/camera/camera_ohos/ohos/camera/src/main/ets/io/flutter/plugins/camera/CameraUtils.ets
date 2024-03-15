@@ -3,15 +3,8 @@ import { BusinessError } from '@ohos.base';
 import { HashMap } from '@kit.ArkTS';
 import mediaLibrary from '@ohos.multimedia.mediaLibrary';
 import DateTimeUtil from './utlis/DateTimeUtil';
+import { DeviceOrientation } from './features/sensororientation/DeviceOrientationManager';
 
-// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';这里要修改flutter_engine代码，没有export出来
-
-enum DeviceOrientation {
-  PORTRAIT_UP = "DeviceOrientation.portraitUp",
-  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
-  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
-  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
-}
 
 interface FileInfo {
   prefix: string;
@@ -35,7 +28,7 @@ const CameraDeviceMap = (cameraManager: camera.CameraManager): HashMap<string, c
 }
 
 export class CameraUtils {
-  private static  mediaLibraryTest: mediaLibrary.MediaLibrary;
+  private static mediaLibraryTest: mediaLibrary.MediaLibrary;
 
   constructor(context: Context) {
     CameraUtils.mediaLibraryTest = mediaLibrary.getMediaLibrary(context);
@@ -76,6 +69,24 @@ export class CameraUtils {
       default:
         throw new Error(
           "Could not serialize device orientation: " + String(orientation));
+    }
+  }
+
+  static deserializeDeviceOrientation(orientation: string): DeviceOrientation {
+    if (orientation == null)
+      throw new Error("Could not deserialize null device orientation.");
+    switch (orientation) {
+      case "portraitUp":
+        return DeviceOrientation.PORTRAIT_UP;
+      case "portraitDown":
+        return DeviceOrientation.PORTRAIT_DOWN;
+      case "landscapeLeft":
+        return DeviceOrientation.LANDSCAPE_LEFT;
+      case "landscapeRight":
+        return DeviceOrientation.LANDSCAPE_RIGHT;
+      default:
+        throw new Error(
+          "Could not deserialize device orientation: " + orientation);
     }
   }
 

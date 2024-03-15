@@ -1,17 +1,8 @@
-import { CameraProperties } from '../../CameraProperties';
-import { CameraFeature } from '../CameraFeature';
 import Ability from '@ohos.app.ability.Ability';
+import { CameraFeature } from '../CameraFeature';
 import { DartMessenger } from '../../DartMessenger';
-import { DeviceOrientationManager } from './DeviceOrientationManager';
-
-// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
-
-export enum DeviceOrientation {
-  PORTRAIT_UP = "DeviceOrientation.portraitUp",
-  PORTRAIT_DOWN = "DeviceOrientation.portraitDown",
-  LANDSCAPE_LEFT = "DeviceOrientation.landscapeLeft",
-  LANDSCAPE_RIGHT = "DeviceOrientation.landscapeRight",
-} // 等flutter embedding修改后，使用flutter里的
+import { CameraProperties } from '../../CameraProperties';
+import { DeviceOrientation, DeviceOrientationManager } from './DeviceOrientationManager';
 
 
 export class SensorOrientationFeature extends CameraFeature<number> {
