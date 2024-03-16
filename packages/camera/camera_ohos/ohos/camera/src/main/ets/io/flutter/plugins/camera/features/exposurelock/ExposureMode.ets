@@ -1,18 +1,14 @@
-enum ExposureMode {
-  auto = 'auto',
-  locked = 'locked',
-}
+import camera from '@ohos.multimedia.camera';
 
-
-const values = [ExposureMode.auto, ExposureMode.locked];
-
-const getExposureModeForString = (modeStr: string): ExposureMode | null => {
-  for (let value of values) {
-    if (value === modeStr) {
-      return value;
+export class ExposureMode{
+  public static getValueForString(modeStr: string): camera.ExposureMode | null {
+    switch (modeStr) {
+      case 'auto':
+        return camera.ExposureMode.EXPOSURE_MODE_AUTO;
+      case 'auto':
+        return camera.ExposureMode.EXPOSURE_MODE_LOCKED;
+      default:
+        return null;
     }
   }
-  return null;
 }
-
-export { ExposureMode, getExposureModeForString };

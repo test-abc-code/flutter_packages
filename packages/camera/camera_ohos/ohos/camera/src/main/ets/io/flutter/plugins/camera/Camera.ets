@@ -33,6 +33,7 @@ import { FlashMode } from './features/flash/FlashMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
 import { Point } from './features/Point';
 import { FlashFeature } from './features/flash/FlashFeature';
+import { ExposureLockFeature } from './features/exposurelock/ExposureLockFeature';
 
 const TAG = "Camera";
 
@@ -207,8 +208,23 @@ export class Camera implements CameraCaptureStateListener {
   setExposurePoint(result: MethodResult, point: Point) {
   }
 
-  setExposureMode(result: MethodResult, newMode: ExposureMode) {
-    // todo:
+  // 设置曝光模式。
+  // 进行设置之前，需要先检查设备是否支持指定的曝光模式，可使用方法isExposureModeSupported。
+  setExposureMode(result: MethodResult, newMode: camera.ExposureMode) {
+    if (CameraUtils.isExposureModeSupported(this.session!, newMode)) {
+      result.error("setExposureModeFailed", "The exposure mode is unsupported.", null);
+      return;
+    }
+
+    const exposureLockFeature: ExposureLockFeature = this.cameraFeatures.getExposureLock();
+    exposureLockFeature.setValue(newMode);
+
+    try {
+      this.session!.setExposureMode(camera.ExposureMode.EXPOSURE_MODE_LOCKED);
+      result.success(null)
+    } catch (error) {
+      result.error("setExposureModeFailed", "The setExposureMode call failed", null);
+    }
   }
 
   // 设置闪光灯模式。
@@ -221,7 +237,7 @@ export class Camera implements CameraCaptureStateListener {
       return;
     }
 
-    if (!CameraUtils.isFlashModeSupported(this.session!)) {
+    if (!CameraUtils.isFlashModeSupported(this.session!, newMode)) {
       result.error("setFlashModeFailed", " The flash mode is unsupported.", null);
       return;
     }

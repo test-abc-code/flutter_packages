@@ -1,10 +1,10 @@
-import { CameraProperties } from '../../CameraProperties';
+import { camera } from '@kit.CameraKit';
 import { CameraFeature } from '../CameraFeature';
-import { ExposureMode } from './ExposureMode';
+import { CameraProperties } from '../../CameraProperties';
 
-export class ExposureLockFeature extends CameraFeature<ExposureMode>{
+export class ExposureLockFeature extends CameraFeature<camera.ExposureMode>{
 
-  private currentSetting : ExposureMode = ExposureMode.auto;
+  private currentSetting : camera.ExposureMode = camera.ExposureMode.EXPOSURE_MODE_AUTO;
 
   constructor(cameraProperties : CameraProperties ) {
     super(cameraProperties)
@@ -14,16 +14,15 @@ export class ExposureLockFeature extends CameraFeature<ExposureMode>{
     return "ExposureLockFeature";
   }
 
-  public getValue(): ExposureMode {
+  public getValue(): camera.ExposureMode {
     return this.currentSetting;
   }
 
-  public setValue(value: ExposureMode): void {
+  public setValue(value: camera.ExposureMode): void {
     this.currentSetting = value;
   }
 
   public checkIsSupported(): boolean {
     return true;
   }
-
 }

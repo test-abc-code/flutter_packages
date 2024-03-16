@@ -20,7 +20,7 @@ import { FlashMode } from './features/flash/FlashMode';
 import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
 import { FocusMode, getFocusModeForString } from './features/autofocus/FocusMode';
 import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
-import { ExposureMode, getExposureModeForString } from './features/exposurelock/ExposureMode';
+import { ExposureMode } from './features/exposurelock/ExposureMode';
 import { DeviceOrientation } from './features/sensororientation/DeviceOrientationManager';
 
 const TAG: string = "MethodCallHandlerImpl";
@@ -141,7 +141,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
       case 'setExposureMode': {
         let modeStr: string = call.argument('mode');
-        let mode: ExposureMode | null = getExposureModeForString(modeStr);
+        let mode: camera.ExposureMode | null = ExposureMode.getValueForString(modeStr);
         if (mode == null) {
           result.error("setExposureModeFailed", "Unknown exposure mode " + modeStr, null);
           return;

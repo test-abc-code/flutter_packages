@@ -193,15 +193,28 @@ export class CameraUtils {
   }
 
   //检测闪光灯模式是否支持
-  public static isFlashModeSupported(captureSession: camera.CaptureSession): boolean {
+  public static isFlashModeSupported(captureSession: camera.CaptureSession, mode: camera.FlashMode): boolean {
     let status: boolean = false;
     try {
-      status = captureSession.isFlashModeSupported(camera.FlashMode.FLASH_MODE_AUTO);
+      status = captureSession.isFlashModeSupported(mode);
     } catch (error) {
       // 失败返回错误码error.code并处理
       let err = error as BusinessError;
       console.error(`The isFlashModeSupported call failed. error code: ${err.code}`);
     }
     return status;
+  }
+
+  // 检测曝光模式是否支持
+  public static isExposureModeSupported(captureSession: camera.CaptureSession, mode: camera.ExposureMode): boolean {
+    let isSupported: boolean = false;
+    try {
+      isSupported = captureSession.isExposureModeSupported(mode);
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The isExposureModeSupported call failed. error code: ${err.code}`);
+    }
+    return isSupported;
   }
 }
