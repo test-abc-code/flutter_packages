@@ -157,7 +157,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         let reset: number = call.argument('reset');
         let x: number | null = null;
         let y: number | null = null;
-
         if (reset == null || !reset) {
           x = call.argument("x");
           y = call.argument("y");

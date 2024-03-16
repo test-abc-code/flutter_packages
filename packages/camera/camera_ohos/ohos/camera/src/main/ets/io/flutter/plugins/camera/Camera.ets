@@ -34,6 +34,7 @@ import { ExposureMode } from './features/exposurelock/ExposureMode';
 import { Point } from './features/Point';
 import { FlashFeature } from './features/flash/FlashFeature';
 import { ExposureLockFeature } from './features/exposurelock/ExposureLockFeature';
+import { ExposurePointFeature } from './features/exposurepoint/ExposurePointFeature';
 
 const TAG = "Camera";
 
@@ -206,6 +207,18 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   setExposurePoint(result: MethodResult, point: Point) {
+    const exposurePointFeature: ExposurePointFeature = this.cameraFeatures.getExposurePoint();
+    exposurePointFeature.setValue(point);
+
+    const exposurePoint: camera.Point | null
+      = (point.x == null || point.y == null) ? null : { x: point.x, y: point.y };
+
+    try {
+      this.session!.setMeteringPoint(exposurePoint);
+      result.success(null);
+    } catch (error) {
+      result.error("setExposurePointFailed", "Could not set exposure point.", null);
+    }
   }
 
   // 设置曝光模式。

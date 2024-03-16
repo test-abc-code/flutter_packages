@@ -4,15 +4,16 @@ import { Point } from '../Point';
 import { SensorOrientationFeature } from '../sensororientation/SensorOrientationFeature';
 import { Size } from '@kit.ArkUI';
 import { DeviceOrientation } from '../sensororientation/DeviceOrientationManager';
+import camera from '@ohos.multimedia.camera';
+import { Rect } from '@ohos.UiTest';
 
 export class ExposurePointFeature extends CameraFeature<Point> {
   private cameraBoundaries: Size | null = null;
   private exposurePoint: Point = new Point(null, null);
-  // private exposureRectangle: MeteringRectangle;
+  private exposureRectangle: camera.Rect | null = null;
   private readonly sensorOrientationFeature: SensorOrientationFeature;
   private defaultRegionsHasBeenSet: boolean = false;
-
-  // public defaultRegions: MeteringRectangle[];
+  public defaultRegions: camera.Rect[] | null = null;
 
   constructor(
     cameraProperties: CameraProperties,
@@ -22,7 +23,7 @@ export class ExposurePointFeature extends CameraFeature<Point> {
   }
 
   public setCameraBoundaries(cameraBoundaries: Size) {
-    // this.cameraBoundaries = cameraBoundaries;
+    this.cameraBoundaries = cameraBoundaries;
     this.buildExposureRectangle();
   }
 
@@ -40,7 +41,13 @@ export class ExposurePointFeature extends CameraFeature<Point> {
   }
 
   public checkIsSupported(): boolean {
-    throw new Error('Method not implemented.');
+    let supportedRegions = this.cameraProperties.getControlMaxRegionsAutoExposure();
+    return supportedRegions != null && supportedRegions > 0;
+  }
+
+  public updateBuilder(): void {
+    // todo:??
+
   }
 
   private buildExposureRectangle() {
@@ -49,7 +56,7 @@ export class ExposurePointFeature extends CameraFeature<Point> {
         "The cameraBoundaries should be set (using `ExposurePointFeature.setCameraBoundaries(Size)`) before updating the exposure point.");
     }
     if (this.exposurePoint == null) {
-      // this.exposureRectangle = null;
+      this.exposureRectangle = null;
     } else {
       let orientation: DeviceOrientation | null =
         this.sensorOrientationFeature.getLockedCaptureOrientation();
@@ -57,9 +64,18 @@ export class ExposurePointFeature extends CameraFeature<Point> {
         orientation =
           this.sensorOrientationFeature.getDeviceOrientationManager().getLastUIOrientation();
       }
-      // this.exposureRectangle =
-      //   CameraRegionUtils.convertPointToMeteringRectangle(
-      //     this.cameraBoundaries, this.exposurePoint.x, this.exposurePoint.y, orientation);
+      this.exposureRectangle =
+        this.convertPointToMeteringRectangle(
+          this.cameraBoundaries, this.exposurePoint.x, this.exposurePoint.y, orientation);
     }
+  }
+
+  // todo: ohos暂未找到对应实现，找不到就对着android写一下
+  private convertPointToMeteringRectangle(
+    boundaries: Size,
+    x: number | null,
+    y: number | null,
+    orientation: DeviceOrientation): camera.Rect {
+    return { topLeftX:0,topLeftY:0,width:0,height:0}
   }
 }
