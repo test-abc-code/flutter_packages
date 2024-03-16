@@ -178,4 +178,30 @@ export class CameraUtils {
     }
     return fileInfo;
   }
+
+  //检测是否有闪光灯
+  public static hasFlash(captureSession: camera.CaptureSession): boolean {
+    let status: boolean = false;
+    try {
+      status = captureSession.hasFlash();
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The hasFlash call failed. error code: ${err.code}`);
+    }
+    return status;
+  }
+
+  //检测闪光灯模式是否支持
+  public static isFlashModeSupported(captureSession: camera.CaptureSession): boolean {
+    let status: boolean = false;
+    try {
+      status = captureSession.isFlashModeSupported(camera.FlashMode.FLASH_MODE_AUTO);
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The isFlashModeSupported call failed. error code: ${err.code}`);
+    }
+    return status;
+  }
 }

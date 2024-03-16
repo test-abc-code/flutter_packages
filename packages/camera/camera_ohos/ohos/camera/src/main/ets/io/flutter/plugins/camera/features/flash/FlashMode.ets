@@ -1,19 +1,18 @@
-enum FlashMode {
-  off = 'off',
-  auto = 'auto',
-  always = 'always',
-  torch = 'torch',
-}
+import camera from '@ohos.multimedia.camera';
 
-const values = [FlashMode.off, FlashMode.auto, FlashMode.always, FlashMode.torch];
-
-const getFlashModeForString = (modeStr: string): FlashMode | null => {
-  for (let value of values) {
-    if (value === modeStr) {
-      return value;
+export class FlashMode {
+  public static getValueForString(modeStr: string): camera.FlashMode | null {
+    switch (modeStr) {
+      case 'off':
+        return camera.FlashMode.FLASH_MODE_CLOSE;
+      case 'auto':
+        return camera.FlashMode.FLASH_MODE_AUTO;
+      case 'always':
+        return camera.FlashMode.FLASH_MODE_ALWAYS_OPEN;
+      case 'torch':
+        return camera.FlashMode.FLASH_MODE_OPEN;
+      default:
+        return null;
     }
   }
-  return null;
 }
-
-export { FlashMode, getFlashModeForString };

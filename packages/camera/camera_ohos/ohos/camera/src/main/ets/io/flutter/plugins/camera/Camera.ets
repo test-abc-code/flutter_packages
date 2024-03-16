@@ -32,6 +32,7 @@ import { DeviceOrientation, DeviceOrientationManager } from './features/sensoror
 import { FlashMode } from './features/flash/FlashMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
 import { Point } from './features/Point';
+import { FlashFeature } from './features/flash/FlashFeature';
 
 const TAG = "Camera";
 
@@ -80,7 +81,7 @@ export class Camera implements CameraCaptureStateListener {
   private captureFile: fs.File | null = null;
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
-  private session: camera.Session | null = null;
+  private session: camera.CaptureSession | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
 
@@ -210,8 +211,31 @@ export class Camera implements CameraCaptureStateListener {
     // todo:
   }
 
-  setFlashMode(result: MethodResult, newMode: FlashMode) {
-    // todo:
+  // 设置闪光灯模式。
+  // 进行设置之前，需要先检查：
+  // 设备是否支持闪光灯，可使用方法hasFlash。
+  // 设备是否支持指定的闪光灯模式，可使用方法isFlashModeSupported。
+  setFlashMode(result: MethodResult, newMode: camera.FlashMode) {
+    if (!CameraUtils.hasFlash(this.session!)) {
+      result.error("setFlashModeFailed", "The camera device does not have flash.", null);
+      return;
+    }
+
+    if (!CameraUtils.isFlashModeSupported(this.session!)) {
+      result.error("setFlashModeFailed", " The flash mode is unsupported.", null);
+      return;
+    }
+
+    // Save the new flash mode setting.
+    const flashFeature: FlashFeature = this.cameraFeatures.getFlash();
+    flashFeature.setValue(newMode);
+
+    try {
+      this.session!.setFlashMode(newMode);
+      result.success(null);
+    } catch (error) {
+      result.error("setFlashModeFailed", "The setFlashMode call failed", null);
+    }
   }
 
   getMinExposureOffset() {
@@ -385,7 +409,7 @@ export class Camera implements CameraCaptureStateListener {
     let photoProfile = this.cameraOutputCapability.photoProfiles[0];
     this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
 
-    this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO);
+    this.session = this.cameraManager.createCaptureSession();
     this.session.beginConfig();
     this.session.addInput(this.cameraInput);
     this.session.addOutput(this.previewOutput);

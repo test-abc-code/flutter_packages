@@ -16,7 +16,7 @@ import { DartMessenger } from './DartMessenger';
 import { CameraProperties } from './CameraProperties';
 import { CameraPermissions } from './CameraPermissions';
 import { CameraPropertiesImpl } from './CameraPropertiesImpl';
-import { FlashMode, getFlashModeForString } from './features/flash/FlashMode';
+import { FlashMode } from './features/flash/FlashMode';
 import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
 import { FocusMode, getFocusModeForString } from './features/autofocus/FocusMode';
 import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
@@ -86,7 +86,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
         break;
       case 'initialize':
-        console.error("camera_ohos---initialize---", JSON.stringify(call))
         if (this.camera != null) {
           try {
             this.camera.open(call.argument('imageFormatGroup'));
@@ -102,7 +101,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         break;
       case 'takePicture':
-        this.camera?.takePicture(result);
+        this.camera!.takePicture(result);
         break;
       case 'prepareForVideoRecording': {
         result.success(null);
@@ -122,14 +121,13 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
       case 'resumeVideoRecording': {
         {
-          this.camera?.resumeVideoRecording(result);
+          this.camera!.resumeVideoRecording(result);
           break;
         }
       }
       case 'setFlashMode': {
         let modeStr: string = call.argument("mode");
-
-        let mode: FlashMode | null = getFlashModeForString(modeStr);
+        let mode: camera.FlashMode | null = FlashMode.getValueForString(modeStr);
         if (mode == null) {
           result.error("setFlashModeFailed", "Unknown flash mode " + modeStr, null);
           return;
@@ -171,35 +169,39 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         break;
       }
-      case 'getMinExposureOffset':
+      case 'getMinExposureOffset': {
         try {
           result.success(this.camera!.getMinExposureOffset());
         } catch (e) {
           this.handleException(e, result);
         }
         break;
-      case 'getMaxExposureOffset':
+      }
+      case 'getMaxExposureOffset': {
         try {
           result.success(this.camera!.getMaxExposureOffset());
         } catch (e) {
           this.handleException(e, result);
         }
         break;
-      case 'getExposureOffsetStepSize':
+      }
+      case 'getExposureOffsetStepSize': {
         try {
           result.success(this.camera!.getExposureOffsetStepSize());
         } catch (e) {
           this.handleException(e, result);
         }
         break;
-      case 'setExposureOffset':
+      }
+      case 'setExposureOffset': {
         try {
           this.camera!.setExposureOffset(result, call.argument("offset"));
         } catch (e) {
           this.handleException(e, result);
         }
         break;
-      case 'setFocusMode':
+      }
+      case 'setFocusMode': {
         let modeStr: string = call.argument('mode');
         let mode: FocusMode | null = getFocusModeForString(modeStr);
         if (mode == null) {
@@ -212,7 +214,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'setFocusPoint':
+      }
+      case 'setFocusPoint': {
         let reset: number = call.argument('reset');
         let x: number | null = null;
         let y: number | null = null;
@@ -226,7 +229,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'startImageStream':
+      }
+      case 'startImageStream': {
         try {
           this.camera!.startPreviewWithImageStream(this.imageStreamChannel);
           result.success(null);
@@ -234,7 +238,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'stopImageStream':
+      }
+      case 'stopImageStream': {
         try {
           this.camera!.startPreview();
           result.success(null);
@@ -242,7 +247,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'getMaxZoomLevel':
+      }
+      case 'getMaxZoomLevel': {
         if (this.camera == null) {
           return;
         }
@@ -253,7 +259,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'getMinZoomLevel':
+      }
+      case 'getMinZoomLevel': {
         if (this.camera == null) {
           return;
         }
@@ -264,7 +271,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'setZoomLevel':
+      }
+      case 'setZoomLevel': {
         if (this.camera == null) {
           return;
         }
@@ -280,9 +288,9 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         } catch (e) {
           this.handleException(e, result);
         }
-
         break;
-      case 'lockCaptureOrientation':
+      }
+      case 'lockCaptureOrientation': {
         let orientation: DeviceOrientation =
           CameraUtils.deserializeDeviceOrientation(call.argument("orientation"));
         try {
@@ -292,7 +300,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'unlockCaptureOrientation':
+      }
+      case 'unlockCaptureOrientation': {
         try {
           this.camera!.unlockCaptureOrientation();
           result.success(null);
@@ -300,7 +309,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'pausePreview':
+      }
+      case 'pausePreview': {
         try {
           this.camera!.pausePreview();
           result.success(null);
@@ -308,11 +318,13 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'resumePreview':
+      }
+      case 'resumePreview': {
         this.camera!.resumePreview();
         result.success(null);
+      }
         break;
-      case 'setDescriptionWhileRecording':
+      case 'setDescriptionWhileRecording': {
         try {
           let cameraName: string = call.argument('cameraName');
           let cameraProperties: CameraProperties =
@@ -322,10 +334,12 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           this.handleException(e, result);
         }
         break;
-      case 'dispose':
+      }
+      case 'dispose': {
         this.camera?.dispose();
         result.success(null);
         break;
+      }
       default:
         result.notImplemented();
         break;

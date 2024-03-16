@@ -1,12 +1,12 @@
 import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
 import { FlashMode } from './FlashMode';
+import camera from '@ohos.multimedia.camera';
 
-export class FlashFeature extends CameraFeature<FlashMode>{
+export class FlashFeature extends CameraFeature<FlashMode> {
+  private currentSetting: FlashMode = camera.FlashMode.FLASH_MODE_AUTO;
 
-  private currentSetting : FlashMode  = FlashMode.auto;
-
-  constructor(cameraProperties : CameraProperties ) {
+  constructor(cameraProperties: CameraProperties) {
     super(cameraProperties)
   }
 
