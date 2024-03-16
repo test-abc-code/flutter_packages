@@ -1,11 +1,10 @@
 import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
 
-export class ExposureOffsetFeature extends CameraFeature<Number>{
+export class ExposureOffsetFeature extends CameraFeature<Number> {
+  private currentSetting: number = 0;
 
-  private currentSetting : number = 0;
-
-  constructor(cameraProperties : CameraProperties ) {
+  constructor(cameraProperties: CameraProperties) {
     super(cameraProperties)
   }
 
@@ -17,28 +16,28 @@ export class ExposureOffsetFeature extends CameraFeature<Number>{
     return this.currentSetting;
   }
 
+  public checkIsSupported(): boolean {
+    return true;
+  }
+
   public setValue(value: number): void {
     let stepSize = this.getExposureOffsetStepSize();
     this.currentSetting = value / stepSize;
   }
 
-  public checkIsSupported(): boolean {
-    return true;
+
+  public getMinExposureOffset(): number {
+    // todo
+    return 0;
   }
 
-  public getMinExposureOffset()  : number{
+  public getMaxExposureOffset(): number {
 
     // todo
     return 0;
   }
 
-  public getMaxExposureOffset() : number{
-
-    // todo
-    return 0;
-  }
-
-  public getExposureOffsetStepSize() : number{
-    return super.cameraProperties.getControlAutoExposureCompensationStep();
+  public getExposureOffsetStepSize(): number {
+    return this.cameraProperties.getControlAutoExposureCompensationStep();
   }
 }

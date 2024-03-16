@@ -1,9 +1,9 @@
 import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
-import { FocusMode } from './FocusMode';
+import camera from '@ohos.multimedia.camera';
 
-export class AutoFocusFeature extends CameraFeature<FocusMode> {
-  private currentSetting: FocusMode = FocusMode.auto;
+export class AutoFocusFeature extends CameraFeature<camera.FocusMode> {
+  private currentSetting: camera.FocusMode = camera.FocusMode.FOCUS_MODE_AUTO;
   private readonly recordingVideo: boolean;
 
   constructor(cameraProperties: CameraProperties, recordingVideo: boolean) {
@@ -15,11 +15,11 @@ export class AutoFocusFeature extends CameraFeature<FocusMode> {
     return "AutoFocusFeature";
   }
 
-  getValue(): FocusMode {
+  getValue(): camera.FocusMode {
     return this.currentSetting;
   }
 
-  setValue(value: FocusMode): void {
+  setValue(value: camera.FocusMode): void {
 
     this.currentSetting = value;
   }

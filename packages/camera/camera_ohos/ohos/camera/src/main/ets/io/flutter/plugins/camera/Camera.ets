@@ -35,6 +35,9 @@ import { Point } from './features/Point';
 import { FlashFeature } from './features/flash/FlashFeature';
 import { ExposureLockFeature } from './features/exposurelock/ExposureLockFeature';
 import { ExposurePointFeature } from './features/exposurepoint/ExposurePointFeature';
+import { ExposureOffsetFeature } from './features/exposureoffset/ExposureOffsetFeature';
+import { FocusPointFeature } from './features/focuspoint/FocusPointFeature';
+import { ZoomLevelFeature } from './features/zoomlevel/ZoomLevelFeature';
 
 const TAG = "Camera";
 
@@ -72,7 +75,8 @@ export class Camera implements CameraCaptureStateListener {
   // previewRequestBuilder: CaptureRequest.Builder;
   // private mediaRecorder: MediaRecorder;
   // recordingVideo: boolean;
-  // private pausedPreview: boolean;
+  /** True when the preview is paused. */
+  private pausedPreview: boolean = false;
   // private captureFile: File;
   private captureTimeouts: CaptureTimeoutsWrapper;
   private captureProps: CameraCaptureProperties;
@@ -164,29 +168,81 @@ export class Camera implements CameraCaptureStateListener {
 
 
   setFocusPoint(result: MethodResult, point: Point) {
-    // todo:
+    const focusPointFeature: FocusPointFeature = this.cameraFeatures.getFocusPoint();
+    focusPointFeature.setValue(point);
+
+    const focusPoint: camera.Point | null
+      = (point.x == null || point.y == null) ? null : { x: point.x, y: point.y };
+    try {
+      this.session!.setFocusPoint(focusPoint);
+      result.success(null);
+    } catch (error) {
+      result.error("setFocusPointFailed", "Could not set focus point.", null);
+    }
+
+    this.setFocusMode(null, this.cameraFeatures.getAutoFocus().getValue());
   }
 
-  setFocusMode(result: MethodResult) {
-    throw new Error('Method not implemented.');
+  setFocusMode(result: MethodResult | null, newMode: camera.FocusMode) {
+    const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
+    autoFocusFeature.setValue(newMode);
+
+    if (!this.pausedPreview) {
+      switch (newMode) {
+        case camera.FocusMode.FOCUS_MODE_LOCKED:
+          if (this.session == null) {
+            console.info("[unlockAutoFocus] captureSession null, returning");
+            return;
+          }
+          this.lockAutoFocus();
+
+        // todo:
+
+
+          break;
+        case camera.FocusMode.FOCUS_MODE_AUTO:
+          this.unlockAutoFocus();
+          break;
+      }
+    }
+
+    if (result != null) {
+      result.success(null);
+    }
   }
 
   setExposureOffset(result: MethodResult, offset: number) {
-    // todo:
+    const exposureOffsetFeature: ExposureOffsetFeature = this.cameraFeatures.getExposureOffset();
+    exposureOffsetFeature.setValue(offset);
+
+    // todo: 待完善，需要判断补偿值是否在支持范围
+    try {
+      this.session!.setExposureBias(offset);
+      result.success(null);
+    } catch (error) {
+      result.error("setExposureOffsetFailed", "Could not set exposure offset.", null);
+    }
   }
 
   public getMaxZoomLevel(): number {
-    // todo:
-    return -1;
+    return this.cameraFeatures.getZoomLevel().getMaximumZoomLevel();
   }
 
   public getMinZoomLevel(): number {
-    // todo:
-    return -1;
+    return this.cameraFeatures.getZoomLevel().getMinimumZoomLevel();
   }
 
   public setZoomLevel(result: MethodResult, zoom: number): void {
-    // todo:
+    const zoomLevel: ZoomLevelFeature = this.cameraFeatures.getZoomLevel();
+    let maxZoom: number = zoomLevel.getMaximumZoomLevel();
+    let minZoom: number = zoomLevel.getMinimumZoomLevel();
+
+    if (zoom > maxZoom || zoom < minZoom) {
+      result.error("ZOOM_ERROR", "Zoom level out of bounds (zoom level should be between " + minZoom + " and " + maxZoom + ").", null);
+    }
+
+    zoomLevel.setValue(zoom);
+
   }
 
   public lockCaptureOrientation(orientation: DeviceOrientation): void {
@@ -268,16 +324,15 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   getMinExposureOffset() {
-    // todo:
-
+    return this.cameraFeatures.getExposureOffset().getMinExposureOffset();
   }
 
   getMaxExposureOffset() {
-    // todo:
+    return this.cameraFeatures.getExposureOffset().getMaxExposureOffset();
   }
 
   getExposureOffsetStepSize() {
-    // todo:
+    return this.cameraFeatures.getExposureOffset().getExposureOffsetStepSize();
   }
 
   async takePicture(result: MethodResult) {
@@ -309,7 +364,7 @@ export class Camera implements CameraCaptureStateListener {
 
     const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
     const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
-    if (isAutoFocusSupported && autoFocusFeature.getValue() == FocusMode.auto) {
+    if (isAutoFocusSupported && autoFocusFeature.getValue() == camera.FocusMode.FOCUS_MODE_AUTO) {
       this.runPictureAutoFocus();
     } else {
       this.runPrecaptureSequence();
@@ -361,7 +416,10 @@ export class Camera implements CameraCaptureStateListener {
       }
       // 拍照成功
     });
+  }
 
+  unlockAutoFocus(): void {
+    // todo:
   }
 
   startVideoRecording(result: MethodResult, imageStreamChannel: EventChannel) {

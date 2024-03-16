@@ -1,5 +1,6 @@
 import { CameraProperties } from './CameraProperties';
 import { camera } from '@kit.CameraKit';
+import { BusinessError } from '@ohos.base';
 
 export class CameraPropertiesImpl implements CameraProperties {
   // private cameraCharacteristics: CameraCharacteristics; //未找到对应ohos实现，待完善
@@ -8,6 +9,18 @@ export class CameraPropertiesImpl implements CameraProperties {
   constructor(cameraName: string, cameraManager: camera.CameraManager) {
     this.cameraName = cameraName;
     // this.cameraCharacteristics = cameraManager.getCameraCharacteristics(cameraName);//未找到对应ohos实现，待完善
+  }
+
+  getControlAutoExposureCompensationRange(captureSession: camera.CaptureSession):Array<number> {
+    let biasRangeArray: Array<number> = [];
+    try {
+      biasRangeArray = captureSession.getExposureBiasRange();
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getExposureBiasRange call failed. error code: ${err.code}`);
+    }
+    return biasRangeArray;
   }
 
   getCameraName(): string {

@@ -1,17 +1,14 @@
- enum FocusMode {
-  auto = 'auto',
-  locked = 'locked',
-}
+import camera from '@ohos.multimedia.camera';
 
-const values = [FocusMode.auto, FocusMode.locked];
-
-const getFocusModeForString = (modeStr: string): FocusMode | null => {
-  for (let value of values) {
-    if (value === modeStr) {
-      return value;
+export class FocusMode {
+  public static getValueForString(modeStr: string): camera.FocusMode | null {
+    switch (modeStr) {
+      case 'auto':
+        return camera.FocusMode.FOCUS_MODE_AUTO;
+      case 'locked':
+        return camera.FocusMode.FOCUS_MODE_LOCKED;
+      default:
+        return null;
     }
   }
-  return null;
 }
-
-export { FocusMode, getFocusModeForString };

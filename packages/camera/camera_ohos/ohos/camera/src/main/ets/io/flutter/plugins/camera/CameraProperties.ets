@@ -1,10 +1,12 @@
+import camera from '@ohos.multimedia.camera';
+
 export interface CameraProperties {
 
   getCameraName(): string;
 
   // getControlAutoExposureAvailableTargetFpsRanges(): Range<number>[];
 
-  // getControlAutoExposureCompensationRange(): Range<number>;
+  getControlAutoExposureCompensationRange(captureSession: camera.CaptureSession): Array<number>;
 
   getControlAutoExposureCompensationStep(): number;
 

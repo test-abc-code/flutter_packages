@@ -18,7 +18,7 @@ import { CameraPermissions } from './CameraPermissions';
 import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { FlashMode } from './features/flash/FlashMode';
 import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
-import { FocusMode, getFocusModeForString } from './features/autofocus/FocusMode';
+import { FocusMode } from './features/autofocus/FocusMode';
 import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
 import { DeviceOrientation } from './features/sensororientation/DeviceOrientationManager';
@@ -202,13 +202,13 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
       case 'setFocusMode': {
         let modeStr: string = call.argument('mode');
-        let mode: FocusMode | null = getFocusModeForString(modeStr);
+        let mode: camera.FocusMode | null = FocusMode.getValueForString(modeStr);
         if (mode == null) {
           result.error("setFocusModeFailed", "Unknown focus mode " + modeStr, null);
           return;
         }
         try {
-          this.camera!.setFocusMode(result);
+          this.camera!.setFocusMode(result, mode);
         } catch (e) {
           this.handleException(e, result);
         }
