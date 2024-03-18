@@ -1,4 +1,5 @@
 import camera from '@ohos.multimedia.camera';
+import { Rect } from '@ohos.application.AccessibilityExtensionAbility';
 
 export interface CameraProperties {
 
@@ -26,11 +27,8 @@ export interface CameraProperties {
 
   getScalerAvailableMaxDigitalZoom(): number;
 
-  getScalerMinZoomRatio(): number;
 
-  getScalerMaxZoomRatio(): number;
-
-  // getSensorInfoActiveArraySize(): Rect;
+  getSensorInfoActiveArraySize(): Rect;
   //
   // getSensorInfoPixelArraySize(): Rect;
   //

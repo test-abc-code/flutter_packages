@@ -1,5 +1,7 @@
 import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
+import camera from '@ohos.multimedia.camera';
+import { CameraUtils } from '../../CameraUtils';
 
 export class ExposureOffsetFeature extends CameraFeature<Number> {
   private currentSetting: number = 0;
@@ -20,24 +22,21 @@ export class ExposureOffsetFeature extends CameraFeature<Number> {
     return true;
   }
 
-  public setValue(value: number): void {
-    let stepSize = this.getExposureOffsetStepSize();
+  public setValue(value: number, captureSession: camera.CaptureSession): void {
+    let stepSize = this.getExposureOffsetStepSize(captureSession);
     this.currentSetting = value / stepSize;
   }
 
 
-  public getMinExposureOffset(): number {
-    // todo
-    return 0;
+  public getMinExposureOffset(captureSession: camera.CaptureSession): number {
+    return CameraUtils.getMinExposureBias(captureSession);
   }
 
-  public getMaxExposureOffset(): number {
-
-    // todo
-    return 0;
+  public getMaxExposureOffset(captureSession: camera.CaptureSession): number {
+    return CameraUtils.getMaxExposureBias(captureSession);
   }
 
-  public getExposureOffsetStepSize(): number {
-    return this.cameraProperties.getControlAutoExposureCompensationStep();
+  public getExposureOffsetStepSize(captureSession: camera.CaptureSession): number {
+    return CameraUtils.getExposureBiasStep(captureSession);
   }
 }

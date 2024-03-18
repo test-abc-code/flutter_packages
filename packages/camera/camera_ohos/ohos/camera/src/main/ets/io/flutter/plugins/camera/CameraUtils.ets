@@ -217,4 +217,107 @@ export class CameraUtils {
     }
     return isSupported;
   }
+
+  // 获取支持的变焦范围
+  public static getZoomRatioRange(captureSession: camera.CaptureSession): Array<number> {
+    let zoomRatioRange: Array<number> = [];
+    try {
+      zoomRatioRange = captureSession.getZoomRatioRange();
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getZoomRatioRange call failed. error code: ${err.code}`);
+    }
+    return zoomRatioRange;
+  }
+
+  // 获取支持的最小变焦范围
+  public static getMinZoomRatio(captureSession: camera.CaptureSession): number {
+    let minZoomRatio: number = -1;
+    try {
+      let zoomRatioRange: Array<number> = captureSession.getZoomRatioRange();
+      minZoomRatio = Math.min(...zoomRatioRange);
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getZoomRatioRange call failed. error code: ${err.code}`);
+    }
+    return minZoomRatio;
+  }
+
+  // 获取支持的最大变焦范围
+  public static getMaxZoomRatio(captureSession: camera.CaptureSession): number {
+    let maxZoomRatio: number = -1;
+    try {
+      let zoomRatioRange: Array<number> = captureSession.getZoomRatioRange();
+      maxZoomRatio = Math.max(...zoomRatioRange);
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getZoomRatioRange call failed. error code: ${err.code}`);
+    }
+    return maxZoomRatio;
+  }
+
+  // 查询曝光补偿范围
+  public static getExposureBiasRange(captureSession: camera.CaptureSession): Array<number> {
+    let biasRangeArray: Array<number> = [];
+    try {
+      biasRangeArray = captureSession.getExposureBiasRange();
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getExposureBiasRange call failed. error code: ${err.code}`);
+    }
+    return biasRangeArray;
+  }
+
+  // 查询最小曝光补偿值
+  public static getMinExposureBias(captureSession: camera.CaptureSession): number {
+    let minExposure: number = -1;
+    try {
+      let biasRangeArray = captureSession.getExposureBiasRange();
+      if (biasRangeArray.length > 1) {
+        minExposure = biasRangeArray[0];
+      }
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getExposureBiasRange call failed. error code: ${err.code}`);
+    }
+    return minExposure;
+  }
+
+  // 查询最大曝光补偿值
+  public static getMaxExposureBias(captureSession: camera.CaptureSession): number {
+    let maxExposure: number = -1;
+    try {
+      let biasRangeArray = captureSession.getExposureBiasRange();
+      if (biasRangeArray.length > 1) {
+        maxExposure = biasRangeArray[biasRangeArray.length-1];
+      }
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getExposureBiasRange call failed. error code: ${err.code}`);
+    }
+    return maxExposure;
+  }
+
+
+  // 查询曝光补偿值步长
+  public static getExposureBiasStep(captureSession: camera.CaptureSession): number {
+    let biasRangeStep: number = -1;
+    try {
+      let biasRangeArray = captureSession.getExposureBiasRange();
+      if (biasRangeArray.length > 1) {
+        biasRangeStep = biasRangeArray[1] - biasRangeArray[0];
+      }
+    } catch (error) {
+      // 失败返回错误码error.code并处理
+      let err = error as BusinessError;
+      console.error(`The getExposureBiasRange call failed. error code: ${err.code}`);
+    }
+    return biasRangeStep;
+  }
 }

@@ -1,4 +1,5 @@
 import { CameraProperties } from '../CameraProperties'
+import camera from '@ohos.multimedia.camera';
 
 export abstract class CameraFeature<T> {
   protected cameraProperties: CameraProperties;
@@ -11,7 +12,7 @@ export abstract class CameraFeature<T> {
 
   public abstract getValue(): T;
 
-  public abstract setValue(value: T);
+  public abstract setValue(value: T, captureSession?: camera.CaptureSession);
 
   public abstract checkIsSupported(): boolean;
 

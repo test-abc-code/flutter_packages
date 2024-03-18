@@ -14,6 +14,7 @@ import { DartMessenger } from '../DartMessenger';
 import { ZoomLevelFeature } from './zoomlevel/ZoomLevelFeature';
 import { ExposurePointFeature } from './exposurepoint/ExposurePointFeature';
 import { NoiseReductionFeature } from './noisereduction/NoiseReductionFeature';
+import camera from '@ohos.multimedia.camera';
 
 export class CameraFeatureFactoryImpl implements CameraFeatureFactory {
   createAutoFocusFeature(
@@ -38,7 +39,7 @@ export class CameraFeatureFactoryImpl implements CameraFeatureFactory {
     cameraProperties: CameraProperties,
     initialSetting: ResolutionPreset,
     cameraName: string): ResolutionFeature {
-    return new ResolutionFeature(cameraProperties, initialSetting,cameraName);
+    return new ResolutionFeature(cameraProperties, initialSetting, cameraName);
   }
 
   public createFocusPointFeature(

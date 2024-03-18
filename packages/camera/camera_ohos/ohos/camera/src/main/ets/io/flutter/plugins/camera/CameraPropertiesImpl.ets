@@ -1,17 +1,25 @@
 import { CameraProperties } from './CameraProperties';
 import { camera } from '@kit.CameraKit';
 import { BusinessError } from '@ohos.base';
+import { CameraUtils } from './CameraUtils';
+import { Rect } from '@ohos.application.AccessibilityExtensionAbility';
 
 export class CameraPropertiesImpl implements CameraProperties {
-  // private cameraCharacteristics: CameraCharacteristics; //未找到对应ohos实现，待完善
+  // private cameraCharacteristics: CameraCharacteristics; //ohos没有对应实现，需要通过cameraDevice去找
   private cameraName: string;
+  private cameraDevice: camera.CameraDevice;
 
   constructor(cameraName: string, cameraManager: camera.CameraManager) {
     this.cameraName = cameraName;
-    // this.cameraCharacteristics = cameraManager.getCameraCharacteristics(cameraName);//未找到对应ohos实现，待完善
+    this.cameraDevice = CameraUtils.getCameraDevice(cameraName, cameraManager);
   }
 
-  getControlAutoExposureCompensationRange(captureSession: camera.CaptureSession):Array<number> {
+  getSensorInfoActiveArraySize(): Rect {
+    // todo:
+    return {} as Rect
+  }
+
+  getControlAutoExposureCompensationRange(captureSession: camera.CaptureSession): Array<number> {
     let biasRangeArray: Array<number> = [];
     try {
       biasRangeArray = captureSession.getExposureBiasRange();
@@ -52,7 +60,7 @@ export class CameraPropertiesImpl implements CameraProperties {
   }
 
   getLensFacing(): number {
-    return 0;
+    return this.cameraDevice.cameraPosition;
   }
 
   getLensInfoMinimumFocusDistance(): number {
@@ -63,13 +71,6 @@ export class CameraPropertiesImpl implements CameraProperties {
     throw new Error('Method not implemented.');
   }
 
-  getScalerMinZoomRatio(): number {
-    throw new Error('Method not implemented.');
-  }
-
-  getScalerMaxZoomRatio(): number {
-    throw new Error('Method not implemented.');
-  }
 
   getSensorOrientation(): number {
     throw new Error('Method not implemented.');

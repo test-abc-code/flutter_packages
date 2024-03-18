@@ -21,16 +21,11 @@ import { CameraUtils } from './CameraUtils';
 import { VideoRenderer } from './VideoRenderer';
 import { ImageStreamReader } from './media/ImageStreamReader';
 import { BusinessError } from '@kit.BasicServicesKit';
-import { CameraDeviceWrapper } from './CameraDeviceWrapper';
 import { CameraState } from './CameraState';
-import File from '@system.file';
 import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
-import { FocusMode } from './features/autofocus/FocusMode';
 import mediaLibrary from '@ohos.multimedia.mediaLibrary';
 import fileIO from '@ohos.fileio';
 import { DeviceOrientation, DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
-import { FlashMode } from './features/flash/FlashMode';
-import { ExposureMode } from './features/exposurelock/ExposureMode';
 import { Point } from './features/Point';
 import { FlashFeature } from './features/flash/FlashFeature';
 import { ExposureLockFeature } from './features/exposurelock/ExposureLockFeature';
@@ -38,6 +33,7 @@ import { ExposurePointFeature } from './features/exposurepoint/ExposurePointFeat
 import { ExposureOffsetFeature } from './features/exposureoffset/ExposureOffsetFeature';
 import { FocusPointFeature } from './features/focuspoint/FocusPointFeature';
 import { ZoomLevelFeature } from './features/zoomlevel/ZoomLevelFeature';
+import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
 
 const TAG = "Camera";
 
@@ -213,36 +209,41 @@ export class Camera implements CameraCaptureStateListener {
 
   setExposureOffset(result: MethodResult, offset: number) {
     const exposureOffsetFeature: ExposureOffsetFeature = this.cameraFeatures.getExposureOffset();
-    exposureOffsetFeature.setValue(offset);
+    exposureOffsetFeature.setValue(offset, this.session!);
 
-    // todo: 待完善，需要判断补偿值是否在支持范围
+    // todo: 待完善，ohos文档需要判断补偿值是否在支持范围
     try {
       this.session!.setExposureBias(offset);
-      result.success(null);
+      result.success(exposureOffsetFeature.getValue());
     } catch (error) {
       result.error("setExposureOffsetFailed", "Could not set exposure offset.", null);
     }
   }
 
   public getMaxZoomLevel(): number {
-    return this.cameraFeatures.getZoomLevel().getMaximumZoomLevel();
+    return this.cameraFeatures.getZoomLevel().getMaximumZoomLevel(this.session!);
   }
 
   public getMinZoomLevel(): number {
-    return this.cameraFeatures.getZoomLevel().getMinimumZoomLevel();
+    return this.cameraFeatures.getZoomLevel().getMinimumZoomLevel(this.session!);
   }
 
   public setZoomLevel(result: MethodResult, zoom: number): void {
     const zoomLevel: ZoomLevelFeature = this.cameraFeatures.getZoomLevel();
-    let maxZoom: number = zoomLevel.getMaximumZoomLevel();
-    let minZoom: number = zoomLevel.getMinimumZoomLevel();
+    let maxZoom: number = zoomLevel.getMaximumZoomLevel(this.session!);
+    let minZoom: number = zoomLevel.getMinimumZoomLevel(this.session!);
 
     if (zoom > maxZoom || zoom < minZoom) {
       result.error("ZOOM_ERROR", "Zoom level out of bounds (zoom level should be between " + minZoom + " and " + maxZoom + ").", null);
+      return;
     }
 
     zoomLevel.setValue(zoom);
-
+    try {
+      this.session!.setZoomRatio(zoom);
+    } catch (error) {
+      result.error("setZoomLevelFailed", "Could not set exposure point.", null);
+    }
   }
 
   public lockCaptureOrientation(orientation: DeviceOrientation): void {
@@ -255,11 +256,12 @@ export class Camera implements CameraCaptureStateListener {
 
   public pausePreview(): void {
     // todo:
+    this.pausedPreview = true;
   }
 
   public resumePreview(): void {
     // todo:
-
+    this.pausedPreview = false;
   }
 
   setExposurePoint(result: MethodResult, point: Point) {
@@ -289,7 +291,7 @@ export class Camera implements CameraCaptureStateListener {
     exposureLockFeature.setValue(newMode);
 
     try {
-      this.session!.setExposureMode(camera.ExposureMode.EXPOSURE_MODE_LOCKED);
+      this.session!.setExposureMode(newMode);
       result.success(null)
     } catch (error) {
       result.error("setExposureModeFailed", "The setExposureMode call failed", null);
@@ -324,15 +326,15 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   getMinExposureOffset() {
-    return this.cameraFeatures.getExposureOffset().getMinExposureOffset();
+    return this.cameraFeatures.getExposureOffset().getMinExposureOffset(this.session!);
   }
 
   getMaxExposureOffset() {
-    return this.cameraFeatures.getExposureOffset().getMaxExposureOffset();
+    return this.cameraFeatures.getExposureOffset().getMaxExposureOffset(this.session!);
   }
 
   getExposureOffsetStepSize() {
-    return this.cameraFeatures.getExposureOffset().getExposureOffsetStepSize();
+    return this.cameraFeatures.getExposureOffset().getExposureOffsetStepSize(this.session!);
   }
 
   async takePicture(result: MethodResult) {
@@ -482,12 +484,6 @@ export class Camera implements CameraCaptureStateListener {
     }
   }
 
-
-  startPreviewWithVideoRendererStream() {
-
-    // todo
-  }
-
   async startRegularPreview() {
     this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
     let previewProfile = this.cameraOutputCapability.previewProfiles[0];
@@ -503,6 +499,30 @@ export class Camera implements CameraCaptureStateListener {
     this.session.addOutput(this.photoOutPut);
     await this.session.commitConfig();
     await this.session.start();
+  }
+
+  startPreviewWithVideoRendererStream() {
+    if (this.videoRenderer == null) return;
+
+    const lockedOrientation: DeviceOrientation | null =
+      this.cameraFeatures.getSensorOrientation().getLockedCaptureOrientation();
+    let orientationManager: DeviceOrientationManager =
+      this.cameraFeatures.getSensorOrientation().getDeviceOrientationManager();
+
+    let rotation: number = 0;
+    if (orientationManager != null) {
+      rotation =
+        lockedOrientation == null
+          ? orientationManager.getVideoOrientation()
+          : orientationManager.getVideoOrientation(lockedOrientation);
+    }
+
+    if (this.cameraProperties.getLensFacing() != this.initialCameraFacing) {
+      rotation = (rotation + 180) % 360;
+    }
+    this.videoRenderer.setRotation(rotation);
+
+    this.createCaptureSession();
   }
 
   async pauseVideoRecording(result: MethodResult) {
@@ -547,10 +567,10 @@ export class Camera implements CameraCaptureStateListener {
     result.success(null);
   }
 
-  startPreviewWithImageStream(channel: EventChannel) {
+  startPreviewWithImageStream(imageStreamChannel: EventChannel) {
     // todo:
+    this.setStreamHandler(imageStreamChannel);
   }
-
 
   async prepareMediaRecorder(cameraManager: camera.CameraManager,
                              cameraOutputCapability: camera.CameraOutputCapability, url: string) {
@@ -596,9 +616,6 @@ export class Camera implements CameraCaptureStateListener {
 
   }
 
-  setStreamHandler(imageStreamChannel: EventChannel) {
-
-  }
 
   async startCapture(record: boolean, stream: boolean) {
 
@@ -658,6 +675,26 @@ export class Camera implements CameraCaptureStateListener {
 
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
   }
+
+  private setStreamHandler(imageStreamChannel: EventChannel): void {
+    let that = this;
+    imageStreamChannel.setStreamHandler({
+      onListen(args: ESObject, imageStreamSink: EventSink): void {
+        that.setImageStreamImageAvailableListener(imageStreamSink);
+      },
+      onCancel(args: ESObject): void {
+        // todo:
+      }
+    } as StreamHandler)
+  }
+
+  private setImageStreamImageAvailableListener(imageStreamSink: EventSink) {
+    if (this.imageStreamReader == null) {
+      return;
+    }
+    // this.imageStreamReader.subscribeListener(this.captureProps, imageStreamSink, backgroundHandler);
+  }
+
 
   closeCaptureSession(): void {
     this.session?.stop();

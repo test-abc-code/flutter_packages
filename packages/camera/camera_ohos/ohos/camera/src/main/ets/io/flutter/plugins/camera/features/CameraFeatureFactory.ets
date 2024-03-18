@@ -13,6 +13,7 @@ import { DartMessenger } from '../DartMessenger';
 import { ZoomLevelFeature } from './zoomlevel/ZoomLevelFeature';
 import { ExposurePointFeature } from './exposurepoint/ExposurePointFeature';
 import { NoiseReductionFeature } from './noisereduction/NoiseReductionFeature';
+import camera from '@ohos.multimedia.camera';
 
 export interface CameraFeatureFactory {
 

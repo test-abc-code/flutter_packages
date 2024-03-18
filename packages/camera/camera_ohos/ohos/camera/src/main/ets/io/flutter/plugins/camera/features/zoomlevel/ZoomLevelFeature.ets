@@ -1,18 +1,37 @@
 import { CameraProperties } from '../../CameraProperties';
 import { CameraFeature } from '../CameraFeature';
+import { Rect } from '@ohos.application.AccessibilityExtensionAbility';
+import { CameraUtils } from '../../CameraUtils';
+import camera from '@ohos.multimedia.camera';
 
 
 const DEFAULT_ZOOM_LEVEL = 1.0;
 
 export class ZoomLevelFeature extends CameraFeature<number> {
   private readonly hasSupport: boolean = false;
-  private currentSetting = DEFAULT_ZOOM_LEVEL;
+  private readonly sensorArraySize: Rect;
+  private currentSetting: number = DEFAULT_ZOOM_LEVEL;
   private minimumZoomLevel: number = this.currentSetting;
-  private readonly maximumZoomLevel: number = 1;
+  private readonly maximumZoomLevel: number;
 
   constructor(cameraProperties: CameraProperties) {
     super(cameraProperties);
 
+
+    this.sensorArraySize = this.cameraProperties.getSensorInfoActiveArraySize();
+
+    if (this.sensorArraySize == null) {
+      this.maximumZoomLevel = this.minimumZoomLevel;
+      this.hasSupport = false;
+      return;
+    }
+    // this.minimumZoomLevel = CameraUtils.getMinZoomRatio(this.captureSession);
+    // this.maximumZoomLevel = CameraUtils.getMaxZoomRatio(this.captureSession);
+
+    this.minimumZoomLevel = 0;
+    this.maximumZoomLevel = 1;
+
+    this.hasSupport = this.maximumZoomLevel > this.minimumZoomLevel;
   }
 
   public getDebugName(): string {
@@ -31,11 +50,11 @@ export class ZoomLevelFeature extends CameraFeature<number> {
     return this.hasSupport;
   }
 
-  public getMinimumZoomLevel(): number {
-    return this.minimumZoomLevel;
+  public getMinimumZoomLevel(captureSession: camera.CaptureSession): number {
+    return CameraUtils.getMinZoomRatio(captureSession);
   }
 
-  public getMaximumZoomLevel(): number {
-    return this.maximumZoomLevel;
+  public getMaximumZoomLevel(captureSession: camera.CaptureSession): number {
+    return CameraUtils.getMaxZoomRatio(captureSession);
   }
 }
