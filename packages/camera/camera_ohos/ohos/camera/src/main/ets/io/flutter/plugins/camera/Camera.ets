@@ -146,6 +146,18 @@ export class Camera implements CameraCaptureStateListener {
       image.ImageFormat.JPEG,
       1);
 
+    let imageFormat: number = supportedImageFormats.get(imageFormatGroup);
+    if(imageFormat == null) {
+      Log.w(TAG, "The selected imageFormatGroup is not supported by ohos. Defaulting to yuv420")
+      imageFormat = image.ImageFormat.JPEG
+    }
+
+    this.imageStreamReader = new ImageStreamReader(
+      resolutionFeature.getPreviewSize(),
+      imageFormat,
+      1
+    )
+
     this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
     this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
     this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
@@ -678,21 +690,25 @@ export class Camera implements CameraCaptureStateListener {
 
   private setStreamHandler(imageStreamChannel: EventChannel): void {
     let that = this;
-    imageStreamChannel.setStreamHandler({
-      onListen(args: ESObject, imageStreamSink: EventSink): void {
-        that.setImageStreamImageAvailableListener(imageStreamSink);
-      },
-      onCancel(args: ESObject): void {
-        // todo:
-      }
-    } as StreamHandler)
+    let streamHandler: StreamHandler = {
+        onListen(args: ESObject, imageStreamSink: EventSink): void {
+          that.setImageStreamImageAvailableListener(imageStreamSink);
+        },
+        onCancel(args: ESObject): void {
+          if(that.imageStreamReader == null) {
+            return
+          }
+          that.imageStreamReader.removeListener()
+        }
+    }
+    imageStreamChannel.setStreamHandler(streamHandler)
   }
 
   private setImageStreamImageAvailableListener(imageStreamSink: EventSink) {
     if (this.imageStreamReader == null) {
       return;
     }
-    // this.imageStreamReader.subscribeListener(this.captureProps, imageStreamSink, backgroundHandler);
+    this.imageStreamReader.subscribeListener(this.captureProps, imageStreamSink);
   }
 
 
