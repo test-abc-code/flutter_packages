@@ -469,15 +469,20 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
     this.recordingVideo = false;
     try {
-
-      await this.avRecorder?.stop();
+      // 停止录像输出流
       this.videoOutput?.stop();
+      // 停止录像
+      await this.avRecorder?.stop();
+      // 停止当前会话
+      this.session?.stop();
+
     } catch (e) {
       // Ignore exceptions and try to continue (changes are camera session already aborted capture).
     }
     await this.avRecorder?.reset();
 
     try {
+      // 开始预览
       this.startPreview();
     } catch (e) {
       result.error("videoRecordingFailed", e.getMessage(), null);
@@ -582,6 +587,8 @@ export class Camera implements CameraCaptureStateListener {
   startPreviewWithImageStream(imageStreamChannel: EventChannel) {
     // todo:
     this.setStreamHandler(imageStreamChannel);
+    this.startCapture(false, true);
+    Log.i(TAG, "startPreviewWithImageStream");
   }
 
   async prepareMediaRecorder(cameraManager: camera.CameraManager,
@@ -631,11 +638,24 @@ export class Camera implements CameraCaptureStateListener {
 
   async startCapture(record: boolean, stream: boolean) {
 
+    let videoId = await this.avRecorder?.getInputSurface();
+    let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
+    this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
+    // 向会话中添加录像输出流
+    this.session?.addOutput(this.videoOutput);
+    // 提交会话配置
+    await this.session?.commitConfig();
+    // 启动会话
+    await this.session?.start();
+
     if (record) {
+      // 启动录像输出流
       await this.videoOutput?.start()
+      // 开始录像
       await this.avRecorder?.start();
     }
 
+    // todo 是否需要此逻辑
     this.createCaptureSession();
   }
 
