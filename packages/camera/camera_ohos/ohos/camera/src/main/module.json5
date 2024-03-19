@@ -25,6 +25,15 @@
       {
         "name": "ohos.permission.CAMERA"
       },
+      {
+        "name": "ohos.permission.MICROPHONE"
+      },
+      {
+        "name": "ohos.permission.READ_MEDIA"
+      },
+      {
+        "name": "ohos.permission.WRITE_MEDIA"
+      },
 //      {
 //        "name": "ohos.permission.CAPTURE_VOICE_DOWNLINK_AUDIO"
 //      }
