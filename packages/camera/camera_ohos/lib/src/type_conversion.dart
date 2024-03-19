@@ -28,11 +28,11 @@ CameraImageFormat _cameraImageFormatFromPlatformData(dynamic data) {
 
 ImageFormatGroup _imageFormatGroupFromPlatformData(dynamic data) {
   switch (data) {
-    case 35: // android.graphics.ImageFormat.YUV_420_888
+    case 35:
       return ImageFormatGroup.yuv420;
-    case 256: // android.graphics.ImageFormat.JPEG
+    case 256:
       return ImageFormatGroup.jpeg;
-    case 17: // android.graphics.ImageFormat.NV21
+    case 17:
       return ImageFormatGroup.nv21;
   }
 
