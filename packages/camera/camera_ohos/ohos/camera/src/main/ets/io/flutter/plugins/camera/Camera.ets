@@ -142,12 +142,12 @@ export class Camera implements CameraCaptureStateListener {
     }
 
     this.imageReceiver = image.createImageReceiver(
-      resolutionFeature.getCaptureSize(), // todo:待完善
+      resolutionFeature.getCaptureSize(),
       image.ImageFormat.JPEG,
       1);
 
     let imageFormat: number = supportedImageFormats.get(imageFormatGroup);
-    if(imageFormat == null) {
+    if (imageFormat == null) {
       Log.w(TAG, "The selected imageFormatGroup is not supported by ohos. Defaulting to yuv420")
       imageFormat = image.ImageFormat.JPEG
     }
@@ -155,17 +155,47 @@ export class Camera implements CameraCaptureStateListener {
     this.imageStreamReader = new ImageStreamReader(
       resolutionFeature.getPreviewSize(),
       imageFormat,
-      1
-    )
+      1);
 
     this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
     this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
     this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
     this.cameraInput.open((err: BusinessError) => {
       if (err) {
+        this.close();
+        let errorDescription: string;
+        switch (err.code) {
+          case camera.CameraErrorCode.INVALID_ARGUMENT:
+            errorDescription = "Can not use camera cause of conflict.";
+            break;
+          case camera.CameraErrorCode.DEVICE_DISABLED:
+            errorDescription = "Camera disabled cause of security reason.";
+            break;
+          case camera.CameraErrorCode.SERVICE_FATAL_ERROR:
+            errorDescription = "Camera service fatal error.";
+            break;
+          default:
+            errorDescription = "Unknown camera error";
+        }
+        this.dartMessenger.sendCameraErrorEvent(errorDescription);
         return;
       }
-      this.startPreview();
+      try {
+        this.startPreview();
+        if (!this.recordingVideo) {
+          this.dartMessenger.sendCameraInitializedEvent(
+            resolutionFeature.getPreviewSize().width,
+            resolutionFeature.getPreviewSize().height,
+            this.cameraFeatures.getExposureLock().getValue(),
+            this.cameraFeatures.getAutoFocus().getValue(),
+            this.cameraFeatures.getExposurePoint().checkIsSupported(),
+            this.cameraFeatures.getFocusPoint().checkIsSupported()
+          )
+        }
+      } catch (e) {
+        this.dartMessenger.sendCameraErrorEvent(e.message);
+        this.close();
+      }
     });
   }
 
@@ -701,15 +731,15 @@ export class Camera implements CameraCaptureStateListener {
   private setStreamHandler(imageStreamChannel: EventChannel): void {
     let that = this;
     let streamHandler: StreamHandler = {
-        onListen(args: ESObject, imageStreamSink: EventSink): void {
-          that.setImageStreamImageAvailableListener(imageStreamSink);
-        },
-        onCancel(args: ESObject): void {
-          if(that.imageStreamReader == null) {
-            return
-          }
-          that.imageStreamReader.removeListener()
+      onListen(args: ESObject, imageStreamSink: EventSink): void {
+        that.setImageStreamImageAvailableListener(imageStreamSink);
+      },
+      onCancel(args: ESObject): void {
+        if (that.imageStreamReader == null) {
+          return
         }
+        that.imageStreamReader.removeListener()
+      }
     }
     imageStreamChannel.setStreamHandler(streamHandler)
   }
@@ -741,6 +771,11 @@ export class Camera implements CameraCaptureStateListener {
     this.avRecorder = null;
 
     this.stopBackgroundThread();
+
+
+    this.cameraDevice = null;
+    this.closeCaptureSession();
+    this.dartMessenger.sendCameraClosingEvent();
   }
 
   private stopAndReleaseCamera() {
