@@ -42,7 +42,7 @@ export class CameraPropertiesImpl implements CameraProperties {
 
   getControlAutoFocusAvailableModes(): number[] {
     // todo:
-    return 0;
+    return [];
   }
 
   getControlMaxRegionsAutoExposure(): number {

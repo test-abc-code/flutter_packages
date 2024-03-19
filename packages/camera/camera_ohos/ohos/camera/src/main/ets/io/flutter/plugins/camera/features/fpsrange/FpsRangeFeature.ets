@@ -16,6 +16,7 @@ export class FpsRangeFeature extends CameraFeature<util.ScopeHelper>{
 
   public checkIsSupported(): boolean {
      // todo:
+    return true;
   }
 
   // android Range对应ohos什么?待完善
