@@ -36,51 +36,63 @@ export class CameraPropertiesImpl implements CameraProperties {
   }
 
   getControlAutoExposureCompensationStep(): number {
-    throw new Error('Method not implemented.');
+    // todo:
+    return 0;
   }
 
   getControlAutoFocusAvailableModes(): number[] {
-    throw new Error('Method not implemented.');
+    // todo:
+    return 0;
   }
 
   getControlMaxRegionsAutoExposure(): number {
-    throw new Error('Method not implemented.');
+    // todo:
+    return 0;
   }
 
   getControlMaxRegionsAutoFocus(): number {
-    throw new Error('Method not implemented.');
+    // todo:
+    return 0;
   }
 
   getDistortionCorrectionAvailableModes(): number[] {
-    throw new Error('Method not implemented.');
+    // todo:
+    return [];
   }
 
   getFlashInfoAvailable(): boolean {
-    throw new Error('Method not implemented.');
+    // todo:
+    return true;
   }
 
   getLensFacing(): number {
-    return this.cameraDevice.cameraPosition;
+    // todo:
+    return 0;
   }
 
   getLensInfoMinimumFocusDistance(): number {
-    throw new Error('Method not implemented.');
+     // todo:
+    return 0;
   }
 
   getScalerAvailableMaxDigitalZoom(): number {
-    throw new Error('Method not implemented.');
+     // todo:
+    return 0;
   }
 
 
   getSensorOrientation(): number {
-    throw new Error('Method not implemented.');
+     // todo:
+    return 0;
   }
 
   getHardwareLevel(): number {
-    throw new Error('Method not implemented.');
+     // todo:
+    return 0;
   }
 
   getAvailableNoiseReductionModes(): number[] {
-    throw new Error('Method not implemented.');
+     // todo:
+    return [];
   }
 }
