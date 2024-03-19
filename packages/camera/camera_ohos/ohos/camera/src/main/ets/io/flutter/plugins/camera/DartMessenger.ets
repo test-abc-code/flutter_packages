@@ -1,9 +1,12 @@
-import { MethodChannel, PlatformChannel } from '@ohos/flutter_ohos';
-// import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel'; 这里要修改flutter_engine代码，没有export出来
-import { BinaryMessageHandler, BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+import taskpool from '@ohos.taskpool';
 import { HashMap } from '@kit.ArkTS';
-import { CameraUtils } from './CameraUtils';
+import { MethodChannel } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
+import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+import { CameraUtils } from './CameraUtils';
+import { FocusMode } from './features/autofocus/FocusMode';
+import { ExposureMode } from './features/exposurelock/ExposureMode';
+import assertFalse from '@ohos/hypium/src/main/module/assert/assertFalse';
 
 enum DeviceOrientation {
   PORTRAIT_UP = "DeviceOrientation.portraitUp",
@@ -20,19 +23,16 @@ enum CameraEventType {
   ERROR = "error",
   CLOSING = "camera_closing",
   INITIALIZED = "initialized",
-
 }
 
 export class DartMessenger {
-  private handler: Function; // 这里是Handler类型，ohos上handler怎么实现还不知道，待完善
   cameraChannel: MethodChannel;
   deviceChannel: MethodChannel;
 
-  constructor(messenger: BinaryMessenger, cameraId: Number, handler: Function) {
+  constructor(messenger: BinaryMessenger, cameraId: Number) {
     this.cameraChannel =
       new MethodChannel(messenger, "plugins.flutter.io/camera_ohos/camera" + cameraId);
     this.deviceChannel = new MethodChannel(messenger, "plugins.flutter.io/camera_ohos/fromPlatform");
-    this.handler = handler;
   }
 
   sendDeviceOrientationChangeEvent(orientation: DeviceOrientation) {
@@ -41,8 +41,28 @@ export class DartMessenger {
     this.sendDeviceEvent(DeviceEventType.ORIENTATION_CHANGED, args);
   }
 
-  sendCameraInitializedEvent() {
+  sendCameraInitializedEvent(
+    previewWidth: number,
+    previewHeight: number,
+    exposureMode: ExposureMode,
+    focusMode: FocusMode,
+    exposurePointSupported: boolean,
+    focusPointSupported: boolean) {
+    assertFalse(previewWidth == null);
+    assertFalse(previewHeight == null);
+    assertFalse(exposureMode == null);
+    assertFalse(focusMode == null);
+    assertFalse(exposurePointSupported == null);
+    assertFalse(focusPointSupported == null);
 
+    let args: HashMap<String, Object> = new HashMap();
+    args.set("previewWidth", previewWidth);
+    args.set("previewHeight", previewHeight);
+    args.set("exposureMode", exposureMode);
+    args.set("focusMode", focusMode);
+    args.set("exposurePointSupported", exposurePointSupported);
+    args.set("focusPointSupported", focusPointSupported);
+    this.sendCameraEvent(CameraEventType.INITIALIZED, args);
   }
 
   sendCameraClosingEvent() {
@@ -61,16 +81,19 @@ export class DartMessenger {
     if (this.cameraChannel == null) {
       return;
     }
+    taskpool.execute(() => this.cameraChannel.invokeMethod(eventType, args));
   }
 
   sendDeviceEvent(eventType: DeviceEventType, args: HashMap<String, Object> = new HashMap()) {
     if (this.deviceChannel == null) {
       return;
     }
+
+    taskpool.execute(() => this.deviceChannel.invokeMethod(eventType, args));
   }
 
   finish(result: MethodResult, payload?: Object) {
-
+    taskpool.execute(() => result.success(payload));
   }
 
   public error(
@@ -78,6 +101,6 @@ export class DartMessenger {
     errorCode: string,
     errorMessage?: string,
     errorDetails?: Object) {
-    result.error(errorCode, errorMessage, errorDetails);
+    taskpool.execute(() => result.error(errorCode, errorMessage, errorDetails));
   }
 }

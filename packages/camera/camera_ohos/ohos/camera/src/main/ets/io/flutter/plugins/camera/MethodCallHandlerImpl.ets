@@ -1,7 +1,6 @@
 import camera from '@ohos.multimedia.camera';
 import UIAbility from '@ohos.app.ability.UIAbility';
 import { HashMap } from '@kit.ArkTS';
-import { promptAction } from '@kit.ArkUI';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { BinaryMessenger, EventChannel, MethodCall, TextureRegistry } from '@ohos/flutter_ohos';
 import MethodChannel, {
@@ -48,20 +47,21 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
     this.methodChannel = new MethodChannel(messenger, 'plugins.flutter.io/camera_ohos');
     this.imageStreamChannel =
-      new EventChannel(messenger, 'plugins.flutter.io/camera_android/imageStream');
+      new EventChannel(messenger, 'plugins.flutter.io/camera_ohos/imageStream');
     this.methodChannel.setMethodCallHandler(this);
   }
 
   public onMethodCall(call: MethodCall, result: MethodResult): void {
     console.info(TAG, 'onMethodCall', call.method);
     switch (call.method) {
-      case 'availableCameras':
+      case 'availableCameras': {
         try {
-          result.success(CameraUtils.getSupportedCameras(this.context))
+          result.success(CameraUtils.getAvailableCameras(this.context))
         } catch (e) {
           this.handleException(e, result);
         }
         break;
+      }
       case 'create': {
         this.camera?.close();
         // 检查权限
@@ -70,21 +70,18 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           false,
           (errCode: string | null, errDesc: string | null) => {
             if (errCode == null) {
-              console.info(TAG, 'onMethodCall', call.method, '授权成功');
               try {
                 this.instantiateCamera(call, result);
               } catch (e) {
                 this.handleException(e, result);
               }
             } else {
-              console.info(TAG, 'onMethodCall', call.method, '授权拒绝');
-              promptAction.showToast({ message: errDesc });
               result.error(errCode, errDesc, null);
             }
           }
-        )
-      }
+        );
         break;
+      }
       case 'initialize':
         if (this.camera != null) {
           try {
@@ -358,8 +355,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       this.textureRegistry.createSurfaceTexture();
     const dartMessenger: DartMessenger =
       new DartMessenger(
-        this.messenger, flutterSurfaceTexture.getTextureId(), () => {
-      });
+        this.messenger, flutterSurfaceTexture.getTextureId());
     const cameraProperties: CameraProperties =
       new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);

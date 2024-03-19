@@ -432,8 +432,18 @@ export class Camera implements CameraCaptureStateListener {
     });
   }
 
+  // todo:
   unlockAutoFocus(): void {
-    // todo:
+    if (this.session == null) {
+      console.info("[unlockAutoFocus] captureSession null, returning");
+      return;
+    }
+    try {
+
+    } catch (e) {
+      this.dartMessenger.sendCameraErrorEvent(e.message)
+      return;
+    }
   }
 
   startVideoRecording(result: MethodResult, imageStreamChannel: EventChannel) {

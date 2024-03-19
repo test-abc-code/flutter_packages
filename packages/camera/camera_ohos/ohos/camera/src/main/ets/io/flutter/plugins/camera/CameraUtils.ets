@@ -90,7 +90,7 @@ export class CameraUtils {
     }
   }
 
-  static getSupportedCameras(context: Context): Array<Map<String, Object>> {
+  static getAvailableCameras(context: Context): Array<Map<String, Object>> {
     let cameraArray: Array<Map<String, Object>> = [];
     try {
       const cameraManager: camera.CameraManager = camera.getCameraManager(context);
@@ -100,7 +100,8 @@ export class CameraUtils {
       for (let element of cameras) {
         const details: Map<String, Object> = new Map<String, Object>();
         details.set('name', element.cameraId);
-        details.set('sensorOrientation', 0);
+        details.set('sensorOrientation', camera.ImageRotation.ROTATION_0);
+
         let position: camera.CameraPosition = element.cameraPosition;
         switch (position) {
           case camera.CameraPosition.CAMERA_POSITION_UNSPECIFIED:
@@ -120,7 +121,7 @@ export class CameraUtils {
       }
     } catch (error) {
       let err = error as BusinessError;
-      console.error(`The getSupportedCameras call failed. error code: ${err.code}`);
+      console.error(`The getAvailableCameras call failed. error code: ${err.code}`);
     }
     return cameraArray;
   }
