@@ -560,6 +560,7 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   startPreviewWithVideoRendererStream() {
+    // todo ohos无法实现videoRenderer，此方法是否需要
     if (this.videoRenderer == null) return;
 
     const lockedOrientation: DeviceOrientation | null =
@@ -641,7 +642,7 @@ export class Camera implements CameraCaptureStateListener {
 
     this.closeRenderer();
 
-    //let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
+    // let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
 
     let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
     let aVRecorderProfile: media.AVRecorderProfile = {
@@ -663,7 +664,7 @@ export class Camera implements CameraCaptureStateListener {
     // 设置视频录制的参数
     this.avRecorder.prepare(aVRecorderConfig);
 
-    this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
+    // this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
 
   }
 
@@ -700,22 +701,10 @@ export class Camera implements CameraCaptureStateListener {
     this.createCaptureSession();
   }
 
-
+  // todo 此方法是否需要,ohos已经已经在拍照前创建了captureSession
   createCaptureSession() {
     // Close any existing capture session.
     this.session = null;
-
-    // Create a new capture builder.
-    // this.previewRequestBuilder = cameraDevice.createCaptureRequest(templateType);
-
-    let resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
-    this.flutterTexture.getTextureId();
-
-    /*this.cameras= this.cameraManager.getSupportedCameras();
-    let cameraDevice: camera.CameraDevice = this.cameras[0];
-    let cameraModes: Array<camera.CameraMode> = this.modeManager.getSupportedModes(cameraDevice);*/
-
-
   }
 
 
