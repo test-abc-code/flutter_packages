@@ -12,7 +12,7 @@ export abstract class CameraFeature<T> {
 
   public abstract getValue(): T;
 
-  public abstract setValue(value: T, captureSession?: camera.CaptureSession);
+  public abstract setValue(value: T, captureSession?: camera.PhotoSession | camera.VideoSession);
 
   public abstract checkIsSupported(): boolean;
 

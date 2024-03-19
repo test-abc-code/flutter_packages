@@ -50,11 +50,11 @@ export class ZoomLevelFeature extends CameraFeature<number> {
     return this.hasSupport;
   }
 
-  public getMinimumZoomLevel(captureSession: camera.CaptureSession): number {
+  public getMinimumZoomLevel(captureSession: camera.PhotoSession | camera.VideoSession): number {
     return CameraUtils.getMinZoomRatio(captureSession);
   }
 
-  public getMaximumZoomLevel(captureSession: camera.CaptureSession): number {
+  public getMaximumZoomLevel(captureSession: camera.PhotoSession | camera.VideoSession): number {
     return CameraUtils.getMaxZoomRatio(captureSession);
   }
 }

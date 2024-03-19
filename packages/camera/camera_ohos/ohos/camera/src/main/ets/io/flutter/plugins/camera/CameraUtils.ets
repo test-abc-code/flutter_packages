@@ -181,7 +181,7 @@ export class CameraUtils {
   }
 
   //检测是否有闪光灯
-  public static hasFlash(captureSession: camera.CaptureSession): boolean {
+  public static hasFlash(captureSession: camera.PhotoSession | camera.VideoSession): boolean {
     let status: boolean = false;
     try {
       status = captureSession.hasFlash();
@@ -194,7 +194,7 @@ export class CameraUtils {
   }
 
   //检测闪光灯模式是否支持
-  public static isFlashModeSupported(captureSession: camera.CaptureSession, mode: camera.FlashMode): boolean {
+  public static isFlashModeSupported(captureSession: camera.PhotoSession | camera.VideoSession, mode: camera.FlashMode): boolean {
     let status: boolean = false;
     try {
       status = captureSession.isFlashModeSupported(mode);
@@ -207,7 +207,7 @@ export class CameraUtils {
   }
 
   // 检测曝光模式是否支持
-  public static isExposureModeSupported(captureSession: camera.CaptureSession, mode: camera.ExposureMode): boolean {
+  public static isExposureModeSupported(captureSession: camera.PhotoSession | camera.VideoSession, mode: camera.ExposureMode): boolean {
     let isSupported: boolean = false;
     try {
       isSupported = captureSession.isExposureModeSupported(mode);
@@ -220,7 +220,7 @@ export class CameraUtils {
   }
 
   // 获取支持的变焦范围
-  public static getZoomRatioRange(captureSession: camera.CaptureSession): Array<number> {
+  public static getZoomRatioRange(captureSession: camera.PhotoSession | camera.VideoSession): Array<number> {
     let zoomRatioRange: Array<number> = [];
     try {
       zoomRatioRange = captureSession.getZoomRatioRange();
@@ -233,7 +233,7 @@ export class CameraUtils {
   }
 
   // 获取支持的最小变焦范围
-  public static getMinZoomRatio(captureSession: camera.CaptureSession): number {
+  public static getMinZoomRatio(captureSession: camera.PhotoSession | camera.VideoSession): number {
     let minZoomRatio: number = -1;
     try {
       let zoomRatioRange: Array<number> = captureSession.getZoomRatioRange();
@@ -247,7 +247,7 @@ export class CameraUtils {
   }
 
   // 获取支持的最大变焦范围
-  public static getMaxZoomRatio(captureSession: camera.CaptureSession): number {
+  public static getMaxZoomRatio(captureSession: camera.PhotoSession | camera.VideoSession): number {
     let maxZoomRatio: number = -1;
     try {
       let zoomRatioRange: Array<number> = captureSession.getZoomRatioRange();
@@ -261,7 +261,7 @@ export class CameraUtils {
   }
 
   // 查询曝光补偿范围
-  public static getExposureBiasRange(captureSession: camera.CaptureSession): Array<number> {
+  public static getExposureBiasRange(captureSession: camera.PhotoSession | camera.VideoSession): Array<number> {
     let biasRangeArray: Array<number> = [];
     try {
       biasRangeArray = captureSession.getExposureBiasRange();
@@ -274,7 +274,7 @@ export class CameraUtils {
   }
 
   // 查询最小曝光补偿值
-  public static getMinExposureBias(captureSession: camera.CaptureSession): number {
+  public static getMinExposureBias(captureSession: camera.PhotoSession | camera.VideoSession): number {
     let minExposure: number = -1;
     try {
       let biasRangeArray = captureSession.getExposureBiasRange();
@@ -290,7 +290,7 @@ export class CameraUtils {
   }
 
   // 查询最大曝光补偿值
-  public static getMaxExposureBias(captureSession: camera.CaptureSession): number {
+  public static getMaxExposureBias(captureSession: camera.PhotoSession | camera.VideoSession): number {
     let maxExposure: number = -1;
     try {
       let biasRangeArray = captureSession.getExposureBiasRange();
@@ -307,7 +307,7 @@ export class CameraUtils {
 
 
   // 查询曝光补偿值步长
-  public static getExposureBiasStep(captureSession: camera.CaptureSession): number {
+  public static getExposureBiasStep(captureSession: camera.PhotoSession | camera.VideoSession): number {
     let biasRangeStep: number = -1;
     try {
       let biasRangeArray = captureSession.getExposureBiasRange();

@@ -22,21 +22,21 @@ export class ExposureOffsetFeature extends CameraFeature<Number> {
     return true;
   }
 
-  public setValue(value: number, captureSession: camera.CaptureSession): void {
+  public setValue(value: number, captureSession: camera.PhotoSession | camera.VideoSession): void {
     let stepSize = this.getExposureOffsetStepSize(captureSession);
     this.currentSetting = value / stepSize;
   }
 
 
-  public getMinExposureOffset(captureSession: camera.CaptureSession): number {
+  public getMinExposureOffset(captureSession: camera.PhotoSession | camera.VideoSession): number {
     return CameraUtils.getMinExposureBias(captureSession);
   }
 
-  public getMaxExposureOffset(captureSession: camera.CaptureSession): number {
+  public getMaxExposureOffset(captureSession: camera.PhotoSession | camera.VideoSession): number {
     return CameraUtils.getMaxExposureBias(captureSession);
   }
 
-  public getExposureOffsetStepSize(captureSession: camera.CaptureSession): number {
+  public getExposureOffsetStepSize(captureSession: camera.PhotoSession | camera.VideoSession): number {
     return CameraUtils.getExposureBiasStep(captureSession);
   }
 }

@@ -7,7 +7,7 @@ export interface CameraProperties {
 
   // getControlAutoExposureAvailableTargetFpsRanges(): Range<number>[];
 
-  getControlAutoExposureCompensationRange(captureSession: camera.CaptureSession): Array<number>;
+  getControlAutoExposureCompensationRange(captureSession: camera.PhotoSession | camera.VideoSession): Array<number>;
 
   getControlAutoExposureCompensationStep(): number;
 

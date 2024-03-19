@@ -1,39 +1,39 @@
-import { media } from '@kit.MediaKit';
 import fs from '@ohos.file.fs';
+import fileIO from '@ohos.fileio';
+import image from '@ohos.multimedia.image';
+import camera from '@ohos.multimedia.camera';
 import Ability from '@ohos.app.ability.Ability';
 import UIAbility from '@ohos.app.ability.UIAbility';
-import camera from '@ohos.multimedia.camera';
-import image from '@ohos.multimedia.image';
-import { HashMap, List } from '@kit.ArkTS';
+import mediaLibrary from '@ohos.multimedia.mediaLibrary';
 import { EventChannel, Log } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
-import { CameraFeatureFactory } from './features/CameraFeatureFactory';
+import { media } from '@kit.MediaKit';
+import { HashMap } from '@kit.ArkTS';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { Point } from './features/Point';
+import { CameraState } from './CameraState';
+import { CameraUtils } from './CameraUtils';
 import { DartMessenger } from './DartMessenger';
+import { VideoRenderer } from './VideoRenderer';
 import { CameraProperties } from './CameraProperties';
-import { ResolutionPreset } from './types/ResolutionPreset';
-import { CameraCaptureCallback, CameraCaptureStateListener } from './CameraCaptureCallback';
 import { CameraFeatures } from './features/CameraFeatures';
+import { ResolutionPreset } from './types/ResolutionPreset';
+import { FlashFeature } from './features/flash/FlashFeature';
+import { ImageStreamReader } from './media/ImageStreamReader';
+import { CameraFeatureFactory } from './features/CameraFeatureFactory';
 import { CaptureTimeoutsWrapper } from './types/CaptureTimeoutsWrapper';
+import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
+import { ZoomLevelFeature } from './features/zoomlevel/ZoomLevelFeature';
 import { CameraCaptureProperties } from './types/CameraCaptureProperties';
 import { ResolutionFeature } from './features/resolution/ResolutionFeature';
-import { CameraUtils } from './CameraUtils';
-import { VideoRenderer } from './VideoRenderer';
-import { ImageStreamReader } from './media/ImageStreamReader';
-import { BusinessError } from '@kit.BasicServicesKit';
-import { CameraState } from './CameraState';
-import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
-import mediaLibrary from '@ohos.multimedia.mediaLibrary';
-import fileIO from '@ohos.fileio';
-import { DeviceOrientation, DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
-import { Point } from './features/Point';
-import { FlashFeature } from './features/flash/FlashFeature';
+import { FocusPointFeature } from './features/focuspoint/FocusPointFeature';
 import { ExposureLockFeature } from './features/exposurelock/ExposureLockFeature';
 import { ExposurePointFeature } from './features/exposurepoint/ExposurePointFeature';
 import { ExposureOffsetFeature } from './features/exposureoffset/ExposureOffsetFeature';
-import { FocusPointFeature } from './features/focuspoint/FocusPointFeature';
-import { ZoomLevelFeature } from './features/zoomlevel/ZoomLevelFeature';
+import { CameraCaptureCallback, CameraCaptureStateListener } from './CameraCaptureCallback';
 import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
+import { DeviceOrientation, DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
 
 const TAG = "Camera";
 
@@ -83,7 +83,7 @@ export class Camera implements CameraCaptureStateListener {
   private captureFile: fs.File | null = null;
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
-  private session: camera.CaptureSession | null = null;
+  private session: camera.PhotoSession | camera.VideoSession | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
 
@@ -124,9 +124,46 @@ export class Camera implements CameraCaptureStateListener {
 
 
   public onConverged(): void {
+    this.takePictureAfterPrecapture();
   }
 
   public onPrecapture(): void {
+    this.runPrecaptureSequence();
+  }
+
+  async prepareMediaRecorder(cameraManager: camera.CameraManager,
+                             cameraOutputCapability: camera.CameraOutputCapability, url: string) {
+    Log.i(TAG, "prepareMediaRecorder");
+    if (this.avRecorder != null) {
+      this.avRecorder.release();
+    }
+
+    this.closeRenderer();
+
+    //let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
+
+    let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
+    let aVRecorderProfile: media.AVRecorderProfile = {
+      fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
+      videoBitrate: 100000, // 视频比特率
+      videoCodec: media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
+      videoFrameWidth: 640, // 视频分辨率的宽
+      videoFrameHeight: 480, // 视频分辨率的高
+      videoFrameRate: 30 // 视频帧率
+    };
+    let aVRecorderConfig: media.AVRecorderConfig = {
+      videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
+      profile: aVRecorderProfile,
+      url: url,
+      rotation: 90 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
+    };
+
+    this.avRecorder = await media.createAVRecorder();
+    // 设置视频录制的参数
+    this.avRecorder.prepare(aVRecorderConfig);
+
+    this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
+
   }
 
   public async open(imageFormatGroup: string | null): Promise<void> {
@@ -199,6 +236,22 @@ export class Camera implements CameraCaptureStateListener {
     });
   }
 
+  createCaptureSession() {
+    // Close any existing capture session.
+    this.session = null;
+
+    // Create a new capture builder.
+    // this.previewRequestBuilder = cameraDevice.createCaptureRequest(templateType);
+
+    let resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
+    this.flutterTexture.getTextureId();
+
+    /*this.cameras= this.cameraManager.getSupportedCameras();
+    let cameraDevice: camera.CameraDevice = this.cameras[0];
+    let cameraModes: Array<camera.CameraMode> = this.modeManager.getSupportedModes(cameraDevice);*/
+
+
+  }
 
   getDeviceOrientationManager(): DeviceOrientationManager {
     return this.cameraFeatures?.getSensorOrientation().getDeviceOrientationManager();
@@ -213,6 +266,7 @@ export class Camera implements CameraCaptureStateListener {
       = (point.x == null || point.y == null) ? null : { x: point.x, y: point.y };
     try {
       this.session!.setFocusPoint(focusPoint);
+
       result.success(null);
     } catch (error) {
       result.error("setFocusPointFailed", "Could not set focus point.", null);
@@ -286,24 +340,6 @@ export class Camera implements CameraCaptureStateListener {
     } catch (error) {
       result.error("setZoomLevelFailed", "Could not set exposure point.", null);
     }
-  }
-
-  public lockCaptureOrientation(orientation: DeviceOrientation): void {
-    this.cameraFeatures.getSensorOrientation().lockCaptureOrientation(orientation);
-  }
-
-  public unlockCaptureOrientation(): void {
-    this.cameraFeatures.getSensorOrientation().unlockCaptureOrientation();
-  }
-
-  public pausePreview(): void {
-    // todo:
-    this.pausedPreview = true;
-  }
-
-  public resumePreview(): void {
-    // todo:
-    this.pausedPreview = false;
   }
 
   setExposurePoint(result: MethodResult, point: Point) {
@@ -437,8 +473,17 @@ export class Camera implements CameraCaptureStateListener {
     this.lockAutoFocus();
   }
 
+  private takePictureAfterPrecapture(): void {
+    // todo:
+
+  }
+
+  public stopBackgroundThread() {
+    // todo:
+  }
+
   // todo:
-  private runPrecaptureSequence() {
+  private runPrecaptureSequence(): void {
 
   }
 
@@ -528,55 +573,6 @@ export class Camera implements CameraCaptureStateListener {
     this.captureFile = null;
   }
 
-  startPreview() {
-    if (this.recordingVideo) {
-      this.startPreviewWithVideoRendererStream();
-    } else {
-      this.startRegularPreview();
-    }
-  }
-
-  async startRegularPreview() {
-    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-    let previewProfile = this.cameraOutputCapability.previewProfiles[0];
-    let rSurfaceId = await this.imageReceiver?.getReceivingSurfaceId();
-    this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, rSurfaceId);
-    let photoProfile = this.cameraOutputCapability.photoProfiles[0];
-    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
-
-    this.session = this.cameraManager.createCaptureSession();
-    this.session.beginConfig();
-    this.session.addInput(this.cameraInput);
-    this.session.addOutput(this.previewOutput);
-    this.session.addOutput(this.photoOutPut);
-    await this.session.commitConfig();
-    await this.session.start();
-  }
-
-  startPreviewWithVideoRendererStream() {
-    if (this.videoRenderer == null) return;
-
-    const lockedOrientation: DeviceOrientation | null =
-      this.cameraFeatures.getSensorOrientation().getLockedCaptureOrientation();
-    let orientationManager: DeviceOrientationManager =
-      this.cameraFeatures.getSensorOrientation().getDeviceOrientationManager();
-
-    let rotation: number = 0;
-    if (orientationManager != null) {
-      rotation =
-        lockedOrientation == null
-          ? orientationManager.getVideoOrientation()
-          : orientationManager.getVideoOrientation(lockedOrientation);
-    }
-
-    if (this.cameraProperties.getLensFacing() != this.initialCameraFacing) {
-      rotation = (rotation + 180) % 360;
-    }
-    this.videoRenderer.setRotation(rotation);
-
-    this.createCaptureSession();
-  }
-
   async pauseVideoRecording(result: MethodResult) {
 
     if (!this.recordingVideo) {
@@ -619,46 +615,6 @@ export class Camera implements CameraCaptureStateListener {
     result.success(null);
   }
 
-  startPreviewWithImageStream(imageStreamChannel: EventChannel) {
-    // todo:
-    this.setStreamHandler(imageStreamChannel);
-  }
-
-  async prepareMediaRecorder(cameraManager: camera.CameraManager,
-                             cameraOutputCapability: camera.CameraOutputCapability, url: string) {
-    Log.i(TAG, "prepareMediaRecorder");
-    if (this.avRecorder != null) {
-      this.avRecorder.release();
-    }
-
-    this.closeRenderer();
-
-    //let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
-
-    let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
-    let aVRecorderProfile: media.AVRecorderProfile = {
-      fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
-      videoBitrate: 100000, // 视频比特率
-      videoCodec: media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
-      videoFrameWidth: 640, // 视频分辨率的宽
-      videoFrameHeight: 480, // 视频分辨率的高
-      videoFrameRate: 30 // 视频帧率
-    };
-    let aVRecorderConfig: media.AVRecorderConfig = {
-      videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
-      profile: aVRecorderProfile,
-      url: url,
-      rotation: 90 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
-    };
-
-    this.avRecorder = await media.createAVRecorder();
-    // 设置视频录制的参数
-    this.avRecorder.prepare(aVRecorderConfig);
-
-    this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
-
-  }
-
   closeRenderer() {
 
     if (this.videoRenderer != null) {
@@ -667,7 +623,6 @@ export class Camera implements CameraCaptureStateListener {
     }
 
   }
-
 
   async startCapture(record: boolean, stream: boolean) {
 
@@ -679,27 +634,93 @@ export class Camera implements CameraCaptureStateListener {
     this.createCaptureSession();
   }
 
-
-  createCaptureSession() {
-    // Close any existing capture session.
-    this.session = null;
-
-    // Create a new capture builder.
-    // this.previewRequestBuilder = cameraDevice.createCaptureRequest(templateType);
-
-    let resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
-    this.flutterTexture.getTextureId();
-
-    /*this.cameras= this.cameraManager.getSupportedCameras();
-    let cameraDevice: camera.CameraDevice = this.cameras[0];
-    let cameraModes: Array<camera.CameraMode> = this.modeManager.getSupportedModes(cameraDevice);*/
-
-
+  public lockCaptureOrientation(orientation: DeviceOrientation): void {
+    this.cameraFeatures.getSensorOrientation().lockCaptureOrientation(orientation);
   }
 
+  public unlockCaptureOrientation(): void {
+    this.cameraFeatures.getSensorOrientation().unlockCaptureOrientation();
+  }
 
-  public stopBackgroundThread() {
+  public pausePreview(): void {
     // todo:
+    this.pausedPreview = true;
+  }
+
+  public resumePreview(): void {
+    // todo:
+    this.pausedPreview = false;
+  }
+
+  startPreview() {
+    if (this.recordingVideo) {
+      this.startPreviewWithVideoRendererStream();
+    } else {
+      this.startRegularPreview();
+    }
+  }
+
+  async startRegularPreview() {
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+    let previewProfile = this.cameraOutputCapability.previewProfiles[0];
+    let rSurfaceId = await this.imageReceiver?.getReceivingSurfaceId();
+    this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, rSurfaceId);
+    let photoProfile = this.cameraOutputCapability.photoProfiles[0];
+    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+
+    this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO) as camera.PhotoSession;
+    this.session.beginConfig();
+    this.session.addInput(this.cameraInput);
+    this.session.addOutput(this.previewOutput);
+    this.session.addOutput(this.photoOutPut);
+    await this.session.commitConfig();
+    await this.session.start();
+  }
+
+  startPreviewWithVideoRendererStream() {
+    if (this.videoRenderer == null) return;
+
+    const lockedOrientation: DeviceOrientation | null =
+      this.cameraFeatures.getSensorOrientation().getLockedCaptureOrientation();
+    let orientationManager: DeviceOrientationManager =
+      this.cameraFeatures.getSensorOrientation().getDeviceOrientationManager();
+
+    let rotation: number = 0;
+    if (orientationManager != null) {
+      rotation =
+        lockedOrientation == null
+          ? orientationManager.getVideoOrientation()
+          : orientationManager.getVideoOrientation(lockedOrientation);
+    }
+
+    if (this.cameraProperties.getLensFacing() != this.initialCameraFacing) {
+      rotation = (rotation + 180) % 360;
+    }
+    this.videoRenderer.setRotation(rotation);
+
+    this.createCaptureSession();
+  }
+
+  startPreviewWithImageStream(imageStreamChannel: EventChannel) {
+    // todo:
+    this.setStreamHandler(imageStreamChannel);
+  }
+
+  public async onImageAvailable(receiver: image.ImageReceiver) {
+    let image: image.Image = await receiver.readNextImage()
+    if (image == null) {
+      return;
+    }
+
+    // todo:
+    // taskpool.execute(() => {
+    //   new ImageSaver(
+    //     image,
+    //     this.captureFile,
+    //
+    //   );
+    // });
+    this.cameraCaptureCallback.setCameraState(CameraState.STATE_PREVIEW);
   }
 
   prepareRecording(result: MethodResult): void {
@@ -751,11 +772,12 @@ export class Camera implements CameraCaptureStateListener {
     this.imageStreamReader.subscribeListener(this.captureProps, imageStreamSink);
   }
 
-
   closeCaptureSession(): void {
-    this.session?.stop();
-    this.session?.release();
-    this.session = null;
+    if (this.session != null) {
+      this.session.stop();
+      this.session.release();
+      this.session = null;
+    }
   }
 
   public close(): void {
@@ -771,7 +793,6 @@ export class Camera implements CameraCaptureStateListener {
     this.avRecorder = null;
 
     this.stopBackgroundThread();
-
 
     this.cameraDevice = null;
     this.closeCaptureSession();

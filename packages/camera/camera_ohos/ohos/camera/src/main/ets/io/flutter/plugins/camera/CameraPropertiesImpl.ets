@@ -19,7 +19,7 @@ export class CameraPropertiesImpl implements CameraProperties {
     return {} as Rect
   }
 
-  getControlAutoExposureCompensationRange(captureSession: camera.CaptureSession): Array<number> {
+  getControlAutoExposureCompensationRange(captureSession: camera.PhotoSession | camera.VideoSession): Array<number> {
     let biasRangeArray: Array<number> = [];
     try {
       biasRangeArray = captureSession.getExposureBiasRange();

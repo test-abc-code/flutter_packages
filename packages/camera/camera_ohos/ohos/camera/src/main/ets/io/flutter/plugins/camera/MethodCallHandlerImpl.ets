@@ -13,13 +13,13 @@ import { Point } from './features/Point';
 import { CameraUtils } from './CameraUtils';
 import { DartMessenger } from './DartMessenger';
 import { CameraProperties } from './CameraProperties';
-import { CameraPermissions } from './CameraPermissions';
-import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { FlashMode } from './features/flash/FlashMode';
-import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
+import { CameraPermissions } from './CameraPermissions';
 import { FocusMode } from './features/autofocus/FocusMode';
-import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
+import { CameraPropertiesImpl } from './CameraPropertiesImpl';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
+import { CameraFeatureFactoryImpl } from './features/CameraFeatureFactoryImpl';
+import { ResolutionPreset, ResolutionPreset_valueOf } from './types/ResolutionPreset';
 import { DeviceOrientation } from './features/sensororientation/DeviceOrientationManager';
 
 const TAG: string = "MethodCallHandlerImpl";
