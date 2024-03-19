@@ -5,6 +5,7 @@ import { ArrayList, HashMap } from '@kit.ArkTS';
 import { Size } from '@kit.ArkUI';
 import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
 import taskPool from '@ohos.taskpool';
+import { ByteBuffer } from '@ohos/flutter_ohos';
 
 export class ImageStreamReader {
   private readonly dartImageFormat: number;
@@ -70,6 +71,19 @@ export class ImageStreamReader {
 
   public parsePlanesForYCBCR422SP(_image: image.Image): ArrayList<HashMap<string, object>> {
     let planes: ArrayList<HashMap<string, object>> = new ArrayList();
+    let imageBuffer: Array<ArrayBuffer> = new Array();
+    Object.values(image.ComponentType).forEach(async (value) => {
+      _image.getComponent(value as number).then((component: image.Component) => {
+        imageBuffer.push(component.byteBuffer);
+      })
+    })
+    // let bytes: ByteBuffer = this.imageStreamReaderUtils.yuv420ThreePlanesToNv21(_image, _image.size.width, _image.size.height);
+    let planeBuffer: HashMap<string, Object> = new HashMap<string, Object>();
+    planeBuffer.set("bytesPerRow", _image.size.width);
+    planeBuffer.set("bytesPerPixel", 1);
+    // planeBuffer.set("bytes", bytes);
+    planeBuffer.set("bytes", imageBuffer);
+    planes.add(planeBuffer);
     return planes;
   }
 
