@@ -1,4 +1,3 @@
-import taskpool from '@ohos.taskpool';
 import { HashMap } from '@kit.ArkTS';
 import { MethodChannel } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
@@ -58,8 +57,8 @@ export class DartMessenger {
     let args: HashMap<String, Object> = new HashMap();
     args.set("previewWidth", previewWidth);
     args.set("previewHeight", previewHeight);
-    args.set("exposureMode", exposureMode);
-    args.set("focusMode", focusMode);
+    args.set("exposureMode", 'auto');
+    args.set("focusMode", 'auto');
     args.set("exposurePointSupported", exposurePointSupported);
     args.set("focusPointSupported", focusPointSupported);
     this.sendCameraEvent(CameraEventType.INITIALIZED, args);
@@ -81,19 +80,18 @@ export class DartMessenger {
     if (this.cameraChannel == null) {
       return;
     }
-    taskpool.execute(() => this.cameraChannel.invokeMethod(eventType, args));
+    this.cameraChannel.invokeMethod(eventType, args)
   }
 
   sendDeviceEvent(eventType: DeviceEventType, args: HashMap<String, Object> = new HashMap()) {
     if (this.deviceChannel == null) {
       return;
     }
-
-    taskpool.execute(() => this.deviceChannel.invokeMethod(eventType, args));
+    this.deviceChannel.invokeMethod(eventType, args)
   }
 
   finish(result: MethodResult, payload?: Object) {
-    taskpool.execute(() => result.success(payload));
+    result.success(payload);
   }
 
   public error(
@@ -101,6 +99,6 @@ export class DartMessenger {
     errorCode: string,
     errorMessage?: string,
     errorDetails?: Object) {
-    taskpool.execute(() => result.error(errorCode, errorMessage, errorDetails));
+    result.error(errorCode, errorMessage, errorDetails);
   }
 }
