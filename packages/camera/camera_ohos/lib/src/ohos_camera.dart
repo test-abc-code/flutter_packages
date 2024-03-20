@@ -15,7 +15,7 @@ import 'type_conversion.dart';
 import 'utils.dart';
 
 const MethodChannel _channel =
-    MethodChannel('plugins.flutter.io/camera_ohos');
+MethodChannel('plugins.flutter.io/camera_ohos');
 
 /// The Ohos implementation of [CameraPlatform] that uses method channels.
 class OhosCamera extends CameraPlatform {
@@ -41,7 +41,7 @@ class OhosCamera extends CameraPlatform {
   /// the plugin as it may break or change at any time.
   @visibleForTesting
   final StreamController<CameraEvent> cameraEventStreamController =
-      StreamController<CameraEvent>.broadcast();
+  StreamController<CameraEvent>.broadcast();
 
   /// The controller we need to broadcast the different events coming
   /// from handleMethodCall, specific to general device events.
@@ -49,7 +49,7 @@ class OhosCamera extends CameraPlatform {
   /// It is a `broadcast` because multiple controllers will connect to
   /// different stream views of this Controller.
   late final StreamController<DeviceEvent> _deviceEventStreamController =
-      _createDeviceEventStreamController();
+  _createDeviceEventStreamController();
 
   StreamController<DeviceEvent> _createDeviceEventStreamController() {
     // Set up the method handler lazily.
@@ -82,7 +82,7 @@ class OhosCamera extends CameraPlatform {
         return CameraDescription(
           name: camera['name']! as String,
           lensDirection:
-              parseCameraLensDirection(camera['lensFacing']! as String),
+          parseCameraLensDirection(camera['lensFacing']! as String),
           sensorOrientation: camera['sensorOrientation']! as int,
         );
       }).toList();
@@ -92,11 +92,10 @@ class OhosCamera extends CameraPlatform {
   }
 
   @override
-  Future<int> createCamera(
-    CameraDescription cameraDescription,
-    ResolutionPreset? resolutionPreset, {
-    bool enableAudio = false,
-  }) async {
+  Future<int> createCamera(CameraDescription cameraDescription,
+      ResolutionPreset? resolutionPreset, {
+        bool enableAudio = false,
+      }) async {
     try {
       final Map<String, dynamic>? reply = await _channel
           .invokeMapMethod<String, dynamic>('create', <String, dynamic>{
@@ -114,15 +113,14 @@ class OhosCamera extends CameraPlatform {
   }
 
   @override
-  Future<void> initializeCamera(
-    int cameraId, {
+  Future<void> initializeCamera(int cameraId, {
     ImageFormatGroup imageFormatGroup = ImageFormatGroup.unknown,
   }) {
     _channels.putIfAbsent(cameraId, () {
       final MethodChannel channel =
-          MethodChannel('plugins.flutter.io/camera_ohos/camera$cameraId');
+      MethodChannel('plugins.flutter.io/camera_ohos/camera$cameraId');
       channel.setMethodCallHandler(
-          (MethodCall call) => handleCameraMethodCall(call, cameraId));
+              (MethodCall call) => handleCameraMethodCall(call, cameraId));
       return channel;
     });
 
@@ -143,7 +141,7 @@ class OhosCamera extends CameraPlatform {
       // will fail upcoming analysis checks with
       // https://github.com/flutter/flutter/issues/105750.
       // ignore: body_might_complete_normally_catch_error
-      (Object error, StackTrace stackTrace) {
+          (Object error, StackTrace stackTrace) {
         if (error is! PlatformException) {
           // ignore: only_throw_errors
           throw error;
@@ -204,10 +202,8 @@ class OhosCamera extends CameraPlatform {
   }
 
   @override
-  Future<void> lockCaptureOrientation(
-    int cameraId,
-    DeviceOrientation orientation,
-  ) async {
+  Future<void> lockCaptureOrientation(int cameraId,
+      DeviceOrientation orientation,) async {
     await _channel.invokeMethod<String>(
       'lockCaptureOrientation',
       <String, dynamic>{
@@ -288,7 +284,8 @@ class OhosCamera extends CameraPlatform {
   }
 
   @override
-  Future<void> pauseVideoRecording(int cameraId) => _channel.invokeMethod<void>(
+  Future<void> pauseVideoRecording(int cameraId) =>
+      _channel.invokeMethod<void>(
         'pauseVideoRecording',
         <String, dynamic>{'cameraId': cameraId},
       );
@@ -329,12 +326,13 @@ class OhosCamera extends CameraPlatform {
 
   void _startStreamListener() {
     const EventChannel cameraEventChannel =
-        EventChannel('plugins.flutter.io/camera_ohos/imageStream');
+    EventChannel('plugins.flutter.io/camera_ohos/imageStream');
     _platformImageStreamSubscription =
         cameraEventChannel.receiveBroadcastStream().listen((dynamic imageData) {
-      _frameStreamController!
-          .add(cameraImageFromPlatformData(imageData as Map<dynamic, dynamic>));
-    });
+          _frameStreamController!
+              .add(
+              cameraImageFromPlatformData(imageData as Map<dynamic, dynamic>));
+        });
   }
 
   FutureOr<void> _onFrameStreamCancel() async {
@@ -591,11 +589,11 @@ class OhosCamera extends CameraPlatform {
         final Map<String, Object?> arguments = _getArgumentDictionary(call);
         cameraEventStreamController.add(CameraInitializedEvent(
           cameraId,
-          arguments['previewWidth']! as double,
-          arguments['previewHeight']! as double,
-          deserializeExposureMode(arguments['exposureMode']! as String),
+          (arguments['previewWidth']! as int).toDouble(),
+          (arguments['previewHeight']! as int).toDouble(),
+          deserializeExposureMode(arguments['exposureMode']!.toString()),
           arguments['exposurePointSupported']! as bool,
-          deserializeFocusMode(arguments['focusMode']! as String),
+          deserializeFocusMode(arguments['focusMode']!.toString()),
           arguments['focusPointSupported']! as bool,
         ));
         break;
