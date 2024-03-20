@@ -1,6 +1,6 @@
 import camera from '@ohos.multimedia.camera';
 
-export class ExposureMode{
+export class ExposureMode {
   public static getValueForString(modeStr: string): camera.ExposureMode | null {
     switch (modeStr) {
       case 'auto':
@@ -9,6 +9,17 @@ export class ExposureMode{
         return camera.ExposureMode.EXPOSURE_MODE_LOCKED;
       default:
         return null;
+    }
+  }
+
+  public static getValueForMode(mode: camera.ExposureMode): string {
+    switch (mode) {
+      case camera.ExposureMode.EXPOSURE_MODE_AUTO:
+        return 'auto';
+      case camera.ExposureMode.EXPOSURE_MODE_LOCKED:
+        return 'locked';
+      default:
+        return 'auto';
     }
   }
 }

@@ -15,13 +15,12 @@ export class AutoFocusFeature extends CameraFeature<camera.FocusMode> {
     return "AutoFocusFeature";
   }
 
-  getValue(): camera.FocusMode {
-    return this.currentSetting;
+  setValue(value: camera.FocusMode): void {
+    this.currentSetting = value;
   }
 
-  setValue(value: camera.FocusMode): void {
-
-    this.currentSetting = value;
+  getValue(): camera.FocusMode {
+    return this.currentSetting;
   }
 
   public checkIsSupported(): boolean {

@@ -15,4 +15,19 @@ export class FlashMode {
         return null;
     }
   }
+
+  public static getValueForMode(mode: camera.FlashMode): string {
+    switch (mode) {
+      case camera.FlashMode.FLASH_MODE_CLOSE:
+        return 'off';
+      case camera.FlashMode.FLASH_MODE_AUTO:
+        return 'auto';
+      case camera.FlashMode.FLASH_MODE_ALWAYS_OPEN:
+        return 'always';
+      case camera.FlashMode.FLASH_MODE_OPEN:
+        return 'torch';
+      default:
+        return 'auto';
+    }
+  }
 }

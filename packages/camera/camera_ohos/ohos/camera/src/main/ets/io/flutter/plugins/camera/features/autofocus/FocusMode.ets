@@ -11,4 +11,15 @@ export class FocusMode {
         return null;
     }
   }
+
+  public static getValueForMode(mode: camera.FocusMode): string {
+    switch (mode) {
+      case camera.FocusMode.FOCUS_MODE_AUTO:
+        return 'auto';
+      case camera.FocusMode.FOCUS_MODE_LOCKED:
+        return 'locked';
+      default:
+        return 'auto';
+    }
+  }
 }

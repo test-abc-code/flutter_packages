@@ -34,6 +34,8 @@ import { ExposureOffsetFeature } from './features/exposureoffset/ExposureOffsetF
 import { FocusPointFeature } from './features/focuspoint/FocusPointFeature';
 import { ZoomLevelFeature } from './features/zoomlevel/ZoomLevelFeature';
 import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
+import { FocusMode } from './features/autofocus/FocusMode';
+import { ExposureMode } from './features/exposurelock/ExposureMode';
 
 const TAG = "Camera";
 
@@ -187,8 +189,8 @@ export class Camera implements CameraCaptureStateListener {
           this.dartMessenger.sendCameraInitializedEvent(
             resolutionFeature.getPreviewSize().width,
             resolutionFeature.getPreviewSize().height,
-            this.cameraFeatures.getExposureLock().getValue(),
-            this.cameraFeatures.getAutoFocus().getValue(),
+            ExposureMode.getValueForMode(this.cameraFeatures.getExposureLock().getValue()),
+            FocusMode.getValueForMode(this.cameraFeatures.getAutoFocus().getValue()),
             this.cameraFeatures.getExposurePoint().checkIsSupported(),
             this.cameraFeatures.getFocusPoint().checkIsSupported()
           )
@@ -741,15 +743,15 @@ export class Camera implements CameraCaptureStateListener {
   private setStreamHandler(imageStreamChannel: EventChannel): void {
     let that = this;
     let streamHandler: StreamHandler = {
-        onListen(args: ESObject, imageStreamSink: EventSink): void {
-          that.setImageStreamImageAvailableListener(imageStreamSink);
-        },
-        onCancel(args: ESObject): void {
-          if(that.imageStreamReader == null) {
-            return
-          }
-          that.imageStreamReader.removeListener()
+      onListen(args: ESObject, imageStreamSink: EventSink): void {
+        that.setImageStreamImageAvailableListener(imageStreamSink);
+      },
+      onCancel(args: ESObject): void {
+        if (that.imageStreamReader == null) {
+          return
         }
+        that.imageStreamReader.removeListener()
+      }
     }
     imageStreamChannel.setStreamHandler(streamHandler)
   }
