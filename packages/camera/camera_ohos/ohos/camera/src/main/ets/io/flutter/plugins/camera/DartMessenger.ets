@@ -5,7 +5,6 @@ import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/B
 import { CameraUtils } from './CameraUtils';
 import { FocusMode } from './features/autofocus/FocusMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
-import assertFalse from '@ohos/hypium/src/main/module/assert/assertFalse';
 
 enum DeviceOrientation {
   PORTRAIT_UP = "DeviceOrientation.portraitUp",
@@ -47,12 +46,9 @@ export class DartMessenger {
     focusMode: FocusMode,
     exposurePointSupported: boolean,
     focusPointSupported: boolean) {
-    assertFalse(previewWidth == null);
-    assertFalse(previewHeight == null);
-    assertFalse(exposureMode == null);
-    assertFalse(focusMode == null);
-    assertFalse(exposurePointSupported == null);
-    assertFalse(focusPointSupported == null);
+    if(previewWidth == null || previewHeight == null || exposureMode == null || focusMode == null ||exposurePointSupported==null || focusPointSupported == null){
+      return;
+    }
 
     let args: HashMap<String, Object> = new HashMap();
     args.set("previewWidth", previewWidth);
