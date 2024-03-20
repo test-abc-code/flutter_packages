@@ -4,7 +4,6 @@ import { ImageStreamReaderUtils } from './ImageStreamReaderUtils';
 import { ArrayList, HashMap } from '@kit.ArkTS';
 import { Size } from '@kit.ArkUI';
 import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
-import taskPool from '@ohos.taskpool';
 import { ByteBuffer } from '@ohos/flutter_ohos';
 
 export class ImageStreamReader {
@@ -40,14 +39,14 @@ export class ImageStreamReader {
       let sensorSensitivity: number = captureProps.getLastSensorSensitivity();
       imageBuffer.set('sensorSensitivity', sensorSensitivity == null ? null : sensorSensitivity);
 
-      taskPool.execute(() => imageStreamSink.success(imageBuffer))
+      imageStreamSink.success(imageBuffer)
       _image.release()
 
     } catch (e) {
-      taskPool.execute(() => imageStreamSink.error(
+      imageStreamSink.error(
         "IllegalStateException",
         "Caught IllegalStateException: " + e.getMessage(),
-        null))
+        null)
       _image.release()
     }
   }
