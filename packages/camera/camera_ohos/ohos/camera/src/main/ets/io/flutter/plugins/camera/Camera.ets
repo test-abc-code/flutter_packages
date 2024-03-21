@@ -171,48 +171,45 @@ export class Camera implements CameraCaptureStateListener {
       1
     )
 
-    this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
     this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
     this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
-    this.cameraInput.open((err: BusinessError) => {
-      if (err) {
-        this.close();
-        let errorDescription: string;
-        switch (err.code) {
-          case camera.CameraErrorCode.INVALID_ARGUMENT:
-            errorDescription = "Can not use camera cause of conflict.";
-            break;
-          case camera.CameraErrorCode.DEVICE_DISABLED:
-            errorDescription = "Camera disabled cause of security reason.";
-            break;
-          case camera.CameraErrorCode.SERVICE_FATAL_ERROR:
-            errorDescription = "Camera service fatal error.";
-            break;
-          default:
-            errorDescription = "Unknown camera error";
+    this.cameraInput.open()
+      .then(() => {
+        try {
+          this.startPreview();
+          if (!this.recordingVideo) {
+            this.dartMessenger.sendCameraInitializedEvent(
+              resolutionFeature.getPreviewSize().width,
+              resolutionFeature.getPreviewSize().height,
+              ExposureMode.getValueForMode(this.cameraFeatures.getExposureLock().getValue()),
+              FocusMode.getValueForMode(this.cameraFeatures.getAutoFocus().getValue()),
+              this.cameraFeatures.getExposurePoint().checkIsSupported(),
+              this.cameraFeatures.getFocusPoint().checkIsSupported()
+            )
+          }
+        } catch (e) {
+          this.dartMessenger.sendCameraErrorEvent(e.message);
+          this.close();
         }
-        this.dartMessenger.sendCameraErrorEvent(errorDescription);
-        return;
+      }).catch((err: BusinessError) => {
+      this.close();
+      let errorDescription: string;
+      switch (err.code) {
+        case camera.CameraErrorCode.INVALID_ARGUMENT:
+          errorDescription = "Can not use camera cause of conflict.";
+          break;
+        case camera.CameraErrorCode.DEVICE_DISABLED:
+          errorDescription = "Camera disabled cause of security reason.";
+          break;
+        case camera.CameraErrorCode.SERVICE_FATAL_ERROR:
+          errorDescription = "Camera service fatal error.";
+          break;
+        default:
+          errorDescription = "Unknown camera error";
       }
-      try {
-        this.startPreview();
-        if (!this.recordingVideo) {
-          this.dartMessenger.sendCameraInitializedEvent(
-            resolutionFeature.getPreviewSize().width,
-            resolutionFeature.getPreviewSize().height,
-            ExposureMode.getValueForMode(this.cameraFeatures.getExposureLock().getValue()),
-            FocusMode.getValueForMode(this.cameraFeatures.getAutoFocus().getValue()),
-            this.cameraFeatures.getExposurePoint().checkIsSupported(),
-            this.cameraFeatures.getFocusPoint().checkIsSupported()
-          )
-        }
-      } catch (e) {
-        this.dartMessenger.sendCameraErrorEvent(e.message);
-        this.close();
-      }
+      this.dartMessenger.sendCameraErrorEvent(errorDescription);
     });
   }
-
 
   getDeviceOrientationManager(): DeviceOrientationManager {
     return this.cameraFeatures?.getSensorOrientation().getDeviceOrientationManager();
@@ -558,8 +555,8 @@ export class Camera implements CameraCaptureStateListener {
   async startRegularPreview() {
     this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
     let previewProfile = this.cameraOutputCapability.previewProfiles[0];
-    let rSurfaceId = await this.imageReceiver?.getReceivingSurfaceId();
-    this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, rSurfaceId);
+    this.previewOutput =
+      this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId().toString());
     let photoProfile = this.cameraOutputCapability.photoProfiles[0];
     this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
 

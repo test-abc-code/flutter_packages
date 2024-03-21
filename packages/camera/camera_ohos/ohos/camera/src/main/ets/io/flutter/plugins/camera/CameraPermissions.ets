@@ -4,7 +4,7 @@ import { BusinessError } from '@ohos.base';
 
 type ResultCallback = (errCode: string | null, errDesc: string | null) => void;
 
-const cameraPermission: Array<Permissions> = ['ohos.permission.CAMERA'];
+const cameraPermission: Array<Permissions> = ['ohos.permission.CAMERA', 'ohos.permission.MICROPHONE'];
 const audioPermission: Array<Permissions> = ['ohos.permission.CAPTURE_VOICE_DOWNLINK_AUDIO'];
 
 async function checkAccessToken(permission: Permissions): Promise<abilityAccessCtrl.GrantStatus> {

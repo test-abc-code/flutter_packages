@@ -33,6 +33,9 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private methodChannel: MethodChannel;
   private imageStreamChannel: EventChannel;
   private camera: Camera | null = null;
+  private flutterSurfaceTexture: SurfaceTextureEntry | null = null;
+  private textureId: number = -1;
+  private surfaceId: number = -1;
 
   constructor(
     ability: UIAbility,
@@ -51,9 +54,24 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.methodChannel.setMethodCallHandler(this);
   }
 
+  private getTextureId(): number {
+    return this.textureId;
+  }
+
+
   public onMethodCall(call: MethodCall, result: MethodResult): void {
     console.info(TAG, 'onMethodCall', call.method);
     switch (call.method) {
+      case 'registerTexture': {
+        this.registerCameraTexture();
+        result.success(this.textureId);
+        break;
+      }
+      case 'unregisterTexture': {
+        this.unregisterTexture(call.argument('textureId'));
+        result.success(null);
+        break;
+      }
       case 'availableCameras': {
         try {
           result.success(CameraUtils.getAvailableCameras(this.context))
@@ -342,6 +360,16 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     }
   }
 
+  private registerCameraTexture(): void {
+    this.textureId = this.textureRegistry.getTextureId();
+    // this.surfaceId = this.textureRegistry!.registerTexture(this.textureId)!.getSurfaceId();
+    this.flutterSurfaceTexture = this.textureRegistry.registerTexture(this.textureId);
+  }
+
+  private unregisterTexture(textureId: number): void {
+    this.textureRegistry!.unregisterTexture(textureId);
+  }
+
   stopListening(): void {
     this.methodChannel.setMethodCallHandler(null);
   }
@@ -351,11 +379,9 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     let preset: string = call.argument('resolutionPreset');
     let enableAudio: boolean = call.argument('enableAudio');
 
-    const flutterSurfaceTexture: SurfaceTextureEntry =
-      this.textureRegistry.createSurfaceTexture();
     const dartMessenger: DartMessenger =
       new DartMessenger(
-        this.messenger, flutterSurfaceTexture.getTextureId());
+        this.messenger, this.flutterSurfaceTexture!.getTextureId());
     const cameraProperties: CameraProperties =
       new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
@@ -363,7 +389,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.camera =
       new Camera(
         this.ability,
-        flutterSurfaceTexture,
+        this.flutterSurfaceTexture!,
         new CameraFeatureFactoryImpl(),
         dartMessenger,
         cameraProperties,
@@ -371,7 +397,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         enableAudio);
 
     const reply: HashMap<String, Object> = new HashMap();
-    reply.set('cameraId', flutterSurfaceTexture.getTextureId()); // todo:返回的这个cameraId到底是用于做什么的，是否需要和android一样取flutterSurfaceTexture.id?
+    reply.set('cameraId', this.flutterSurfaceTexture!.getTextureId()); // todo:返回的这个cameraId到底是用于做什么的，是否需要和android一样取flutterSurfaceTexture.id?
     result.success(reply);
   }
 

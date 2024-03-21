@@ -6,6 +6,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:math';
 
+import 'package:camera_ohos/camera_ohos.dart';
 import 'package:camera_platform_interface/camera_platform_interface.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -72,9 +73,14 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
 
+  int textureId = -1;
+
   @override
   void initState() {
     super.initState();
+
+    newTexture();
+
     _ambiguate(WidgetsBinding.instance)?.addObserver(this);
 
     _flashModeControlRowAnimationController = AnimationController(
@@ -125,6 +131,14 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     } else if (state == AppLifecycleState.resumed) {
       _initializeCameraController(cameraController.description);
     }
+  }
+
+  void newTexture() async {
+    await (CameraPlatform.instance as OhosCamera)
+        .registerTexture()
+        .then((value) => setState(() {
+              this.textureId = value;
+            }));
   }
 
   @override
