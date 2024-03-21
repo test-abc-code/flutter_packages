@@ -185,7 +185,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
       case 'getMinExposureOffset': {
         try {
-          result.success(this.camera!.getMinExposureOffset());
+          let mixExposureOffset: number = this.camera!.getMinExposureOffset();
+          result.success(mixExposureOffset);
         } catch (e) {
           this.handleException(e, result);
         }
@@ -193,7 +194,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
       case 'getMaxExposureOffset': {
         try {
-          result.success(this.camera!.getMaxExposureOffset());
+          let maxExposureOffset: number = this.camera!.getMaxExposureOffset();
+          result.success(maxExposureOffset);
         } catch (e) {
           this.handleException(e, result);
         }
@@ -201,7 +203,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       }
       case 'getExposureOffsetStepSize': {
         try {
-          result.success(this.camera!.getExposureOffsetStepSize());
+          let exposureOffsetStepSize: number = this.camera!.getExposureOffsetStepSize();
+          result.success(exposureOffsetStepSize);
         } catch (e) {
           this.handleException(e, result);
         }

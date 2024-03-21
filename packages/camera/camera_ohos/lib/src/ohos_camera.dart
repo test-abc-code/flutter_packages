@@ -398,37 +398,37 @@ class OhosCamera extends CameraPlatform {
 
   @override
   Future<double> getMinExposureOffset(int cameraId) async {
-    final double? minExposureOffset = await _channel.invokeMethod<double>(
+    final int? minExposureOffset = await _channel.invokeMethod<int>(
       'getMinExposureOffset',
       <String, dynamic>{'cameraId': cameraId},
     );
 
-    return minExposureOffset!;
+    return minExposureOffset!.toDouble();
   }
 
   @override
   Future<double> getMaxExposureOffset(int cameraId) async {
-    final double? maxExposureOffset = await _channel.invokeMethod<double>(
+    final int? maxExposureOffset = await _channel.invokeMethod<int>(
       'getMaxExposureOffset',
       <String, dynamic>{'cameraId': cameraId},
     );
 
-    return maxExposureOffset!;
+    return maxExposureOffset!.toDouble();
   }
 
   @override
   Future<double> getExposureOffsetStepSize(int cameraId) async {
-    final double? stepSize = await _channel.invokeMethod<double>(
+    final int? stepSize = await _channel.invokeMethod<int>(
       'getExposureOffsetStepSize',
       <String, dynamic>{'cameraId': cameraId},
     );
 
-    return stepSize!;
+    return stepSize!.toDouble();
   }
 
   @override
   Future<double> setExposureOffset(int cameraId, double offset) async {
-    final double? appliedOffset = await _channel.invokeMethod<double>(
+    final int? appliedOffset = await _channel.invokeMethod<int>(
       'setExposureOffset',
       <String, dynamic>{
         'cameraId': cameraId,
@@ -436,7 +436,7 @@ class OhosCamera extends CameraPlatform {
       },
     );
 
-    return appliedOffset!;
+    return appliedOffset!.toDouble();
   }
 
   @override
@@ -467,12 +467,12 @@ class OhosCamera extends CameraPlatform {
 
   @override
   Future<double> getMaxZoomLevel(int cameraId) async {
-    final double? maxZoomLevel = await _channel.invokeMethod<double>(
+    final int? maxZoomLevel = await _channel.invokeMethod<int>(
       'getMaxZoomLevel',
       <String, dynamic>{'cameraId': cameraId},
     );
 
-    return maxZoomLevel!;
+    return maxZoomLevel!.toDouble();
   }
 
   @override
