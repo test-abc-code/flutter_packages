@@ -37,6 +37,7 @@ import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin
 import { FocusMode } from './features/autofocus/FocusMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
 
+
 const TAG = "Camera";
 
 const FOUR = 4; // format
@@ -88,6 +89,16 @@ export class Camera implements CameraCaptureStateListener {
   private session: camera.PhotoSession | camera.VideoSession | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
+  private fd: number = -1;
+  private aVRecorderProfile: media.AVRecorderProfile = {
+    fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
+    videoBitrate: 100000, // 视频比特率
+    videoCodec: media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
+    videoFrameWidth: 640, // 视频分辨率的宽
+    videoFrameHeight: 480, // 视频分辨率的高
+    videoFrameRate: 30 // 视频帧率
+  };
+
 
   constructor(
     ability: UIAbility,
@@ -642,31 +653,6 @@ export class Camera implements CameraCaptureStateListener {
       this.avRecorder.release();
     }
 
-    this.closeRenderer();
-
-    // let lockedOrientation = this.cameraFeatures?.getSensorOrientation().getLockedCaptureOrientation();
-
-    let videoProfilesArray: Array<camera.VideoProfile> = cameraOutputCapability.videoProfiles;
-    let aVRecorderProfile: media.AVRecorderProfile = {
-      fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
-      videoBitrate: 100000, // 视频比特率
-      videoCodec: media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
-      videoFrameWidth: 640, // 视频分辨率的宽
-      videoFrameHeight: 480, // 视频分辨率的高
-      videoFrameRate: 30 // 视频帧率
-    };
-    let aVRecorderConfig: media.AVRecorderConfig = {
-      videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
-      profile: aVRecorderProfile,
-      url: url,
-      rotation: 90 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
-    };
-
-    this.avRecorder = await media.createAVRecorder();
-    // 设置视频录制的参数
-    this.avRecorder.prepare(aVRecorderConfig);
-
-    // this.videoOutput = cameraManager.createVideoOutput(videoProfilesArray[0], await this.avRecorder.getInputSurface());
 
   }
 
@@ -682,7 +668,39 @@ export class Camera implements CameraCaptureStateListener {
 
   async startCapture(record: boolean, stream: boolean) {
 
-    let videoId = await this.avRecorder?.getInputSurface();
+    media.createAVRecorder(async (error, recorder) => {
+      if (recorder != null) {
+        this.avRecorder = recorder;
+        // 当前录像配置
+        let aVRecorderConfig: media.AVRecorderConfig = {
+          videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
+          profile: this.aVRecorderProfile,
+          url: `fd://${this.fd}`,
+          rotation: 90 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
+        };
+        await this.avRecorder.prepare(aVRecorderConfig);
+        let videoId = await this.avRecorder.getInputSurface();
+        let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
+        this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
+        this.session?.addOutput(this.videoOutput);
+        await this.session?.commitConfig();
+        await this.session?.start();
+        try {
+          await this.avRecorder.start();
+        } catch (e) {
+          Log.d(TAG,"createAVRecorder error")
+        }
+
+      } else {
+        Log.e(TAG,"startVideo createAVRecorder fail :"+error.message)
+        //Logger.info(TAG, `startVideo createAVRecorder fail, error:${error}`);
+      }
+    });
+
+
+
+
+/*    let videoId = await this.avRecorder?.getInputSurface();
     let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
     this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
     // 向会话中添加录像输出流
@@ -700,7 +718,7 @@ export class Camera implements CameraCaptureStateListener {
     }
 
     // todo 是否需要此逻辑
-    this.createCaptureSession();
+    this.createCaptureSession();*/
   }
 
   // todo 此方法是否需要,ohos已经已经在拍照前创建了captureSession
@@ -720,7 +738,7 @@ export class Camera implements CameraCaptureStateListener {
     try {
       // 生成临时文件
       this.captureFile = fs.openSync(outputDir + '/test.mp4', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-      url = this.captureFile.path;
+      this.fd = this.captureFile.fd;
     } catch (e) {
       result.error("cannotCreateFile", e.getMessage(), null);
       return;
@@ -729,7 +747,7 @@ export class Camera implements CameraCaptureStateListener {
       this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
       this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
       // 准备媒体录像机
-      this.prepareMediaRecorder(this.cameraManager, this.cameraOutputCapability, url);
+      //this.prepareMediaRecorder(this.cameraManager, this.cameraOutputCapability, url);
     } catch (e) {
       this.recordingVideo = false;
       this.captureFile = null;
