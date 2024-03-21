@@ -33,7 +33,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private methodChannel: MethodChannel;
   private imageStreamChannel: EventChannel;
   private camera: Camera | null = null;
-  private flutterSurfaceTexture: SurfaceTextureEntry | null = null;
+  private flutterTexture: SurfaceTextureEntry | null = null;
   private textureId: number = -1;
   private surfaceId: number = -1;
 
@@ -57,7 +57,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private getTextureId(): number {
     return this.textureId;
   }
-
 
   public onMethodCall(call: MethodCall, result: MethodResult): void {
     console.info(TAG, 'onMethodCall', call.method);
@@ -365,8 +364,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
   private registerCameraTexture(): void {
     this.textureId = this.textureRegistry.getTextureId();
-    // this.surfaceId = this.textureRegistry!.registerTexture(this.textureId)!.getSurfaceId();
-    this.flutterSurfaceTexture = this.textureRegistry.registerTexture(this.textureId);
+    this.flutterTexture = this.textureRegistry.registerTexture(this.textureId);
+    this.surfaceId = this.flutterTexture.getSurfaceId();
   }
 
   private unregisterTexture(textureId: number): void {
@@ -383,8 +382,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     let enableAudio: boolean = call.argument('enableAudio');
 
     const dartMessenger: DartMessenger =
-      new DartMessenger(
-        this.messenger, this.flutterSurfaceTexture!.getTextureId());
+      new DartMessenger(this.messenger, this.surfaceId);
     const cameraProperties: CameraProperties =
       new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
@@ -392,7 +390,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.camera =
       new Camera(
         this.ability,
-        this.flutterSurfaceTexture!,
+        this.flutterTexture!,
         new CameraFeatureFactoryImpl(),
         dartMessenger,
         cameraProperties,
@@ -400,7 +398,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         enableAudio);
 
     const reply: HashMap<String, Object> = new HashMap();
-    reply.set('cameraId', this.flutterSurfaceTexture!.getTextureId()); // todo:返回的这个cameraId到底是用于做什么的，是否需要和android一样取flutterSurfaceTexture.id?
+    reply.set('cameraId', this.surfaceId);
     result.success(reply);
   }
 
