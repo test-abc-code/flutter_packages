@@ -5,7 +5,7 @@ export class ExposureMode {
     switch (modeStr) {
       case 'auto':
         return camera.ExposureMode.EXPOSURE_MODE_AUTO;
-      case 'auto':
+      case 'locked':
         return camera.ExposureMode.EXPOSURE_MODE_LOCKED;
       default:
         return null;
