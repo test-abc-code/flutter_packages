@@ -35,7 +35,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private camera: Camera | null = null;
   private flutterTexture: SurfaceTextureEntry | null = null;
   private textureId: number = -1;
-  private surfaceId: number = -1;
 
   constructor(
     ability: UIAbility,
@@ -365,7 +364,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private registerCameraTexture(): void {
     this.textureId = this.textureRegistry.getTextureId();
     this.flutterTexture = this.textureRegistry.registerTexture(this.textureId);
-    this.surfaceId = this.flutterTexture.getSurfaceId();
   }
 
   private unregisterTexture(textureId: number): void {
@@ -382,7 +380,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     let enableAudio: boolean = call.argument('enableAudio');
 
     const dartMessenger: DartMessenger =
-      new DartMessenger(this.messenger, this.surfaceId);
+      new DartMessenger(this.messenger, this.textureId);
     const cameraProperties: CameraProperties =
       new CameraPropertiesImpl(cameraName, CameraUtils.getCameraManager(this.context));
     const resolutionPreset: ResolutionPreset = ResolutionPreset_valueOf(preset);
@@ -398,7 +396,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         enableAudio);
 
     const reply: HashMap<String, Object> = new HashMap();
-    reply.set('cameraId', this.surfaceId);
+    reply.set('cameraId', this.textureId);
     result.success(reply);
   }
 
