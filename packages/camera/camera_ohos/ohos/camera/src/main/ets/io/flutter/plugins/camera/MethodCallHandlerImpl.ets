@@ -53,23 +53,9 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     this.methodChannel.setMethodCallHandler(this);
   }
 
-  private getTextureId(): number {
-    return this.textureId;
-  }
-
   public onMethodCall(call: MethodCall, result: MethodResult): void {
     console.info(TAG, 'onMethodCall', call.method);
     switch (call.method) {
-      case 'registerTexture': {
-        this.registerCameraTexture();
-        result.success(this.textureId);
-        break;
-      }
-      case 'unregisterTexture': {
-        this.unregisterTexture(call.argument('textureId'));
-        result.success(null);
-        break;
-      }
       case 'availableCameras': {
         try {
           result.success(CameraUtils.getAvailableCameras(this.context))
@@ -87,6 +73,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           (errCode: string | null, errDesc: string | null) => {
             if (errCode == null) {
               try {
+                this.registerCameraTexture();
                 this.instantiateCamera(call, result);
               } catch (e) {
                 this.handleException(e, result);
@@ -351,6 +338,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         break;
       }
       case 'dispose': {
+        this.unregisterTexture(call.argument('cameraId'));
         this.camera?.dispose();
         result.success(null);
         break;

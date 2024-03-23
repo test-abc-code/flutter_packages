@@ -90,18 +90,6 @@ class OhosCamera extends CameraPlatform {
     }
   }
 
-  // 注册外接纹理
-  Future<int> registerTexture() async {
-    final int? id = await _channel.invokeMethod<int>('registerTexture');
-    return id!;
-  }
-
-  // 取消注册外接纹理
-  unregisterTexture(int textureId) {
-    _channel.invokeMethod<void>(
-        'unregisterTexture', <String, dynamic>{'textureId': textureId});
-  }
-
   @override
   Future<int> createCamera(
     CameraDescription cameraDescription,

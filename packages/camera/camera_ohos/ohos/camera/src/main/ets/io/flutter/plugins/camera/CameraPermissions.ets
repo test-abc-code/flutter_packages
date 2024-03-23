@@ -61,10 +61,9 @@ export class CameraPermissions {
               callback('errCode', '未授权相机权限');
               return;
             }
-            // 用户授权，可以继续访问目标操作
-            callback(null, null);
           }
-          // 授权成功
+          // 用户授权，可以继续访问目标操作
+          callback(null, null);
         }).catch((err: BusinessError) => {
         console.error(`Failed to request permissions from user. Code is ${err.code}, message is ${err.message}`);
         callback(String(err.code), err.message);
