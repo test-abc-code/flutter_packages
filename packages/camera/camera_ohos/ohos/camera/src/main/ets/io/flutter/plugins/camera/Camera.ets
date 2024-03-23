@@ -36,7 +36,7 @@ import { ZoomLevelFeature } from './features/zoomlevel/ZoomLevelFeature';
 import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
 import { FocusMode } from './features/autofocus/FocusMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
-
+import PhotoAccessHelper from '@ohos.file.photoAccessHelper';
 
 const TAG = "Camera";
 
@@ -87,6 +87,7 @@ export class Camera implements CameraCaptureStateListener {
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
   private session: camera.PhotoSession | camera.VideoSession | null = null;
+  private videoSession: camera.CaptureSession  | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
   private fd: number = -1;
@@ -665,6 +666,8 @@ export class Camera implements CameraCaptureStateListener {
 
   async startCapture(record: boolean, stream: boolean) {
 
+    await this.session?.stop();
+
     media.createAVRecorder(async (error, recorder) => {
       if (recorder != null) {
         this.avRecorder = recorder;
@@ -673,19 +676,33 @@ export class Camera implements CameraCaptureStateListener {
           videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
           profile: this.aVRecorderProfile,
           url: `fd://${this.fd}`,
-          rotation: 90 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
+          rotation: 0 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
         };
         await this.avRecorder.prepare(aVRecorderConfig);
-        let videoId = await this.avRecorder.getInputSurface();
+        //let videoId = await this.avRecorder.getInputSurface();
+        let previewProfile = this.cameraOutputCapability?.previewProfiles[0];
+        this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile,this.flutterTexture.getSurfaceId().toString())
         let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
-        this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
-        this.session?.addOutput(this.videoOutput);
-        await this.session?.commitConfig();
-        await this.session?.start();
+        this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, this.flutterTexture.getSurfaceId().toString());
+        //let photoProfile = this.cameraOutputCapability?.photoProfiles[0];
+        //this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+        this.videoSession = this.cameraManager.createSession(camera.SceneMode.NORMAL_VIDEO) as camera.VideoSession;
+        this.videoSession?.beginConfig();
+        await this.cameraInput?.open();
+        this.videoSession?.addInput(this.cameraInput);
+        this.videoSession?.addOutput(this.previewOutput);
+        if(this.videoSession?.canAddOutput(this.videoOutput)){
+          this.videoSession?.addOutput(this.videoOutput);
+        }
+        await this.videoSession?.commitConfig();
+        this.videoOutput.start();
+        await this.videoSession?.start();
         try {
           await this.avRecorder.start();
         } catch (e) {
+          let err = error as BusinessError;
           Log.d(TAG,"createAVRecorder error")
+          console.error(`Failed to createCameraInput. error: ${JSON.stringify(err)}`);
         }
 
       } else {
@@ -695,27 +712,6 @@ export class Camera implements CameraCaptureStateListener {
     });
 
 
-
-
-/*    let videoId = await this.avRecorder?.getInputSurface();
-    let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
-    this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
-    // 向会话中添加录像输出流
-    this.session?.addOutput(this.videoOutput);
-    // 提交会话配置
-    await this.session?.commitConfig();
-    // 启动会话
-    await this.session?.start();
-
-    if (record) {
-      // 启动录像输出流
-      await this.videoOutput?.start()
-      // 开始录像
-      await this.avRecorder?.start();
-    }
-
-    // todo 是否需要此逻辑
-    this.createCaptureSession();*/
   }
 
   // todo 此方法是否需要,ohos已经已经在拍照前创建了captureSession
@@ -740,17 +736,15 @@ export class Camera implements CameraCaptureStateListener {
       result.error("cannotCreateFile", e.getMessage(), null);
       return;
     }
-    try {
+/*    try {
       this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
       this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-      // 准备媒体录像机
-      //this.prepareMediaRecorder(this.cameraManager, this.cameraOutputCapability, url);
     } catch (e) {
       this.recordingVideo = false;
       this.captureFile = null;
       result.error("videoRecordingFailed", e.getMessage(), null);
       return;
-    }
+    }*/
 
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
   }
