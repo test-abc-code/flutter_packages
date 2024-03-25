@@ -38,6 +38,7 @@ import { FocusMode } from './features/autofocus/FocusMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
 import PhotoAccessHelper from '@ohos.file.photoAccessHelper';
 import systemDateTime from '@ohos.systemDateTime';
+import photoAccessHelper from '@ohos.file.photoAccessHelper';
 
 const TAG = "Camera";
 
@@ -88,7 +89,7 @@ export class Camera implements CameraCaptureStateListener {
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
   private session: camera.PhotoSession | camera.VideoSession | null = null;
-  private videoSession: camera.VideoSession  | null = null;
+  private videoSession: camera.VideoSession | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
   private fd: number = -1;
@@ -104,7 +105,6 @@ export class Camera implements CameraCaptureStateListener {
     videoFrameHeight: 480, // 视频分辨率的高
     videoFrameRate: 30 // 视频帧率
   };
-
 
   constructor(
     ability: UIAbility,
@@ -432,6 +432,18 @@ export class Camera implements CameraCaptureStateListener {
     }
   }
 
+  async savePicture(buffer: ArrayBuffer, img: image.Image) {
+    let phAccessHelper: photoAccessHelper.PhotoAccessHelper
+      = photoAccessHelper.getPhotoAccessHelper(getContext(this));
+    let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
+    let photoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.IMAGE, 'jpg', options);
+    let file: fs.File = fs.openSync(photoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    await fs.write(file.fd, buffer);
+    fs.closeSync(file);
+    img.release();
+    return photoUri;
+  }
+
   /**
    * 保存图片
    * @param buffer
@@ -466,10 +478,7 @@ export class Camera implements CameraCaptureStateListener {
     }
 
     // 触发拍照
-    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-    const photoProfile: camera.Profile = this.cameraOutputCapability.photoProfiles[0];
-    const photoOutput: camera.PhotoOutput = this.cameraManager.createPhotoOutput(photoProfile);
-    photoOutput.capture((err: BusinessError) => {
+    this.photoOutPut?.capture((err: BusinessError) => {
       if (err) {
         console.error(`Failed to capture the photo ${err.code}`);
         this.dartMessenger.sendCameraErrorEvent(err.message);
@@ -615,7 +624,7 @@ export class Camera implements CameraCaptureStateListener {
       }
 
     } catch (e) {
-      Log.d(TAG,"pauseVideoRecording error")
+      Log.d(TAG, "pauseVideoRecording error")
       result.error("videoRecordingFailed", e.getMessage(), null);
       return;
     }
@@ -691,10 +700,11 @@ export class Camera implements CameraCaptureStateListener {
         let videoId = await this.avRecorder.getInputSurface();
         this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager);
         let previewProfile = this.cameraOutputCapability?.previewProfiles[0];
-        this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile,this.flutterTexture.getSurfaceId().toString());
+        this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId()
+          .toString());
         //let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
         let videoProfilesArray: Array<camera.VideoProfile> = this.cameraOutputCapability?.videoProfiles;
-        let videoProfile : undefined | camera.VideoProfile = videoProfilesArray.find((profile: camera.VideoProfile) => {
+        let videoProfile: undefined | camera.VideoProfile = videoProfilesArray.find((profile: camera.VideoProfile) => {
           return profile.size.width === this.aVRecorderProfile.videoFrameWidth && profile.size.height === this.aVRecorderProfile.videoFrameHeight;
         })
         this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
@@ -713,11 +723,11 @@ export class Camera implements CameraCaptureStateListener {
           await this.avRecorder.start();
         } catch (e) {
           let err = error as BusinessError;
-          Log.d(TAG,"startAVRecorder error")
+          Log.d(TAG, "startAVRecorder error")
         }
 
       } else {
-        Log.e(TAG,"startVideo createAVRecorder fail :"+error.message)
+        Log.e(TAG, "startVideo createAVRecorder fail :" + error.message)
         //Logger.info(TAG, `startVideo createAVRecorder fail, error:${error}`);
       }
     });
@@ -736,7 +746,7 @@ export class Camera implements CameraCaptureStateListener {
 
   async prepareRecording(result: MethodResult): Promise<void> {
     //let filePath = this.applicationContext.filesDir + '/' + await systemDateTime.getCurrentTime() + '.mp4';
-    let filePath = this.applicationContext.filesDir + '/'  + '325.mp4';
+    let filePath = this.applicationContext.filesDir + '/' + '325.mp4';
     let url: string;
     try {
       // 生成临时文件
@@ -747,15 +757,15 @@ export class Camera implements CameraCaptureStateListener {
       result.error("cannotCreateFile", e.getMessage(), null);
       return;
     }
-/*    try {
-      this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
-      this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
-    } catch (e) {
-      this.recordingVideo = false;
-      this.captureFile = null;
-      result.error("videoRecordingFailed", e.getMessage(), null);
-      return;
-    }*/
+    /*    try {
+          this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
+          this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+        } catch (e) {
+          this.recordingVideo = false;
+          this.captureFile = null;
+          result.error("videoRecordingFailed", e.getMessage(), null);
+          return;
+        }*/
 
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
   }
