@@ -418,7 +418,7 @@ export class Camera implements CameraCaptureStateListener {
           } else {
             console.error(TAG, 'img.byteBuffer is undefined');
           }
-          result.success(this.saveImage(buffer, _image));
+          result.success(this.savePicture(buffer, _image));
         })
       });
     })
@@ -443,22 +443,6 @@ export class Camera implements CameraCaptureStateListener {
     img.release();
     return photoUri;
   }
-
-  /**
-   * 保存图片
-   * @param buffer
-   * @param img
-   */
-  async saveImage(buffer: ArrayBuffer, img: image.Image): Promise<string> {
-    let fileAsset: mediaLibrary.FileAsset = await CameraUtils.createAndGetUri(mediaLibrary.MediaType.IMAGE);
-    let photoPath: string = fileAsset.uri;
-    let fd: number = await fileAsset.open('Rw');
-    await fileIO.write(fd, buffer);
-    await fileAsset.close(fd);
-    await img.release();
-    return photoPath;
-  }
-
 
   /** Start capturing a picture, doing autofocus first. */
   private runPictureAutoFocus() {
@@ -574,7 +558,8 @@ export class Camera implements CameraCaptureStateListener {
     this.previewOutput =
       this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId().toString());
     let photoProfile = this.cameraOutputCapability.photoProfiles[0];
-    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+    let rSurfaceId = await this.imageReceiver!.getReceivingSurfaceId();
+    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile, rSurfaceId);
 
     this.session = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO) as camera.PhotoSession;
     this.session.beginConfig();
