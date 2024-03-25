@@ -37,6 +37,7 @@ import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin
 import { FocusMode } from './features/autofocus/FocusMode';
 import { ExposureMode } from './features/exposurelock/ExposureMode';
 import PhotoAccessHelper from '@ohos.file.photoAccessHelper';
+import systemDateTime from '@ohos.systemDateTime';
 
 const TAG = "Camera";
 
@@ -525,18 +526,19 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
     this.recordingVideo = false;
     try {
-      // 停止录像输出流
-      this.videoOutput?.stop();
       // 停止录像
       await this.avRecorder?.stop();
+      // 停止录像输出流
+      this.videoOutput?.stop();
       // 停止当前会话
-      this.session?.stop();
+      this.videoSession?.stop();
 
     } catch (e) {
       // Ignore exceptions and try to continue (changes are camera session already aborted capture).
     }
     await this.avRecorder?.reset();
 
+    fs.close(this.captureFile);
     try {
       // 开始预览
       this.startPreview();
@@ -613,6 +615,7 @@ export class Camera implements CameraCaptureStateListener {
       }
 
     } catch (e) {
+      Log.d(TAG,"pauseVideoRecording error")
       result.error("videoRecordingFailed", e.getMessage(), null);
       return;
     }
@@ -731,12 +734,14 @@ export class Camera implements CameraCaptureStateListener {
     // todo:
   }
 
-  prepareRecording(result: MethodResult): void {
-    let outputDir = this.applicationContext.cacheDir;
+  async prepareRecording(result: MethodResult): Promise<void> {
+    //let filePath = this.applicationContext.filesDir + '/' + await systemDateTime.getCurrentTime() + '.mp4';
+    let filePath = this.applicationContext.filesDir + '/'  + '325.mp4';
     let url: string;
     try {
       // 生成临时文件
-      this.captureFile = fs.openSync(outputDir + '/test.mp4', fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      this.captureFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      // this.captureFile = file
       this.fd = this.captureFile.fd;
     } catch (e) {
       result.error("cannotCreateFile", e.getMessage(), null);
