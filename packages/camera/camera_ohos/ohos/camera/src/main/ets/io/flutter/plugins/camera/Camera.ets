@@ -87,11 +87,15 @@ export class Camera implements CameraCaptureStateListener {
   private cameraOutputCapability: camera.CameraOutputCapability | null = null;
   private initialCameraFacing: number = 0;
   private session: camera.PhotoSession | camera.VideoSession | null = null;
-  private videoSession: camera.CaptureSession  | null = null;
+  private videoSession: camera.VideoSession  | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
   private photoOutPut: camera.PhotoOutput | undefined = undefined;
   private fd: number = -1;
   private aVRecorderProfile: media.AVRecorderProfile = {
+    audioChannels: 2,
+    audioCodec: media.CodecMimeType.AUDIO_AAC,
+    audioBitrate: 48000,
+    audioSampleRate: 48000,
     fileFormat: media.ContainerFormatType.CFT_MPEG_4, // 视频文件封装格式，只支持MP4
     videoBitrate: 100000, // 视频比特率
     videoCodec: media.CodecMimeType.VIDEO_MPEG4, // 视频文件编码格式，支持mpeg4和avc两种格式
@@ -673,17 +677,24 @@ export class Camera implements CameraCaptureStateListener {
         this.avRecorder = recorder;
         // 当前录像配置
         let aVRecorderConfig: media.AVRecorderConfig = {
+          audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
           videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
           profile: this.aVRecorderProfile,
           url: `fd://${this.fd}`,
-          rotation: 0 // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
+          rotation: 90, // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
+          location: { latitude: 30, longitude: 130 }
         };
         await this.avRecorder.prepare(aVRecorderConfig);
-        //let videoId = await this.avRecorder.getInputSurface();
+        let videoId = await this.avRecorder.getInputSurface();
+        this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager);
         let previewProfile = this.cameraOutputCapability?.previewProfiles[0];
-        this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile,this.flutterTexture.getSurfaceId().toString())
-        let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
-        this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, this.flutterTexture.getSurfaceId().toString());
+        this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile,this.flutterTexture.getSurfaceId().toString());
+        //let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
+        let videoProfilesArray: Array<camera.VideoProfile> = this.cameraOutputCapability?.videoProfiles;
+        let videoProfile : undefined | camera.VideoProfile = videoProfilesArray.find((profile: camera.VideoProfile) => {
+          return profile.size.width === this.aVRecorderProfile.videoFrameWidth && profile.size.height === this.aVRecorderProfile.videoFrameHeight;
+        })
+        this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
         //let photoProfile = this.cameraOutputCapability?.photoProfiles[0];
         //this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
         this.videoSession = this.cameraManager.createSession(camera.SceneMode.NORMAL_VIDEO) as camera.VideoSession;
@@ -691,18 +702,15 @@ export class Camera implements CameraCaptureStateListener {
         await this.cameraInput?.open();
         this.videoSession?.addInput(this.cameraInput);
         this.videoSession?.addOutput(this.previewOutput);
-        if(this.videoSession?.canAddOutput(this.videoOutput)){
-          this.videoSession?.addOutput(this.videoOutput);
-        }
+        this.videoSession?.addOutput(this.videoOutput);
         await this.videoSession?.commitConfig();
-        this.videoOutput.start();
         await this.videoSession?.start();
+        await this.videoOutput.start();
         try {
           await this.avRecorder.start();
         } catch (e) {
           let err = error as BusinessError;
-          Log.d(TAG,"createAVRecorder error")
-          console.error(`Failed to createCameraInput. error: ${JSON.stringify(err)}`);
+          Log.d(TAG,"startAVRecorder error")
         }
 
       } else {
@@ -710,8 +718,6 @@ export class Camera implements CameraCaptureStateListener {
         //Logger.info(TAG, `startVideo createAVRecorder fail, error:${error}`);
       }
     });
-
-
   }
 
   // todo 此方法是否需要,ohos已经已经在拍照前创建了captureSession
