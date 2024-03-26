@@ -558,11 +558,15 @@ export class Camera implements CameraCaptureStateListener {
       result.error("videoRecordingFailed", e.getMessage(), null);
       return;
     }
-    this.getFd();
-    result.success(this.captureFile?.fd.toString());
+    //this.getFd();
+    result.success(this.captureFile?.path);
     fs.close(this.captureFile);
-    //this.videoOutput?.release();
-    //this.videoSession?.release();
+    //this.cameraInput?.close();
+    this.previewOutput?.release();
+    this.videoOutput?.release();
+    this.videoSession?.release();
+    this.videoSession = null;
+    this.startVideoPreview();
     this.captureFile = null;
   }
 
@@ -621,6 +625,22 @@ export class Camera implements CameraCaptureStateListener {
     this.session.addOutput(this.photoOutPut);
     await this.session.commitConfig();
     await this.session.start();
+  }
+
+  async startVideoPreview(){
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_VIDEO, this.cameraManager)
+    let previewProfile = this.cameraOutputCapability.previewProfiles[0];
+    this.previewOutput =
+      this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId().toString());
+
+    this.videoSession = this.cameraManager.createSession(camera.SceneMode.NORMAL_VIDEO) as camera.VideoSession;
+    this.videoSession.beginConfig();
+    await this.cameraInput?.open();
+    this.videoSession.addInput(this.cameraInput);
+    this.videoSession.addOutput(this.previewOutput);
+    await this.videoSession.commitConfig();
+    await this.videoSession.start();
+
   }
 
   startPreviewWithVideoRendererStream() {
@@ -720,7 +740,20 @@ export class Camera implements CameraCaptureStateListener {
 
   async startCapture(record: boolean, stream: boolean) {
 
-    await this.session?.stop();
+    try {
+      if(this.session != undefined ){
+        await this.session?.stop()
+      }
+    } catch (e) {
+      Log.d(TAG, "session stop error")
+    }
+    try {
+      if(this.videoSession != undefined ){
+        await this.videoSession?.stop();
+      }
+    } catch (e) {
+      Log.d(TAG, "videoSession stop error")
+    }
 
     media.createAVRecorder(async (error, recorder) => {
       if (recorder != null) {

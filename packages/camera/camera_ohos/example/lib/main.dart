@@ -994,6 +994,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (videoFile == null) {
       return;
     }
+    return;
     print("========videoFile!.path is: "+videoFile!.path);
     int fd = int.parse(videoFile!.path);
     final VideoPlayerController vController =  VideoPlayerController.fileFd(fd);
