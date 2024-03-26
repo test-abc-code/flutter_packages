@@ -412,13 +412,18 @@ export class Camera implements CameraCaptureStateListener {
           if (errMsg || img === undefined) {
             return;
           }
-          let buffer = new ArrayBuffer(FOUR_THOUSAND_AND_SIXTY_NINE);
+          let buffer: ArrayBuffer;
           if (img.byteBuffer) {
             buffer = img.byteBuffer;
           } else {
             console.error(TAG, 'img.byteBuffer is undefined');
+            this.dartMessenger.sendCameraErrorEvent('img.byteBuffer is undefined');
+            return;
           }
-          result.success(this.savePicture(buffer, _image));
+          this.savePicture(buffer, _image).then((path: string) => {
+            this.cameraCaptureCallback.setCameraState(CameraState.STATE_PREVIEW);
+            result.success(path);
+          });
         })
       });
     })
@@ -461,8 +466,22 @@ export class Camera implements CameraCaptureStateListener {
       return;
     }
 
+    let captureLocation: camera.Location = {
+      latitude: 0,
+      longitude: 0,
+      altitude: 0,
+    };
+    let settings: camera.PhotoCaptureSetting = {
+      quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,
+      rotation: camera.ImageRotation.ROTATION_0,
+      location: captureLocation,
+      mirror: false,
+    };
+
+    this.cameraCaptureCallback.setCameraState(CameraState.STATE_CAPTURING);
+
     // 触发拍照
-    this.photoOutPut?.capture((err: BusinessError) => {
+    this.photoOutPut?.capture(settings, (err: BusinessError) => {
       if (err) {
         console.error(`Failed to capture the photo ${err.code}`);
         this.dartMessenger.sendCameraErrorEvent(err.message);
@@ -557,7 +576,10 @@ export class Camera implements CameraCaptureStateListener {
     let previewProfile = this.cameraOutputCapability.previewProfiles[0];
     this.previewOutput =
       this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId().toString());
-    let photoProfile = this.cameraOutputCapability.photoProfiles[0];
+    let captureSize: camera.Size = this.cameraFeatures.getResolution().getCaptureSize();
+    let photoProfile = this.cameraOutputCapability.photoProfiles.find((profile: camera.Profile) => {
+      return profile.size.width === captureSize.width && profile.size.height === captureSize.height;
+    });
     let rSurfaceId = await this.imageReceiver!.getReceivingSurfaceId();
     this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile, rSurfaceId);
 

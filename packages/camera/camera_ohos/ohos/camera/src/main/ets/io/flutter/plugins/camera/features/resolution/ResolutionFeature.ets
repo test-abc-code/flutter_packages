@@ -5,8 +5,8 @@ import { CameraProperties } from '../../CameraProperties';
 
 
 export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
-  private captureSize: camera.Size = { width: 480, height: 360 } as camera.Size;
-  private previewSize: camera.Size = { width: 480, height: 360 } as camera.Size;
+  private captureSize: camera.Size = { width: 1920, height: 1080 } as camera.Size;
+  private previewSize: camera.Size = { width: 1920, height: 1080 } as camera.Size;
   private currentSetting: ResolutionPreset;
   private cameraId: string | null;
 
