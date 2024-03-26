@@ -406,12 +406,12 @@ class OhosCamera extends CameraPlatform {
 
   @override
   Future<double> getExposureOffsetStepSize(int cameraId) async {
-    final int? stepSize = await _channel.invokeMethod<int>(
+    final double? stepSize = await _channel.invokeMethod<double>(
       'getExposureOffsetStepSize',
       <String, dynamic>{'cameraId': cameraId},
     );
 
-    return stepSize!.toDouble();
+    return stepSize!;
   }
 
   @override

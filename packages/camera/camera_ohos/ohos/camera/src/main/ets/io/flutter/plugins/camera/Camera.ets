@@ -572,7 +572,7 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   async startRegularPreview() {
-    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager)
+    this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_PHOTO, this.cameraManager)
     let previewProfile = this.cameraOutputCapability.previewProfiles[0];
     this.previewOutput =
       this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId().toString());
@@ -705,7 +705,7 @@ export class Camera implements CameraCaptureStateListener {
         };
         await this.avRecorder.prepare(aVRecorderConfig);
         let videoId = await this.avRecorder.getInputSurface();
-        this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraManager);
+        this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_VIDEO, this.cameraManager);
         let previewProfile = this.cameraOutputCapability?.previewProfiles[0];
         this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId()
           .toString());

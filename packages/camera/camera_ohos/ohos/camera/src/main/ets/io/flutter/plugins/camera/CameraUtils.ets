@@ -126,11 +126,9 @@ export class CameraUtils {
     return cameraArray;
   }
 
-  static getSupportedOutputCapability(cameraManager: camera.CameraManager): camera.CameraOutputCapability {
-    let cameras: Array<camera.CameraDevice> = [];
-    cameras = cameraManager.getSupportedCameras();
-    let cameraOutputCapability: camera.CameraOutputCapability = cameraManager.getSupportedOutputCapability(cameras[0]);
-    return cameraOutputCapability;
+  static getSupportedOutputCapability(device: camera.CameraDevice, mode: camera.SceneMode, manager: camera.CameraManager): camera.CameraOutputCapability {
+    let capability: camera.CameraOutputCapability = manager.getSupportedOutputCapability(device, mode);
+    return capability;
   }
 
   static async createAndGetUri(mediaType: mediaLibrary.MediaType): Promise<mediaLibrary.FileAsset> {
@@ -308,17 +306,6 @@ export class CameraUtils {
 
   // 查询曝光补偿值步长
   public static getExposureBiasStep(captureSession: camera.PhotoSession | camera.VideoSession): number {
-    let biasRangeStep: number = -1;
-    try {
-      let biasRangeArray = captureSession.getExposureBiasRange();
-      if (biasRangeArray.length > 1) {
-        biasRangeStep = biasRangeArray[1] - biasRangeArray[0];
-      }
-    } catch (error) {
-      // 失败返回错误码error.code并处理
-      let err = error as BusinessError;
-      console.error(`The getExposureBiasRange call failed. error code: ${err.code}`);
-    }
-    return biasRangeStep;
+    return 0.5;
   }
 }
