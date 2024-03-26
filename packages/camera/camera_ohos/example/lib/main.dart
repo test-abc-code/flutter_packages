@@ -994,15 +994,10 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (videoFile == null) {
       return;
     }
-
-    final VideoPlayerController vController = kIsWeb
-        // TODO(gabrielokura): remove the ignore once the following line can migrate to
-        // use VideoPlayerController.networkUrl after the issue is resolved.
-        // https://github.com/flutter/flutter/issues/121927
-        // ignore: deprecated_member_use
-        ? VideoPlayerController.network(videoFile!.path)
-        : VideoPlayerController.file(File(videoFile!.path));
-
+    print("========videoFile!.path is: "+videoFile!.path);
+    int fd = int.parse(videoFile!.path);
+    final VideoPlayerController vController =  VideoPlayerController.fileFd(fd);
+    print("========fileFd is: "+videoFile!.path);
     videoPlayerListener = () {
       if (videoController != null) {
         // Refreshing the state to update video player with the correct ratio.
@@ -1023,6 +1018,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
       });
     }
     await vController.play();
+    print("========_startVideoPlayer end: "+videoFile!.path);
   }
 
   Future<XFile?> takePicture() async {

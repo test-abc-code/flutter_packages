@@ -39,6 +39,7 @@ import { ExposureMode } from './features/exposurelock/ExposureMode';
 import PhotoAccessHelper from '@ohos.file.photoAccessHelper';
 import systemDateTime from '@ohos.systemDateTime';
 import photoAccessHelper from '@ohos.file.photoAccessHelper';
+import { picker } from '@kit.CoreFileKit';
 
 const TAG = "Camera";
 
@@ -550,18 +551,48 @@ export class Camera implements CameraCaptureStateListener {
     }
     await this.avRecorder?.reset();
 
-    fs.close(this.captureFile);
     try {
       // 开始预览
-      this.startPreview();
+      //this.startPreview();
     } catch (e) {
       result.error("videoRecordingFailed", e.getMessage(), null);
       return;
     }
-
-    result.success(this.captureFile?.path);
+    this.getFd();
+    result.success(this.captureFile?.fd.toString());
+    fs.close(this.captureFile);
+    //this.videoOutput?.release();
+    //this.videoSession?.release();
     this.captureFile = null;
   }
+
+
+  getFd(){
+    try {
+      let PhotoSelectOptions = new picker.PhotoSelectOptions();
+      PhotoSelectOptions.MIMEType = picker.PhotoViewMIMETypes.VIDEO_TYPE;
+      PhotoSelectOptions.maxSelectNumber = 1;
+      let photoPicker = new picker.PhotoViewPicker();
+      let uris: Array<string> = [];
+      photoPicker.select(PhotoSelectOptions).then((PhotoSelectResult: picker.PhotoSelectResult) => {
+        console.info('PhotoViewPicker.select successfully, PhotoSelectResult uri: ' + JSON.stringify(PhotoSelectResult));
+        uris = PhotoSelectResult.photoUris;
+        console.info('PhotoSelectResult.select to file succeed and uris are:' + uris);
+        let file = fs.openSync(uris[0], fs.OpenMode.READ_ONLY);
+        console.info('file fd: ' + file.fd);
+        console.info('file.path: ' + file.path);
+        console.info('file.name: ' + file.name);
+        this.fd = file.fd;
+      }).catch((err: BusinessError) => {
+        console.error('PhotoViewPicker.select failed with err: ' + JSON.stringify(err));
+      });
+    } catch (error) {
+      let err: BusinessError = error as BusinessError;
+      console.error('PhotoViewPicker failed with err: ' + JSON.stringify(err));
+    }
+
+}
+
 
   startPreview() {
     if (this.recordingVideo) {
@@ -694,12 +725,19 @@ export class Camera implements CameraCaptureStateListener {
     media.createAVRecorder(async (error, recorder) => {
       if (recorder != null) {
         this.avRecorder = recorder;
+        let phAccessHelper: photoAccessHelper.PhotoAccessHelper
+          = photoAccessHelper.getPhotoAccessHelper(getContext(this));
+        let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
+        let videoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.VIDEO, 'mp4', options);
+        // 生成临时文件
+        this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+        let fd = this.captureFile.fd;
         // 当前录像配置
         let aVRecorderConfig: media.AVRecorderConfig = {
           audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
           videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
           profile: this.aVRecorderProfile,
-          url: `fd://${this.fd}`,
+          url: `fd://${fd}`,
           rotation: 90, // 90°为默认竖屏显示角度，如果由于设备原因或应用期望以其他方式显示等原因，请根据实际情况调整该参数
           location: { latitude: 30, longitude: 130 }
         };
@@ -709,14 +747,11 @@ export class Camera implements CameraCaptureStateListener {
         let previewProfile = this.cameraOutputCapability?.previewProfiles[0];
         this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId()
           .toString());
-        //let videoProfile = this.cameraOutputCapability?.videoProfiles[0];
         let videoProfilesArray: Array<camera.VideoProfile> = this.cameraOutputCapability?.videoProfiles;
         let videoProfile: undefined | camera.VideoProfile = videoProfilesArray.find((profile: camera.VideoProfile) => {
           return profile.size.width === this.aVRecorderProfile.videoFrameWidth && profile.size.height === this.aVRecorderProfile.videoFrameHeight;
         })
         this.videoOutput = this.cameraManager.createVideoOutput(videoProfile, videoId);
-        //let photoProfile = this.cameraOutputCapability?.photoProfiles[0];
-        //this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
         this.videoSession = this.cameraManager.createSession(camera.SceneMode.NORMAL_VIDEO) as camera.VideoSession;
         this.videoSession?.beginConfig();
         await this.cameraInput?.open();
@@ -729,13 +764,11 @@ export class Camera implements CameraCaptureStateListener {
         try {
           await this.avRecorder.start();
         } catch (e) {
-          let err = error as BusinessError;
           Log.d(TAG, "startAVRecorder error")
         }
 
       } else {
-        Log.e(TAG, "startVideo createAVRecorder fail :" + error.message)
-        //Logger.info(TAG, `startVideo createAVRecorder fail, error:${error}`);
+        Log.e(TAG, "startVideo createAVRecorder fail :" + error.message);
       }
     });
   }
@@ -751,15 +784,20 @@ export class Camera implements CameraCaptureStateListener {
     // todo:
   }
 
+
   async prepareRecording(result: MethodResult): Promise<void> {
-    //let filePath = this.applicationContext.filesDir + '/' + await systemDateTime.getCurrentTime() + '.mp4';
-    let filePath = this.applicationContext.filesDir + '/' + '325.mp4';
-    let url: string;
+    //let filePath + '/' + await systemDateTime.getCurrentTime() + '.mp4';
+    //let filePath = this.applicationContext.filesDir + '/' + '325.mp4';
+    //let url: string;
     try {
+     /* let phAccessHelper: photoAccessHelper.PhotoAccessHelper
+        = photoAccessHelper.getPhotoAccessHelper(getContext(this));
+      let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
+      let videoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.IMAGE, 'mp4', options);
       // 生成临时文件
-      this.captureFile = fs.openSync(filePath, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+      this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
       // this.captureFile = file
-      this.fd = this.captureFile.fd;
+      this.fd = this.captureFile.fd;*/
     } catch (e) {
       result.error("cannotCreateFile", e.getMessage(), null);
       return;
