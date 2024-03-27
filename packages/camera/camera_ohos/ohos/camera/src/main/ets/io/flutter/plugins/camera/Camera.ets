@@ -107,6 +107,8 @@ export class Camera implements CameraCaptureStateListener {
     videoFrameRate: 30 // 视频帧率
   };
 
+  private phAccessHelper: photoAccessHelper.PhotoAccessHelper;
+
   constructor(
     ability: UIAbility,
     flutterTexture: SurfaceTextureEntry,
@@ -138,7 +140,7 @@ export class Camera implements CameraCaptureStateListener {
     this.captureProps = new CameraCaptureProperties();
     this.cameraCaptureCallback = CameraCaptureCallback.create(this, this.captureTimeouts, this.captureProps);
 
-
+    this.phAccessHelper = photoAccessHelper.getPhotoAccessHelper(getContext(this));
     // startBackgroundThread();
   }
 
@@ -439,10 +441,8 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   async savePicture(buffer: ArrayBuffer, img: image.Image) {
-    let phAccessHelper: photoAccessHelper.PhotoAccessHelper
-      = photoAccessHelper.getPhotoAccessHelper(getContext(this));
     let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
-    let photoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.IMAGE, 'jpg', options);
+    let photoUri: string = await this.phAccessHelper?.createAsset(PhotoAccessHelper.PhotoType.IMAGE, 'jpg', options);
     let file: fs.File = fs.openSync(photoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
     await fs.write(file.fd, buffer);
     fs.closeSync(file);
@@ -541,32 +541,16 @@ export class Camera implements CameraCaptureStateListener {
     try {
       // 停止录像
       await this.avRecorder?.stop();
+      this.avRecorder?.release();
       // 停止录像输出流
       this.videoOutput?.stop();
-      // 停止当前会话
-      this.videoSession?.stop();
-
     } catch (e) {
-      // Ignore exceptions and try to continue (changes are camera session already aborted capture).
-    }
-    await this.avRecorder?.reset();
-
-    try {
-      // 开始预览
-      //this.startPreview();
-    } catch (e) {
-      result.error("videoRecordingFailed", e.getMessage(), null);
-      return;
-    }
+      Log.d(TAG, "videoSession stop error")
+    };
     //this.getFd();
     result.success(this.captureFile?.path);
     fs.close(this.captureFile);
-    //this.cameraInput?.close();
-    this.previewOutput?.release();
-    this.videoOutput?.release();
-    this.videoSession?.release();
-    this.videoSession = null;
-    this.startVideoPreview();
+
     this.captureFile = null;
   }
 
@@ -758,10 +742,8 @@ export class Camera implements CameraCaptureStateListener {
     media.createAVRecorder(async (error, recorder) => {
       if (recorder != null) {
         this.avRecorder = recorder;
-        let phAccessHelper: photoAccessHelper.PhotoAccessHelper
-          = photoAccessHelper.getPhotoAccessHelper(getContext(this));
         let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
-        let videoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.VIDEO, 'mp4', options);
+        let videoUri: string = await this.phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.VIDEO, 'mp4', options);
         // 生成临时文件
         this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         let fd = this.captureFile.fd;
