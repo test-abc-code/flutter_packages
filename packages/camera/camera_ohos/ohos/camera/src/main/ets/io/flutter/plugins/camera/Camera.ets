@@ -432,7 +432,8 @@ export class Camera implements CameraCaptureStateListener {
 
     const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
     const isAutoFocusSupported: boolean = autoFocusFeature.checkIsSupported();
-    if (isAutoFocusSupported && autoFocusFeature.getValue() == camera.FocusMode.FOCUS_MODE_AUTO) {
+    // if (isAutoFocusSupported && autoFocusFeature.getValue() == camera.FocusMode.FOCUS_MODE_AUTO) {
+    if (true) {
       this.runPictureAutoFocus();
     } else {
       this.runPrecaptureSequence();

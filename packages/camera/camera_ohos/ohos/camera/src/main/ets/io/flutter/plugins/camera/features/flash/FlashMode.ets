@@ -8,9 +8,9 @@ export class FlashMode {
       case 'auto':
         return camera.FlashMode.FLASH_MODE_AUTO;
       case 'always':
-        return camera.FlashMode.FLASH_MODE_ALWAYS_OPEN;
-      case 'torch':
         return camera.FlashMode.FLASH_MODE_OPEN;
+      case 'torch':
+        return camera.FlashMode.FLASH_MODE_ALWAYS_OPEN;
       default:
         return null;
     }
@@ -22,9 +22,9 @@ export class FlashMode {
         return 'off';
       case camera.FlashMode.FLASH_MODE_AUTO:
         return 'auto';
-      case camera.FlashMode.FLASH_MODE_ALWAYS_OPEN:
-        return 'always';
       case camera.FlashMode.FLASH_MODE_OPEN:
+        return 'always';
+      case camera.FlashMode.FLASH_MODE_ALWAYS_OPEN:
         return 'torch';
       default:
         return 'auto';
