@@ -65,7 +65,12 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         break;
       }
       case 'create': {
-        this.camera?.close();
+        if(this.camera){
+          this.camera.releaseCamera();
+        }
+        if(this.textureId >-1){
+          this.unregisterTexture(this.textureId);
+        }
         // 检查权限
         this.cameraPermissions.requestPermissions(
           this.context,
@@ -356,6 +361,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
   private unregisterTexture(textureId: number): void {
     this.textureRegistry!.unregisterTexture(textureId);
+    this.textureId = -1;
   }
 
   stopListening(): void {

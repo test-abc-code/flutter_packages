@@ -92,7 +92,7 @@ export class Camera implements CameraCaptureStateListener {
   private session: camera.PhotoSession | camera.VideoSession | null = null;
   private videoSession: camera.VideoSession | null = null;
   private cameras: Array<camera.CameraDevice> | null = null;
-  private photoOutPut: camera.PhotoOutput | undefined = undefined;
+  private photoOutPut: camera.PhotoOutput | null = null;
   private fd: number = -1;
   private aVRecorderProfile: media.AVRecorderProfile = {
     audioChannels: 2,
@@ -106,7 +106,6 @@ export class Camera implements CameraCaptureStateListener {
     videoFrameHeight: 480, // 视频分辨率的高
     videoFrameRate: 30 // 视频帧率
   };
-
   private phAccessHelper: photoAccessHelper.PhotoAccessHelper;
 
   constructor(
@@ -546,7 +545,8 @@ export class Camera implements CameraCaptureStateListener {
       this.videoOutput?.stop();
     } catch (e) {
       Log.d(TAG, "videoSession stop error")
-    };
+    }
+    ;
     //this.getFd();
     result.success(this.captureFile?.path);
     fs.close(this.captureFile);
@@ -555,7 +555,7 @@ export class Camera implements CameraCaptureStateListener {
   }
 
 
-  getFd(){
+  getFd() {
     try {
       let PhotoSelectOptions = new picker.PhotoSelectOptions();
       PhotoSelectOptions.MIMEType = picker.PhotoViewMIMETypes.VIDEO_TYPE;
@@ -579,7 +579,7 @@ export class Camera implements CameraCaptureStateListener {
       console.error('PhotoViewPicker failed with err: ' + JSON.stringify(err));
     }
 
-}
+  }
 
 
   startPreview() {
@@ -611,7 +611,7 @@ export class Camera implements CameraCaptureStateListener {
     await this.session.start();
   }
 
-  async startVideoPreview(){
+  async startVideoPreview() {
     this.cameraOutputCapability = CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_VIDEO, this.cameraManager)
     let previewProfile = this.cameraOutputCapability.previewProfiles[0];
     this.previewOutput =
@@ -725,14 +725,14 @@ export class Camera implements CameraCaptureStateListener {
   async startCapture(record: boolean, stream: boolean) {
 
     try {
-      if(this.session != undefined ){
+      if (this.session != undefined) {
         await this.session?.stop()
       }
     } catch (e) {
       Log.d(TAG, "session stop error")
     }
     try {
-      if(this.videoSession != undefined ){
+      if (this.videoSession != undefined) {
         await this.videoSession?.stop();
       }
     } catch (e) {
@@ -805,14 +805,14 @@ export class Camera implements CameraCaptureStateListener {
     //let filePath = this.applicationContext.filesDir + '/' + '325.mp4';
     //let url: string;
     try {
-     /* let phAccessHelper: photoAccessHelper.PhotoAccessHelper
-        = photoAccessHelper.getPhotoAccessHelper(getContext(this));
-      let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
-      let videoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.IMAGE, 'mp4', options);
-      // 生成临时文件
-      this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-      // this.captureFile = file
-      this.fd = this.captureFile.fd;*/
+      /* let phAccessHelper: photoAccessHelper.PhotoAccessHelper
+         = photoAccessHelper.getPhotoAccessHelper(getContext(this));
+       let options: photoAccessHelper.CreateOptions = { title: Date.now().toString() };
+       let videoUri: string = await phAccessHelper.createAsset(PhotoAccessHelper.PhotoType.IMAGE, 'mp4', options);
+       // 生成临时文件
+       this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+       // this.captureFile = file
+       this.fd = this.captureFile.fd;*/
     } catch (e) {
       result.error("cannotCreateFile", e.getMessage(), null);
       return;
@@ -927,5 +927,64 @@ export class Camera implements CameraCaptureStateListener {
     this.close();
     this.flutterTexture.release();
     this.getDeviceOrientationManager().stop();
+  }
+
+  private async releaseCameraInput() {
+    if (this.cameraInput) {
+      try {
+        await this.cameraInput.close();
+        this.cameraInput = null;
+      } catch (e) {
+      }
+    }
+  }
+
+  private async releasePreviewOutput() {
+    if (this.previewOutput) {
+      try {
+        await this.previewOutput.release();
+        this.previewOutput = null;
+      } catch (e) {
+      }
+    }
+  }
+
+  private async releasePhotoOutput() {
+    if (this.photoOutPut) {
+      try {
+        await this.photoOutPut.release();
+        this.photoOutPut = null;
+      } catch (e) {
+      }
+    }
+  }
+
+  private async releaseSession() {
+    if (this.session) {
+      try {
+        await this.session.stop();
+        this.session.release();
+        this.session = null;
+      } catch (e) {
+      }
+    }
+  }
+
+  private async releaseVideoOutput() {
+    if (this.videoOutput) {
+      try {
+        await this.videoOutput.release();
+        this.videoOutput = null;
+      } catch (e) {
+      }
+    }
+  }
+
+  async releaseCamera() {
+    await this.releaseSession();
+    await this.releaseCameraInput();
+    await this.releasePreviewOutput();
+    await this.releaseVideoOutput();
+    await this.releasePhotoOutput();
   }
 }
