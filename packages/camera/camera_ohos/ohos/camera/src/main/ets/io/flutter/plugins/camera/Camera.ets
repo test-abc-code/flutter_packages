@@ -236,11 +236,26 @@ export class Camera implements CameraCaptureStateListener {
     } catch (error) {
       result.error("setFocusPointFailed", "Could not set focus point.", null);
     }
-
-    this.setFocusMode(null, this.cameraFeatures.getAutoFocus().getValue());
   }
 
-  setFocusMode(result: MethodResult | null, newMode: camera.FocusMode) {
+  getFocusMode(result: MethodResult) {
+    let nowFocusMode: camera.FocusMode = camera.FocusMode.FOCUS_MODE_AUTO
+
+    try{
+      nowFocusMode = this.session!.getFocusMode()
+      if(nowFocusMode == camera.FocusMode.FOCUS_MODE_MANUAL) {
+        nowFocusMode = camera.FocusMode.FOCUS_MODE_AUTO
+      } else if(nowFocusMode == camera.FocusMode.FOCUS_MODE_CONTINUOUS_AUTO) {
+        nowFocusMode = camera.FocusMode.FOCUS_MODE_AUTO
+      }
+    } catch (error) {
+      result?.error("getFocusModeFailed", "Could not get focus point", null)
+    }
+
+    this.setFocusMode(result, nowFocusMode);
+  }
+
+  setFocusMode(result: MethodResult, newMode: camera.FocusMode) {
     const autoFocusFeature: AutoFocusFeature = this.cameraFeatures.getAutoFocus();
     autoFocusFeature.setValue(newMode);
 
@@ -263,9 +278,13 @@ export class Camera implements CameraCaptureStateListener {
       }
     }
 
-    if (result != null) {
-      result.success(null);
+    try{
+      this.session!.setFocusMode(newMode)
+      result?.success(null)
+    } catch (error) {
+      result?.error("setFocusModeFailed", "Could not set focus point", null)
     }
+
   }
 
   setExposureOffset(result: MethodResult, offset: number) {

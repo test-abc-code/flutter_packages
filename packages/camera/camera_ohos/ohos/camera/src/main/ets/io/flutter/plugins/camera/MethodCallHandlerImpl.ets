@@ -167,6 +167,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
           y = call.argument("y");
         }
         try {
+          this.camera!.getFocusMode(result)
           this.camera!.setExposurePoint(result, new Point(x, y));
         } catch (e) {
           this.handleException(e, result);

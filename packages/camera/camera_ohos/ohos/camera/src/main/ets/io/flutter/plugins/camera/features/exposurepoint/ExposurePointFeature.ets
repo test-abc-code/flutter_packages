@@ -37,7 +37,7 @@ export class ExposurePointFeature extends CameraFeature<Point> {
 
   public setValue(value: Point): void {
     this.exposurePoint = (value == null || value.x == null || value.y == null) ? new Point(null, null) : value;
-    this.buildExposureRectangle();
+    // this.buildExposureRectangle();
   }
 
   public checkIsSupported(): boolean {

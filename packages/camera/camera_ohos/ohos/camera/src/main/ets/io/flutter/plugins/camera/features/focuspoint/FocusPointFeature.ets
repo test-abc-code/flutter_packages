@@ -31,7 +31,7 @@ export class FocusPointFeature extends CameraFeature<Point> {
 
   public setValue(value: Point): void {
     this.focusPoint = value == null || value.x == null || value.y == null ? null : value;
-    this.buildFocusRectangle();
+    // this.buildFocusRectangle();
   }
 
   public checkIsSupported(): boolean {
