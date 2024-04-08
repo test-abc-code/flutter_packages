@@ -21,7 +21,6 @@
   author: '',
   license: '',
   dependencies: {
-    '@ohos/integration_test': 'file:./har/integration_test.har',
     '@ohos/camera_ohos': 'file:./har/camera_ohos.har',
   },
 }
