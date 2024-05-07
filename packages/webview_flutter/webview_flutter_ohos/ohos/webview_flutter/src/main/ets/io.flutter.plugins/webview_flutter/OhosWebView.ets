@@ -67,6 +67,12 @@ export struct OhosWebView {
         .onAlert(DynamicUtils.getParams(this.params, "onJsAlert"))
         .onConfirm(DynamicUtils.getParams(this.params, "onJsConfirm"))
         .onPrompt(DynamicUtils.getParams(this.params, "onJsPrompt"))
+        .onControllerAttached(() => {
+          let agent: string = DynamicUtils.getParams(this.params, "userAgentString")
+          if (agent) {
+            this.controller.setCustomUserAgent(agent)
+          }
+        })
     }
   }
 }
