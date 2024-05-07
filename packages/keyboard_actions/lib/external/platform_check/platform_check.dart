@@ -1,3 +1,7 @@
+// Copyright 2013 The Flutter Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
 import 'platform_web.dart' if (dart.library.io) 'platform_io.dart';
 
 /// Class to check which is the current platform allow the compilation from web/mobile/desktop
