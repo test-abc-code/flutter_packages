@@ -78,7 +78,7 @@ export abstract class PathProviderApi {
   abstract getExternalStoragePaths(directory: StorageDirectory): Array<string>;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: PathProviderApi) {

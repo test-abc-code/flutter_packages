@@ -1083,7 +1083,7 @@ export class WebViewFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   create(identifierArg: number, callback: Reply<void>): void {
@@ -1495,7 +1495,7 @@ export abstract class WebChromeClientHostApi {
   abstract setSynchronousReturnValueForOnJsPrompt(instanceId: number, value: boolean): void;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: WebChromeClientHostApi) {
@@ -1687,7 +1687,7 @@ export abstract class WebViewClientHostApi {
   abstract setSynchronousReturnValueForShouldOverrideUrlLoading(instanceId: number, value: boolean): void;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: WebViewClientHostApi) {
@@ -2189,7 +2189,7 @@ export abstract class WebSettingsHostApi {
   abstract getUserAgentString(instanceId: number): string;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: WebSettingsHostApi) {
@@ -2708,7 +2708,7 @@ export abstract class WebStorageHostApi {
   abstract deleteAllData(instanceId: number): void;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: WebStorageHostApi) {
@@ -2776,7 +2776,7 @@ export abstract class GeolocationPermissionsCallbackHostApi {
   abstract invoke(instanceId: number, origin: string, allow: Boolean, retain: Boolean);
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: GeolocationPermissionsCallbackHostApi) {
@@ -2822,7 +2822,7 @@ export class GeolocationPermissionsCallbackFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   create(instanceIdArg: number, callback: Reply<void>): void {
@@ -2847,7 +2847,7 @@ export abstract class HttpAuthHandlerHostApi {
   abstract proceed(instanceId: number, username: string, password: string): void;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: HttpAuthHandlerHostApi) {
@@ -2942,7 +2942,7 @@ export class HttpAuthHandlerFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   create(instanceIdArg: number, callback: Reply<void>): void {
@@ -2961,7 +2961,7 @@ export class HttpAuthHandlerFlutterApi {
 
 export abstract class CookieManagerHostApi {
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   abstract attachInstance(instanceIdentifier: number);
@@ -3107,7 +3107,7 @@ export class PermissionRequestFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   create(instanceIdArg: number, resourcesArg: string[], callback: Reply<void>): void {
@@ -3128,7 +3128,7 @@ export abstract class CustomViewCallbackHostApi {
   abstract onCustomViewHidden(identifier: number): void;
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: CustomViewCallbackHostApi) {
@@ -3183,7 +3183,7 @@ export class CustomViewCallbackFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   create(identifierArg: number, callback: Reply<void>) {
@@ -3207,7 +3207,7 @@ export class ViewFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   create(identifierArg: number, callback: Reply<void>) {
@@ -3229,7 +3229,7 @@ export abstract class PermissionRequestHostApi {
   abstract deny(instanceId: number);
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: PermissionRequestHostApi) {
@@ -3299,7 +3299,7 @@ export class FileChooserParamsFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   tCreate(
@@ -3332,7 +3332,7 @@ export class JavaScriptChannelFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   postMessageT(
@@ -3359,7 +3359,7 @@ export class DownloadListenerFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   onDownloadStartT(
@@ -3383,7 +3383,7 @@ export abstract class DownloadListenerHostApi {
   abstract create(instanceId: number);
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: DownloadListenerHostApi) {
@@ -3423,7 +3423,7 @@ export abstract class FlutterAssetManagerHostApi {
   abstract getAssetFilePathByName(name: string);
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: FlutterAssetManagerHostApi) {
@@ -3530,7 +3530,7 @@ export abstract class OhosObjectHostApi {
   abstract dispose(identifier: number);
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   static setup(binaryMessenger: BinaryMessenger, api: OhosObjectHostApi) {
@@ -3578,7 +3578,7 @@ export class OhosObjectFlutterApi {
   }
 
   static getCodec(): MessageCodec<ESObject> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   dispose(identifierArg: number, callback: Reply<void>) {
@@ -3605,7 +3605,7 @@ export abstract class InstanceManagerHostApi {
   abstract clear: () => void;
 
   static getCodec(): MessageCodec<Object> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   /**
