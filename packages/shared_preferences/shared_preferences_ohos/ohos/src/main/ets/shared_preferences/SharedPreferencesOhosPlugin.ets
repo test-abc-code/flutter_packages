@@ -24,7 +24,7 @@ import data_preferences from '@ohos.data.preferences'
 import BasicMessageChannel, { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
 import { SharedPreferencesListEncoder } from './SharedPreferencesListEncoder';
-import buffer  from '@ohos.buffer';
+import buffer from '@ohos.buffer';
 
 const TAG = "SharedPreferencesOhosPlugin"
 const PREFERENCES_NAME = "FlutterSharedPreferences";
@@ -85,7 +85,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               Log.w(TAG, "getAll res=" + JSON.stringify(res));
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to getAll. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to getAll. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -111,7 +111,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               wrapped.push(true);
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to clear. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to clear. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -136,7 +136,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               wrapped.push(true);
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to setInt. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to setInt. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -161,7 +161,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               wrapped.push(true);
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to setString. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to setString. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -186,7 +186,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               wrapped.push(true);
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to setDouble. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to setDouble. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -211,7 +211,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               wrapped.push(true);
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to setBool. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to setBool. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -236,7 +236,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
               wrapped.push(true);
               reply.reply(wrapped)
             }).catch((err: ESObject) => {
-              Log.w(TAG, "Failed to setStringList. code =" + err.code +", message =" + err.message);
+              Log.w(TAG, "Failed to setStringList. code =" + err.code + ", message =" + err.message);
               let errs = wrapError(err);
               wrapped = errs;
               reply.reply(wrapped)
@@ -257,6 +257,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
           return false;
         }
         Log.i(TAG, "Succeeded in deleting.");
+        await this.preferences?.flush()
         return true;
       })
     } catch (err) {
@@ -274,23 +275,23 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   setInt(key: string, value: number): Promise<void> {
-    if(typeof value == "bigint") {
+    if (typeof value == "bigint") {
       return this.put(key, Number(value));
     }
     return this.put(key, value);
   }
 
-  put(key: string, value: ESObject): Promise<void> {
+  async put(key: string, value: ESObject): Promise<void> {
     try {
       if (this.preferences == null) {
         return new Promise((reject) => {
           reject();
         });
       } else {
-        this.preferences.put(key, value);
+        await this.preferences.put(key, value);
         return this.preferences.flush();
       }
-    } catch(err) {
+    } catch (err) {
       Log.w(TAG, "Failed to put value of 'startup'. " + JSON.stringify(err));
       return new Promise((reject) => {
         reject();
@@ -309,24 +310,25 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   clear(prefix: string, allowList: string[]): Promise<void> {
-    try {
-      this.preferences?.getAll().then((value: object) => {
-        let allKeys = Object.keys(value);
-        for (let key of allKeys) {
-          if (key.startsWith(prefix) && (allowList == null || allowList.indexOf(key) != -1)) {
-            this.preferences?.delete(key);
-          }
-        }
-        return this.preferences?.flush();
-      }).catch((err: ESObject) => {
-        Log.w(TAG, "Failed to clear." + JSON.stringify(err));
-      });
-    } catch (err) {
-      Log.w(TAG, "Failed to clear." + JSON.stringify(err));
+    if (this.preferences == null) {
+      return new Promise((reject) => {
+        reject();
+      })
     }
-    return new Promise((reject) => {
-      reject();
-    })
+    return this.preferences?.getAll().then(async (value: object) => {
+      let allKeys = Object.keys(value);
+      for (let key of allKeys) {
+        if (key.startsWith(prefix) && (allowList == null || allowList.indexOf(key) != -1)) {
+          await this.preferences?.delete(key);
+        }
+      }
+      return this.preferences?.flush();
+    }).catch((err: ESObject) => {
+      Log.w(TAG, "Failed to clear." + JSON.stringify(err));
+      return new Promise((reject) => {
+        reject();
+      })
+    });
   }
 
   filterData(value: [string, Object], prefix: string, allowList: string[]): Map<string, Object> {
@@ -346,17 +348,14 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
 
   async getAll(prefix: string, allowList: Array<string>): Promise<Object> {
     try {
-      let res = new Map<string, Object>();
       if (this.preferences == null) {
         return new Promise((reject) => {
           reject("Failed to getAll");
         })
       }
-      await this.preferences.getAll().then((obj: Object) => {
-        res = this.filterData(obj as [string, ESObject], prefix, allowList);
-      })
-      return new Promise((resolve) => {
-        resolve(res);
+
+      return this.preferences.getAll().then((obj: Object) => {
+        return this.filterData(obj as [string, ESObject], prefix, allowList);
       })
     } catch (err) {
       Log.w(TAG, "Failed to excute getAll." + JSON.stringify(err));
@@ -379,8 +378,8 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
       }).catch((err: ESObject) => {
         Log.w(TAG, "Failed to get preferences. code =" + err.code + ", message =" + err.message);
       })
-    } catch(err) {
-      Log.w(TAG, "Failed to get preferences."+ JSON.stringify(err));
+    } catch (err) {
+      Log.w(TAG, "Failed to get preferences." + JSON.stringify(err));
     }
     this.setup(binding.getBinaryMessenger(), this);
   }
@@ -420,9 +419,9 @@ class ListEncoder implements SharedPreferencesListEncoder {
   encode(list: string[]): string {
     try {
       let jsonList = JSON.stringify(list)
-      return buffer.from(jsonList).toString('base64');;
+      return buffer.from(jsonList).toString('base64');
     } catch (err) {
-      Log.e(TAG, "Failed encode."  + JSON.stringify(err));
+      Log.e(TAG, "Failed encode." + JSON.stringify(err));
     }
     return ''
   }
