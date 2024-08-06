@@ -234,7 +234,7 @@ export class MessageFlutterApi {
 
   /** The codec used by MessageFlutterApi. */
   static getCodec(): MessageCodec<Object> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   flutterMethod(aStringArg: string, callback: Reply<string>) {

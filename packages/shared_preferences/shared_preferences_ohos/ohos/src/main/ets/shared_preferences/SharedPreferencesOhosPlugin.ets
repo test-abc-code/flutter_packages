@@ -367,7 +367,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   getCodec(): MessageCodec<Object> {
-    return new StandardMessageCodec();
+    return StandardMessageCodec.INSTANCE;
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
