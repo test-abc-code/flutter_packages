@@ -72,7 +72,7 @@ export class AuthenticationHelper {
   }
 
   getContext(): common.UIAbilityContext | undefined {
-    return this.binding?.getAbility().context;
+    return this.binding?.getAbilityContext();
   }
 
   /** Start the biometric listener. */

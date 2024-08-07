@@ -12,20 +12,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import AbilityLifecycleCallback from '@ohos.app.ability.AbilityLifecycleCallback';
-
-import AbilityAware from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityAware';
-
+import { AbilityLifecycleCallback, common } from '@kit.AbilityKit';
 import {
-  AbilityPluginBinding
-} from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
-import {
+  AbilityAware,
+  AbilityPluginBinding,
+  BinaryMessenger,
   FlutterPlugin,
-  FlutterPluginBinding
-} from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/FlutterPlugin';
-import common from '@ohos.app.ability.common';
-import Ability from '@ohos.app.ability.Ability';
-import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
+  FlutterPluginBinding,
+  Log
+} from '@ohos/flutter_ohos';
+
 import ImagePickerDelegate, { CameraDevice } from './ImagePickerDelegate';
 import {
   GeneralOptions,
@@ -43,9 +39,7 @@ import {
 import ImagePickerCache from './ImagePickerCache';
 import ExifDataCopier from './ExifDataCopier';
 import ImageResizer from './ImageResizer';
-import UIAbility from '@ohos.app.ability.UIAbility';
 import ArrayList from '@ohos.util.ArrayList';
-import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
 
 const TAG: string = "ImagePickerPlugin";
 
@@ -72,8 +66,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
     if (!this.pluginBinding) {
       return
     }
-    this.setup(this.pluginBinding.getBinaryMessenger(), this.pluginBinding.getApplicationContext(),
-      binding.getAbility(), binding);
+    this.setup(this.pluginBinding.getBinaryMessenger(), binding.getAbilityContext(), binding);
   }
 
   onDetachedFromAbility(): void {
@@ -83,13 +76,13 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
     }
   }
 
-  setup(messenger: BinaryMessenger, context: common.Context, ability: UIAbility, binding: AbilityPluginBinding): void {
-    this.state = new AbilityState(ability, null, messenger, this as ESObject, binding, context);
+  setup(messenger: BinaryMessenger, context: common.UIAbilityContext, binding: AbilityPluginBinding): void {
+    this.state = new AbilityState(context, null, messenger, this as ESObject, binding);
   }
 
-  constructor(delegate?: ImagePickerDelegate, ability?: UIAbility) {
-    if (delegate != null && ability != null) {
-      this.state = new AbilityState(ability, delegate);
+  constructor(delegate?: ImagePickerDelegate, context?: common.UIAbilityContext) {
+    if (delegate != null && context != null) {
+      this.state = new AbilityState(context, delegate);
     }
   }
 
@@ -163,15 +156,15 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
     return this.state;
   }
 
-  static constructorDelegate(setupAbility: UIAbility): ImagePickerDelegate {
-    let cache: ImagePickerCache = new ImagePickerCache(setupAbility.context);
+  static constructorDelegate(context: common.UIAbilityContext): ImagePickerDelegate {
+    let cache: ImagePickerCache = new ImagePickerCache(context);
     let exifDataCopier: ExifDataCopier = new ExifDataCopier();
-    let imageResizer: ImageResizer = new ImageResizer(setupAbility.context, exifDataCopier);
-    return new ImagePickerDelegate(setupAbility, imageResizer, cache);
+    let imageResizer: ImageResizer = new ImageResizer(context, exifDataCopier);
+    return new ImagePickerDelegate(context, imageResizer, cache);
   }
 
   getImagePickerDelegate(): ImagePickerDelegate | null {
-    if (this.state == null || this.state.getAbility() == null) {
+    if (this.state == null || this.state.getAbilityContext() == null) {
       return null;
     }
     return this.state.getDelegate();
@@ -197,27 +190,17 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
 }
 
 class AbilityState {
-  private ability: UIAbility | null;
-  private context: common.Context | null = null;
+  private context: common.UIAbilityContext | null = null;
   private abilityBinding: AbilityPluginBinding | null = null;
   private messenger: BinaryMessenger | null = null;
   private delegate: ImagePickerDelegate | null = null;
   private abilityLifecycleCallback: AbilityLifecycleCallback;
 
-  constructor(ability: UIAbility, delegate?: ImagePickerDelegate | null, messenger?: BinaryMessenger, handler?: ImagePickerApi, abilityBinding?: AbilityPluginBinding, context?: common.Context) {
-    this.ability = ability;
-    if (context) {
-      this.context = context;
-    }
-    if (abilityBinding) {
-      this.abilityBinding = abilityBinding;
-    }
-    if (messenger) {
-      this.messenger = messenger;
-    }
-    if (delegate) {
-      this.delegate = delegate;
-    }
+  constructor(context: common.UIAbilityContext, delegate?: ImagePickerDelegate | null, messenger?: BinaryMessenger, handler?: ImagePickerApi, abilityBinding?: AbilityPluginBinding) {
+    this.context = context;
+    this.abilityBinding = abilityBinding ?? null;
+    this.messenger = messenger ?? null;
+    this.delegate = delegate ?? null;
 
     this.abilityLifecycleCallback = {
       onAbilityCreate(ability) {
@@ -249,7 +232,7 @@ class AbilityState {
       }
     };
 
-    this.delegate = ImagePickerPlugin.constructorDelegate(this.ability);
+    this.delegate = ImagePickerPlugin.constructorDelegate(this.context);
     ImagePickerApi.setup(messenger as BinaryMessenger, handler);
   }
 
@@ -260,12 +243,12 @@ class AbilityState {
 
     ImagePickerApi.setup(null, null);
 
-    this.ability = null;
+    this.context = null;
     this.delegate = null;
   }
 
-  getAbility(): Ability | null {
-    return this.ability;
+  getAbilityContext(): common.UIAbilityContext | null {
+    return this.context;
   }
 
   getDelegate(): ImagePickerDelegate | null {

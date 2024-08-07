@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-import { CameraProperties } from '../CameraProperties'
 import camera from '@ohos.multimedia.camera';
+import { CameraProperties } from '../CameraProperties'
 
 export abstract class CameraFeature<T> {
   protected cameraProperties: CameraProperties;
