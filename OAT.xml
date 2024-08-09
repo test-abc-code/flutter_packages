@@ -292,10 +292,36 @@
                 <filteritem type="filepath" name="**/ohos/hvigor/hvigor-wrapper.js" desc="hvigorw编译程序，不影响兼容性"/>
                 <filteritem type="filename" name="**.json5" desc="配置文件，flutter插件项目编译时会重写覆盖"/>
                 <filteritem type='filepath' name='packages/webview_flutter/webview_flutter_wkwebview/ios/*' desc='ios相关文件' />
+                <filteritem type="filepath" name="packages/app_settings/example/ios/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/example/android/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/example/macos/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/ios/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/android/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/macos/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filename" name="*.dart" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filename" name="*.yaml" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filename" name="*.lock" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/.metadata" desc="app_settings开源库代码（或原库代码文件），原本就无版权头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/app_settings_ohos/.metadata" desc="app_settings开源库代码（或原库代码文件），原本就无版权头，不做侵入式修改"/>
+				<filteritem type="filename" name="LICENSE" desc="app_settings开源库代码（或原库代码文件），原本就无版权头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/app_settings_ohos/ohos/hvigorfile.ts" desc="app_settings开源库代码（或原库代码文件），版权头维持原样，不做侵入式修改"/>
             </filefilter>
             <filefilter name="copyrightPolicyFilter" desc="Filters for copyright header policies">
                 <filteritem type="filepath" name="**/ohos/hvigor/hvigor-wrapper.js" desc="hvigorw编译程序，不影响兼容性"/>
                 <filteritem type='filepath' name='packages/webview_flutter/webview_flutter_wkwebview/ios/*' desc='ios相关文件' />
+				<filteritem type="filename" name="LICENSE" desc="app_settings开源库代码（或原库代码文件），原本就无版权头，不做侵入式修改"/>
+				<filteritem type="filepath" name="packages/app_settings/example/ios/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/example/android/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/example/macos/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/ios/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/android/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/macos/.*" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filename" name="*.dart" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filename" name="*.yaml" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filename" name="*.lock" desc="app_settings开源库代码（或原库代码文件），原本就无协议头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/.metadata" desc="app_settings开源库代码（或原库代码文件），原本就无版权头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/app_settings_ohos/.metadata" desc="app_settings开源库代码（或原库代码文件），原本就无版权头，不做侵入式修改"/>
+                <filteritem type="filepath" name="packages/app_settings/app_settings_ohos/ohos/hvigorfile.ts" desc="app_settings开源库代码（或原库代码文件），版权头维持原样，不做侵入式修改"/>
             </filefilter>
             <filefilter name="licenseFileNamePolicyFilter" desc="Filters for LICENSE file policies">
             </filefilter>
