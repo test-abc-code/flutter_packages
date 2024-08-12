@@ -1,0 +1,41 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/mac/.ohos/config/default_ohos_5K1JB0bUb26B_LpUQkfNVmopldmu200fFgrgBIzmhns=.cer",
+          "storePassword": "0000001B6535D95B8FCC5C20FA13B162BC0F82B2A014B62C7EA4BBAF1A202FFCAD73F3165581807EBE8FF3",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BEA670AB9E067451A1C3BB529586256A42AFAFE7D033F9F85D358981C0DE59886CEAB1E3AC10E0B",
+          "profile": "/Users/mac/.ohos/config/default_ohos_5K1JB0bUb26B_LpUQkfNVmopldmu200fFgrgBIzmhns=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/mac/.ohos/config/default_ohos_5K1JB0bUb26B_LpUQkfNVmopldmu200fFgrgBIzmhns=.p12"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}
