@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "app_settings_ohos": "file:F:\\publish_code\\flutter_packages\\packages\\app_settings\\app_settings_ohos\\example\\ohos\\har/app_settings_ohos.har"
+  }
+}
