@@ -42,8 +42,6 @@ ServiceDefinitions.json
 xcuserdata/
 **/DerivedData/
 
-generated_plugin_registrant.*
-GeneratedPluginRegistrant.*
 
 # Gradle 
 **/gradle-wrapper.jar
