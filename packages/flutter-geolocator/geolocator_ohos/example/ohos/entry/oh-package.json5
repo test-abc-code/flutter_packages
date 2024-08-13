@@ -1,0 +1,11 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "geolocator_ohos": "file:/Users/mac/Documents/harmony_flutter/flutter-geolocator/geolocator_ohos/example/ohos/har/geolocator_ohos.har"
+  }
+}
