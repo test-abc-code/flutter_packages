@@ -25,10 +25,13 @@ import BasicMessageChannel, { Reply } from '@ohos/flutter_ohos/src/main/ets/plug
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
 import { SharedPreferencesListEncoder } from './SharedPreferencesListEncoder';
 import buffer  from '@ohos.buffer';
+import { LongStringStorage } from './LongStringStorage';
 
 const TAG = "SharedPreferencesOhosPlugin"
 const PREFERENCES_NAME = "FlutterSharedPreferences";
 const LIST_IDENTIFIER = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu";
+const MAX_VALUE_LENGTH = 8 * 1024;
+const LONG_STRING_IDENTIFIER = 'VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxvbmcgc3RyaW5nLg==';
 
 export default class SharedPreferencesOhosPlugin implements FlutterPlugin, SharedPreferencesApi {
 
@@ -251,18 +254,37 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
 
   remove(key: string): boolean {
     try {
-      this.preferences?.delete(key, (err: ESObject) => {
-        if (err) {
-          Log.w(TAG, "Failed to delete.  message =" + err.message);
-          return false;
-        }
-        Log.i(TAG, "Succeeded in deleting.");
-        return true;
+      this.deleteLongStringIfExists(key).then(() => {
+        this.preferences?.delete(key, (err: ESObject) => {
+          if (err) {
+            Log.w(TAG, "Failed to delete.  message =" + err.message);
+            return false;
+          }
+          Log.i(TAG, "Succeeded in deleting.");
+          return true;
+        })
       })
     } catch (err) {
       Log.e(TAG, "Failed to delete. " + JSON.stringify(err));
     }
     return false;
+  }
+
+  async deleteLongStringIfExists(key: string): Promise<void> {
+    if (!LongStringStorage.inUse) {
+      return;
+    }
+
+    let value = await this.preferences?.get(key, null);
+    if (typeof value == "string") {
+      let stringValue = value as string;
+      if (stringValue.startsWith(LONG_STRING_IDENTIFIER)) {
+        let filePath = `${LongStringStorage.rootDirectory}/${key}`;
+        return LongStringStorage.delete(filePath).then((_) => {
+          return Promise.resolve();
+        });
+      }
+    }
   }
 
   setString(key: string, value: string): Promise<void> {
@@ -280,13 +302,24 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     return this.put(key, value);
   }
 
-  put(key: string, value: ESObject): Promise<void> {
+  async put(key: string, value: ESObject): Promise<void> {
     try {
       if (this.preferences == null) {
         return new Promise((reject) => {
           reject();
         });
       } else {
+        if (typeof value == 'string') {
+          let byteLength = buffer.byteLength(value);
+          if (byteLength >= MAX_VALUE_LENGTH) {
+            let filePath = await LongStringStorage.put(key, value);
+            if (filePath != null) {
+              await this.preferences.put(key, LONG_STRING_IDENTIFIER + filePath);
+              return this.preferences?.flush();
+            }
+          }
+        }
+        await this.deleteLongStringIfExists(key);
         this.preferences.put(key, value);
         return this.preferences.flush();
       }
@@ -310,10 +343,11 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
 
   clear(prefix: string, allowList: string[]): Promise<void> {
     try {
-      this.preferences?.getAll().then((value: object) => {
+      this.preferences?.getAll().then(async (value: object) => {
         let allKeys = Object.keys(value);
         for (let key of allKeys) {
           if (key.startsWith(prefix) && (allowList == null || allowList.indexOf(key) != -1)) {
+            await this.deleteLongStringIfExists(key);
             this.preferences?.delete(key);
           }
         }
@@ -329,14 +363,16 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     })
   }
 
-  filterData(value: [string, Object], prefix: string, allowList: string[]): Map<string, Object> {
+  async filterData(value: [string, Object], prefix: string, allowList: string[]): Promise<Map<string, Object>> {
     let allVal = Object.entries(value);
     let filteredPrefs = new Map<string, Object>();
     for (let val of allVal) {
       let key = val[0];
       let v = val[1];
       if (key.startsWith(prefix) && (allowList == null || allowList.indexOf(key) != -1)) {
-        filteredPrefs.set(key, this.transformPref(v));
+        await this.transformPref(v).then((value) => {
+          filteredPrefs.set(key, value);
+        });
         Log.w(TAG, "filterData00：key:" + key + " val:" + (this.transformPref(v)));
       }
     }
@@ -352,8 +388,8 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
           reject("Failed to getAll");
         })
       }
-      await this.preferences.getAll().then((obj: Object) => {
-        res = this.filterData(obj as [string, ESObject], prefix, allowList);
+      await this.preferences.getAll().then(async (obj: Object) => {
+        res = await this.filterData(obj as [string, ESObject], prefix, allowList);
       })
       return new Promise((resolve) => {
         resolve(res);
@@ -375,6 +411,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
       let promise = data_preferences.getPreferences(binding.getApplicationContext(), PREFERENCES_NAME);
       promise.then((object) => {
         this.preferences = object;
+        LongStringStorage.init(binding.getApplicationContext());
         Log.i(TAG, "Succeeded in getting preferences.");
       }).catch((err: ESObject) => {
         Log.w(TAG, "Failed to get preferences. code =" + err.code + ", message =" + err.message);
@@ -403,13 +440,25 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     return this.put(key, value)
   }
 
-  transformPref(value: Object): Object {
+  async transformPref(value: Object): Promise<Object> {
     if (typeof value == "string") {
       let stringValue = (value as string);
       if (stringValue.startsWith(LIST_IDENTIFIER)) {
         let strList: ESObject = this.listEncoder.decode(stringValue.substring(LIST_IDENTIFIER.length));
         let t: ESObject = JSON.parse(strList);
         return t;
+      } else if (stringValue.startsWith(LONG_STRING_IDENTIFIER)) {
+        let filePath = stringValue.substring(LONG_STRING_IDENTIFIER.length);
+        let longString: string | undefined = await LongStringStorage.get(filePath);
+        if (longString != undefined) {
+          if (longString.startsWith(LIST_IDENTIFIER)) {
+            let strList: ESObject = this.listEncoder.decode(longString.substring(LIST_IDENTIFIER.length));
+            let t: ESObject = JSON.parse(strList);
+            return t;
+          }
+          return longString;
+        }
+        return Promise.reject();
       }
     }
     return value;
