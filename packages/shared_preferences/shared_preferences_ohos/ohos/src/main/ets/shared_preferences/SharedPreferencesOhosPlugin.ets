@@ -251,11 +251,12 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
 
   remove(key: string): boolean {
     try {
-      this.preferences?.delete(key, (err: ESObject) => {
+      this.preferences?.delete(key, async (err: ESObject) => {
         if (err) {
           Log.w(TAG, "Failed to delete.  message =" + err.message);
           return false;
         }
+        await this.preferences?.flush();
         Log.i(TAG, "Succeeded in deleting.");
         return true;
       })
