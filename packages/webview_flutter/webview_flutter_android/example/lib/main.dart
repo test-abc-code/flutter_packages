@@ -548,14 +548,14 @@ class SampleMenu extends StatelessWidget {
   Future<void> _onSetCookie() async {
     await cookieManager.setCookie(
       const WebViewCookie(
-        name: 'foo',
-        value: 'bar',
+        name: 'token',
+        value: 'v1|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiSm9obiIsImFkbWluIjp0cnVlfQ.edtOAVIukaZ5J-hax2IAuHQqR__b-NvJa6sqiPWBtCc',
         domain: 'httpbin.org',
-        path: '/anything',
+        path: '/cookies',
       ),
     );
     await webViewController.loadRequest(LoadRequestParams(
-      uri: Uri.parse('https://httpbin.org/anything'),
+      uri: Uri.parse('https://httpbin.org/cookies'),
     ));
   }
 
