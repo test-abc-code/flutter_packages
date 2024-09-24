@@ -148,7 +148,6 @@ class _MyAppState extends State<MyApp> {
 
   Future<void> _cancelAuthentication() async {
     bool result = await LocalAuthPlatform.instance.stopAuthentication();
-    print('ddddddd result = $result');
     setState(() {
       _isAuthenticating = !result;
       _authorized = result ? 'Not Authorized' : 'Authorized';
