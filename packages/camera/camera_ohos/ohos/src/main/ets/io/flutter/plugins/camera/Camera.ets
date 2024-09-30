@@ -12,11 +12,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+import { common } from '@kit.AbilityKit';
 import { media } from '@kit.MediaKit';
 import fs from '@ohos.file.fs';
-import Ability from '@ohos.app.ability.Ability';
-import UIAbility from '@ohos.app.ability.UIAbility';
 import camera from '@ohos.multimedia.camera';
 import image from '@ohos.multimedia.image';
 import { HashMap, List } from '@kit.ArkTS';
@@ -38,7 +36,6 @@ import { ImageStreamReader } from './media/ImageStreamReader';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { CameraState } from './CameraState';
 import { AutoFocusFeature } from './features/autofocus/AutoFocusFeature';
-import fileIO from '@ohos.fileio';
 import { DeviceOrientationManager } from './features/sensororientation/DeviceOrientationManager';
 import { Point } from './features/Point';
 import { FlashFeature } from './features/flash/FlashFeature';
@@ -53,7 +50,6 @@ import { ExposureMode } from './features/exposurelock/ExposureMode';
 import PhotoAccessHelper from '@ohos.file.photoAccessHelper';
 import systemDateTime from '@ohos.systemDateTime';
 import photoAccessHelper from '@ohos.file.photoAccessHelper';
-import { picker } from '@kit.CoreFileKit';
 import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 
 const TAG = "Camera";
@@ -74,11 +70,10 @@ export class Camera implements CameraCaptureStateListener {
   private flutterTexture: SurfaceTextureEntry;
   private resolutionPreset: ResolutionPreset;
   private enableAudio: boolean;
-  private applicationContext: Context;
   dartMessenger: DartMessenger;
   private cameraProperties: CameraProperties;
   private cameraFeatureFactory: CameraFeatureFactory;
-  private ability: Ability;
+  private context: common.UIAbilityContext;
   private cameraCaptureCallback: CameraCaptureCallback;
   private cameraDevice: camera.CameraDevice | null = null;
   private cameraInput: camera.CameraInput | null = null;
@@ -118,7 +113,7 @@ export class Camera implements CameraCaptureStateListener {
   private videoId: string | undefined = undefined;
 
   constructor(
-    ability: UIAbility,
+    context: common.UIAbilityContext,
     flutterTexture: SurfaceTextureEntry,
     cameraFeatureFactory: CameraFeatureFactory,
     dartMessenger: DartMessenger,
@@ -126,23 +121,22 @@ export class Camera implements CameraCaptureStateListener {
     resolutionPreset: ResolutionPreset,
     enableAudio: boolean
   ) {
-    if (ability == null) {
+    if (context == null) {
       throw new Error('No Ability available!');
     }
 
-    this.ability = ability;
+    this.context = context;
     this.enableAudio = enableAudio;
     this.flutterTexture = flutterTexture;
     this.dartMessenger = dartMessenger;
-    this.applicationContext = ability.context;
     this.cameraProperties = cameraProperties;
     this.cameraFeatureFactory = cameraFeatureFactory;
     this.resolutionPreset = resolutionPreset;
     this.cameraFeatures =
       CameraFeatures.init(
-        cameraFeatureFactory, cameraProperties, ability, dartMessenger, resolutionPreset);
+        cameraFeatureFactory, cameraProperties, context, dartMessenger, resolutionPreset);
 
-    this.cameraManager = CameraUtils.getCameraManager(this.applicationContext);
+    this.cameraManager = CameraUtils.getCameraManager(this.context);
     // Create capture callback.
     this.captureTimeouts = new CaptureTimeoutsWrapper(3000, 3000);
     this.captureProps = new CameraCaptureProperties();
@@ -897,7 +891,7 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraProperties = properties;
     this.cameraFeatures =
       CameraFeatures.init(
-        this.cameraFeatureFactory, this.cameraProperties, this.ability, this.dartMessenger, this.resolutionPreset);
+        this.cameraFeatureFactory, this.cameraProperties, this.context, this.dartMessenger, this.resolutionPreset);
     this.cameraFeatures.setAutoFocus(
       this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, true));
 

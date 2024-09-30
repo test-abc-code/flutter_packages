@@ -12,14 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+import { HashMap } from '@kit.ArkTS';
+import { common } from '@kit.AbilityKit';
 import { CameraProperties } from '../CameraProperties';
 import { CameraFeatureFactory } from './CameraFeatureFactory';
-import Ability from '@ohos.app.ability.Ability';
 import { DartMessenger } from '../DartMessenger';
 import { ResolutionPreset } from './resolution/ResolutionPreset';
-import { HashMap } from '@kit.ArkTS';
-import { CameraFeature } from './CameraFeature';
 import { ResolutionFeature } from './resolution/ResolutionFeature';
 import { AutoFocusFeature } from './autofocus/AutoFocusFeature';
 import { SensorOrientationFeature } from './sensororientation/SensorOrientationFeature';
@@ -31,7 +29,6 @@ import { FlashFeature } from './flash/FlashFeature';
 import { ExposurePointFeature } from './exposurepoint/ExposurePointFeature';
 import { ExposureOffsetFeature } from './exposureoffset/ExposureOffsetFeature';
 import { ExposureLockFeature } from './exposurelock/ExposureLockFeature';
-
 
 const AUTO_FOCUS: string = "AUTO_FOCUS";
 const EXPOSURE_LOCK: string = "EXPOSURE_LOCK";
@@ -50,7 +47,7 @@ export class CameraFeatures {
   static init(
     cameraFeatureFactory: CameraFeatureFactory,
     cameraProperties: CameraProperties,
-    ability: Ability,
+    context: common.UIAbilityContext,
     dartMessenger: DartMessenger,
     resolutionPreset: ResolutionPreset
   ): CameraFeatures {
@@ -63,7 +60,7 @@ export class CameraFeatures {
       cameraFeatureFactory.createExposureOffsetFeature(cameraProperties));
     let sensorOrientationFeature: SensorOrientationFeature =
       cameraFeatureFactory.createSensorOrientationFeature(
-        cameraProperties, ability, dartMessenger);
+        cameraProperties, context, dartMessenger);
     cameraFeatures.setSensorOrientation(sensorOrientationFeature);
     cameraFeatures.setExposurePoint(
       cameraFeatureFactory.createExposurePointFeature(

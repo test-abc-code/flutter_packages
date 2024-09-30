@@ -12,8 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import Ability from '@ohos.app.ability.Ability';
+import { common } from '@kit.AbilityKit';
 import { CameraProperties } from '../CameraProperties';
 import { AutoFocusFeature } from './autofocus/AutoFocusFeature';
 import { CameraFeatureFactory } from './CameraFeatureFactory';
@@ -29,7 +28,6 @@ import { DartMessenger } from '../DartMessenger';
 import { ZoomLevelFeature } from './zoomlevel/ZoomLevelFeature';
 import { ExposurePointFeature } from './exposurepoint/ExposurePointFeature';
 import { NoiseReductionFeature } from './noisereduction/NoiseReductionFeature';
-import camera from '@ohos.multimedia.camera';
 
 export class CameraFeatureFactoryImpl implements CameraFeatureFactory {
   createAutoFocusFeature(
@@ -69,9 +67,9 @@ export class CameraFeatureFactoryImpl implements CameraFeatureFactory {
 
   public createSensorOrientationFeature(
     cameraProperties: CameraProperties,
-    ability: Ability,
+    context: common.UIAbilityContext,
     dartMessenger: DartMessenger): SensorOrientationFeature {
-    return new SensorOrientationFeature(cameraProperties, ability, dartMessenger);
+    return new SensorOrientationFeature(cameraProperties, context, dartMessenger);
   }
 
   public createZoomLevelFeature(cameraProperties: CameraProperties): ZoomLevelFeature {

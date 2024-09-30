@@ -12,13 +12,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
-import Ability from '@ohos.app.ability.Ability';
-import { DartMessenger } from '../../DartMessenger';
+import { common } from '@kit.AbilityKit';
 import display from '@ohos.display';
-
-import { BusinessError, Callback } from '@ohos.base';
-
+import { Callback } from '@ohos.base';
+import { DartMessenger } from '../../DartMessenger';
 import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 
 const handleOrientationChange = (
@@ -30,11 +27,8 @@ const handleOrientationChange = (
   }
 }
 
-
 export class DeviceOrientationManager {
-  // private static readonly orientationIntentFilter: IntentFilter =
-  //   new IntentFilter(Intent.ACTION_CONFIGURATION_CHANGED);
-  private readonly ability: Ability;
+  private readonly context: common.UIAbilityContext;
   private readonly messenger: DartMessenger;
   private readonly isFrontFacing: boolean;
   private readonly sensorOrientation: number;
@@ -43,20 +37,20 @@ export class DeviceOrientationManager {
 
 
   public static create(
-    ability: Ability,
+    context: common.UIAbilityContext,
     messenger: DartMessenger,
     isFrontFacing: boolean,
     sensorOrientation: number
   ): DeviceOrientationManager {
-    return new DeviceOrientationManager(ability, messenger, isFrontFacing, sensorOrientation);
+    return new DeviceOrientationManager(context, messenger, isFrontFacing, sensorOrientation);
   }
 
   constructor(
-    ability: Ability,
+    context: common.UIAbilityContext,
     messenger: DartMessenger,
     isFrontFacing: boolean,
     sensorOrientation: number) {
-    this.ability = ability;
+    this.context = context;
     this.messenger = messenger;
     this.isFrontFacing = isFrontFacing;
     this.sensorOrientation = sensorOrientation;

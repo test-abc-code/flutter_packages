@@ -59,7 +59,7 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   onAttachedToAbility(binding: AbilityPluginBinding): void {
     if (this.flutterPluginBinding != null) {
 
-      this.methodCallHandler = new MethodCallHandlerImpl(binding.getAbility(),
+      this.methodCallHandler = new MethodCallHandlerImpl(binding.getAbilityContext(),
         this.flutterPluginBinding.getBinaryMessenger(), new CameraPermissions(), this.flutterPluginBinding.getTextureRegistry());
     }
   }

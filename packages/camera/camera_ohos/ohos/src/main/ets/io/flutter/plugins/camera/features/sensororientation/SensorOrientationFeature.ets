@@ -12,13 +12,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+import { common } from '@kit.AbilityKit';
 import camera from '@ohos.multimedia.camera';
-import Ability from '@ohos.app.ability.Ability';
 import { CameraFeature } from '../CameraFeature';
 import { DartMessenger } from '../../DartMessenger';
 import { CameraProperties } from '../../CameraProperties';
-import {  DeviceOrientationManager } from './DeviceOrientationManager';
+import { DeviceOrientationManager } from './DeviceOrientationManager';
 import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 
 export class SensorOrientationFeature extends CameraFeature<number> {
@@ -28,14 +27,14 @@ export class SensorOrientationFeature extends CameraFeature<number> {
 
   constructor(
     cameraProperties: CameraProperties,
-    ability: Ability,
+    context: common.UIAbilityContext,
     dartMessenger: DartMessenger) {
     super(cameraProperties);
     this.setValue(cameraProperties.getSensorOrientation());
 
     let isFrontFacing: boolean = cameraProperties.getLensFacing() == camera.CameraPosition.CAMERA_POSITION_FRONT;
     this.deviceOrientationListener =
-      DeviceOrientationManager.create(ability, dartMessenger, isFrontFacing, this.currentSetting);
+      DeviceOrientationManager.create(context, dartMessenger, isFrontFacing, this.currentSetting);
     this.deviceOrientationListener.start();
   }
 

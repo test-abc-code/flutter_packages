@@ -12,9 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+import { common } from '@kit.AbilityKit';
 import camera from '@ohos.multimedia.camera';
-import UIAbility from '@ohos.app.ability.UIAbility';
 import { HashMap } from '@kit.ArkTS';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { BinaryMessenger, EventChannel, MethodCall, TextureRegistry } from '@ohos/flutter_ohos';
@@ -46,8 +45,7 @@ const enum STATUS {
 }
 
 export class MethodCallHandlerImpl implements MethodCallHandler {
-  private ability: UIAbility;
-  private context: Context;
+  private context: common.UIAbilityContext;
   private messenger: BinaryMessenger;
   private cameraPermissions: CameraPermissions;
   private textureRegistry: TextureRegistry;
@@ -59,12 +57,11 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
   private curStatus: STATUS = STATUS.DEFAULT;
 
   constructor(
-    ability: UIAbility,
+    context: common.UIAbilityContext,
     messenger: BinaryMessenger,
     cameraPermissions: CameraPermissions,
     textureRegistry: TextureRegistry) {
-    this.ability = ability;
-    this.context = ability.context;
+    this.context = context;
     this.messenger = messenger
     this.cameraPermissions = cameraPermissions;
     this.textureRegistry = textureRegistry;
@@ -417,7 +414,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
     this.camera =
       new Camera(
-        this.ability,
+        this.context,
         this.flutterTexture!,
         new CameraFeatureFactoryImpl(),
         dartMessenger,

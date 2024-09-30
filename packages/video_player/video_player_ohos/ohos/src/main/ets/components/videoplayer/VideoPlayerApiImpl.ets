@@ -65,7 +65,7 @@ export class VideoPlayerApiImpl {
     if (this.binding == null) {
       throw Error("Illegal binding or context state.");
     }
-    return this.binding.getAbility().context;
+    return this.binding.getAbilityContext();
   }
 
   async create(arg: CreateMessage): Promise<TextureMessage> {

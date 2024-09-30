@@ -190,7 +190,7 @@ export default class LocalAuthPlugin implements FlutterPlugin, AbilityAware, Met
       return;
     }
 
-    if (this.abilityPluginBinding?.getAbility() == null) {
+    if (this.abilityPluginBinding?.getAbilityContext() == null) {
       result.error("no_ability", "local_auth plugin requires a foreground ability", null);
       return;
     }

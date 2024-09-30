@@ -146,7 +146,7 @@ export class FileSelectorApiImpl {
   }
 
   getContext(): common.UIAbilityContext {
-    return this.binding.getAbility().context;
+    return this.binding.getAbilityContext();
   }
 
   openFiles(initialDirectory: string, allowedTypes: FileTypes, result: Result<Array<FileResponse>>): void {

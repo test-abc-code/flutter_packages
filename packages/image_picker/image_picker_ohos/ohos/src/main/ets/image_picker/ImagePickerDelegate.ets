@@ -34,7 +34,6 @@ import {
 } from './Messages'
 import ImageResizer from './ImageResizer';
 import HashMap from '@ohos.util.HashMap';
-import UIAbility from '@ohos.app.ability.UIAbility';
 import abilityAccessCtrl from '@ohos.abilityAccessCtrl';
 import { BusinessError } from '@ohos.base';
 import { cameraPicker, camera } from '@kit.CameraKit';
@@ -55,7 +54,7 @@ export default class ImagePickerDelegate {
   private pendingCallState: PendingCallState | null = null;
   private context: common.UIAbilityContext | null = null;
 
-  constructor(ability: UIAbility, imageResizer: ImageResizer, cache: ImagePickerCache, context?: common.UIAbilityContext,
+  constructor(context: common.UIAbilityContext, imageResizer: ImageResizer, cache: ImagePickerCache,
               pendingImageOptions?: ImageSelectionOptions, pendingVideoOptions?: VideoSelectionOptions,
               result?: Result<ArrayList<string>>, fileUtils?: FileUtils) {
     this.imageResizer = imageResizer;
@@ -63,7 +62,7 @@ export default class ImagePickerDelegate {
       this.pendingCallState = new PendingCallState(pendingImageOptions as ESObject, pendingVideoOptions, result);
     }
     this.cache = cache;
-    this.context = ability.context;
+    this.context = context;
   }
 
   /* 当前默认调用仅支持后置摄像头 */
