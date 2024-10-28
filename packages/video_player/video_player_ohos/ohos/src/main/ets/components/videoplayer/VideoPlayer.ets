@@ -18,7 +18,7 @@ import prompt from '@ohos.promptAction';
 import resourceManager from '@ohos.resourceManager';
 import window from '@ohos.window';
 import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
-import { SurfaceTextureEntry } from  '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
+import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
 import image from '@ohos.multimedia.image';
 import { AvplayerStatus, CommonConstants, Events, SliderMode } from './constants/CommonConstants';
 import { PlayConstants } from './constants/PlayConstants';
@@ -33,6 +33,7 @@ import { EventSink, StreamHandler } from '@ohos/flutter_ohos/src/main/ets/plugin
 import { QueuingEventSink } from './QueuingEventSink';
 import { ArrayList, HashMap } from '@kit.ArkTS';
 import { audio } from '@kit.AudioKit';
+import fs from '@ohos.file.fs';
 
 const FORMAT_SS: String = 'ss';
 const FORMAT_DASH: String = 'dash';
@@ -55,7 +56,8 @@ export class VideoPlayer {
   private textureEntry: SurfaceTextureEntry;
   private eventChannel: EventChannel | null = null;
   private eventSink: QueuingEventSink | null = null;
-  private interruptMode: audio.InterruptMode = audio.InterruptMode.SHARE_MODE;
+  private interruptMode: audio.InterruptMode = audio.InterruptMode.INDEPENDENT_MODE;
+  private fd: number | null = null;
 
   constructor(playerModel: PlayerModel, textureEntry: SurfaceTextureEntry, url: resourceManager.RawFileDescriptor | null, iUrl: string | null, eventChannel: EventChannel, AudioFocus: Boolean) {
     this.playerModel = playerModel;
@@ -65,7 +67,7 @@ export class VideoPlayer {
     this.iUrl = iUrl;
     this.eventChannel = eventChannel;
     if (AudioFocus == true) {
-      this.interruptMode = audio.InterruptMode.INDEPENDENT_MODE;
+      this.interruptMode = audio.InterruptMode.SHARE_MODE;
       Log.i(TAG, "set interruptMode : " + this.interruptMode);
     }
     Log.i(TAG, "surfaceId : " + this.surfaceId);
@@ -88,7 +90,7 @@ export class VideoPlayer {
 
       await this.bindState();
       if (this.iUrl != null) {
-        this.avPlayer.url = this.iUrl;
+        this.avPlayer.url = this.getIUri();
       } else {
         this.avPlayer.fdSrc = this.url!;
       }
@@ -116,7 +118,7 @@ export class VideoPlayer {
         case AvplayerStatus.IDLE:
           this.resetProgress();
           if (this.iUrl) {
-            this.avPlayer.url = this.iUrl;
+            this.avPlayer.url = this.getIUri();
           } else {
             this.avPlayer.fdSrc = this.url!;
           }
@@ -133,7 +135,6 @@ export class VideoPlayer {
           this.duration = this.avPlayer.duration;
           break;
         case AvplayerStatus.PLAYING:
-          this.setBright();
           this.status = CommonConstants.STATUS_START;
           this.watchStatus();
           break;
@@ -180,8 +181,13 @@ export class VideoPlayer {
       this.sendBufferingUpdate(infoType, value);
     });
 
-    this.avPlayer.on(Events.ERROR, (err: Object) => {
+    this.avPlayer.on(Events.ERROR, (err: BusinessError) => {
       Log.e(TAG, "avPlayer Events.ERROR: " + JSON.stringify(err));
+      // 播放直播视频时，设置 loop 会报错，而 loop 一定会设置(video_player.dart 中初始化之后会 _applyLooping)，所以屏蔽掉该报错
+      // message: Unsupport Capability: The stream is live stream, not support loop
+      if(err.code == 801) {
+        return;
+      }
       this.avPlayer?.reset();
       this.sendError(err);
     })
@@ -194,6 +200,9 @@ export class VideoPlayer {
     if (this.avPlayer !== null) {
       this.avPlayer.release();
       this.eventChannel?.setStreamHandler(null);
+    }
+    if (this.fd != null) {
+      fs.closeSync(this.fd!);
     }
   }
 
@@ -215,7 +224,7 @@ export class VideoPlayer {
 
   seekTo(position: number) {
     if (this.avPlayer !== null) {
-      this.avPlayer.seek(position, media.SeekMode.SEEK_PREV_SYNC);
+      this.avPlayer.seek(position, media.SeekMode.SEEK_CLOSEST);
     }
   }
 
@@ -563,14 +572,25 @@ export class VideoPlayer {
   sendError(error: Object): void {
     this.eventSink?.error("videoError", "video player had error！", error);
   }
+
+  getIUri(): string {
+    let iUrl = this.iUrl;
+    const ohosFilePrefix = 'file://';
+    if (iUrl != null && iUrl.startsWith(ohosFilePrefix)) {
+      this.fd = fs.openSync(iUrl, fs.OpenMode.READ_ONLY).fd;
+      iUrl = `fd://${this.fd!.toString()}`;
+    }
+    return iUrl ?? '';
+  }
 }
 
 class StreamHandlerImpl implements StreamHandler {
   private eventSink: QueuingEventSink | null = null;
 
-  constructor(eventSink: QueuingEventSink ) {
+  constructor(eventSink: QueuingEventSink) {
     this.eventSink = eventSink;
   }
+
   onListen(args: Object, events: EventSink): void {
     this.eventSink?.setDelegate(events);
   }

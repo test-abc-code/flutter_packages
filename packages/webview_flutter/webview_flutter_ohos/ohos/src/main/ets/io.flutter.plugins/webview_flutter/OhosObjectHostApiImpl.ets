@@ -21,7 +21,7 @@ export class OhosObjectHostApiImpl extends OhosObjectHostApi {
   private instanceManager: InstanceManager;
 
   /**
-   * Constructs a {@link JavaObjectHostApiImpl}.
+   * Constructs a {@link OhosObjectHostApiImpl}.
    *
    * @param instanceManager maintains instances stored to communicate with Dart objects
    */
@@ -31,10 +31,6 @@ export class OhosObjectHostApiImpl extends OhosObjectHostApi {
   }
 
   dispose(identifier: number) {
-    const instance: ESObject = this.instanceManager.getInstance(identifier);
-    if (instance instanceof WebViewPlatformView) {
-       (instance as ESObject).destroy();
-    }
     this.instanceManager.remove(identifier);
   }
 }

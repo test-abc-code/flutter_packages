@@ -55,7 +55,7 @@ export class WebViewClientImpl implements WebViewClient {
   }
 
   shouldOverrideUrlLoading(view: WebViewPlatformView, request: WebResourceRequest): boolean {
-    view.setReturnValueForShouldOverrideUrlLoading(this.returnValueForShouldOverrideUrlLoading);
+    this.flutterApi.requestLoadingImpl(this, view, request, this.emptyReply);
     return this.returnValueForShouldOverrideUrlLoading;
   }
 

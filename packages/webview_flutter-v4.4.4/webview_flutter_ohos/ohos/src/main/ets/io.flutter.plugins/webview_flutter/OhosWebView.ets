@@ -14,62 +14,87 @@
 */
 
 import web_webview from '@ohos.web.webview'
-import { DynamicUtils } from "./DynamicUtils"
-
-import { BuilderParams, DVModelParameters } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView'
+import { Params } from '@ohos/flutter_ohos/src/main/ets/plugin/platform/PlatformView';
+import { WebViewPlatformView } from './WebViewHostApiImpl';
+import { Any } from '@ohos/flutter_ohos';
 
 @Component
 export struct OhosWebView {
-  @Prop params: DVModelParameters = new DVModelParameters();
-  controller: web_webview.WebviewController = new web_webview.WebviewController()
+  @Prop params: Params;
+  webView: WebViewPlatformView = this.params.platformView as WebViewPlatformView;
+  controller: web_webview.WebviewController = this.webView.getController();
+
+  @State textZoomRatio: number = this.webView.getWebSettings().getTextZoom();
+  @State disposed: boolean = false;
+
+  aboutToAppear() {
+    this.webView.getWebSettings().onTextZoomChanged((ratio: number) => {
+      this.textZoomRatio = ratio;
+    });
+    this.webView.setOnDisposeCallback(() => {
+      this.disposed = true;
+    });
+  }
 
   build() {
     Column() {
-      Web(
-        {
-          src: DynamicUtils.getParams(this.params, "src"),
-          controller: this.controller
-        })
-        .onDownloadStart(DynamicUtils.getParams(this.params, "onDownloadStart"))
-        .onPageBegin(DynamicUtils.getParams(this.params, "onPageBegin"))
-        .onPageEnd(DynamicUtils.getParams(this.params, "onPageEnd"))
-        .onErrorReceive(DynamicUtils.getParams(this.params, "onErrorReceive"))
-        .onLoadIntercept(DynamicUtils.getParams(this.params, "onLoadIntercept"))
-        .onRefreshAccessedHistory(DynamicUtils.getParams(this.params, "onRefreshAccessedHistory"))
-        .onProgressChange(DynamicUtils.getParams(this.params, "onProgressChange"))
-        .onGeolocationShow(DynamicUtils.getParams(this.params, "onGeolocationShow"))
-        .onGeolocationHide(DynamicUtils.getParams(this.params, "onGeolocationHide"))
-        .onShowFileSelector(DynamicUtils.getParams(this.params, "onShowFileSelector"))
-        .onPermissionRequest(DynamicUtils.getParams(this.params, "onPermissionRequest"))
-        .onConsole(DynamicUtils.getParams(this.params, "onConsoleMessage"))
-        // .onWindowNew(DynamicUtils.getParams(this.params, "onWindowNew"))
-        .onWindowExit(DynamicUtils.getParams(this.params, "onWindowExit"))
-        .domStorageAccess(DynamicUtils.getParams(this.params, "domStorageAccess"))
-        .allowWindowOpenMethod(DynamicUtils.getParams(this.params, "allowWindowOpenMethod"))
-        .multiWindowAccess(DynamicUtils.getParams(this.params, "multiWindowAccess"))
-        .javaScriptAccess(DynamicUtils.getParams(this.params, "javaScriptAccess"))
-        .mediaPlayGestureAccess(DynamicUtils.getParams(this.params, "mediaPlayGestureAccess"))
-        .zoomAccess(DynamicUtils.getParams(this.params, "zoomAccess"))
-        .overviewModeAccess(DynamicUtils.getParams(this.params, "overviewModeAccess"))
-        .wideViewModeAccess(DynamicUtils.getParams(this.params, "wideViewModeAccess"))
-        .fileAccess(DynamicUtils.getParams(this.params, "fileAccess"))
-        .textZoomRatio(DynamicUtils.getParams(this.params, "textZoomRatio"))
-        .onScroll(DynamicUtils.getParams(this.params, "onScroll"))
-        .onWindowNew((event) => {
-          let newWebViewController: web_webview.WebviewController = new web_webview.WebviewController();
-          let dialogController: CustomDialogController = new CustomDialogController({
-            builder: NewWebView({ webViewController: newWebViewController })
+      if (!this.disposed) {
+        Web(
+          {
+            src: this.webView.getUrl(),
+            controller: this.controller
           })
-          dialogController.open();
-          event.handler.setWebController(newWebViewController);
-        })
+          .backgroundColor(this.webView.getWebSettings().getBackgroundColor())
+          .onDownloadStart(this.webView.onDownloadStart)
+          .onPageBegin(this.webView.onPageBegin)
+          .onPageEnd(this.webView.onPageEnd)
+          .onErrorReceive(this.webView.onErrorReceive)
+          .onRefreshAccessedHistory(this.webView.onRefreshAccessedHistory)
+          .onProgressChange(this.webView.onProgressChange)
+          .onGeolocationShow(this.webView.onGeolocationShow)
+          .onGeolocationHide(this.webView.onGeolocationHide)
+          .onShowFileSelector(this.webView.onShowFileSelector)
+          .onPermissionRequest(this.webView.onPermissionRequest)
+          .onConsole(this.webView.onConsoleMessage)
+          .onWindowExit(this.webView.onWindowExit)
+          .domStorageAccess(this.webView.getWebSettings().getDomStorageEnabled())
+          .allowWindowOpenMethod(this.webView.getWebSettings().getJavaScriptCanOpenWindowsAutomatically())
+          .multiWindowAccess(false)
+          .javaScriptAccess(this.webView.getWebSettings().getJavaScriptEnabled())
+          .mediaPlayGestureAccess(this.webView.getWebSettings().getMediaPlaybackRequiresUserGesture())
+          .zoomAccess(this.webView.getWebSettings().getSupportZoom())
+          .overviewModeAccess(this.webView.getWebSettings().getLoadWithOverviewMode())
+          .wideViewModeAccess(this.webView.getWebSettings().getUseWideViewPort())
+          .fileAccess(this.webView.getWebSettings().getAllowFileAccess())
+          .textZoomRatio(this.textZoomRatio)
+          .onScroll(this.webView.onScroll)
+          .onControllerAttached(this.webView.onControllerAttached)
+          .onWindowNew((event: Any) => {
+            let newWebViewController: web_webview.WebviewController = new web_webview.WebviewController();
+            let dialogController: CustomDialogController = new CustomDialogController({
+              builder: NewWebView({ webViewController: newWebViewController })
+            })
+            dialogController.open();
+            event.handler.setWebController(newWebViewController);
+          })
+          .mixedMode(MixedMode.All)
+          .onOverrideUrlLoading(this.webView.onOverrideUrlLoading)
+          .gesture(
+            PinchGesture({ fingers: 2 })
+              .onActionUpdate((event: GestureEvent) => {
+                if (event && this.webView.getWebSettings().getSupportZoom()) {
+                  this.controller.zoom(event.scale);
+                }
+              })
+          )
+      }
     }
   }
 }
 
 @Builder
-export function buildOhosWebView(param: BuilderParams) {
-  OhosWebView({ params: param.params, controller: DynamicUtils.getParams(param.params, "controller") })
+export function WebBuilder(params: Params) {
+  OhosWebView({ params: params,webView : params.platformView as WebViewPlatformView , controller : (params.platformView as WebViewPlatformView).getController()})
 }
 
 @CustomDialog

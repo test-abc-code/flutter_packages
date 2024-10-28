@@ -18,33 +18,59 @@ import { InstanceManager } from './InstanceManager';
 import { WebViewPlatformView } from './WebViewHostApiImpl';
 
 export interface WebSettings {
-  setDomStorageEnabled(flag: boolean) : void;
+  setDomStorageEnabled(flag: boolean): void;
 
-  setJavaScriptCanOpenWindowsAutomatically(flag: boolean) : void;
+  getDomStorageEnabled(): boolean;
 
-  setSupportMultipleWindows(support: boolean) : void;
+  setJavaScriptCanOpenWindowsAutomatically(flag: boolean): void;
 
-  setJavaScriptEnabled(flag: boolean) : void;
+  getJavaScriptCanOpenWindowsAutomatically(): boolean;
 
-  setUserAgentString(userAgentString: string) : void;
+  setSupportMultipleWindows(support: boolean): void;
 
-  setMediaPlaybackRequiresUserGesture(require: boolean) : void;
+  getSupportMultipleWindows(): boolean;
 
-  setSupportZoom(support: boolean) : void;
+  setBackgroundColor(color: number): void;
 
-  setLoadWithOverviewMode(overview: boolean) : void;
+  getBackgroundColor(): string;
 
-  setUseWideViewPort(use: boolean) : void;
+  setJavaScriptEnabled(flag: boolean): void;
 
-  setDisplayZoomControls(enabled: boolean) : void;
+  getJavaScriptEnabled(): boolean;
 
-  setBuiltInZoomControls(enabled: boolean) : void;
+  setUserAgentString(userAgentString: string): void;
 
-  setAllowFileAccess(enabled: boolean) : void;
+  setMediaPlaybackRequiresUserGesture(require: boolean): void;
 
-  setTextZoom(textZoom: number) : void;
+  getMediaPlaybackRequiresUserGesture(): boolean;
 
-  getUserAgentString(): string
+  setSupportZoom(support: boolean): void;
+
+  getSupportZoom(): boolean;
+
+  setLoadWithOverviewMode(overview: boolean): void;
+
+  getLoadWithOverviewMode(): boolean;
+
+  setUseWideViewPort(use: boolean): void;
+
+  getUseWideViewPort(): boolean;
+
+  setDisplayZoomControls(enabled: boolean): void;
+
+  setBuiltInZoomControls(enabled: boolean): void;
+
+  setAllowFileAccess(enabled: boolean): void;
+
+  getAllowFileAccess(): boolean;
+
+  setTextZoom(textZoom: number): void;
+
+  getTextZoom(): number;
+
+  getUserAgentString(): Promise<string>
+
+  onTextZoomChanged(callback: (ratio: number) => void): void;
 }
 
 export class WebSettingsCreator {
@@ -83,6 +109,11 @@ export class WebSettingsHostApiImpl extends WebSettingsHostApi {
   setSupportMultipleWindows(instanceId: number, support: boolean) {
     const webSettings:WebSettings = this.instanceManager.getInstance(instanceId);
     webSettings.setSupportMultipleWindows(support);
+  }
+
+  setBackgroundColor(instanceId: number, color: number) {
+    const webSettings:WebSettings = this.instanceManager.getInstance(instanceId);
+    webSettings.setBackgroundColor(color);
   }
 
   setJavaScriptEnabled(instanceId: number, flag: boolean) {
@@ -135,7 +166,7 @@ export class WebSettingsHostApiImpl extends WebSettingsHostApi {
     webSettings.setTextZoom(textZoom);
   }
 
-  getUserAgentString(instanceId: number): string {
+  getUserAgentString(instanceId: number): Promise<string> {
     const webSettings:WebSettings = this.instanceManager.getInstance(instanceId);
     return webSettings.getUserAgentString();
   }

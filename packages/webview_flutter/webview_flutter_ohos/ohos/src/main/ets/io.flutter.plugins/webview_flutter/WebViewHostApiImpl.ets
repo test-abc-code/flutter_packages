@@ -13,11 +13,11 @@
 * limitations under the License.
 */
 
-import PlatformView from '@ohos/flutter_ohos/src/main/ets/plugin/platform/PlatformView'
+import PlatformView, { Params } from '@ohos/flutter_ohos/src/main/ets/plugin/platform/PlatformView'
 import { DVModel, DVModelParameters } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView'
 import { Result, WebViewHostApi, WebViewPoint } from './GeneratedOhosWebView'
 import web_webview from '@ohos.web.webview'
-import { buildOhosWebView, OhosWebView } from './OhosWebView'
+import { WebBuilder, OhosWebView } from './OhosWebView'
 import { createDVModelFromJson } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicViewJson'
 import { DVModelJson } from "./DynamicUtils"
 import { InstanceManager } from './InstanceManager'
@@ -31,6 +31,7 @@ import { DownloadListener } from './DownloadListenerFlutterApiImpl'
 import { DisplayListenerProxy } from './DisplayListenerProxy'
 import { JavaScriptChannel } from './JavaScriptChannel'
 import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
+import { WebViewFlutterApiImpl } from './WebViewFlutterApiImpl.ets'
 
 const TAG: string = "WebViewHostApiImpl";
 
@@ -42,6 +43,7 @@ export class WebViewHostApiImpl extends WebViewHostApi {
   private binaryMessenger: BinaryMessenger;
 
   private context: common.Context;
+  private api?: WebViewFlutterApiImpl;
 
   constructor(
     instanceManager: InstanceManager,
@@ -70,40 +72,34 @@ export class WebViewHostApiImpl extends WebViewHostApi {
 
   loadData(instanceId: number, data: string, mimeType: string, encoding: string): void {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
-    webView.getController().loadData(data, mimeType, encoding);
+    webView.getController().loadData(data, mimeType, encoding, " ", " ");
   }
 
-  loadDataWithBaseUrl(
+  async loadDataWithBaseUrl(
     instanceId: number, baseUrl: string, data: string, mimeType: string, encoding: string, historyUrl: string
-  ): void {
+  ): Promise<void> {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
+    await webView.waitControllerAttached();
     try {
-      webView.getController().loadData(data, mimeType, encoding, baseUrl == null ? "" : baseUrl , historyUrl == null ? "" : historyUrl);
+      // 当baseUrl为空时，其值默认为resource://rawfile/。这样设置是为了解决<a href="">标签锚点无效问题。
+      webView.getController().loadData(data, mimeType, encoding, baseUrl == null || baseUrl.trim().length === 0 ? "resource://rawfile/" : baseUrl , historyUrl == null ? " " : historyUrl);
     } catch (err) {
       Log.e(TAG, "loadDataWithBaseUrl err = " + err);
-      setTimeout(
-        () => {
-          this.loadDataWithBaseUrl(instanceId, baseUrl, data, mimeType, encoding, historyUrl);
-        }, 500
-      )
     }
   }
 
-  loadUrl(instanceId: number, url: string, headers: Map<string, string>): void {
+  async loadUrl(instanceId: number, url: string, headers: Map<string, string>): Promise<void> {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
+    await webView.waitControllerAttached();
     try {
       if (url.startsWith("resources/rawfile/")) {
         webView.getController().loadUrl($rawfile(url.replace("resources/rawfile/","")), this.toWebHeaders(headers));
       }else {
         webView.getController().loadUrl(url, this.toWebHeaders(headers));
       }
+      webView.setUrl(webView.getController().getUrl());
     } catch (err) {
       Log.e(TAG, "loadUrl err = " + err);
-      setTimeout(
-        () => {
-          this.loadUrl(instanceId, url, headers);
-        }, 500
-      )
     }
   }
 
@@ -121,9 +117,14 @@ export class WebViewHostApiImpl extends WebViewHostApi {
     return result;
   }
 
-  postUrl(instanceId: number, url: string, data: Uint8Array): void {
-    // TODO:确认实现方式
+  async postUrl(instanceId: number, url: string, data: Uint8Array):  Promise<void> {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
+    await webView.waitControllerAttached();
+    try {
+      webView.getController().postUrl(url,data.buffer);
+    } catch (err) {
+      Log.e(TAG, "postUrl err = " + err);
+    }
   }
 
   getUrl(instanceId: number): string {
@@ -218,9 +219,10 @@ export class WebViewHostApiImpl extends WebViewHostApi {
     webView.setWebViewClient(this.instanceManager.getInstance(webViewClientInstanceId));
   }
 
-  addJavaScriptChannel(instanceId: number, javaScriptChannelInstanceId: number): void {
+  async addJavaScriptChannel(instanceId: number, javaScriptChannelInstanceId: number): Promise<void> {
     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
     const javaScriptChannel: JavaScriptChannel = this.instanceManager.getInstance(javaScriptChannelInstanceId);
+    await webView.waitControllerAttached();
     try {
       webView.getController().registerJavaScriptProxy(
         {
@@ -234,11 +236,6 @@ export class WebViewHostApiImpl extends WebViewHostApi {
       webView.getController().refresh()
     } catch (err) {
       Log.e(TAG, "addJavaScriptChannel err = " + err);
-      setTimeout(
-        () => {
-          this.addJavaScriptChannel(instanceId, javaScriptChannelInstanceId)
-        }, 500
-      )
     }
   }
 
@@ -261,12 +258,26 @@ export class WebViewHostApiImpl extends WebViewHostApi {
   getInstanceManager(): InstanceManager {
     return this.instanceManager;
   }
+
+
+  onScrollChangedImpl(left: number, top: number, oldLeft: number, oldTop: number) {
+    this.onScrollChangedImpl(left, top, oldLeft, oldTop);
+    this.api?.onScrollChanged(
+        this, left, top, oldLeft, oldTop, {reply: () => {} });
+  }
+
+  setApi(api: WebViewFlutterApiImpl) {
+    this.api = api;
+  }
 }
 
 export class WebViewPlatformView extends PlatformView {
+
   private WebCookieManager: web_webview.WebCookieManager = new web_webview.WebCookieManager();
 
   private controller: web_webview.WebviewController = new web_webview.WebviewController();
+
+  private tempUrl: string = "";
 
   private downloadListener: DownloadListener = {} as ESObject;
 
@@ -284,8 +295,12 @@ export class WebViewPlatformView extends PlatformView {
 
   private returnValueForShouldOverrideUrlLoading: boolean = false;
 
-  private onDownloadStart = (event: ESObject) => {
-    if (this.downloadListener) {
+  private controllerAttached: boolean = false;
+
+  private onDisposeCallback?: () => void;
+
+  onDownloadStart = (event: ESObject) => {
+    if (this.downloadListener && this.downloadListener.onDownloadStart) {
       this.downloadListener.onDownloadStart(
         event.url,
         event.userAgent,
@@ -296,123 +311,154 @@ export class WebViewPlatformView extends PlatformView {
     }
   }
 
-  private onPageBegin = (event: ESObject) => {
+  onPageBegin = (event: ESObject) => {
     if (this.webViewClint) {
       this.webViewClint.onPageStarted(this, event.url);
     }
   }
 
-  private onPageEnd = (event: ESObject) => {
+  onPageEnd = (event: ESObject) => {
     if (this.webViewClint) {
       this.webViewClint.onPageFinished(this, event.url);
     }
   }
 
-  private onErrorReceive = (event: ESObject) => {
+  onErrorReceive = (event: ESObject) => {
     if (this.webViewClint) {
       this.webViewClint.onReceivedError(this, event.request, event.error);
     }
   }
 
-  private onLoadIntercept = (event: ESObject) => {
-    Log.i(TAG, "onLoadIntercept event = " + JSON.stringify(event))
+  onOverrideUrlLoading = (request: WebResourceRequest) => {
+    Log.i(TAG, "onOverrideUrlLoading request = " + JSON.stringify(request))
+    if(request.getRequestUrl() == 'loaded:///'){
+      return true;
+    }
     if (this.webViewClint) {
-      // this.webViewClint.shouldOverrideUrlLoading(this, event.data);
-      return this.returnValueForShouldOverrideUrlLoading;
+      return this.webViewClint.shouldOverrideUrlLoading(this, request);
     }
     return false;
   }
 
-  private onRefreshAccessedHistory = (event: ESObject) => {
+  onRefreshAccessedHistory = (event: ESObject) => {
     if (this.webViewClint) {
       this.webViewClint.doUpdateVisitedHistory(this, event.url, event.isRefreshed);
     }
   }
 
-  private onProgressChange = (event: ESObject) => {
+  onProgressChange = (event: ESObject) => {
     if (this.webChromeClient) {
       this.webChromeClient.onProgressChanged(this, event.newProgress)
     }
   }
 
-  private onGeolocationShow = (event: ESObject) => {
+  onGeolocationShow = (event: ESObject) => {
     if (this.webChromeClient) {
       this.webChromeClient.onGeolocationPermissionsShowPrompt(event.origin, event.geolocation)
     }
   }
 
-  private onGeolocationHide = () => {
+  onGeolocationHide = () => {
     if (this.webChromeClient) {
       this.webChromeClient.onGeolocationPermissionsHidePrompt();
     }
   }
 
-  private onShowFileSelector = (event: ESObject) => {
+  onShowFileSelector = (event: ESObject) => {
     if (this.webChromeClient) {
       return this.webChromeClient.onShowFileChooser(this, event.result, event.fileSelector)
     }
     return false;
   }
 
-  private onPermissionRequest = (event: ESObject) => {
+  onPermissionRequest = (event: ESObject) => {
     if (this.webChromeClient) {
       this.webChromeClient.onPermissionRequest(event.request);
     }
   }
 
-  private onWindowNew = (event: ESObject) => {
+  onConsoleMessage = (event: ESObject) => {
+    let message:ConsoleMessage = event.message;
+    if (message.getMessageLevel() == MessageLevel.Error || message.getMessageLevel() == MessageLevel.Warn) {
+      if (this.webChromeClient) {
+        this.webChromeClient.onConsoleMessage(event.message);
+      }
+    } else {
+      Log.d(TAG, "logLevel: " + message.getMessageLevel() + " "+ message.getMessage());
+    }
+    return true;
+  }
+
+  onWindowNew = (event: ESObject) => {
     if (this.webChromeClient) {
       this.webChromeClient.onCreateWindow(this, event.isAlert, event.isUserTrigger, event.handler)
     }
   }
 
-  private onWindowExit = () => {
+  onWindowExit = () => {
     if (this.dialogController) {
       this.dialogController.close();
     }
   }
 
-  private onScroll = (event: ESObject) => {
+  onScroll = (event: ESObject) => {
     this.scrollX = event.xOffset;
     this.scrollY = event.yOffset;
   }
 
-  ohosWebView: DVModelJson = new DVModelJson(
-    "other",
-    [],
-    {
-      src: "",
-      controller: this.controller,
-      onDownloadStart: this.onDownloadStart,
-      onPageBegin: this.onPageBegin,
-      onPageEnd: this.onPageEnd,
-      onErrorReceive: this.onErrorReceive,
-      onLoadIntercept: this.onLoadIntercept,
-      onRefreshAccessedHistory: this.onRefreshAccessedHistory,
-      onProgressChange: this.onProgressChange,
-      onGeolocationShow: this.onGeolocationShow,
-      onGeolocationHide: this.onGeolocationHide,
-      onShowFileSelector: this.onShowFileSelector,
-      onPermissionRequest: this.onPermissionRequest,
-      onWindowNew: this.onWindowNew,
-      onWindowExit: this.onWindowExit,
-      onScroll: this.onScroll
-    },
-    {},
-    buildOhosWebView
-  )
+  onControllerAttached = () => {
+    Log.d(TAG, "onControllerAttached");
+    this.controllerAttached = true
+  }
 
-  private ohosWebViewModel = createDVModelFromJson(this.ohosWebView);
+  setOnDisposeCallback(callback: () => void) {
+    this.onDisposeCallback = callback;
+  }
 
-  getView(): DVModel {
-    return this.ohosWebViewModel;
+  onJsAlert = (event: ESObject): boolean => {
+    if (this.webChromeClient && event) {
+      return this.webChromeClient.onJsAlert(this, event.url, event.message, event.result);
+    }
+    return true;
+  }
+
+  onJsConfirm = (event: ESObject): boolean => {
+    if (this.webChromeClient && event) {
+      return this.webChromeClient.onJsConfirm(this, event.url, event.message, event.result);
+    }
+    return true;
+  }
+
+  onJsPrompt = (event: ESObject): boolean => {
+    if (this.webChromeClient && event) {
+      return this.webChromeClient.onJsPrompt(this, event.url, event.message, event.value, event.result);
+    }
+    return true;
+  }
+
+  getType(): string {
+    return 'web';
+  }
+
+  getView(): WrappedBuilder<[Params]> {
+    return new WrappedBuilder(WebBuilder);
   }
 
   dispose(): void {
+    this.controller.stopAllMedia();
+    this.onDisposeCallback && this.onDisposeCallback();
   }
 
   getController(): web_webview.WebviewController {
     return this.controller;
+  }
+
+  setUrl(url: string): void {
+    this.tempUrl = url;
+  }
+
+  getUrl(): string {
+    return this.tempUrl;
   }
 
   getWebCookieManager(): web_webview.WebCookieManager {
@@ -443,7 +489,7 @@ export class WebViewPlatformView extends PlatformView {
     if (this.webSettings == null) {
       this.webSettings = new WebSettingsImpl(this);
     }
-    return this.webSettings;
+    return this.webSettings!;
   }
 
   getScrollX(): number {
@@ -457,6 +503,28 @@ export class WebViewPlatformView extends PlatformView {
   setReturnValueForShouldOverrideUrlLoading(value: boolean) {
     this.returnValueForShouldOverrideUrlLoading = value;
   }
+
+  async waitControllerAttached() {
+    if (!this.controllerAttached) {
+      await this.checkControllerAttached()
+    }
+  }
+
+  checkControllerAttached(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      try {
+        let intervalId = setInterval(() => {
+          if (this.controllerAttached) {
+            clearInterval(intervalId)
+            resolve()
+          }
+        }, 20)
+      } catch (err) {
+        reject()
+      }
+    })
+  }
+
 }
 
 export class WebViewProxy {
@@ -471,53 +539,102 @@ export class WebViewProxy {
 
 class WebSettingsImpl implements WebSettings {
   private webView: WebViewPlatformView;
-  private params: DVModelParameters;
+  params: DVModelParameters = new DVModelParameters;
+  domStorageAccess: boolean = false;
+  allowWindowOpenMethod : boolean = false;
+  multiWindowAccess : boolean = false;
+  backgroundColor : string = "";
+  javaScriptAccess : boolean = false;
+  mediaPlayGestureAccess : boolean = false;
+  zoomAccess : boolean = true;
+  overviewModeAccess : boolean = false;
+  wideViewModeAccess: boolean = false;
+  fileAccess : boolean = true;
+  textZoomRatio : number = 0;
+  textZoomRatioCallback?: (ratio: number) => void;  
 
   constructor(webView: WebViewPlatformView) {
     this.webView = webView;
-    this.params = webView.getView().params;
+    //this.params = webView.getView().params;
   }
 
   setDomStorageEnabled(flag: boolean) {
-    DynamicUtils.setParams(this.params, "domStorageAccess", flag);
+    this.domStorageAccess = flag;
+  }
+
+  getDomStorageEnabled() : boolean{
+    return this.domStorageAccess;
   }
 
   setJavaScriptCanOpenWindowsAutomatically(flag: boolean) {
-    DynamicUtils.setParams(this.params, "allowWindowOpenMethod", flag);
+    this.allowWindowOpenMethod = flag;
+  }
+
+  getJavaScriptCanOpenWindowsAutomatically() : boolean{
+    return this.allowWindowOpenMethod;
   }
 
   setSupportMultipleWindows(support: boolean) {
-    DynamicUtils.setParams(this.params, "multiWindowAccess", support);
+    this.multiWindowAccess = support;
+  }
+
+  getSupportMultipleWindows()  : boolean{
+    return this.multiWindowAccess;
   }
 
   setBackgroundColor(color: number) {
     // number 无法实现透明度，所以转成 string
     let colorStr = `#${color.toString(16).padStart(8, '0')}`;
-    DynamicUtils.setParams(this.params, "backgroundColor", colorStr);
+    this.backgroundColor = colorStr;
+  }
+
+  getBackgroundColor() : string{
+    return this.backgroundColor;
   }
 
   setJavaScriptEnabled(flag: boolean) {
-    DynamicUtils.setParams(this.params, "javaScriptAccess", flag);
+    this.javaScriptAccess = flag;
   }
 
-  setUserAgentString(userAgentString: string) {
+  getJavaScriptEnabled() : boolean {
+    return this.javaScriptAccess;
+  }
+
+  async setUserAgentString(userAgentString: string) {
+    await this.webView.waitControllerAttached();
     this.webView.getController().setCustomUserAgent(userAgentString);
   }
 
   setMediaPlaybackRequiresUserGesture(require: boolean) {
-    DynamicUtils.setParams(this.params, "mediaPlayGestureAccess", require);
+    this.mediaPlayGestureAccess = require;
+  }
+
+  getMediaPlaybackRequiresUserGesture() : boolean{
+    return this.mediaPlayGestureAccess;
   }
 
   setSupportZoom(support: boolean) {
-    DynamicUtils.setParams(this.params, "zoomAccess", support);
+    this.zoomAccess = support;
+  }
+
+  getSupportZoom() : boolean{
+    return this.zoomAccess;
   }
 
   setLoadWithOverviewMode(overview: boolean) {
-    DynamicUtils.setParams(this.params, "overviewModeAccess", overview);
+    this.overviewModeAccess = overview;
+  }
+
+  getLoadWithOverviewMode() : boolean {
+    return this.overviewModeAccess;
   }
 
   setUseWideViewPort(use: boolean) {
-    DynamicUtils.setParams(this.params, "wideViewModeAccess", use);
+    this.wideViewModeAccess = use;
+  }
+
+  getUseWideViewPort() : boolean {
+    return this.wideViewModeAccess;
   }
 
   setDisplayZoomControls(enabled: boolean) {
@@ -529,10 +646,29 @@ class WebSettingsImpl implements WebSettings {
   }
 
   setAllowFileAccess(enabled: boolean) {
-    DynamicUtils.setParams(this.params, "fileAccess", enabled);
+    this.fileAccess = enabled;
+  }
+
+  getAllowFileAccess() : boolean {
+    return this.fileAccess;
   }
 
   setTextZoom(textZoom: number) {
-    DynamicUtils.setParams(this.params, "textZoomRatio", textZoom);
+    this.textZoomRatio = textZoom;
+    this.textZoomRatioCallback && this.textZoomRatioCallback(textZoom);    
   }
+
+   async getUserAgentString(): Promise<string> {
+    await this.webView.waitControllerAttached();
+    return this.webView.getController().getCustomUserAgent();
+  }
+
+  getTextZoom() : number{
+    return this.textZoomRatio;
+  }
+
+  onTextZoomChanged(callback: (ratio: number) => void): void {
+    this.textZoomRatioCallback = callback;
+  }
+  
 }

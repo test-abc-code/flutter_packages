@@ -303,8 +303,6 @@ export abstract class WebViewHostApi {
 
   abstract setWebChromeClient(instanceId: number, clientInstanceId: number);
 
-  abstract setBackgroundColor(instanceId: number, color: number);
-
   static getCodec(): MessageCodec<ESObject> {
     return WebViewHostApiCodec.INSTANCE;
   }
@@ -1052,38 +1050,6 @@ export abstract class WebViewHostApi {
                 api.setWebChromeClient(
                   instanceIdArg,
                   clientInstanceIdArg
-                );
-                wrapped.insert(null, 0);
-              } catch (err) {
-                const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
-                wrapped = wrappedError;
-              }
-              reply.reply(wrapped.convertToArray());
-            }
-          }
-        )
-      } else {
-        channel.setMessageHandler(null);
-      }
-    }
-    {
-      const channel: BasicMessageChannel<ESObject> =
-      new BasicMessageChannel<ESObject>(
-        binaryMessenger, "dev.flutter.pigeon.webview_flutter_ohos.WebViewHostApi.setBackgroundColor",
-        WebViewHostApi.getCodec()
-      );
-      if (api != null) {
-        channel.setMessageHandler(
-          {
-            onMessage: (message: ESObject, reply: Reply<ESObject>) => {
-              let wrapped: ArrayList<ESObject> = new ArrayList<ESObject>();
-              const args: Array<ESObject> = message;
-              const instanceIdArg: number = args[0];
-              const colorArg: number = args[1];
-              try {
-                api.setBackgroundColor(
-                  instanceIdArg,
-                  colorArg
                 );
                 wrapped.insert(null, 0);
               } catch (err) {
@@ -2027,6 +1993,8 @@ export abstract class WebSettingsHostApi {
 
   abstract setSupportMultipleWindows(instanceId: number, support: boolean): void;
 
+  abstract setBackgroundColor(instanceId: number, color: number);
+
   abstract setJavaScriptEnabled(instanceId: number, flag: boolean): void;
 
   abstract setUserAgentString(instanceId: number, userAgentString: string): void;
@@ -2047,7 +2015,7 @@ export abstract class WebSettingsHostApi {
 
   abstract setTextZoom(instanceId: number, textZoom: number): void;
 
-  abstract getUserAgentString(instanceId: number): string;
+  abstract getUserAgentString(instanceId: number): Promise<string>;
 
   static getCodec(): MessageCodec<ESObject> {
     return new StandardMessageCodec();
@@ -2175,6 +2143,38 @@ export abstract class WebSettingsHostApi {
             }
           }
         );
+      } else {
+        channel.setMessageHandler(null);
+      }
+    }
+    {
+      const channel: BasicMessageChannel<ESObject> =
+      new BasicMessageChannel<ESObject>(
+        binaryMessenger, "dev.flutter.pigeon.webview_flutter_ohos.WebSettingsHostApi.setBackgroundColor",
+        WebViewHostApi.getCodec()
+      );
+      if (api != null) {
+        channel.setMessageHandler(
+          {
+            onMessage: (message: ESObject, reply: Reply<ESObject>) => {
+              let wrapped: ArrayList<ESObject> = new ArrayList<ESObject>();
+              const args: Array<ESObject> = message;
+              const instanceIdArg: number = args[0];
+              const colorArg: number = args[1];
+              try {
+                api.setBackgroundColor(
+                  instanceIdArg,
+                  colorArg
+                );
+                wrapped.insert(null, 0);
+              } catch (err) {
+                const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
+                wrapped = wrappedError;
+              }
+              reply.reply(wrapped.convertToArray());
+            }
+          }
+        )
       } else {
         channel.setMessageHandler(null);
       }
@@ -2509,12 +2509,12 @@ export abstract class WebSettingsHostApi {
       if (api != null) {
         channel.setMessageHandler(
           {
-            onMessage: (message: ESObject, reply: Reply<ESObject>) => {
+            onMessage: async (message: ESObject, reply: Reply<ESObject>) => {
               let wrapped: ArrayList<ESObject> = new ArrayList<ESObject>();
               const args: Array<ESObject> = message;
               const instanceIdArg: number = args[0];
               try {
-                let output: string = api.getUserAgentString(instanceIdArg);
+                let output: string = await api.getUserAgentString(instanceIdArg);
                 wrapped.insert(output, 0);
               } catch (err) {
                 const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
@@ -2753,8 +2753,8 @@ export abstract class CookieManagerHostApi {
             const identifierArg: number = args[0];
             const resultCallback: Result<Boolean> = new ResultBuilder<Boolean>(
               (result: Boolean) => {
-                wrapped.insert(null, 0);
-                reply.reply(wrapped);
+                wrapped.insert(result, 0);
+                reply.reply(wrapped.convertToArray());
               }, (err) => {
               const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
               reply.reply(wrappedError.convertToArray());
@@ -3121,7 +3121,7 @@ export abstract class JavaScriptChannelHostApi {
               const channelNameArg: string = args[1];
               try {
                 api.create(instanceIdArg, channelNameArg);
-                wrapped.insert(0, null);
+                wrapped.insert(null, 0);
               } catch (err) {
                 const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
                 wrapped = wrappedError;
@@ -3163,7 +3163,7 @@ export abstract class OhosObjectHostApi {
               const identifierArg: number = args[0];
               try {
                 api.dispose(identifierArg);
-                wrapped.insert(0, null);
+                wrapped.insert(null, 0);
               } catch (err) {
                 const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
                 wrapped = wrappedError;
@@ -3229,7 +3229,7 @@ export abstract class InstanceManagerHostApi {
 
       const channel: BasicMessageChannel<ESObject> =
       new BasicMessageChannel<ESObject>(
-        binaryMessenger, "dev.flutter.webview_flutter_ohos.InstanceManagerHostApi.clear", OhosObjectHostApi.getCodec()
+        binaryMessenger, "dev.flutter.pigeon.webview_flutter_ohos.InstanceManagerHostApi.clear", OhosObjectHostApi.getCodec()
       );
 
       if (api != null) {
@@ -3241,7 +3241,7 @@ export abstract class InstanceManagerHostApi {
 
               try {
                 api.clear();
-                wrapped.insert(0, null);
+                wrapped.insert(null, 0);
               } catch (err) {
                 const wrappedError: ArrayList<ESObject> = GeneratedOhosWebView.wrapError(err);
                 wrapped = wrappedError;

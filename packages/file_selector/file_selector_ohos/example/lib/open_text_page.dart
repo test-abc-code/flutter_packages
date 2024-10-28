@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import 'dart:convert';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
 
@@ -24,7 +25,8 @@ class OpenTextPage extends StatelessWidget {
       return;
     }
     final String fileName = file.name;
-    final String fileContent = await file.readAsString();
+    final bytes = await file.readAsBytes();
+    final String fileContent = utf8.decode(bytes);
 
     if (context.mounted) {
       await showDialog<void>(
