@@ -234,6 +234,7 @@
 | 225 | [flutter_blurhash](https://pub.dev/packages/flutter_blurhash) | 0.7.0 | - | 无需适配 |
 | 226 | [globbing](https://pub.dev/packages/globbing) | 0.3.1 | - | 无需适配 |
 | 227 | [graphs](https://pub.dev/packages/graphs) | 2.3.1 | - | 无需适配 |
+| 228 | [pinput](https://pub.dev/packages/pinput) | 5.0.0 | [pinput](https://gitee.com/openharmony-sig/flutter_packages/tree/master/packages/Flutter_Pinput) | 已适配 |
 
 
 ## 如何引用这些库
