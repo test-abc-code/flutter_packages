@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /*
 * Copyright (c) 2024 SwanLink (Jiangsu) Technology Development Co., LTD.
 * Licensed under the Apache License, Version 2.0 (the "License");
@@ -12,6 +13,11 @@
 * See the License for the specific language governing permissions and
 * limitations under the License.
 */
+=======
+// Copyright (c) 2024 SwanLink (Jiangsu) Technology Development Co., LTD.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE_ODID file.
+>>>>>>> 77c19a635 (修改文件版权头)
 
 import { iap } from '@kit.IAPKit'
 
