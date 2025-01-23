@@ -173,6 +173,10 @@ export class VideoPlayer {
           this.watchStatus();
           Log.i(TAG, '[PlayVideoModel] state released called')
           break;
+        case AvplayerStatus.ERROR:
+          this.sendError(state);
+          Log.i(TAG, '[PlayVideoModel] error state: ' + state);
+          break;
         default:
           Log.i(TAG, '[PlayVideoModel] unKnown state: ' + state);
           break;
