@@ -19,10 +19,20 @@ import { BusinessError } from '@ohos.base';
 
 type ResultCallback = (errCode: string | null, errDesc: string | null) => void;
 
+<<<<<<< HEAD
 const cameraPermission: Array<Permissions> = ['ohos.permission.CAMERA'];
 
 const audioPermission: Array<Permissions> = ['ohos.permission.CAMERA', 'ohos.permission.MICROPHONE'];
 
+=======
+const cameraPermission: Array<Permissions> =
+  ['ohos.permission.CAMERA'];
+
+const audioPermission: Array<Permissions> =
+  ['ohos.permission.CAMERA',
+    'ohos.permission.MICROPHONE'];
+
+>>>>>>> 7954f3f2f (权限整改)
 async function checkAccessToken(permission: Permissions): Promise<abilityAccessCtrl.GrantStatus> {
   let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
   let grantStatus: abilityAccessCtrl.GrantStatus = abilityAccessCtrl.GrantStatus.PERMISSION_DENIED;
