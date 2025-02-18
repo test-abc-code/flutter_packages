@@ -47,12 +47,6 @@ export default class DateTimeUtil {
     return `${year}${this.fill(month)}${this.fill(date)}`;
   }
 
-  /**
-   * 时分秒格式修饰
-   * @param hours
-   * @param minutes
-   * @param seconds
-   */
   concatTime(hours: number, minutes: number, seconds: number): string {
     return `${this.fill(hours)}${this.fill(minutes)}${this.fill(seconds)}`;
   }

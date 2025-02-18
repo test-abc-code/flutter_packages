@@ -23,14 +23,6 @@ import camera from '@ohos.multimedia.camera';
 
 export interface CameraFeatureFactory {
 
-  /**
-   * Creates a new instance of the auto focus feature.
-   *
-   * @param cameraProperties instance of the CameraProperties class containing information about the
-   *     cameras features.
-   * @param recordingVideo indicates if the camera is currently recording.
-   * @return newly created instance of the AutoFocusFeature class.
-   */
   createAutoFocusFeature(cameraProperties: CameraProperties, recordingVideo: boolean): AutoFocusFeature;
 
   /**
@@ -51,24 +43,8 @@ export interface CameraFeatureFactory {
    */
   createExposureOffsetFeature(cameraProperties: CameraProperties): ExposureOffsetFeature;
 
-  /**
-   * Creates a new instance of the flash feature.
-   *
-   * @param cameraProperties instance of the CameraProperties class containing information about the
-   *     cameras features.
-   * @return newly created instance of the FlashFeature class.
-   */
   createFlashFeature(cameraProperties: CameraProperties): FlashFeature;
 
-  /**
-   * Creates a new instance of the resolution feature.
-   *
-   * @param cameraProperties instance of the CameraProperties class containing information about the
-   *     cameras features.
-   * @param initialSetting initial resolution preset.
-   * @param cameraName the name of the camera which can be used to identify the camera device.
-   * @return newly created instance of the ResolutionFeature class.
-   */
   createResolutionFeature(
     cameraProperties: CameraProperties,
     initialSetting: ResolutionPreset,
@@ -98,17 +74,6 @@ export interface CameraFeatureFactory {
 
   createFpsRangeFeature(cameraProperties: CameraProperties): FpsRangeFeature;
 
-  /**
-   * Creates a new instance of the sensor orientation feature.
-   *
-   * @param cameraProperties instance of the CameraProperties class containing information about the
-   *     cameras features.
-   * @param activity current activity associated with the camera plugin.
-   * @param dartMessenger instance of the DartMessenger class, used to send state updates back to
-   *     Dart.
-   * @return newly created instance of the SensorOrientationFeature class.
-   */
-
   createSensorOrientationFeature(
     cameraProperties: CameraProperties,
     ability: Ability,
@@ -124,15 +89,6 @@ export interface CameraFeatureFactory {
 
   createZoomLevelFeature(cameraProperties: CameraProperties): ZoomLevelFeature;
 
-  /**
-   * Creates a new instance of the exposure point feature.
-   *
-   * @param cameraProperties instance of the CameraProperties class containing information about the
-   *     cameras features.
-   * @param sensorOrientationFeature instance of the SensorOrientationFeature class containing
-   *     information about the sensor and device orientation.
-   * @return newly created instance of the ExposurePointFeature class.
-   */
 
   createExposurePointFeature(
     cameraProperties: CameraProperties,
