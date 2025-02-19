@@ -18,14 +18,6 @@ export class JavaScriptChannelHostApiImpl extends JavaScriptChannelHostApi {
 
   /** Handles creating {@link JavaScriptChannel}s for a {@link JavaScriptChannelHostApiImpl}. */
 
-  /**
-   * Creates a host API that handles creating {@link JavaScriptChannel}s.
-   *
-   * @param instanceManager maintains instances stored to communicate with Dart objects
-   * @param javaScriptChannelCreator handles creating {@link JavaScriptChannel}s
-   * @param flutterApi handles sending messages to Dart
-   * @param platformThreadHandler handles making callbacks on the desired thread
-   */
   constructor(
     instanceManager: InstanceManager, javaScriptChannelCreator: JavaScriptChannelCreator,
     flutterApi: JavaScriptChannelFlutterApiImpl
