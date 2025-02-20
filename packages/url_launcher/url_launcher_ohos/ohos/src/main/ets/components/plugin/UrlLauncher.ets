@@ -176,15 +176,15 @@ export class UrlLauncher implements UrlLauncherApi {
   // 只支持沙箱路径
   launchFile(url: string): boolean {
     let fileUrl = this.parseUrl(url, UrlLauncher.LAUNCH_TYPE_FILE + '://');
-    let filePath = this.context.filesDir + fileUrl;
     // 将沙箱路径转换为uri
-    let uriFromPath = fileuri.getUriFromPath(filePath);
+    let uriFromPath = fileuri.getUriFromPath(fileUrl);
+    let decodedPath = decodeURIComponent(uriFromPath);
     Log.d(TAG, 'launchFile:' + fileUrl + '  uriFromPath:' + uriFromPath);
     let want: Want = {
       flags: wantConstant.Flags.FLAG_AUTH_WRITE_URI_PERMISSION | wantConstant.Flags.FLAG_AUTH_READ_URI_PERMISSION,
       // 配置分享应用的隐式拉起规则
       action: 'ohos.want.action.viewData',
-      uri: uriFromPath,
+      uri: decodedPath,
     }
     this.context.startAbility(want)
       .then(() => {
