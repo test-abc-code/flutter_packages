@@ -339,25 +339,19 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   async getAll(prefix: string, allowList: Array<string>): Promise<Object> {
-    try {
-      let res = new Map<string, Object>();
-      if (this.preferences == null) {
-        return new Promise((reject) => {
-          reject("Failed to getAll");
-        })
-      }
-      await this.preferences.getAll().then((obj: Object) => {
-        res = this.filterData(obj as [string, ESObject], prefix, allowList);
-      })
-      return new Promise((resolve) => {
-        resolve(res);
-      })
-    } catch (err) {
-      Log.w(TAG, "Failed to excute getAll." + JSON.stringify(err));
+    if (this.preferences == null) {
       return new Promise((reject) => {
         reject("Failed to getAll");
       })
     }
+
+    return this.preferences.getAll().then((obj: Object) => {
+      return this.filterData(obj as [string, ESObject], prefix, allowList);
+    }).catch((_) => {
+      return new Promise((reject) => {
+        reject("Failed to getAll");
+      })
+    })
   }
 
   getCodec(): MessageCodec<Object> {
