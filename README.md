@@ -1,3 +1,6 @@
+## 公告
+**2025.02.22起，代码仓迁移至[GitCode](https://gitcode.com/openharmony-sig/flutter_packages)**
+
 ## 仓库介绍
 
 该仓库基于上游Flutter社区[packages仓库](https://github.com/flutter/packages/),基于commitId：b8b84b2304f00a3f93ce585cc7a30e1235bde7a0。
