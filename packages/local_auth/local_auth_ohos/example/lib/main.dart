@@ -147,8 +147,12 @@ class _MyAppState extends State<MyApp> {
   }
 
   Future<void> _cancelAuthentication() async {
-    await LocalAuthPlatform.instance.stopAuthentication();
-    setState(() => _isAuthenticating = false);
+    bool result = await LocalAuthPlatform.instance.stopAuthentication();
+    setState(() {
+      _isAuthenticating = !result;
+      _authorized = result ? 'Not Authorized' : 'Authorized';
+    });
+
   }
 
   @override
@@ -185,7 +189,7 @@ class _MyAppState extends State<MyApp> {
                 ),
                 const Divider(height: 100),
                 Text('Current State: $_authorized\n'),
-                if (_isAuthenticating)
+                if (_authorized == 'Authorized')
                   ElevatedButton(
                     onPressed: _cancelAuthentication,
                     // TODO(goderbauer): Make this const when this package requires Flutter 3.8 or later.
