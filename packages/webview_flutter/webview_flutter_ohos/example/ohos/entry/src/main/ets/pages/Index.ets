@@ -17,6 +17,7 @@ struct Index {
   }
 
   onBackPress(): boolean {
+    console.log('onBackPress===');
     this.context.eventHub.emit(EVENT_BACK_PRESS)
     return true
   }
