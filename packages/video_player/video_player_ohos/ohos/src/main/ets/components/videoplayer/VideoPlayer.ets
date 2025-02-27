@@ -36,6 +36,7 @@ const AVPLAYER_STATE_ERROR: number = 5400102;
 const AVPLAYER_IO_ERROR: number = 5400103;
 
 const TAG = 'VideoPlayer'
+
 export class VideoPlayer {
   private avPlayer: media.AVPlayer | null = null;
   public playerModel: PlayerModel | null = null;
@@ -55,8 +56,11 @@ export class VideoPlayer {
   private interruptMode: audio.InterruptMode = audio.InterruptMode.INDEPENDENT_MODE;
   private fd: number | null = null;
   private headers: Record<string, string> | null;
+  private lastSeekPosition: number | null = null;
 
-  constructor(playerModel: PlayerModel, textureEntry: SurfaceTextureEntry, rawFile: resourceManager.RawFileDescriptor | null, url: string | null, eventChannel: EventChannel, AudioFocus: Boolean, headers: Record<string, string> | null) {
+  constructor(playerModel: PlayerModel, textureEntry: SurfaceTextureEntry,
+    rawFile: resourceManager.RawFileDescriptor | null, url: string | null, eventChannel: EventChannel,
+    AudioFocus: Boolean, headers: Record<string, string> | null) {
     this.playerModel = playerModel;
     this.textureEntry = textureEntry;
     this.surfaceId = textureEntry.getSurfaceId().toString();
@@ -191,13 +195,17 @@ export class VideoPlayer {
       // 播放直播视频时，设置 loop 会报错，而 loop 一定会设置(video_player.dart 中初始化之后会 _applyLooping)，所以屏蔽掉该报错
       // message: Unsupport Capability: The stream is live stream, not support loop
       /// 规避部分错误导致的reset，如：5400102 当前状态机不支持此操作；5400103 出现IO错误
-      if(err.code == OPERATE_ERROR || err.code == AVPLAYER_STATE_ERROR || err.code == AVPLAYER_IO_ERROR) {
+      if (err.code == OPERATE_ERROR || err.code == AVPLAYER_STATE_ERROR || err.code == AVPLAYER_IO_ERROR) {
         Log.e(TAG, "AvPlayer Avoid Error Reporting: " + JSON.stringify(err));
         return;
       }
       Log.e(TAG, "avPlayer Events.ERROR: " + JSON.stringify(err));
       this.avPlayer?.reset();
       this.sendError(err);
+    })
+
+    this.avPlayer.on(Events.SEEK_DONE, (_: number) => {
+      this.lastSeekPosition = null
     })
   }
 
@@ -232,13 +240,18 @@ export class VideoPlayer {
 
   seekTo(position: number) {
     if (this.avPlayer !== null) {
+      this.lastSeekPosition = position
       this.avPlayer.seek(position, media.SeekMode.SEEK_CLOSEST);
     }
   }
 
   getPosition(): number {
     if (this.avPlayer !== null) {
-      return this.avPlayer.currentTime;
+      if (this.lastSeekPosition != null) {
+        return this.lastSeekPosition
+      } else {
+        return this.avPlayer.currentTime;
+      }
     } else {
       return 0;
     }
@@ -566,6 +579,7 @@ export class VideoPlayer {
       event.set("event", "bufferingStart");
     } else if (infoType == media.BufferingInfoType.BUFFERING_END) {
       event.set("event", "bufferingEnd");
+      this.lastSeekPosition = null;
     } else if (infoType == media.BufferingInfoType.CACHED_DURATION) {
       event.set("event", "cachedDuration");
     } else {
