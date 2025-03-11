@@ -26,7 +26,7 @@ if you run into them.
 ## Feedback
 
 We would love to hear your experiences using this package, whether
-positive or negative. In particular, stories of uses of this package
+positive o r negative. In particular, stories of uses of this package
 in production would be very interesting. Please add comments to [issue
 90218](https://github.com/flutter/flutter/issues/90218).
 
