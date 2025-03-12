@@ -31,6 +31,7 @@ import { window } from '@kit.ArkUI';
 import { image } from '@kit.ImageKit';
 
 const TAG: string = "VideoPlayerApiImpl";
+const BLACK_COLOR: number = 0xFF000000;
 export class VideoPlayerApiImpl {
   private videoPlayers: HashMap<String, VideoPlayer> = new HashMap<String, VideoPlayer>();
   private flutterState: FlutterState | null = null;
@@ -86,6 +87,7 @@ export class VideoPlayerApiImpl {
     let textureId: number = flutterRenderer.getTextureId();
     Log.i(TAG, "enter getRawFd, textureId=" + textureId);
     let surfaceTextureEntry: SurfaceTextureEntry = flutterRenderer.registerTexture(textureId);
+    flutterRenderer.setTextureBackGroundColor(textureId, BLACK_COLOR);
     if (asset != null) {
       Log.i(TAG, "asset create called, asset is" + asset);
       let avMetaExtractor = await media.createAVMetadataExtractor();
