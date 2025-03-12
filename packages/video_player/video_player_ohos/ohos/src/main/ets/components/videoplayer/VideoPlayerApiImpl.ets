@@ -65,6 +65,24 @@ export class VideoPlayerApiImpl {
     return this.binding.getAbility().context;
   }
 
+  async createBlackPixelMap(): Promise<image.PixelMap> {
+    const width = 3840, height = 2160;
+    const buffer = new ArrayBuffer(width * height * 4);
+    const pixels = new Uint8Array(buffer);
+    const blackPixel = new Uint8Array([0, 0, 0, 255]);
+    for (let i = 0; i < pixels.length; i += 4) {
+      pixels.set(blackPixel, i);
+    }
+
+    const opts: image.InitializationOptions = {
+      editable: true,
+      pixelFormat: image.PixelMapFormat.RGBA_8888,
+      size: { width, height }
+    };
+
+    return image.createPixelMap(buffer, opts);
+  }
+
   async create(arg: CreateMessage): Promise<TextureMessage> {
     let windowClass = await window.getLastWindow(this.getContext())
     GlobalContext.getContext().setObject("windowClass", windowClass)
@@ -86,6 +104,7 @@ export class VideoPlayerApiImpl {
     let textureId: number = flutterRenderer.getTextureId();
     Log.i(TAG, "enter getRawFd, textureId=" + textureId);
     let surfaceTextureEntry: SurfaceTextureEntry = flutterRenderer.registerTexture(textureId);
+    flutterRenderer.setTextureBackGroundPixelMap(textureId, createBlackPixelMap());
     if (asset != null) {
       Log.i(TAG, "asset create called, asset is" + asset);
       let avMetaExtractor = await media.createAVMetadataExtractor();
