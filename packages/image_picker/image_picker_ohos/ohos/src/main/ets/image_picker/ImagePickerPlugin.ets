@@ -95,7 +95,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
 
     this.setCameraDevice(delegate, source);
     if (generalOptions.getAllowMultiple()) {
-      delegate.chooseMultiImagesFromGallery(options, generalOptions.getUsePhotoPicker(), result);
+      delegate.chooseMultiImagesFromGallery(options, generalOptions, result);
     } else {
       switch (source.getType()) {
         case SourceType.GALLERY: {
