@@ -337,7 +337,7 @@ export class WebViewPlatformView extends PlatformView {
     Log.i(TAG, "onOverrideUrlLoading request = " + JSON.stringify(request))
     if(request.getRequestUrl() == 'loaded:///'){
       return true;
-    }
+    } // br_webview_flutter-v4.8.0_ohos分支门禁测试
     if (this.webViewClint) {
       return this.webViewClint.shouldOverrideUrlLoading(this, request);
     }
