@@ -21,6 +21,7 @@ import router from '@ohos.router'
 import promptAction from '@ohos.promptAction';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { emitter } from '@kit.BasicServicesKit';
+import { FlutterPluginBinding } from '@ohos/flutter_ohos';
 
 const TAG = 'UrlLauncher'
 
@@ -44,9 +45,11 @@ export class UrlLauncher implements UrlLauncherApi {
   static MMS_ENTITIES = 'entity.system.home';
 
   private context: common.UIAbilityContext;
+  private binding: FlutterPluginBinding;
 
-  constructor(ctx: common.UIAbilityContext) {
+  constructor(ctx: common.UIAbilityContext, binding: FlutterPluginBinding) {
     this.context = ctx;
+    this.binding = binding
   }
 
   getPermission() {
@@ -295,7 +298,11 @@ export class UrlLauncher implements UrlLauncherApi {
     }
 
     let harmonyBrowserPage = headers.get('harmony_browser_page');
-    router.pushUrl({ url: harmonyBrowserPage, params: {'url': url, 'options': options} }).catch((error: BusinessError) => {
+    router.pushUrl({ url: harmonyBrowserPage, params: { 'url': url, 'options': options } }).then(() => {
+      if (this.binding.getFlutterEngine().getPlatformViewsController()?.getFlutterView()?.getKeyboardHeight()! > 0) {
+        this.binding.getFlutterEngine().getTextInputChannel()?.textInputMethodHandler?.hide();
+      }
+    }).catch((error: BusinessError) => {
       Log.e(TAG, 'Failed to open url: ', harmonyBrowserPage, ', Error: ', JSON.stringify(error));
       if (error.code == 100002) {
         promptAction.showToast({

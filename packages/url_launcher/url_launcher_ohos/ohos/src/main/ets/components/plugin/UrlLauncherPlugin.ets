@@ -28,7 +28,7 @@ export default class UrlLauncherPlugin implements FlutterPlugin, AbilityAware {
 
   onAttachedToAbility(binding: AbilityPluginBinding): void {
     console.debug(TAG, 'onAttachedToAbility ')
-    this.urlLauncherApi = new UrlLauncher(binding.getAbility().context);
+    this.urlLauncherApi = new UrlLauncher(binding.getAbility().context, this.pluginBinding!);
     this.urlLauncherApi.setup(
       this.pluginBinding?.getBinaryMessenger() ?? null, this.urlLauncherApi);
   }
