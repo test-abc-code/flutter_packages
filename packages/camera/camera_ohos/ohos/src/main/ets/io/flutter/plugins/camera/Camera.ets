@@ -598,6 +598,10 @@ export class Camera implements CameraCaptureStateListener {
     this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
 
     this.photoOutPut.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset): void => {
+      if (err) {
+        this.takePictureResult?.error(err.code.toString(), err.message, err.data);
+        return;
+      }
       this.mediaLibRequestBuffer(photoAsset);
     });
 
@@ -620,17 +624,22 @@ export class Camera implements CameraCaptureStateListener {
     let that = this;
     photoAccessHelper.MediaAssetManager.requestImageData(this.applicationContext, photoAsset,
       requestOptions, {
-        async onDataPrepared(data: ArrayBuffer) {
-          let photoUri: string = getContext(this).cacheDir + that.takePictureName;
-          let file: fs.File = fs.openSync(photoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
-          await fs.write(file.fd, data);
-          fs.closeSync(file);
-          if (that.takePictureResult) {
-            that.takePictureResult.success(photoUri)
-            that.takePictureResult = undefined;
-          }
+        onDataPrepared(data: ArrayBuffer) {
+          that.convertBufferToFile(data);
         }
       });
+  }
+
+  convertBufferToFile(data: ArrayBuffer) {
+    let photoUri: string = getContext(this).cacheDir + this.takePictureName;
+    let file: fs.File = fs.openSync(photoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
+    fs.write(file.fd, data).then(() => {
+      fs.closeSync(file);
+      if (this.takePictureResult) {
+        this.takePictureResult.success(photoUri)
+        this.takePictureResult = undefined;
+      }
+    });
   }
 
   async pauseVideoRecording(result: MethodResult) {
