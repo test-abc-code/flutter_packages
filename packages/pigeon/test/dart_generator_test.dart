@@ -628,7 +628,7 @@ void main() {
     final String code = sink.toString();
     expect(code, contains('writeValue(buffer, value.index)'));
     expect(code, contains('return value == null ? null : Enum.values[value];'));
-    expect(code, contains('enum1: result[0]! as Enum,'));
+    expect(code, contains('enum1: Enum.values[result[0]! as int],'));
   });
 
   test('host void argument', () {
