@@ -118,7 +118,7 @@
 | 108 | [qrcode_flutter](https://pub.dev/packages/qrcode_flutter) | 3.0.0 | [fluttertpc_qrcode_flutter](https://gitcode.com/openharmony-sig/fluttertpc_qrcode_flutter) | 已适配 |
 | 109 | [cryptography_flutter](https://pub.dev/packages/cryptography_flutter) | 2.3.0 | [fluttertpc_cryptography_flutter](https://gitcode.com/openharmony-sig/fluttertpc_cryptography_flutter) | 已适配 |
 | 110 | [pdfx](https://pub.dev/packages/pdfx) | 2.3.0 | [pdfx](https://gitcode.com/openharmony-sig/flutter_pdfx/tree/master/packages/pdfx) | 已适配 |
-| 111 | [get](https://pub.dev/packages/get) | 4.6.5 | [fluttertpc_get](https://gitcode.com/openharmony-sig/fluttertpc_get) | 已适配 |
+| 111 | [get](https://pub.dev/packages/get) | 4.7.2 | - | -  |
 | 112 | [super_native_extensions](https://pub.dev/packages/super_native_extensions) | 0.4.0 | [fluttertpc_super_native_extensions](https://gitcode.com/openharmony-sig/fluttertpc_super_native_extensions) | 已适配 |
 | 113 | [irondash_engine_context](https://pub.dev/packages/irondash_engine_context) | 0.1.1 | [fluttertpc_irondash](https://gitcode.com/openharmony-sig/fluttertpc_irondash/tree/dev/engine_context) | 已适配 |
 | 114 | [sign_in_with_apple](https://pub.dev/packages/sign_in_with_apple) | 5.0.0 | [fluttertpc_dart_packages](https://gitcode.com/openharmony-sig/fluttertpc_dart_packages) | 已适配 |
