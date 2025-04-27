@@ -2,7 +2,7 @@
 
 The warehouse is based on the upstream Flutter community [packages warehouse] (https://github.com/flutter/packages/), based on commitId: b8b84b2304f00a3f93ce585cc7a30e1235bde7a0.
 
-This repository mainly adds compatibility with the OpenHarmony platform.
+This repository mainly adds compatibility with the OpenHarmony platform. 
 
 ## OpenHarmony platform has compatible libraries
 
