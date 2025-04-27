@@ -91,15 +91,15 @@ export class VideoPlayer {
       );
 
       await this.bindState();
+      if(!(this.iUrl && this.iUrl.startsWith('http')))
       if (this.iUrl != null) {
         this.avPlayer.url = this.getIUri();
       } else {
         this.avPlayer.fdSrc = this.url!;
       }
-
-      if (this.headers != null) {
+      else {
         let mediaSource: media.MediaSource = media.createMediaSourceWithUrl(this.iUrl, this.headers);
-        let playbackStrategy: media.PlaybackStrategy = {preferredWidth: 1, preferredHeight: 2, preferredBufferDuration: 20, preferredHdr: false};
+        let playbackStrategy: media.PlaybackStrategy = {preferredWidth: 1, preferredHeight: 2, preferredBufferDuration: 20, preferredHdr: false,showFirstFrameOnPrepare:true};
         // 设置媒体来源和播放策略
         await this.avPlayer.setMediaSource(mediaSource, playbackStrategy);
       }
