@@ -216,13 +216,15 @@ class _BumbleBeeRemoteVideoState extends State<_BumbleBeeRemoteVideo> {
   void initState() {
     super.initState();
     _controller = MiniController.network(
-      'https://media.w3.org/2010/05/sintel/trailer.mp4',
+      // 'https://media.w3.org/2010/05/sintel/trailer.mp4', // 这个视频本身封面就是黑色的
+      'https://www.w3schools.com/html/mov_bbb.mp4',
     );
 
     _controller.addListener(() {
       setState(() {});
     });
-    _controller.initialize().whenComplete(() => _controller.play());
+    // _controller.initialize().whenComplete(() => _controller.play());
+    _controller.initialize();
   }
 
   @override

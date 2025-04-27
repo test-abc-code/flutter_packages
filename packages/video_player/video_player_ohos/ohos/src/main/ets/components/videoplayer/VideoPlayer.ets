@@ -36,6 +36,7 @@ const AVPLAYER_STATE_ERROR: number = 5400102;
 const AVPLAYER_IO_ERROR: number = 5400103;
 
 const TAG = 'VideoPlayer'
+
 export class VideoPlayer {
   private avPlayer: media.AVPlayer | null = null;
   public playerModel: PlayerModel | null = null;
@@ -56,7 +57,9 @@ export class VideoPlayer {
   private fd: number | null = null;
   private headers: Record<string, string> | null;
 
-  constructor(playerModel: PlayerModel, textureEntry: SurfaceTextureEntry, rawFile: resourceManager.RawFileDescriptor | null, url: string | null, eventChannel: EventChannel, AudioFocus: Boolean, headers: Record<string, string> | null) {
+  constructor(playerModel: PlayerModel, textureEntry: SurfaceTextureEntry,
+    rawFile: resourceManager.RawFileDescriptor | null, url: string | null, eventChannel: EventChannel,
+    AudioFocus: Boolean, headers: Record<string, string> | null) {
     this.playerModel = playerModel;
     this.textureEntry = textureEntry;
     this.surfaceId = textureEntry.getSurfaceId().toString();
@@ -89,7 +92,7 @@ export class VideoPlayer {
       await this.bindState();
 
       /// 同时使用avPlayer.url和avPlayer.setMediaSource会导致直播视频无法正确播放
-      if (!this.headers) {
+      if (!(this.url && this.url.startsWith('http'))) {
         if (this.url) {
           this.avPlayer.url = this.getIUri();
         } else {
@@ -98,7 +101,7 @@ export class VideoPlayer {
       } else {
         let mediaSource: media.MediaSource = media.createMediaSourceWithUrl(this.url, this.headers);
         /// 网络直播视频必须设置之后才能正常缓存
-        let playbackStrategy: media.PlaybackStrategy = {};
+        let playbackStrategy: media.PlaybackStrategy = { showFirstFrameOnPrepare: true };
         // 设置媒体来源和播放策略
         await this.avPlayer.setMediaSource(mediaSource, playbackStrategy);
       }
@@ -191,7 +194,7 @@ export class VideoPlayer {
       // 播放直播视频时，设置 loop 会报错，而 loop 一定会设置(video_player.dart 中初始化之后会 _applyLooping)，所以屏蔽掉该报错
       // message: Unsupport Capability: The stream is live stream, not support loop
       /// 规避部分错误导致的reset，如：5400102 当前状态机不支持此操作；5400103 出现IO错误
-      if(err.code == OPERATE_ERROR || err.code == AVPLAYER_STATE_ERROR || err.code == AVPLAYER_IO_ERROR) {
+      if (err.code == OPERATE_ERROR || err.code == AVPLAYER_STATE_ERROR || err.code == AVPLAYER_IO_ERROR) {
         Log.e(TAG, "AvPlayer Avoid Error Reporting: " + JSON.stringify(err));
         return;
       }
