@@ -16,6 +16,11 @@ export struct InAppBrowser {
   private url?: string;
   private enableJavaScript: boolean = true;
   private enableDomStorage: boolean = true;
+  private isShow: boolean = true;
+
+  aboutToDisappear() {
+    this.isShow = false;
+  }
 
   aboutToAppear(){
     let params = router.getParams() as Map<string, ValueType>
@@ -24,7 +29,9 @@ export struct InAppBrowser {
     this.enableJavaScript = options['enableJavaScript'] as boolean;
     this.enableDomStorage = options['enableDomStorage'] as boolean;
     emitter.once("closeWebView", () => {
-      router.back();
+      if (this.isShow) {
+        router.back();
+      }
       Log.d("InAppBrowser", "closeWebView done");
     })
   }
