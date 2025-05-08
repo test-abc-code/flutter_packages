@@ -16,10 +16,9 @@ export struct InAppBrowser {
   private url?: string;
   private enableJavaScript: boolean = true;
   private enableDomStorage: boolean = true;
-  private isShow: boolean = true;
 
   aboutToDisappear() {
-    this.isShow = false;
+    emitter.off("closeWebView");
   }
 
   aboutToAppear(){
