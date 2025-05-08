@@ -28,9 +28,7 @@ export struct InAppBrowser {
     this.enableJavaScript = options['enableJavaScript'] as boolean;
     this.enableDomStorage = options['enableDomStorage'] as boolean;
     emitter.once("closeWebView", () => {
-      if (this.isShow) {
-        router.back();
-      }
+      router.back();
       Log.d("InAppBrowser", "closeWebView done");
     })
   }
