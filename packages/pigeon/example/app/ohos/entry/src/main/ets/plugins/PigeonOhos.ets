@@ -250,7 +250,7 @@ export abstract class DemoHostApi {
 
   abstract sendNestedDatatype(data: Person): Person;
 
-  abstract sendEnum(data: IdentityEnum): IdentityEnum;
+  abstract sendEnum(data: Identity): Identity;
 
   abstract flutterInvokeSync(): string;
 
@@ -600,7 +600,7 @@ export abstract class DemoHostApi {
             let args: Array<Object> = message as Array<Object>;
             let res: Array<Object> = [];
             try {
-              let output: IdentityEnum = api!.sendEnum(new IdentityEnum(args[0] as string));
+              let output: IdentityEnum = new IdentityEnum(api!.sendEnum(args[0] as Identity).toString());
               res.push(output);
             } catch (error) {
               let wrappedError: Array<Object> = wrapError(error);

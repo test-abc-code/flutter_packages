@@ -650,7 +650,8 @@ let $resultName: Result<$returnType> = new ResultImp();
                   indent.writeln('res.push(null);');
                 } else {
                   if(method.returnType.isEnum){
-                    indent.writeln('let output: $returnType$_enumCompanionSuffix = $call;');
+                    final String newCall = 'api!.${method.name}(args[0] as $returnType).toString()';
+                    indent.writeln('let output: $returnType$_enumCompanionSuffix = new $returnType$_enumCompanionSuffix($newCall);');
                   }else{
                     indent.writeln('let output: $returnType = $call;');
                   }
@@ -693,11 +694,7 @@ let $resultName: Result<$returnType> = new ResultImp();
           method.parameters.map((NamedType e) => e.name);
       argSignature
           .addAll(map2(argTypes, argNames, (String argType, String argName) {
-            if(method.returnType.isEnum){
-              return '$argName: $argType$_enumCompanionSuffix ';
-            }else{
-              return '$argName: $argType ';
-            }
+            return '$argName: $argType ';
       }));
     }
     if (method.isAsynchronous) {
@@ -712,13 +709,8 @@ let $resultName: Result<$returnType> = new ResultImp();
     } else {
       indent.newln();
     }
-    if (method.returnType.isEnum) {
-      indent.writeln('abstract ${method.name}(${argSignature.join(', ')}): '
-          '$returnType$_enumCompanionSuffix;');
-    } else {
-      indent.writeln(
-          'abstract ${method.name}(${argSignature.join(', ')}): $returnType;');
-    }
+    indent.writeln('abstract ${method.name}(${argSignature.join(', ')}): '
+          '$returnType;');
   }
 
   void _writeResultInterface(Indent indent) {
