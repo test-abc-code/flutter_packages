@@ -109,6 +109,7 @@ export class VideoPlayer {
    * AVPlayer binding event.
    */
   async bindState() {
+  // 流水线测试
     Log.i(TAG, "enter bindState");
     if (this.avPlayer == null) {
       Log.e(TAG, "bindState, avPlayer is null");
