@@ -35,7 +35,7 @@ const OPERATE_ERROR: number = 801;
 const AVPLAYER_STATE_ERROR: number = 5400102;
 const AVPLAYER_IO_ERROR: number = 5400103;
 
-let event:HashMap<string,Object> = new HashMap<string,Object>();
+let event:HashMap<string, Object> = new HashMap<string, Object>();
 
 const TAG = 'VideoPlayer'
 export class VideoPlayer {
