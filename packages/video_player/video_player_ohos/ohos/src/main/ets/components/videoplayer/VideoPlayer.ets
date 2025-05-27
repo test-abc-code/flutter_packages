@@ -144,10 +144,12 @@ export class VideoPlayer {
           break;
         case AvplayerStatus.PLAYING:
           this.status = CommonConstants.STATUS_START;
+          this.isPlayingStateUpdate(true);
           this.watchStatus();
           break;
         case AvplayerStatus.PAUSED:
           this.status = CommonConstants.STATUS_PAUSE;
+          this.isPlayingStateUpdate(false);
           this.watchStatus();
           break;
         case AvplayerStatus.COMPLETED:
@@ -542,6 +544,13 @@ export class VideoPlayer {
       duration: PlayConstants.PLAY_ERROR_TIME,
       message: $r('app.string.link_check_address_internet')
     });
+  }
+
+  isPlayingStateUpdate(state: boolean){
+    let event: HashMap<string, Object> = new HashMap<string, Object>();
+    event.set('event','isPlayingStateUpdate');
+    event.set('isPlaying',state);
+    this.eventSink?.success(event);
   }
 
   sendInitialized(): void {
