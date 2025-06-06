@@ -11,11 +11,11 @@ dependencies:
     sdk: flutter
   path_provider:
     git:
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
+      url: "https://gitcode.com/qq_23227311/flutter_packages.git"
       path: "packages/path_provider/path_provider"
   webview_flutter:
     git:
-      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
+      url: "https://gitcode.com/qq_23227311/flutter_packages.git"
       path: "packages/webview_flutter/webview_flutter"
       ref: "br_webview_flutter-v4.8.0_ohos"
 
