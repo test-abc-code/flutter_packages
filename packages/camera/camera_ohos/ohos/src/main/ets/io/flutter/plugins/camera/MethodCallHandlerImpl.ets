@@ -93,7 +93,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         }
         this.curStatus = STATUS.CREATE_ING;
         if (this.camera) {
-          this.camera.releaseCamera();
+          this.camera.releaseSession();
         }
         if (this.textureId > -1) {
           this.unregisterTexture(this.textureId);
@@ -146,7 +146,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         break;
       }
       case 'startVideoRecording': {
-        this.camera!.startVideoRecording(result, this.imageStreamChannel);
+        let enableStream = call.argument('enableStream') as boolean;
+        this.camera!.startVideoRecording(result, enableStream ? this.imageStreamChannel : null);
         break;
       }
       case 'stopVideoRecording': {
