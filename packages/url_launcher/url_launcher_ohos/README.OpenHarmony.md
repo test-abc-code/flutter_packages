@@ -94,8 +94,7 @@ This document is verified based on the following versions:
 
 ## 5. Known Issues
 
-- [ ]  Ohos does not support jumping to the App Store at this time: [issue#14](https://gitcode.com/openharmony-sig/fluttertpc_file_picker/issues/14)
-
+- [ ]  Ohos does not support jumping to the App Store at this time
 ## 6. Others
 
 ## 7. License

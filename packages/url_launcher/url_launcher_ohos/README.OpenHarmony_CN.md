@@ -94,7 +94,7 @@ flutter pub get
 
 ## 5. 遗留问题
 
-- [ ]  ohos 端无法跳转应用商店: [issue#14](https://gitcode.com/openharmony-sig/fluttertpc_file_picker/issues/14)
+- [ ]  ohos 端无法跳转应用商店
 
 ## 6. 其他
 
