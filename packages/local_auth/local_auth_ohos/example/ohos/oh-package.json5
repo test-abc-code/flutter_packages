@@ -13,6 +13,8 @@
     "@ohos/hypium": "1.0.6"
   },
   "overrides": {
-    "@ohos/flutter_ohos": "file:./har/flutter.har"
+    "@ohos/flutter_ohos": "file:./har/flutter.har",
+    "local_auth_ohos": "file:./har/local_auth_ohos.har",
+    "@ohos/flutter_module": "file:./entry"
   }
 }
