@@ -1,19 +1,104 @@
-# url\_launcher\_ohos
+<p align="center">
+  <h1 align="center"> <code>url_launcher</code> </h1>
+</p>
 
-The Ohos implementation of [`url_launcher`][1].
+This project is based on [url_launcher@6.1.12](https://pub.dev/packages/url_launcher/versions/6.1.12) 开发。
 
-## Usage
+## 1. Installation and Usage
 
-This package is [endorsed][2], which means you can simply use `url_launcher`
-normally. This package will be automatically included in your app when you do,
-so you do not need to add it to your `pubspec.yaml`.
+### 1.1 Installation
 
-However, if you `import` this package to use any of its APIs directly, you
-should add it to your `pubspec.yaml` as usual.
+Go to the project directory and add the following dependencies in pubspec.yaml
 
-[1]: https://pub.dev/packages/url_launcher
-[2]: https://flutter.dev/docs/development/packages-and-plugins/developing-packages#endorsed-federated-plugin
+<!-- tabs:start -->
+
+#### pubspec.yaml
+
+```yaml
+...
+
+dependencies:
+  url_launcher:
+   git:
+     url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
+     path: "packages/url_launcher/url_launcher"
+
+...
+```
+
+Execute Command
+
+```bash
+flutter pub get
+```
+
+<!-- tabs:end -->
+
+## 2. Constraints
+
+For use cases [packages/url_launcher/url_launcher_ohos/example](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/example/lib/main.dart)
+
+## 2. Constraints
+
+### 2.1 Compatibility
+
+This document is verified based on the following versions:
+
+1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+
+## 3. Properties
+
+> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+### Filters
+
+| Name            | Description  | Type | ohos Support |
+|-----------------|--------------|------|-------------|
+| PreferredLaunchMode.platformDefault    | Leaves the decision of how to launch the URL to the platform | enum | yes  |
+| PreferredLaunchMode.inAppWebView | Loads the URL in an in-app web view | enum | yes  |
+| PreferredLaunchMode.externalApplication  | Passes the URL to the OS to be handled by another application. | enum | yes  |
+| PreferredLaunchMode.externalNonBrowserApplication  | Passes the URL to the OS to be handled by another non-browser application. | enum | yes  |
+
+## 4. API
+
+> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name  | return value  | Description  | Type       | ohos Support |
+|-----------|----------|-------|----------|--------------------|
+| [canLaunch](#canLaunch)(String url) | Future<bool>  | Returns `true` if this platform is able to launch [url].   | function  | yes               |
+| [launch](#launch)(String url, {required bool useSafariVC,required bool useWebView,required bool enableJavaScript,required bool enableDomStorage,required bool universalLinksOnly,required Map<String, String> headers,String? webOnlyWindowName,})    | Future<bool>  | Passes [url] to the underlying platform for handling. | function   | yes               |
+| [launchUrl](#launchUrl)(String url, LaunchOptions options) | Future<bool>  |Passes [url] to the underlying platform for handling. | function  | yes               |
+| closeWebView() | Future<void>   |Closes the WebView, if one was opened earlier by [launch]. | function | yes               |
 
 
-## FAQ
-The 'Launch in app' feature is not supported. Please use the modified feature through native application configuration.
+### canLaunch
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | Jump address | String   | yes      |
+
+### launch
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | Jump address | String   | yes      |
+| useSafariVC        | Whether or not to open the URL in the Safari view controller   | bool  | yes    |
+| useWebView         | If set to null or false, open the URL in the device's default browser; otherwise, launch the URL in the WebView. | bool     | yes     |
+| enableJavaScript   | If set to true, JavaScript is enabled in the WebView | bool  | yes       | 
+| enableDomStorage   | When this value is set to true, the WebView enables DOM storage  | bool    | yes       | 
+| universalLinksOnly | Used to control whether web pages are opened only through Universal Links  | bool                       | yes       |
+| headers            | The request header parameter when opening a URL on a web page | Map<String, String> headers             | yes       |
+| webOnlyWindowName  | Set the window title | String?            | yes       | 
+
+### launchUrl
+
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | Jump address | String   | yes      |
+| options            | The type of argument when launchUrl is called | LaunchOptions | yes       | 
+
+## 5. Known Issues
+
+## 6. Others
+
+## 7. License
+
+This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/LICENSE) 
