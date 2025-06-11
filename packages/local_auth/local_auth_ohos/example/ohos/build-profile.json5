@@ -1,11 +1,25 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/mtchannn/.ohos/config/default_ohos_To0061Z3nYIuNuH_5h2QGbb_GYFiPqCJ_QcxvfGauiY=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A7548251A114E6DBF2474DE71F750C14A3CBEA4D1F47680A6CA9791FFEB0977AFEE6B3D9FB514",
+          "profile": "/Users/mtchannn/.ohos/config/default_ohos_To0061Z3nYIuNuH_5h2QGbb_GYFiPqCJ_QcxvfGauiY=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/mtchannn/.ohos/config/default_ohos_To0061Z3nYIuNuH_5h2QGbb_GYFiPqCJ_QcxvfGauiY=.p12",
+          "storePassword": "0000001AEAF4BB949907DFD241F88DD85AEA4C735EF1DFA30F4C7C82BFC6B758F17256EAE788FB0348DA"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
         "signingConfig": "default",
-        "compatibleSdkVersion": "5.0.0(12)",
+        "compatibleSdkVersion": "5.0.5(17)",
         "runtimeOS": "HarmonyOS"
       }
     ],
