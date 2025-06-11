@@ -8,9 +8,9 @@ the user.
 On supported devices, this includes authentication with biometrics such as
 fingerprint or facial recognition.
 
-|             | Android   | iOS   | Windows     |
-|-------------|-----------|-------|-------------|
-| **Support** | SDK 16+\* | 11.0+ | Windows 10+ |
+|             | Android   | iOS   | Windows     | OHOS                                    |
+| ----------- | --------- | ----- | ----------- | --------------------------------------- |
+| **Support** | SDK 16+\* | 11.0+ | Windows 10+ | [API 12+](../local_auth_ohos/README.md) |
 
 ## Usage
 
@@ -287,6 +287,12 @@ the Android theme directly in `android/app/src/main/AndroidManifest.xml`:
 	</application>
 ...
 ```
+
+## OHOS Documentation
+
+[中文]((../local_auth_ohos/README_CN.md)
+
+[英文]((../local_auth_ohos/README.md)
 
 ## Sticky Auth
 
