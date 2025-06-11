@@ -6,11 +6,9 @@
 
 A Flutter plugin for launching a URL.
 
-|             | Android | iOS   | Linux | macOS  | Web | Windows     |
-|-------------|---------|-------|-------|--------|-----|-------------|
-| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ |
-## Postscript
-Ohos does not support jumping to the App Store at this time
+|             | Android | iOS   | Linux | macOS  | Web | Windows     | Ohos |
+|-------------|---------|-------|-------|--------|-----|-------------|------|
+| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ | API 12+|
 
 ## Usage
 
@@ -219,3 +217,8 @@ in the default browser. The default behavior depends on the platform (see
 [`launchUrl`](https://pub.dev/documentation/url_launcher/latest/url_launcher/launchUrl.html)
 for details), but a specific mode can be used on supported platforms by
 passing a `LaunchMode`.
+
+## Ohos Documentation
+[中文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/url_launcher/url_launcher_ohos/README.CN.md)  
+
+[英文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/url_launcher/url_launcher_ohos/README.md)
