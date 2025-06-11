@@ -8,9 +8,9 @@ the user.
 On supported devices, this includes authentication with biometrics such as
 fingerprint or facial recognition.
 
-|             | Android   | iOS   | Windows     |
-|-------------|-----------|-------|-------------|
-| **Support** | SDK 16+\* | 11.0+ | Windows 10+ |
+|             | Android   | iOS   | Windows     | Ohos                                    |
+| ----------- | --------- | ----- | ----------- | --------------------------------------- |
+| **Support** | SDK 16+\* | 11.0+ | Windows 10+ | [API 12+](../local_auth_ohos/README.md) |
 
 ## Usage
 
@@ -214,7 +214,7 @@ Note that `local_auth` requires the use of a `FragmentActivity` instead of an
 
     ```java
     import io.flutter.embedding.android.FlutterFragmentActivity;
-
+    
     public class MainActivity extends FlutterFragmentActivity {
         // ...
     }
@@ -224,7 +224,7 @@ Note that `local_auth` requires the use of a `FragmentActivity` instead of an
 
     ```kotlin
     import io.flutter.embedding.android.FlutterFragmentActivity
-
+    
     class MainActivity: FlutterFragmentActivity() {
         // ...
     }
@@ -296,3 +296,8 @@ if the user receives a phone call before they get a chance to authenticate. With
 `stickyAuth` set to false, this would result in plugin returning failure result
 to the Dart app. If set to true, the plugin will retry authenticating when the
 app resumes.
+
+## Ohos Documentation
+[中文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/local_auth/local_auth_ohos/README.CN.md)
+
+[英文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/local_auth/local_auth_ohos/README.md)
