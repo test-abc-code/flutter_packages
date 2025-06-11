@@ -47,7 +47,7 @@ flutter pub get
 在以下版本中已测试通过
 
 1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
-2. Flutter: 3.22.1-ohos-1.0.1; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+
 
 ## 3. 属性
 
@@ -59,7 +59,7 @@ flutter pub get
 
 | Name            | Description  | Type | ohos Support |
 |-----------------|--------------|------|-------------|
-| PreferredLaunchMode.platformDefault    | 默认启动平台 | enum | yes  |
+| PreferredLaunchMode.platformDefault    | 启动方式由平台决定 | enum | yes  |
 | PreferredLaunchMode.inAppWebView | 加载到inAppWebView | enum | yes  |
 | PreferredLaunchMode.externalApplication  | 将 URL 传递给要由其他应用程序处理的 | enum | yes  |
 | PreferredLaunchMode.externalNonBrowserApplication  | 将 URL 传递给要由另一个非浏览器应用程序处理 | enum | yes  |
@@ -76,7 +76,7 @@ flutter pub get
 | enableDomStorage   | 当该值设置为true ，WebView启用DOM存储  | bool    | yes       | 
 | universalLinksOnly | 用于控制是否仅通过Universal Links打开网页  | bool                       | yes       |
 | headers            | 在网页中打开Url时的请求头参数 | Map<String, String> headers             | yes       |
-| webOnlyWindowName  | 设置窗口名称 | String?            | yes       | 
+| webOnlyWindowName  | 设置在浏览器打开Url窗口名称 | String?            | yes       | 
 | options            | 调用launchUrl时的参数类型 | LaunchOptions | yes       | 
 
 ## 4. API
@@ -100,4 +100,4 @@ flutter pub get
 
 ## 7. 开源协议
 
-本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/LICENSE) ，请自由地享受和参与开源。
