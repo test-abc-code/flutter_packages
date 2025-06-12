@@ -5,7 +5,7 @@
 
 
 
-本项目基于 [webview_flutter_android@3.15.0](https://pub.dev/packages/webview_flutter_android/versions/3.15.0) 开发。
+本项目基于 [webview_flutter@4.6.0](https://pub.dev/packages/webview_flutter/versions/4.6.0) 开发。
 
 ## 1. 安装与使用
 
@@ -110,7 +110,7 @@ flutter pub get
 | ProgressCallback(int progress)                               | Future<void>                 | 报告页面加载进度的回调签名                    | function | yes          |
 | WebResourceErrorCallback([WebResourceError](#WebResourceError ) error) | Future<void>                 | 报告资源加载错误的回调的签名                  | function | yes          |
 
-## 3. 属性
+## 4. 属性
 
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
@@ -167,65 +167,65 @@ flutter pub get
 
 ### HttpAuthRequest
 
-| Name                                                         | return       | Description                                        | Type     | ohos Support |
-| ------------------------------------------------------------ | ------------ | -------------------------------------------------- | -------- | ------------ |
-| onProceed([WebViewCredential](#WebViewCredential ) credential) | Future<void> | 根据特定平台的创建参数构造一个[NavigationDelegate] | function | yes          |
-| onCancel()                                                   | Future<void> | 从特定的平台实现构造一个[NavigationDelegate]       | function | yes          |
-| host                                                         |              | The host requiring authentication.                 | String   | yes          |
-| realm                                                        |              | The realm requiring authentication.                | String   | yes          |
+| Name                                                         | return       | Description        | Type     | ohos Support |
+| ------------------------------------------------------------ | ------------ | ------------------ | -------- | ------------ |
+| onProceed([WebViewCredential](#WebViewCredential ) credential) | Future<void> | 用于身份验证的回调 | function | yes          |
+| onCancel()                                                   | Future<void> | 取消身份验证的回调 | function | yes          |
+| host                                                         |              | 需要身份验证的主机 | String   | yes          |
+| realm                                                        |              | 需要身份验证的领域 | String   | yes          |
 
 ### JavaScriptAlertDialogRequest
 
-| Name    | Description                                | Type   | ohos Support |
-| ------- | ------------------------------------------ | ------ | ------------ |
-| message | The message to be displayed in the window. | String | yes          |
-| url     | The URL of the page requesting the dialog. | String | yes          |
+| Name    | Description           | Type   | ohos Support |
+| ------- | --------------------- | ------ | ------------ |
+| message | 要在窗口中显示的消息  | String | yes          |
+| url     | 请求对话框的页面的URL | String | yes          |
 
 ### JavaScriptConfirmDialogRequest
 
-| Name    | Description                                | Type   | ohos Support |
-| ------- | ------------------------------------------ | ------ | ------------ |
-| message | The message to be displayed in the window. | String | yes          |
-| url     | The URL of the page requesting the dialog. | String | yes          |
+| Name    | Description           | Type   | ohos Support |
+| ------- | --------------------- | ------ | ------------ |
+| message | 要在窗口中显示的消息  | String | yes          |
+| url     | 请求对话框的页面的URL | String | yes          |
 
 ### JavaScriptConsoleMessage
 
-| Name    | Description                               | Type   | ohos Support |
-| ------- | ----------------------------------------- | ------ | ------------ |
-| level   | The severity of a JavaScript log message. | String | yes          |
-| message | The message written to the console.       | String | yes          |
+| Name    | Description                | Type   | ohos Support |
+| ------- | -------------------------- | ------ | ------------ |
+| level   | JavaScript日志消息的严重性 | String | yes          |
+| message | 写入控制台的消息           | String | yes          |
 
 ### JavaScriptMessage
 
-| Name    | Description                                                  | Type   | ohos Support |
-| ------- | ------------------------------------------------------------ | ------ | ------------ |
-| message | The contents of the message that was sent by the JavaScript code. | String | yes          |
+| Name    | Description                  | Type   | ohos Support |
+| ------- | ---------------------------- | ------ | ------------ |
+| message | JavaScript代码发送的消息内容 | String | yes          |
 
 ### JavaScriptTextInputDialogRequest
 
-| Name        | Description                                          | Type    | ohos Support |
-| ----------- | ---------------------------------------------------- | ------- | ------------ |
-| message     | The message to be displayed in the window.           | String  | yes          |
-| url         | The URL of the page requesting the dialog.           | String  | yes          |
-| defaultText | The initial text to display in the text entry field. | String? | yes          |
+| Name        | Description                      | Type    | ohos Support |
+| ----------- | -------------------------------- | ------- | ------------ |
+| message     | 要在窗口中显示的消息             | String  | yes          |
+| url         | 请求对话框的页面的URL            | String  | yes          |
+| defaultText | 要在文本输入字段中显示的初始文本 | String? | yes          |
 
 ### NavigationRequest
 
-| Name        | Description                                                  | Type   | ohos Support |
-| ----------- | ------------------------------------------------------------ | ------ | ------------ |
-| url         | The URL of the pending navigation request.                   | String | yes          |
-| isMainFrame | Indicates whether the request was made in the web site's main frame or a subframe. | bool   | yes          |
+| Name        | Description                                | Type   | ohos Support |
+| ----------- | ------------------------------------------ | ------ | ------------ |
+| url         | 待处理导航请求的URL                        | String | yes          |
+| isMainFrame | 指示请求是在网站的主框架还是子框架中发出的 | bool   | yes          |
 
 ### PlatformWebViewController
 
 | Name                                                         | return                                                  | Description                                                  | Type                                    | ohos Support |
 | ------------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------- | ------------ |
-| [PlatformWebViewControllerCreationParams](#PlatformWebViewControllerCreationParams) | [PlatformWebViewController](#PlatformWebViewController) | The parameters used to initialize the [PlatformWebViewController]. | PlatformWebViewControllerCreationParams | yes          |
-| loadFile(String absoluteFilePath)                            | Future<void>                                            | Throws an ArgumentError if the [absoluteFilePath] does not exist. | function                                | yes          |
-| loadFlutterAsset(String key)                                 | Future<void>                                            | Loads the Flutter asset specified in the pubspec.yaml file.  | function                                | yes          |
-| loadHtmlString(String html, {String? baseUrl})               | Future<void>                                            | Loads the supplied HTML string.                              | function                                | yes          |
-| loadRequest([LoadRequestParams](#LoadRequestParams) params)  | Future<void>                                            | Makes a specific HTTP request ands loads the response in the webview. | function                                | yes          |
-| currentUrl()                                                 | Future<void>                                            | Accessor to the current URL that the WebView is displaying.  | function                                | yes          |
+| [PlatformWebViewControllerCreationParams](#PlatformWebViewControllerCreationParams) | [PlatformWebViewController](#PlatformWebViewController) | 用于初始化[PlatformWebViewController]的参数                  | PlatformWebViewControllerCreationParams | yes          |
+| loadFile(String absoluteFilePath)                            | Future<void>                                            | 如果[absoluteFilePath]不存在，则抛出ArgumentError            | function                                | yes          |
+| loadFlutterAsset(String key)                                 | Future<void>                                            | 加载pubspec.yaml文件中指定的Flutter资源                      | function                                | yes          |
+| loadHtmlString(String html, {String? baseUrl})               | Future<void>                                            | 加载提供的HTML字符串                                         | function                                | yes          |
+| loadRequest([LoadRequestParams](#LoadRequestParams) params)  | Future<void>                                            | 发出特定的HTTP请求并在Web视图中加载响应                      | function                                | yes          |
+| currentUrl()                                                 | Future<void>                                            | 返回WebView正在显示的当前URL                                 | function                                | yes          |
 | canGoBack()                                                  | Future<bool>                                            | 检查是否有历史记录项                                         | function                                | yes          |
 | canGoForward()                                               | Future<bool>                                            | 检查是否有转发历史记录项                                     | function                                | yes          |
 | goBack()                                                     | Future<void>                                            | 回到这个WebView的历史                                        | function                                | yes          |
@@ -233,7 +233,7 @@ flutter pub get
 | reload()                                                     | Future<void>                                            | 重新加载当前URL                                              | function                                | yes          |
 | clearCache()                                                 | Future<void>                                            | 清除WebView使用的所有缓存                                    | function                                | yes          |
 | clearLocalStorage()                                          | Future<void>                                            | 清除WebView使用的本地存储                                    | function                                | yes          |
-| setPlatformNavigationDelegate([PlatformNavigationDelegate](#PlatformNavigationDelegate ) handler) | Future<void>                                            | Sets the [PlatformNavigationDelegate] containing the callback methods that are called during navigation events. | function                                | yes          |
+| setPlatformNavigationDelegate([PlatformNavigationDelegate](#PlatformNavigationDelegate ) handler) | Future<void>                                            | 设置[PlatformNavigationDelegate]，其中包含在导航事件期间调用的回调方法 | function                                | yes          |
 | runJavaScript(String javaScript)                             | Future<void>                                            | 在当前页面的上下文中运行给定的JavaScript                     | function                                | yes          |
 | runJavaScriptReturningResult(String javaScript)              | Future<Object>                                          | 在当前页面的上下文中运行给定的JavaScript，并返回结果         | function                                | yes          |
 | addJavaScriptChannel(String name, {required void Function(String  JavaScriptMessage) onMessageReceived}) | Future<void>                                            | 将新的JavaScript频道添加到已启用的频道集中                   | function                                | yes          |
@@ -246,9 +246,9 @@ flutter pub get
 | setBackgroundColor(Color color)                              | Future<void>                                            | 设置此视图的当前背景颜色                                     | function                                | yes          |
 | setJavaScriptMode([JavaScriptMode](#JavaScriptMode ) javaScriptMode) | Future<void>                                            | 设置WebView使用的JavaScript执行模式                          | function                                | yes          |
 | setUserAgent(String? userAgent)                              | Future<void>                                            | 设置用于HTTP“User-Agent:”请求标头的值                        | function                                | yes          |
-| setOnPlatformPermissionRequest(void Function(PlatformWebViewPermissionRequest request) onPermissionRequest) | Future<void>                                            | Sets a callback that notifies the host application that web content is requesting permission to access the specified resources. | function                                | yes          |
+| setOnPlatformPermissionRequest(void Function(PlatformWebViewPermissionRequest request) onPermissionRequest) | Future<void>                                            | 设置一个回调，通知宿主应用程序web内容正在请求访问指定资源的权限 | function                                | yes          |
 | setOnConsoleMessage(void Function([JavaScriptConsoleMessage](#JavaScriptConsoleMessage ) message) onConsoleMessage) | Future<void>                                            | 设置一个回调，通知主机应用程序写入JavaScript控制台的任何日志消息 | function                                | yes          |
-| setOnScrollPositionChange(void Function(ScrollPositionChange scrollPositionChange)? onScrollPositionChange) | Future<void>                                            | Sets the listener for content offset changes.                | function                                | yes          |
+| setOnScrollPositionChange(void Function(ScrollPositionChange scrollPositionChange)? onScrollPositionChange) | Future<void>                                            | 设置内容偏移更改的侦听器                                     | function                                | yes          |
 | setOnJavaScriptAlertDialog(Future<void> Function([JavaScriptAlertDialogRequest](#JavaScriptAlertDialogRequest ) request) onJavaScriptAlertDialog) | Future<void>                                            | 设置一个回调，通知宿主应用程序网页要显示JavaScript alert（）对话框 | function                                | yes          |
 | setOnJavaScriptConfirmDialog(Future<bool> Function([JavaScriptConfirmDialogRequest](#JavaScriptConfirmDialogRequest ) request) onJavaScriptConfirmDialog) | Future<void>                                            | 设置一个回调，通知宿主应用程序网页要显示JavaScript confirm（）对话框 | function                                | yes          |
 | setOnJavaScriptTextInputDialog(Future<String> Function([JavaScriptTextInputDialogRequest](#JavaScriptTextInputDialogRequest) request) onJavaScriptTextInputDialog) | Future<void>                                            | 设置一个回调，通知宿主应用程序网页要显示JavaScript prompt（）对话框 | function                                | yes          |
@@ -260,90 +260,83 @@ flutter pub get
 
 ### PlatformWebViewPermissionRequest
 
-| Name  | return       | Description                                     | Type                          | ohos Support |
-| ----- | ------------ | ----------------------------------------------- | ----------------------------- | ------------ |
-| types |              | All resources access has been requested for.    | WebViewPermissionResourceType | yes          |
-| grant | Future<void> | Grant permission for the requested resource(s). | function                      | yes          |
-| deny  | Future<void> | Deny permission for the requested resource(s).  | function                      | yes          |
+| Name  | return       | Description          | Type                          | ohos Support |
+| ----- | ------------ | -------------------- | ----------------------------- | ------------ |
+| types |              | 已请求访问所有资源   | WebViewPermissionResourceType | yes          |
+| grant | Future<void> | 为请求的资源授予权限 | function                      | yes          |
+| deny  | Future<void> | 拒绝所请求资源的权限 | function                      | yes          |
 
 ### LoadRequestParams
 
-| Name    | Description                           | Type                | ohos Support |
-| ------- | ------------------------------------- | ------------------- | ------------ |
-| uri     | URI for the request.                  | Uri                 | yes          |
-| method  | HTTP method used to make the request. | LoadRequestMethod   | yes          |
-| headers | Headers for the request.              | Map<String, String> | yes          |
-| body    | HTTP body for the request.            | Uint8List?          | yes          |
+| Name    | Description            | Type                | ohos Support |
+| ------- | ---------------------- | ------------------- | ------------ |
+| uri     | 请求的URI              | Uri                 | yes          |
+| method  | 用于发出请求的HTTP方法 | LoadRequestMethod   | yes          |
+| headers | 请求的标头             | Map<String, String> | yes          |
+| body    | 请求的HTTP正文         | Uint8List?          | yes          |
 
 ### PlatformNavigationDelegate
 
-| Name    | Description                           | Type                | ohos Support |
-| ------- | ------------------------------------- | ------------------- | ------------ |
-| params  | URI for the request.                  | Uri                 | yes          |
-| method  | HTTP method used to make the request. | LoadRequestMethod   | yes          |
-| headers | Headers for the request.              | Map<String, String> | yes          |
-| body    | HTTP body for the request.            | Uint8List?          | yes          |
+| Name    | Description            | Type                | ohos Support |
+| ------- | ---------------------- | ------------------- | ------------ |
+| params  | 请求的URI              | Uri                 | yes          |
+| method  | 用于发出请求的HTTP方法 | LoadRequestMethod   | yes          |
+| headers | 请求的标头             | Map<String, String> | yes          |
+| body    | 请求的HTTP正文         | Uint8List?          | yes          |
 
 ### WebViewPermissionRequest
 
-| Name     | return       | Description                                                  | Type                             | ohos Support |
-| -------- | ------------ | ------------------------------------------------------------ | -------------------------------- | ------------ |
-| platform |              | Implementation of [PlatformWebViewPermissionRequest] for the current platform | PlatformWebViewPermissionRequest | yes          |
-| types    |              | All resources access has been requested for.                 | WebViewPermissionResourceType    | yes          |
-| grant()  | Future<void> | Grant permission for the requested resource(s).              | function                         | yes          |
-| deny()   | Future<void> | Deny permission for the requested resource(s).               | function                         | yes          |
+| Name     | return       | Description                                      | Type                             | ohos Support |
+| -------- | ------------ | ------------------------------------------------ | -------------------------------- | ------------ |
+| platform |              | 当前平台的[PlatformWebViewPermissionRequest]实现 | PlatformWebViewPermissionRequest | yes          |
+| types    |              | 已请求访问所有资源                               | WebViewPermissionResourceType    | yes          |
+| grant()  | Future<void> | 为请求的资源授予权限                             | function                         | yes          |
+| deny()   | Future<void> | 拒绝所请求资源的权限                             | function                         | yes          |
 
 ### PlatformWebViewWidgetCreationParams
 
-| Name               | Description                                                  | Type                                       | ohos Support |
-| ------------------ | ------------------------------------------------------------ | ------------------------------------------ | ------------ |
-| key                | IControls how one widget replaces another widget in the tree. | String                                     | yes          |
-| controller         | The [PlatformWebViewController] that allows controlling the native web | PlatformWebViewController                  | yes          |
-| layoutDirection    | The layout direction to use for the embedded WebView.        | TextDirection                              | yes          |
-| gestureRecognizers | The `gestureRecognizers` specifies which gestures should be consumed by the web view. | Set<Factory<OneSequenceGestureRecognizer>> | yes          |
+| Name               | Description                                  | Type                                       | ohos Support |
+| ------------------ | -------------------------------------------- | ------------------------------------------ | ------------ |
+| key                | IControl控制一个控件如何替换树中的另一个控件 | String                                     | yes          |
+| controller         | 允许控制本机web的[PlatformWebViewController] | PlatformWebViewController                  | yes          |
+| layoutDirection    | 用于嵌入式WebView的布局方向                  | TextDirection                              | yes          |
+| gestureRecognizers | “手势识别器”指定web视图应使用哪些手势        | Set<Factory<OneSequenceGestureRecognizer>> | yes          |
 
 ### UrlChange
 
-| Name | Description                  | Type    | ohos Support |
-| ---- | ---------------------------- | ------- | ------------ |
-| url  | The new url of the web view. | String? | yes          |
+| Name | Description    | Type    | ohos Support |
+| ---- | -------------- | ------- | ------------ |
+| url  | web视图的新url | String? | yes          |
 
 ### WebResourceError
 
-| Name        | Description                                                  | Type   | ohos Support |
-| ----------- | ------------------------------------------------------------ | ------ | ------------ |
-| errorCode   | The integer code of the error (e.g. [WebViewClient.errorAuthentication]. | int    | yes          |
-| description | Describes the error.                                         | String | yes          |
+| Name        | Description                                             | Type   | ohos Support |
+| ----------- | ------------------------------------------------------- | ------ | ------------ |
+| errorCode   | 错误的整数代码（例如[WebViewClient.errorAuthentication] | int    | yes          |
+| description | 描述错误                                                | String | yes          |
 
 ### WebViewCookie
 
-| Name       | Description                     | Type   | ohos Support |
-| ---------- | ------------------------------- | ------ | ------------ |
-| name       | The cookie-name of the cookie.  | String | yes          |
-| value      | The cookie-value of the cookie. | String | yes          |
-| domain     | The domain-value of the cookie. | String | yes          |
-| path = '/' | The path-value of the cookie.   | String | yes          |
+| Name       | Description    | Type   | ohos Support |
+| ---------- | -------------- | ------ | ------------ |
+| name       | cookie的名称   | String | yes          |
+| value      | cookie的值     | String | yes          |
+| domain     | cookie的域值   | String | yes          |
+| path = '/' | cookie的路径值 | String | yes          |
 
 ### WebViewCredential
 
-| Name     | Description    | Type   | ohos Support |
-| -------- | -------------- | ------ | ------------ |
-| user     | The user name. | String | yes          |
-| password | The password.  | String | yes          |
+| Name     | Description | Type   | ohos Support |
+| -------- | ----------- | ------ | ------------ |
+| user     | 用户名      | String | yes          |
+| password | 密码        | String | yes          |
 
 ### WebViewPermissionResourceType
 
-| Name                                     | Description                            | Type  | ohos Support |
-| ---------------------------------------- | -------------------------------------- | ----- | ------------ |
-| WebViewPermissionResourceType.camera     | A media device that can capture video. | enums | yes          |
-| WebViewPermissionResourceType.microphone | A media device that can capture audio. | enums | yes          |
-
-### WebViewWidget
-
-| Name            | Description               | Type              | ohos Support |
-| --------------- | ------------------------- | ----------------- | ------------ |
-| controller      | 控制宿主平台提供的WebView | WebViewController | yes          |
-| layoutDirection | 布局方向                  | TextDirection     | yes          |
+| Name                                     | Description                | Type  | ohos Support |
+| ---------------------------------------- | -------------------------- | ----- | ------------ |
+| WebViewPermissionResourceType.camera     | 一种可以捕获视频的媒体设备 | enums | yes          |
+| WebViewPermissionResourceType.microphone | 一种可以捕获音频的媒体设备 | enums | yes          |
 
 ### JavaScriptMode
 

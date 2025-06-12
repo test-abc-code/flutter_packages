@@ -1,12 +1,10 @@
-> Template version: v0.0.1
-
 <p align="center">
   <h1 align="center"> <code>webview_flutter</code> </h1>
 </p>
 
 
 
-This project is based on [webview_flutter_android@3.15.0](https://pub.dev/packages/webview_flutter_android/versions/3.15.0).
+This project is based on [webview_flutter@4.6.0](https://pub.dev/packages/webview_flutter/versions/4.6.0).
 
 ## 1. Installation and Usage
 
@@ -59,10 +57,54 @@ For use cases [ohos/example](https://gitcode.com/openharmony-tpc/flutter_package
 This document is verified based on the following versions:
 
 1. Flutter: 3.7.12-ohos-1.1.1; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+### 2.2 **Permission Requirements**
 
+####  2.2.1 **Add permissions to the module.json5 file in the entry directory.**
+
+Open  `entry/src/main/module.json5` and add the following information:
+
+```diff
+"requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET",
+        "reason": "$string:network_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+    ]
+```
+
+#### 2.2.2 **Add the reason for applying for the preceding permission to the entry directory.**
+
+Open  `entry/src/main/resources/base/element/string.json` and add the following information:
+
+```diff
+{
+  "string": [
+    {
+      "name": "network_reason",
+      "value": "use network"
+    }
+  ]
+}
+```
 ## 3. Properties
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
+> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+
+| Name                                                         | Description                  | Type                                                         | ohos Support |
+| ------------------------------------------------------------ | ---------------------------- | ------------------------------------------------------------ | ------------ |
+| Name                                                         | return                       | Description                                                  | Type         |
+| NavigationRequestCallback([NavigationRequest](#NavigationRequest ) navigationRequest) | FutureOr<NavigationDecision> | Signature for callbacks that report a pending navigation request. | function     |
+| PageEventCallback(String url)                                | Future<void>                 | Signature for callbacks that report page events triggered by the native web view. | function     |
+| ProgressCallback(int progress)                               | Future<void>                 | Signature for callbacks that report loading progress of a page. | function     |
+| WebResourceErrorCallback([WebResourceError](#WebResourceError ) error) | Future<void>                 | Signature for callbacks that report a resource loading error. | function     |
+
+## 4. API
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
@@ -73,7 +115,231 @@ This document is verified based on the following versions:
 | controller      | Controls a WebView provided by the host platform. | WebViewController | yes          |
 | layoutDirection | layoutDirection                                   | TextDirection     | yes          |
 
-### JavaScriptMode
+### WebViewController
+
+| Name                                                         | return            | Description                                                  | Type     | ohos Support |
+| ------------------------------------------------------------ | ----------------- | ------------------------------------------------------------ | -------- | ------------ |
+| fromPlatformCreationParams([PlatformWebViewControllerCreationParams](#PlatformWebViewControllerCreationParams) params, {void Function([WebViewPermissionRequest](#WebViewPermissionRequest) request)? onPermissionRequest}) | WebViewController | Constructs a [WebViewController] from creation params for a specific | function | yes          |
+| fromPlatform([PlatformWebViewController](#PlatformWebViewController) this.platform, {void Function([WebViewPermissionRequest](#WebViewPermissionRequest) request)? onPermissionRequest}) | WebViewController | Constructs a [WebViewController] from a specific platform implementation. | function | yes          |
+| loadFile(String absoluteFilePath)                            | Future<void>      | Loads the file located on the specified [absoluteFilePath].  | function | yes          |
+| loadFlutterAsset(String key)                                 | Future<void>      | Loads the Flutter asset specified in the pubspec.yaml file.  | function | yes          |
+| loadHtmlString(String html, {String? baseUrl})               | Future<void>      | Loads the supplied HTML string.                              | function | yes          |
+| loadRequest(Uri uri, { [LoadRequestMethod](#LoadRequestMethod) method = LoadRequestMethod.get,  Map<String, String> headers = const <String, String>{}, Uint8List? body}) | Future<void>      | Makes a specific HTTP request and loads the response in the webview. | function | yes          |
+| currentUrl()                                                 | Future<String?>   | Returns the current URL that the WebView is displaying.      | function | yes          |
+| canGoBack()                                                  | Future<bool>      | Checks whether there's a back history item.                  | function | yes          |
+| canGoForward()                                               | Future<bool>      | Checks whether there's a forward history item.               | function | yes          |
+| goBack()                                                     | Future<void>      | Goes back in the history of this WebView.                    | function | yes          |
+| goForward()                                                  | Future<void>      | Goes forward in the history of this WebView.                 | function | yes          |
+| reload()                                                     | Future<void>      | Reloads the current URL.                                     | function | yes          |
+| setNavigationDelegate([NavigationDelegate](#NavigationDelegate ) delegate) | Future<void>      | Sets the [NavigationDelegate] containing the callback methods that are | function | yes          |
+| clearCache()                                                 | Future<void>      | Clears all caches used by the WebView.                       | function | yes          |
+| clearLocalStorage()                                          | Future<void>      | Clears the local storage used by the WebView.                | function | yes          |
+| runJavaScript(String javaScript)                             | Future<void>      | Runs the given JavaScript in the context of the current page. | function | yes          |
+| runJavaScriptReturningResult(String javaScript)              | Future<Object>    | Runs the given JavaScript in the context of the current page, and returns the result. | function | yes          |
+| addJavaScriptChannel(String name, {required void Function(JavaScriptMessage) onMessageReceived}) | Future<void>      | Adds a new JavaScript channel to the set of enabled channels. | function | yes          |
+| removeJavaScriptChannel(String javaScriptChannelName)        | Future<void>      | Removes the JavaScript channel with the matching name from the set of enabled channels. | function | yes          |
+| getTitle()                                                   | Future<String?>   | The title of the currently loaded page.                      | function | yes          |
+| scrollTo(int x, int y)                                       | Future<void>      | Sets the scrolled position of this view.                     | function | yes          |
+| scrollBy(int x, int y)                                       | Future<void>      | Moves the scrolled position of this view.                    | function | yes          |
+| getScrollPosition()                                          | Future<Offset>    | Returns the current scroll position of this view.            | function | yes          |
+| enableZoom(bool enabled)                                     | Future<void>      | Whether to support zooming using the on-screen zoom controls and gestures. | function | yes          |
+| setBackgroundColor(Color color)                              | Future<void>      | Sets the current background color of this view.              | function | yes          |
+| setJavaScriptMode([JavaScriptMode](#JavaScriptMode ) javaScriptMode) | Future<void>      | Sets the JavaScript execution mode to be used by the WebView. | function | yes          |
+| setUserAgent(String? userAgent)                              | Future<void>      | Sets the value used for the HTTP `User-Agent:` request header. | function | yes          |
+| setOnConsoleMessage(void Function([JavaScriptConsoleMessage](#JavaScriptConsoleMessage ) message) onConsoleMessage) | Future<void>      | Sets a callback that notifies the host application on any log messages written to the JavaScript console. | function | yes          |
+| setOnJavaScriptAlertDialog(Future<void> Function([JavaScriptAlertDialogRequest](#JavaScriptAlertDialogRequest ) request) onJavaScriptAlertDialog) | Future<void>      | Sets a callback that notifies the host application that the web page wants to display a JavaScript alert() dialog. | function | yes          |
+| setOnJavaScriptConfirmDialog(Future<bool> Function([JavaScriptConfirmDialogRequest](#JavaScriptConfirmDialogRequest ) request) onJavaScriptConfirmDialog) | Future<void>      | Sets a callback that notifies the host application that the web page wants to display a JavaScript confirm() dialog. | function | yes          |
+| setOnJavaScriptTextInputDialog(Future<String> Function([JavaScriptTextInputDialogRequest](#JavaScriptTextInputDialogRequest) request) onJavaScriptTextInputDialog) | Future<void>      | Sets a callback that notifies the host application that the web page wants to display a JavaScript prompt() dialog. | function | yes          |
+| getUserAgent()                                               | Future<String?>   | Gets the value used for the HTTP `User-Agent:` request header. | function | yes          |
+
+### NavigationDelegate
+
+| Name                       | Description                                                  | Type     | ohos Support |
+| -------------------------- | ------------------------------------------------------------ | -------- | ------------ |
+| fromPlatformCreationParams | Constructs a [NavigationDelegate] from creation params for a specific platform | function | yes          |
+| fromPlatform               | Constructs a [NavigationDelegate] from a specific platform implementation. | function | yes          |
+
+### HttpAuthRequest
+
+| Name                                                         | return       | Description                            | Type     | ohos Support |
+| ------------------------------------------------------------ | ------------ | -------------------------------------- | -------- | ------------ |
+| onProceed([WebViewCredential](#WebViewCredential ) credential) | Future<void> | The callback to authenticate.          | function | yes          |
+| onCancel()                                                   | Future<void> | The callback to cancel authentication. | function | yes          |
+| host                                                         |              | The host requiring authentication.     | String   | yes          |
+| realm                                                        |              | The realm requiring authentication.    | String   | yes          |
+
+### JavaScriptAlertDialogRequest
+
+| Name    | Description                                | Type   | ohos Support |
+| ------- | ------------------------------------------ | ------ | ------------ |
+| message | The message to be displayed in the window. | String | yes          |
+| url     | The URL of the page requesting the dialog. | String | yes          |
+
+### JavaScriptConfirmDialogRequest
+
+| Name    | Description                                | Type   | ohos Support |
+| ------- | ------------------------------------------ | ------ | ------------ |
+| message | The message to be displayed in the window. | String | yes          |
+| url     | The URL of the page requesting the dialog. | String | yes          |
+
+### JavaScriptConsoleMessage
+
+| Name    | Description                               | Type   | ohos Support |
+| ------- | ----------------------------------------- | ------ | ------------ |
+| level   | The severity of a JavaScript log message. | String | yes          |
+| message | The message written to the console.       | String | yes          |
+
+### JavaScriptMessage
+
+| Name    | Description                                                  | Type   | ohos Support |
+| ------- | ------------------------------------------------------------ | ------ | ------------ |
+| message | The contents of the message that was sent by the JavaScript code. | String | yes          |
+
+### JavaScriptTextInputDialogRequest
+
+| Name        | Description                                          | Type    | ohos Support |
+| ----------- | ---------------------------------------------------- | ------- | ------------ |
+| message     | The message to be displayed in the window.           | String  | yes          |
+| url         | The URL of the page requesting the dialog.           | String  | yes          |
+| defaultText | The initial text to display in the text entry field. | String? | yes          |
+
+### NavigationRequest
+
+| Name        | Description                                                  | Type   | ohos Support |
+| ----------- | ------------------------------------------------------------ | ------ | ------------ |
+| url         | The URL of the pending navigation request.                   | String | yes          |
+| isMainFrame | Indicates whether the request was made in the web site's main frame or a subframe. | bool   | yes          |
+
+### PlatformWebViewController
+
+| Name                                                         | return                                                  | Description                                                  | Type                                    | ohos Support |
+| ------------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------- | ------------ |
+| [PlatformWebViewControllerCreationParams](#PlatformWebViewControllerCreationParams) | [PlatformWebViewController](#PlatformWebViewController) | The parameters used to initialize the [PlatformWebViewController]. | PlatformWebViewControllerCreationParams | yes          |
+| loadFile(String absoluteFilePath)                            | Future<void>                                            | Throws an ArgumentError if the [absoluteFilePath] does not exist. | function                                | yes          |
+| loadFlutterAsset(String key)                                 | Future<void>                                            | Loads the Flutter asset specified in the pubspec.yaml file.  | function                                | yes          |
+| loadHtmlString(String html, {String? baseUrl})               | Future<void>                                            | Loads the supplied HTML string.                              | function                                | yes          |
+| loadRequest([LoadRequestParams](#LoadRequestParams) params)  | Future<void>                                            | Makes a specific HTTP request ands loads the response in the webview. | function                                | yes          |
+| currentUrl()                                                 | Future<void>                                            | Accessor to the current URL that the WebView is displaying.  | function                                | yes          |
+| canGoBack()                                                  | Future<bool>                                            | Checks whether there's a back history item.                  | function                                | yes          |
+| canGoForward()                                               | Future<bool>                                            | Checks whether there's a forward history item.               | function                                | yes          |
+| goBack()                                                     | Future<void>                                            | Goes back in the history of this WebView.                    | function                                | yes          |
+| goForward()                                                  | Future<void>                                            | Goes forward in the history of this WebView.                 | function                                | yes          |
+| reload()                                                     | Future<void>                                            | Reloads the current URL.                                     | function                                | yes          |
+| clearCache()                                                 | Future<void>                                            | Clears all caches used by the WebView.                       | function                                | yes          |
+| clearLocalStorage()                                          | Future<void>                                            | Clears the local storage used by the WebView.                | function                                | yes          |
+| setPlatformNavigationDelegate([PlatformNavigationDelegate](#PlatformNavigationDelegate ) handler) | Future<void>                                            | Sets the [PlatformNavigationDelegate] containing the callback methods that are called during navigation events. | function                                | yes          |
+| runJavaScript(String javaScript)                             | Future<void>                                            | Runs the given JavaScript in the context of the current page. | function                                | yes          |
+| runJavaScriptReturningResult(String javaScript)              | Future<Object>                                          | Runs the given JavaScript in the context of the current page, and returns the result. | function                                | yes          |
+| addJavaScriptChannel(String name, {required void Function(String  JavaScriptMessage) onMessageReceived}) | Future<void>                                            | Adds a new JavaScript channel to the set of enabled channels. | function                                | yes          |
+| removeJavaScriptChannel(String javaScriptChannelName)        | Future<void>                                            | Removes the JavaScript channel with the matching name from the set of enabled channels. | function                                | yes          |
+| getTitle()                                                   | Future<String?>                                         | The title of the currently loaded page.                      | function                                | yes          |
+| scrollTo(int x, int y)                                       | Future<void>                                            | Sets the scrolled position of this view.                     | function                                | yes          |
+| scrollBy(int x, int y)                                       | Future<void>                                            | Moves the scrolled position of this view.                    | function                                | yes          |
+| getScrollPosition()                                          | Future<Offset>                                          | Returns the current scroll position of this view.            | function                                | yes          |
+| enableZoom(bool enabled)                                     | Future<void>                                            | Whether to support zooming using the on-screen zoom controls and gestures. | function                                | yes          |
+| setBackgroundColor(Color color)                              | Future<void>                                            | Sets the current background color of this view.              | function                                | yes          |
+| setJavaScriptMode([JavaScriptMode](#JavaScriptMode ) javaScriptMode) | Future<void>                                            | Sets the JavaScript execution mode to be used by the WebView. | function                                | yes          |
+| setUserAgent(String? userAgent)                              | Future<void>                                            | Sets the value used for the HTTP `User-Agent:` request header. | function                                | yes          |
+| setOnPlatformPermissionRequest(void Function(PlatformWebViewPermissionRequest request) onPermissionRequest) | Future<void>                                            | Sets a callback that notifies the host application that web content is requesting permission to access the specified resources. | function                                | yes          |
+| setOnConsoleMessage(void Function([JavaScriptConsoleMessage](#JavaScriptConsoleMessage ) message) onConsoleMessage) | Future<void>                                            | Sets a callback that notifies the host application on any log messages written to the JavaScript console. | function                                | yes          |
+| setOnScrollPositionChange(void Function(ScrollPositionChange scrollPositionChange)? onScrollPositionChange) | Future<void>                                            | Sets the listener for content offset changes.                | function                                | yes          |
+| setOnJavaScriptAlertDialog(Future<void> Function([JavaScriptAlertDialogRequest](#JavaScriptAlertDialogRequest ) request) onJavaScriptAlertDialog) | Future<void>                                            | Sets a callback that notifies the host application that the web page wants to display a JavaScript alert() dialog. | function                                | yes          |
+| setOnJavaScriptConfirmDialog(Future<bool> Function([JavaScriptConfirmDialogRequest](#JavaScriptConfirmDialogRequest ) request) onJavaScriptConfirmDialog) | Future<void>                                            | Sets a callback that notifies the host application that the web page wants to display a JavaScript confirm() dialog. | function                                | yes          |
+| setOnJavaScriptTextInputDialog(Future<String> Function([JavaScriptTextInputDialogRequest](#JavaScriptTextInputDialogRequest) request) onJavaScriptTextInputDialog) | Future<void>                                            | Sets a callback that notifies the host application that the web page wants to display a JavaScript prompt() dialog. | function                                | yes          |
+| getUserAgent()                                               | Future<String?>                                         | Gets the value used for the HTTP `User-Agent:` request header. | function                                | yes          |
+
+### PlatformWebViewControllerCreationParams
+
+### PlatformNavigationDelegateCreationParams
+
+### PlatformWebViewPermissionRequest
+
+| Name  | return       | Description                                     | Type                          | ohos Support |
+| ----- | ------------ | ----------------------------------------------- | ----------------------------- | ------------ |
+| types |              | All resources access has been requested for.    | WebViewPermissionResourceType | yes          |
+| grant | Future<void> | Grant permission for the requested resource(s). | function                      | yes          |
+| deny  | Future<void> | Deny permission for the requested resource(s).  | function                      | yes          |
+
+### LoadRequestParams
+
+| Name    | Description                           | Type                | ohos Support |
+| ------- | ------------------------------------- | ------------------- | ------------ |
+| uri     | URI for the request.                  | Uri                 | yes          |
+| method  | HTTP method used to make the request. | LoadRequestMethod   | yes          |
+| headers | Headers for the request.              | Map<String, String> | yes          |
+| body    | HTTP body for the request.            | Uint8List?          | yes          |
+
+### PlatformNavigationDelegate
+
+| Name    | Description                           | Type                | ohos Support |
+| ------- | ------------------------------------- | ------------------- | ------------ |
+| params  | URI for the request.                  | Uri                 | yes          |
+| method  | HTTP method used to make the request. | LoadRequestMethod   | yes          |
+| headers | Headers for the request.              | Map<String, String> | yes          |
+| body    | HTTP body for the request.            | Uint8List?          | yes          |
+
+### WebViewPermissionRequest
+
+| Name     | return       | Description                                                  | Type                             | ohos Support |
+| -------- | ------------ | ------------------------------------------------------------ | -------------------------------- | ------------ |
+| platform |              | Implementation of [PlatformWebViewPermissionRequest] for the current platform | PlatformWebViewPermissionRequest | yes          |
+| types    |              | All resources access has been requested for.                 | WebViewPermissionResourceType    | yes          |
+| grant()  | Future<void> | Grant permission for the requested resource(s).              | function                         | yes          |
+| deny()   | Future<void> | Deny permission for the requested resource(s).               | function                         | yes          |
+
+### PlatformWebViewWidgetCreationParams
+
+| Name               | Description                                                  | Type                                       | ohos Support |
+| ------------------ | ------------------------------------------------------------ | ------------------------------------------ | ------------ |
+| key                | IControls how one widget replaces another widget in the tree. | String                                     | yes          |
+| controller         | The [PlatformWebViewController] that allows controlling the native web | PlatformWebViewController                  | yes          |
+| layoutDirection    | The layout direction to use for the embedded WebView.        | TextDirection                              | yes          |
+| gestureRecognizers | The `gestureRecognizers` specifies which gestures should be consumed by the web view. | Set<Factory<OneSequenceGestureRecognizer>> | yes          |
+
+### UrlChange
+
+| Name | Description                  | Type    | ohos Support |
+| ---- | ---------------------------- | ------- | ------------ |
+| url  | The new url of the web view. | String? | yes          |
+
+### WebResourceError
+
+| Name        | Description                                                  | Type   | ohos Support |
+| ----------- | ------------------------------------------------------------ | ------ | ------------ |
+| errorCode   | The integer code of the error (e.g. [WebViewClient.errorAuthentication]. | int    | yes          |
+| description | Describes the error.                                         | String | yes          |
+
+### WebViewCookie
+
+| Name       | Description                     | Type   | ohos Support |
+| ---------- | ------------------------------- | ------ | ------------ |
+| name       | The cookie-name of the cookie.  | String | yes          |
+| value      | The cookie-value of the cookie. | String | yes          |
+| domain     | The domain-value of the cookie. | String | yes          |
+| path = '/' | The path-value of the cookie.   | String | yes          |
+
+### WebViewCredential
+
+| Name     | Description    | Type   | ohos Support |
+| -------- | -------------- | ------ | ------------ |
+| user     | The user name. | String | yes          |
+| password | The password.  | String | yes          |
+
+### WebViewPermissionResourceType
+
+| Name                                     | Description                            | Type  | ohos Support |
+| ---------------------------------------- | -------------------------------------- | ----- | ------------ |
+| WebViewPermissionResourceType.camera     | A media device that can capture video. | enums | yes          |
+| WebViewPermissionResourceType.microphone | A media device that can capture audio. | enums | yes          |
+
+### WebViewWidget
+
+| Name            | Description                                       | Type              | ohos Support |
+| --------------- | ------------------------------------------------- | ----------------- | ------------ |
+| controller      | Controls a WebView provided by the host platform. | WebViewController | yes          |
+| layoutDirection | layoutDirection                                   | TextDirection     | yes          |
+
+### JavaScriptModeJavaScriptMode
 
 | Name                        | Description                             | Type | ohos Support |
 | --------------------------- | --------------------------------------- | ---- | ------------ |
@@ -129,80 +395,7 @@ This document is verified based on the following versions:
 | WebResourceErrorType.javaScriptExceptionOccurred       | A JavaScript exception occurred.                          | enum | yes          |
 | WebResourceErrorType.javaScriptResultTypeIsUnsupported | The result of JavaScript execution could not be returned. | enum | yes          |
 
-## 4. API
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
-> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-| Name                                       | Description                                                  | Type     | ohos Support |
-| ------------------------------------------ | ------------------------------------------------------------ | -------- | ------------ |
-| HttpAuthRequest                            | Defines the parameters of a pending HTTP authentication request received by the webview through a [HttpAuthRequestCallback]. | class    | yes          |
-| JavaScriptAlertDialogRequest               | Defines the parameters that support `PlatformWebViewController.setOnJavaScriptAlertDialog`. | class    | yes          |
-| JavaScriptConfirmDialogRequest             | Defines the parameters that support `PlatformWebViewController.setOnJavaScriptConfirmDialog`. | class    | yes          |
-| JavaScriptConsoleMessage                   | Represents a console message written to the JavaScript console. | class    | yes          |
-| JavaScriptMessage                          | A message that was sent by JavaScript code running in a [WebView]. | class    | yes          |
-| JavaScriptTextInputDialogRequest           | Defines the parameters that support `PlatformWebViewController.setOnJavaScriptTextInputDialog`. | class    | yes          |
-| NavigationRequest                          | Defines the parameters of the pending navigation callback.   | class    | yes          |
-| NavigationRequestCallback                  | Signature for callbacks that report a pending navigation request. | function | yes          |
-| PageEventCallback                          | Signature for callbacks that report page events triggered by the native web view. | function | yes          |
-| PlatformNavigationDelegateCreationParams   | Object specifying creation parameters for creating a [PlatformNavigationDelegate]. | class    | yes          |
-| PlatformWebViewControllerCreationParams    | Interface for a platform implementation of a web view controller. | class    | yes          |
-| PlatformWebViewCookieManagerCreationParams | Object specifying creation parameters for creating a [PlatformWebViewCookieManager]. | class    | yes          |
-| PlatformWebViewPermissionRequest           | Permissions request when web content requests access to protected resources. | class    | yes          |
-| PlatformWebViewWidgetCreationParams        | Object specifying creation parameters for creating a [WebViewWidgetDelegate]. | class    | yes          |
-| ProgressCallback                           | Signature for callbacks that report loading progress of a page. | function | yes          |
-| UrlChange                                  | Details of the change to a web view's url.                   | class    | yes          |
-| WebResourceError                           | Error returned in `WebView.onWebResourceError` when a web resource loading error has occurred. | class    | yes          |
-| WebResourceErrorCallback                   | Signature for callbacks that report a resource loading error. | function | yes          |
-| WebViewCookie                              | A cookie that can be set globally for all web views          | class    | yes          |
-| WebViewCredential                          | Defines the response parameters of a pending [HttpAuthRequest] received by the webview. | class    | yes          |
-| WebViewPermissionResourceType              | Types of resources that can require permissions.             | class    | yes          |
-| WebViewPlatform                            | Interface for a platform implementation of a WebView.        | class    | yes          |
-
-### WebViewController
-
-| Name                           | Description                                                  | Type     | ohos Support |
-| ------------------------------ | ------------------------------------------------------------ | -------- | ------------ |
-| fromPlatformCreationParams     | Constructs a [WebViewController] from creation params for a specific | function | yes          |
-| fromPlatform                   | Constructs a [WebViewController] from a specific platform implementation. | function | yes          |
-| loadFile                       | Loads the file located on the specified [absoluteFilePath].  | function | yes          |
-| loadFlutterAsset               | Loads the Flutter asset specified in the pubspec.yaml file.  | function | yes          |
-| loadHtmlString                 | Loads the supplied HTML string.                              | function | yes          |
-| loadRequest                    | Makes a specific HTTP request and loads the response in the webview. | function | yes          |
-| currentUrl                     | Returns the current URL that the WebView is displaying.      | function | yes          |
-| canGoBack                      | Checks whether there's a back history item.                  | function | yes          |
-| canGoForward                   | Checks whether there's a forward history item.               | function | yes          |
-| goBack                         | Goes back in the history of this WebView.                    | function | yes          |
-| goForward                      | Goes forward in the history of this WebView.                 | function | yes          |
-| reload                         | Reloads the current URL.                                     | function | yes          |
-| setNavigationDelegate          | Sets the [NavigationDelegate] containing the callback methods that are | function | yes          |
-| clearCache                     | Clears all caches used by the WebView.                       | function | yes          |
-| clearLocalStorage              | Clears the local storage used by the WebView.                | function | yes          |
-| runJavaScript                  | Runs the given JavaScript in the context of the current page. | function | yes          |
-| runJavaScriptReturningResult   | Runs the given JavaScript in the context of the current page, and returns the result. | function | yes          |
-| addJavaScriptChannel           | Adds a new JavaScript channel to the set of enabled channels. | function | yes          |
-| removeJavaScriptChannel        | Removes the JavaScript channel with the matching name from the set of enabled channels. | function | yes          |
-| getTitle                       | The title of the currently loaded page.                      | function | yes          |
-| scrollTo                       | Sets the scrolled position of this view.                     | function | yes          |
-| scrollBy                       | Moves the scrolled position of this view.                    | function | yes          |
-| getScrollPosition              | Returns the current scroll position of this view.            | function | yes          |
-| enableZoom                     | Whether to support zooming using the on-screen zoom controls and gestures. | function | yes          |
-| setBackgroundColor             | Sets the current background color of this view.              | function | yes          |
-| setJavaScriptMode              | Sets the JavaScript execution mode to be used by the WebView. | function | yes          |
-| setUserAgent                   | Sets the value used for the HTTP `User-Agent:` request header. | function | yes          |
-| setOnConsoleMessage            | Sets a callback that notifies the host application on any log messages written to the JavaScript console. | function | yes          |
-| setOnJavaScriptAlertDialog     | Sets a callback that notifies the host application that the web page wants to display a JavaScript alert() dialog. | function | yes          |
-| setOnJavaScriptConfirmDialog   | Sets a callback that notifies the host application that the web page wants to display a JavaScript confirm() dialog. | function | yes          |
-| setOnJavaScriptTextInputDialog | Sets a callback that notifies the host application that the web page wants to display a JavaScript prompt() dialog. | function | yes          |
-| getUserAgent                   | Gets the value used for the HTTP `User-Agent:` request header. | function | yes          |
-
-### NavigationDelegate
-
-| Name                       | Description                                                  | Type     | ohos Support |
-| -------------------------- | ------------------------------------------------------------ | -------- | ------------ |
-| fromPlatformCreationParams | Constructs a [NavigationDelegate] from creation params for a specific platform | function | yes          |
-| fromPlatform               | Constructs a [NavigationDelegate] from a specific platform implementation. | function | yes          |
+## 
 
 ## 5. Known Issues
 

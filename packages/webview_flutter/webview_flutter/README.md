@@ -13,7 +13,7 @@ On Ohos the WebView widget is backed by a [WebView](https://developer.huawei.com
 
 |             | Android        | iOS   | ohos                                                         |
 | ----------- | -------------- | ----- | ------------------------------------------------------------ |
-| **Support** | SDK 19+ or 20+ | 11.0+ | [12+](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/webview_flutter/webview_flutter_ohos/README.md) |
+| **Support** | SDK 19+ or 20+ | 11.0+ | [api12+](../webview_flutter_ohos/README.md) |
 
 ## Usage
 Add `webview_flutter` as a [dependency in your pubspec.yaml file](https://pub.dev/packages/webview_flutter/install).
@@ -89,7 +89,7 @@ app or package:
 
 * **Android**: [webview_flutter_android](https://pub.dev/packages/webview_flutter_android/install)
 * **iOS**: [webview_flutter_wkwebview](https://pub.dev/packages/webview_flutter_wkwebview/install)
-* **Ohos**: [webview_flutter_ohos](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/webview_flutter/webview_flutter_ohos/README.md)
+* **Ohos**: [webview_flutter_ohos](../webview_flutter_ohos/README.md)
 
 Next, add the imports of the implementation packages to your app or package:
 
