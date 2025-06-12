@@ -97,7 +97,25 @@ flutter pub get
 }
 ```
 
-## 3. API
+## 3. 属性
+
+> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
+
+> [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+### ImageFormatGroup
+
+| Name                      | Description | Type | ohos Support |
+| ------------------------- | ----------- | ---- | ------------ |
+| ImageFormatGroup.unknown  |             | enum |              |
+| ImageFormatGroup.yuv420   |             | enum |              |
+| ImageFormatGroup.bgra8888 |             | enum |              |
+| ImageFormatGroup.jpeg     |             | enum |              |
+| ImageFormatGroup.nv21     |             | enum |              |
+
+
+
+## 4   . API
 
 > [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
