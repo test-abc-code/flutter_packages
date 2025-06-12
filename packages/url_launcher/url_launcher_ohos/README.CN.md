@@ -1,5 +1,3 @@
-> 模板版本: v0.0.1
-
 <p align="center">
   <h1 align="center"> <code>url_launcher</code> </h1>
 </p>
