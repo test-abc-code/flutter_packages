@@ -86,14 +86,14 @@ This document is verified based on the following versions:
 | enableDomStorage   | When this value is set to true, the WebView enables DOM storage  | bool    | yes       | 
 | universalLinksOnly | Used to control whether web pages are opened only through Universal Links  | bool                       | yes       |
 | headers            | The request header parameter when opening a URL on a web page | Map<String, String> headers             | yes       |
-| webOnlyWindowName  | 设置在浏览器打开Url窗口名称 | String?            | yes       | 
+| webOnlyWindowName  | Set the window title | String?            | yes       | 
 
 ### launchUrl
 
 | Name  | Description  | Type       | ohos Support |
 |---------------------|-------|----------|--------------------|
 | url                | Jump address | String   | yes      |
-| options            | 调用lauThe type of argument when launchUrl is callednchUrl时的参数类型 | LaunchOptions | yes       | 
+| options            | The type of argument when launchUrl is called | LaunchOptions | yes       | 
 
 ## 5. Known Issues
 
