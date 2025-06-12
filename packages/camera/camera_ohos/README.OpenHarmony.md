@@ -110,17 +110,35 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 | Name                                                         | return value                                          | Description                                                  | Type     | ohos Support |
 | ------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------ |
 | availableCameras()                                           | Future<List<[CameraDescription](#CameraDescription)>> | Completes with a list of available cameras.                  | function | yes          |
-| createCamera([CameraDescription](#CameraDescription) cameraDescription, [ResolutionPreset](#ResolutionPreset) resolutionPreset,) | Future<int>                                           | Creates an uninitialized camera instance and returns the cameraId. | function | yes          |
+| createCamera(<br />[CameraDescription](#CameraDescription) cameraDescription,<br /> [ResolutionPreset](#ResolutionPreset) resolutionPreset,<br />{bool enableAudio = false}) | Future<int>                                           | Creates an uninitialized camera instance and returns the cameraId. | function | yes          |
 | initializeCamera                                             |                                                       | Initializes the camera on the device.                        | function | yes          |
 | dispose                                                      |                                                       | Releases the resources of this camera.                       | function | yes          |
 | lockCaptureOrientation                                       |                                                       | Locks the capture orientation.                               | function | yes          |
-
+| unlockCaptureOrientation                                     |                                                       | Unlocks the capture orientation.                             | function | yes          |
+| takePicture                                                  |                                                       | Captures an image and returns the file where it was saved.   | function | yes          |
+| prepareForVideoRecording                                     |                                                       | Prepare the capture session for video recording.             | function | yes          |
+| startVideoRecording                                          |                                                       | Starts a video recording.                                    | function | yes          |
+| startVideoCapturing                                          |                                                       | Starts a video recording and/or streaming session.           | function | yes          |
+| stopVideoRecording                                           |                                                       | Stops the video recording and returns the file where it was saved. | function | yes          |
+| pauseVideoRecording                                          |                                                       | Pause video recording.                                       | function | yes          |
+| resumeVideoRecording                                         |                                                       | Resume video recording after pausing.                        | function | yes          |
+| setFlashMode                                                 |                                                       | Sets the flash mode for the selected camera.                 | function | yes          |
+| setExposureMode                                              |                                                       | Sets the exposure mode for taking pictures.                  | function | yes          |
+| setExposurePoint                                             |                                                       | Sets the exposure point for automatically determining the exposure values. | function | yes          |
+| getMinExposureOffset                                         |                                                       | Gets the minimum supported exposure offset for the selected camera in EV units. | function | yes          |
+| getMaxExposureOffset                                         |                                                       | Gets the maximum supported exposure offset for the selected camera in EV units. | function | yes          |
+| getExposureOffsetStepSize                                    |                                                       | Gets the supported step size for exposure offset for the selected camera in EV units. | function | yes          |
+| setExposureOffset                                            |                                                       | Sets the exposure offset for the selected camera.            | function | yes          |
+| setFocusMode                                                 |                                                       | Sets the focus mode for taking pictures.                     | function | yes          |
+| setFocusPoint                                                |                                                       | Sets the focus point for automatically determining the focus values. | function | yes          |
+| getMaxZoomLevel                                              |                                                       | Gets the maximum supported zoom level for the selected camera. | function | yes          |
+| getMinZoomLevel                                              |                                                       | Gets the minimum supported zoom level for the selected camera. | function | yes          |
+| setZoomLevel                                                 |                                                       | Set the zoom level for the selected camera.                  | function | yes          |
+| pausePreview                                                 |                                                       | Pause the active preview on the current frame for the selected camera. | function | yes          |
+| resumePreview                                                |                                                       | Resume the paused preview for the selected camera.           | function | yes          |
+| setDescriptionWhileRecording                                 |                                                       | Sets the active camera while recording.                      | function | no           |
 
 ### Parameters
-
-| Name     | Description                    | Type   | ohos Support |
-| -------- | ------------------------------ | ------ | ------------ |
-| cameraId | The name of the camera device. | String |              |
 
 ### CameraDescription
 
