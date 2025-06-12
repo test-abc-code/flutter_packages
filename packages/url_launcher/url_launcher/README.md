@@ -219,6 +219,6 @@ for details), but a specific mode can be used on supported platforms by
 passing a `LaunchMode`.
 
 ## Ohos Documentation
-[中文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/url_launcher/url_launcher_ohos/README.CN.md)  
+[中文](../url_launcher_ohos/README.CN.md)  
 
-[英文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/url_launcher/url_launcher_ohos/README.md)
+[英文](../url_launcher_ohos/README.md)

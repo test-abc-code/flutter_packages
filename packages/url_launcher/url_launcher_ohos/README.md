@@ -36,7 +36,7 @@ flutter pub get
 
 ## 2. Constraints
 
-For use cases [packages/url_launcher/url_launcher_ohos/example](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/example/lib/main.dart)
+For use cases [packages/url_launcher/url_launcher_ohos/example](./example/lib/main.dart)
 
 ## 2. Constraints
 
@@ -102,4 +102,4 @@ This document is verified based on the following versions:
 
 ## 6. License
 
-This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/LICENSE) 
+This project is licensed under [BSD-3-Clause](./LICENSE) 
