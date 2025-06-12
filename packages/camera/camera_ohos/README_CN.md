@@ -100,50 +100,38 @@ flutter pub get
 
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性，no 则表示不支持。使用方法跨平台一致，效果对标 IOS 或 Android 的效果。
 
-| Name                                                         | return value                                          | Description                              | Type     | ohos Support |
-| ------------------------------------------------------------ | ----------------------------------------------------- | ---------------------------------------- | -------- | ------------ |
-| availableCameras()                                           | Future<List<[CameraDescription](#CameraDescription)>> | 可用摄像头列表                           | function | yes          |
-| createCamera([CameraDescription](#CameraDescription) cameraDescription, [ResolutionPreset](#ResolutionPreset)? resolutionPreset, { bool enableAudio = false }) | Future<int>                                           | 创建一个未初始化的相机实例，并返回相机ID | function | yes          |
-| initializeCamera(int cameraId, {[ImageFormatGroup](#ImageFormatGroup) imageFormatGroup = ImageFormatGroup.unknow}) | Future<void>                                          | 初始化设备上的相机                       | function | yes          |
-| dispose(int cameraId)                                        | Future<void>                                          | 释放相机                                 | function | yes          |
-| lockCaptureOrientation(int cameraId,   [DeviceOrientation](#DeviceOrientation) orientation, ) | Future<void>                                          | 锁定预览方向                             | function | yes          |
-| unlockCaptureOrientation(int cameraId)                       | Future<void>                                          | 解锁预览方向                             | function | yes          |
-| takePicture(int cameraId)                                    | Future<XFile>                                         | 拍照                                     | function | yes          |
-| prepareForVideoRecording()                                   | Future<void>                                          | 准备视频录制                             | function | yes          |
-| startVideoRecording(int cameraId)                            | Future<void>                                          | 开始录制视频                             | function | yes          |
-| startVideoCapturing([VideoCaptureOptions](#VideoCaptureOptions) options) | Future<void>                                          | 开始录制视频和流媒体会话                 | function | yes          |
-| stopVideoRecording(int cameraId)                             | Future<XFile>                                         | 停止视频录制                             | function | yes          |
-| pauseVideoRecording(int cameraId)                            | Future<void>                                          | 暂停视频录制                             | function | yes          |
-| resumeVideoRecording(int cameraId)                           | Future<void>                                          | 继续视频录制                             | function | yes          |
-| setFlashMode(int cameraId, [FlashMode](#FlashMode) mode)     | Future<void>                                          | 设置闪光灯模式                           | function | yes          |
-| setExposureMode(int cameraId, [ExposureMode](#ExposureMode) mode) | Future<void>                                          | 设置曝光模式                             | function | yes          |
-| setExposurePoint(int cameraId, Point<double>? point)         | Future<void>                                          | 设置曝光点位置                           | function | yes          |
-| getMinExposureOffset(int cameraId)                           | Future<double>                                        | 获取最小曝光值                           | function | yes          |
-| getMaxExposureOffset(int cameraId)                           | Future<double>                                        | 获取最大曝光值                           | function | yes          |
-| getExposureOffsetStepSize(int cameraId)                      | Future<double>                                        | 获取曝光步长                             | function | yes          |
-| setExposureOffset(int cameraId, double offset)               | Future<double>                                        | 设置曝光值                               | function | yes          |
-| setFocusMode(int cameraId, [FocusMode](#FocusMode) mode)     | Future<void>                                          | 设置焦点模式                             | function | yes          |
-| setFocusPoint(int cameraId, Point<double>? point)            | Future<void>                                          | 设置焦点位置                             | function | yes          |
-| getMaxZoomLevel(int cameraId)                                | Future<double>                                        | 获取最大缩放值                           | function | yes          |
-| getMinZoomLevel(int cameraId)                                | Future<double>                                        | 获取最小缩放值                           | function | yes          |
-| setZoomLevel(int cameraId, double zoom)                      | Future<void>                                          | 设置缩放级别                             | function | yes          |
-| pausePreview(int cameraId)                                   | Future<void>                                          | 暂停预览                                 | function | yes          |
-| resumePreview(int cameraId)                                  | Future<void>                                          | 恢复预览                                 | function | yes          |
-| setDescriptionWhileRecording([CameraDescription](#CameraDescription) description) | Future<void>                                          | 在录制时设置摄像头                       | function | no           |
+| Name                                                         | return value                                          | Description                                  | Type     | ohos Support |
+| ------------------------------------------------------------ | ----------------------------------------------------- | -------------------------------------------- | -------- | ------------ |
+| availableCameras()                                           | Future<List<[CameraDescription](#CameraDescription)>> | 获取可用摄像头列表                           | function | yes          |
+| createCamera([CameraDescription](#CameraDescription) cameraDescription, [ResolutionPreset](#ResolutionPreset)? resolutionPreset, { bool enableAudio = false }) | Future<int>                                           | 创建一个未初始化的摄像头实例并返回其cameraId | function | yes          |
+| initializeCamera(int cameraId, {[ImageFormatGroup](#ImageFormatGroup) imageFormatGroup = ImageFormatGroup.unknow}) | Future<void>                                          | 初始化设备上的摄像头                         | function | yes          |
+| dispose(int cameraId)                                        | Future<void>                                          | 释放该摄像头占用的资源                       | function | yes          |
+| lockCaptureOrientation(int cameraId,   [DeviceOrientation](#DeviceOrientation) orientation, ) | Future<void>                                          | 锁定拍摄方向                                 | function | yes          |
+| unlockCaptureOrientation(int cameraId)                       | Future<void>                                          | 解锁拍摄方向                                 | function | yes          |
+| takePicture(int cameraId)                                    | Future<XFile>                                         | 拍照，并返回该赵文的文件路径                 | function | yes          |
+| prepareForVideoRecording()                                   | Future<void>                                          | 准备视频录制所需的拍摄会话                   | function | no           |
+| startVideoRecording(int cameraId)                            | Future<void>                                          | 开始录制视频                                 | function | yes          |
+| startVideoCapturing([VideoCaptureOptions](#VideoCaptureOptions) options) | Future<void>                                          | 开始录制视频和/或流式传输会话                | function | yes          |
+| stopVideoRecording(int cameraId)                             | Future<XFile>                                         | 停止视频录制，并返回保存该视频的文件路径     | function | yes          |
+| pauseVideoRecording(int cameraId)                            | Future<void>                                          | 暂停视频录制                                 | function | yes          |
+| resumeVideoRecording(int cameraId)                           | Future<void>                                          | 在暂停后恢复视频录制                         | function | yes          |
+| setFlashMode(int cameraId, [FlashMode](#FlashMode) mode)     | Future<void>                                          | 设置闪光灯模式                               | function | yes          |
+| setExposureMode(int cameraId, [ExposureMode](#ExposureMode) mode) | Future<void>                                          | 设置曝光模式                                 | function | yes          |
+| setExposurePoint(int cameraId, Point<double>? point)         | Future<void>                                          | 设置自动曝光的曝光点位置                     | function | yes          |
+| getMinExposureOffset(int cameraId)                           | Future<double>                                        | 获取最小曝光补偿值                           | function | yes          |
+| getMaxExposureOffset(int cameraId)                           | Future<double>                                        | 获取最大曝光补偿值                           | function | yes          |
+| getExposureOffsetStepSize(int cameraId)                      | Future<double>                                        | 获取曝光补偿步长                             | function | yes          |
+| setExposureOffset(int cameraId, double offset)               | Future<double>                                        | 设置曝光补偿值                               | function | yes          |
+| setFocusMode(int cameraId, [FocusMode](#FocusMode) mode)     | Future<void>                                          | 设置对焦模式                                 | function | yes          |
+| setFocusPoint(int cameraId, Point<double>? point)            | Future<void>                                          | 设置自动对焦的对焦点                         | function | yes          |
+| getMaxZoomLevel(int cameraId)                                | Future<double>                                        | 获取最大变焦倍数                             | function | yes          |
+| getMinZoomLevel(int cameraId)                                | Future<double>                                        | 获取最小变焦倍数                             | function | yes          |
+| setZoomLevel(int cameraId, double zoom)                      | Future<void>                                          | 设置变焦倍数                                 | function | yes          |
+| pausePreview(int cameraId)                                   | Future<void>                                          | 暂停当前帧的预览显示                         | function | yes          |
+| resumePreview(int cameraId)                                  | Future<void>                                          | 恢复已暂停的预览显示                         | function | yes          |
+| setDescriptionWhileRecording([CameraDescription](#CameraDescription) description) | Future<void>                                          | 在录制过程中切换当前使用的摄像头             | function | no           |
 
 ## 4. 属性
-
-### Parameters
-
-| Name        | Description            | Type          | ohos Support |
-| ----------- | ---------------------- | ------------- | ------------ |
-| cameraId    | 用于拍照的摄像头ID     | int           | yes          |
-| enableAudio | 录制视频时是否启动录音 | bool          | yes          |
-| point       | point                  | Point<double> | yes          |
-| offset      | offset                 | double        | yes          |
-| zoom        | zoom                   | double        | yes          |
-
-
 
 ### CameraDescription
 

@@ -137,18 +137,6 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 
 ## 4. Properties
 
-### Parameters
-
-| Name        | Description                                | Type          | ohos Support |
-| ----------- | ------------------------------------------ | ------------- | ------------ |
-| cameraId    | The ID of the camera to use for capturing. | int           | yes          |
-| enableAudio | Controls audio presence in recorded video. | bool          | yes          |
-| point       | point                                      | Point<double> | yes          |
-| offset      | offset                                     | double        | yes          |
-| zoom        | zoom                                       | double        | yes          |
-
-
-
 ### CameraDescription
 
 | Name              | Description                                                  | Type                                        | ohos Support |
@@ -180,10 +168,10 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 | Name                       | Description                              | Type | ohos Support |
 | -------------------------- | ---------------------------------------- | ---- | ------------ |
 | ResolutionPreset.low       | 352x288 on iOS, ~240p on Android and Web | enum | yes          |
-| ResolutionPreset.medium    | ~480p                                    | enum | yes          |
-| ResolutionPreset.high      | ~720p                                    | enum | yes          |
-| ResolutionPreset.veryHigh  | ~1080p                                   | enum | yes          |
-| ResolutionPreset.ultraHigh | ~2160p                                   | enum | yes          |
+| ResolutionPreset.medium    | 480p                                     | enum | yes          |
+| ResolutionPreset.high      | 720p                                     | enum | yes          |
+| ResolutionPreset.veryHigh  | 1080p                                    | enum | yes          |
+| ResolutionPreset.ultraHigh | 2160p                                    | enum | yes          |
 | ResolutionPreset.max       | The highest resolution available.        | enum | yes          |
 
 ### imageFormatGroup 
