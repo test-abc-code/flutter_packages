@@ -20,7 +20,7 @@
 ...
 
 dependencies:
-  file_picker_ohos:
+  file_picker:
     git: 
       url: https://gitcode.com/openharmony-tpc/flutter_packages.git
       path: packages/file_selector/file_selector
@@ -38,7 +38,7 @@ flutter pub get
 
 ### 1.2 使用案例
 
-使用案例详见 [ohos/example](https://gitcode.com/openharmony-sig/fluttertpc_file_picker/blob/master/ohos/example/lib/main.dart)
+使用案例详见 [packages/file_selector/file_selector_ohos/example](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/file_selector/file_selector_ohos/example/lib/main.dart)
 
 ## 2. 约束与限制
 

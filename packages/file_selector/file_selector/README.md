@@ -6,9 +6,9 @@
 
 A Flutter plugin that manages files and interactions with file dialogs.
 
-|             | Android | iOS     | Linux | macOS  | Web | Windows     |
-|-------------|---------|---------|-------|--------|-----|-------------|
-| **Support** | SDK 19+ | iOS 11+ | Any   | 10.14+ | Any | Windows 10+ |
+|             | Android | iOS   | Linux | macOS  | Web | Windows     | Ohos |
+|-------------|---------|-------|-------|--------|-----|-------------|------|
+| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ | API 12+|
 
 ## Usage
 
@@ -122,3 +122,8 @@ pass different `XTypeGroup`s based on `Platform`.
 
 [example]:./example
 [entitlement]: https://docs.flutter.dev/desktop#entitlements-and-the-app-sandbox
+
+## Ohos Documentation
+[中文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/file_selector/file_selector_ohos/README_CN.md)  
+
+[英文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/file_selector/file_selector_ohos/README.md)
