@@ -46,20 +46,7 @@ This document is verified based on the following versions:
 
 1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
 
-## 3. Properties
-
-> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
-
-### Filters
-
-| Name            | Description  | Type | ohos Support |
-|-----------------|--------------|------|-------------|
-| PreferredLaunchMode.platformDefault    | Leaves the decision of how to launch the URL to the platform | enum | yes  |
-| PreferredLaunchMode.inAppWebView | Loads the URL in an in-app web view | enum | yes  |
-| PreferredLaunchMode.externalApplication  | Passes the URL to the OS to be handled by another application. | enum | yes  |
-| PreferredLaunchMode.externalNonBrowserApplication  | Passes the URL to the OS to be handled by another non-browser application. | enum | yes  |
-
-## 4. API
+## 3. API
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
@@ -71,12 +58,8 @@ This document is verified based on the following versions:
 | closeWebView() | Future<void>   |Closes the WebView, if one was opened earlier by [launch]. | function | yes               |
 
 
-### canLaunch
-| Name  | Description  | Type       | ohos Support |
-|---------------------|-------|----------|--------------------|
-| url                | Jump address | String   | yes      |
+### Parameters
 
-### launch
 | Name  | Description  | Type       | ohos Support |
 |---------------------|-------|----------|--------------------|
 | url                | Jump address | String   | yes      |
@@ -86,19 +69,37 @@ This document is verified based on the following versions:
 | enableDomStorage   | When this value is set to true, the WebView enables DOM storage  | bool    | yes       | 
 | universalLinksOnly | Used to control whether web pages are opened only through Universal Links  | bool                       | yes       |
 | headers            | The request header parameter when opening a URL on a web page | Map<String, String> headers             | yes       |
-| webOnlyWindowName  | Set the window title | String?            | yes       | 
+| webOnlyWindowName  | Default behaviour when unset should be to open the url in a new tab. | String?            | yes       | 
 
-### launchUrl
+### LaunchOptions
 
 | Name  | Description  | Type       | ohos Support |
 |---------------------|-------|----------|--------------------|
-| url                | Jump address | String   | yes      |
-| options            | The type of argument when launchUrl is called | LaunchOptions | yes       | 
+| mode                | The requested launch mode. | [PreferredLaunchMode](#PreferredLaunchMode)   | yes      |
+| webViewConfiguration | Configuration for the web view in [PreferredLaunchMode.inAppWebView] mode. | [InAppWebViewConfiguration](#InAppWebViewConfiguration) | yes       | 
+| webOnlyWindowName    | Default behaviour when unset should be to open the url in a new tab. | String? | yes       | 
 
-## 5. Known Issues
+### PreferredLaunchMode
 
-## 6. Others
+| Name            | Description  | Type | ohos Support |
+|-----------------|--------------|------|-------------|
+| PreferredLaunchMode.platformDefault    |  Leaves the decision of how to launch the URL to the platform | enum | yes  |
+| PreferredLaunchMode.inAppWebView | Loads the URL in an in-app web view | enum | yes  |
+| PreferredLaunchMode.externalApplication  | Passes the URL to the OS to be handled by another application. | enum | yes  |
+| PreferredLaunchMode.externalNonBrowserApplication  | Passes the URL to the OS to be handled by another non-browser application. | enum | yes  |
 
-## 7. License
+### InAppWebViewConfiguration
+
+| Name            | Description  | Type | ohos Support |
+|-----------------|--------------|------|-------------|
+| enableJavaScript   | If set to true, JavaScript is enabled in the WebView | bool  | yes       | 
+| enableDomStorage   | When this value is set to true, the WebView enables DOM storage  | bool    | yes       | 
+| headers            | The request header parameter when opening a URL on a web page | Map<String, String> | yes       |
+
+## 4. Known Issues
+
+## 5. Others
+
+## 6. License
 
 This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher_ohos/LICENSE) 
