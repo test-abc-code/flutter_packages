@@ -36,7 +36,7 @@ flutter pub get
 
 ### 1.2 使用案例
 
-使用案例详见 [packages/url_launcher/url_launcher_ohos/example](./example/lib/main.dart)
+使用案例详见 [packages/url_launcher/url_launcher_ohos/example](./example)
 
 ## 2. 约束与限制
 
@@ -94,7 +94,7 @@ flutter pub get
 |-----------------|--------------|------|-------------|
 | enableJavaScript   | 如果设置为true ，则在WebView中启用JavaScript| bool  | yes       | 
 | enableDomStorage   | 当该值设置为true ，WebView启用DOM存储  | bool    | yes       | 
-| headers            | 在网页中打开Url时的请求头参数 | Map<String, String>         | yes       |
+| headers            | 在网页中打开Url时的请求头参数 | Map<String, String>   | yes       |
 
 ## 4. 遗留问题
 
@@ -102,4 +102,6 @@ flutter pub get
 
 ## 6. 开源协议
 
-本项目基于 [BSD-3-Clause](./LICENSE) ，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](../url_launcher/LICENSE) ，请自由地享受和参与开源。
+
+> 模板版本: v0.0.1
