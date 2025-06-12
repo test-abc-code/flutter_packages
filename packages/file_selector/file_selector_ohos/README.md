@@ -4,7 +4,7 @@
   <h1 align="center"> <code>file_picker</code> </h1>
 </p>
 
-This project is based on [file_picker@1.0.0](https://pub.dev/packages/file_selector/versions/1.0.0).
+This project is based on [file_picker@1.0.1](https://pub.dev/packages/file_selector/versions/1.0.1).
 
 ## 1. Installation and Usage
 
