@@ -6,9 +6,9 @@
 
 A Flutter plugin for iOS, Android and Web allowing access to the device cameras.
 
-|                | Android | iOS       | Web                    |
-|----------------|---------|-----------|------------------------|
-| **Support**    | SDK 21+ | iOS 11.0+ | [See `camera_web `][1] |
+|             | Android | iOS       | Web                    | Ohos            |
+| ----------- | ------- | --------- | ---------------------- | --------------- |
+| **Support** | SDK 21+ | iOS 11.0+ | [See `camera_web `][1] | [API 12+](./..) |
 
 ## Features
 
