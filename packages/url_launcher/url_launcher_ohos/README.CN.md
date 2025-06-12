@@ -49,8 +49,6 @@ flutter pub get
 
 ## 3. 属性
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 ### Filters
@@ -63,36 +61,43 @@ flutter pub get
 | PreferredLaunchMode.externalNonBrowserApplication  | 将 URL 传递给要由另一个非浏览器应用程序处理 | enum | yes  |
 
 
-### Parameters
+## 4. API
 
-| Name               | Description  | Type      | ohos Support |
-|--------------------|-------------------------|-------------------------|-------------------|
-| url                | 跳转地址 | String   | yes               |
-| useSafariVC        | 是否在Safari视图控制器中打开URL   | bool  | yes              |
+> [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+
+| Name | return value | Description  | Type       | ohos Support |
+|-----------|----------|-------|----------|--------------------|
+| [canLaunch](#canLaunch)(String url) | Future<bool> | 检查设备是否可以启动一个特定的URL方案   | function  | yes               |
+| [launch](#launch)(String url, {required bool useSafariVC,required bool useWebView,required bool enableJavaScript,required bool enableDomStorage,required bool universalLinksOnly,required Map<String, String> headers,String? webOnlyWindowName,}) | Future<bool>  | 指定跳转参数Url路径 | function   | yes               |
+| [launchUrl](#launchUrl)(String url, LaunchOptions options)  | Future<bool> | 指定跳转浏览器并打开Url  | function  | yes               |
+| closeWebView() | Future<void> | 关闭WebView页面 | function | yes               |
+
+
+### canLaunch
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | 跳转地址 | String   | yes      |
+
+### launch
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | 跳转地址 | String   | yes      |
+| useSafariVC        | 是否在Safari视图控制器中打开URL   | bool  | yes    |
 | useWebView         | 如果设置为null 或false ，则在设备的默认浏览器中打开URL；否则，在WebView中启动URL | bool     | yes     |
 | enableJavaScript   | 如果设置为true ，则在WebView中启用JavaScript| bool  | yes       | 
 | enableDomStorage   | 当该值设置为true ，WebView启用DOM存储  | bool    | yes       | 
 | universalLinksOnly | 用于控制是否仅通过Universal Links打开网页  | bool                       | yes       |
 | headers            | 在网页中打开Url时的请求头参数 | Map<String, String> headers             | yes       |
 | webOnlyWindowName  | 设置在浏览器打开Url窗口名称 | String?            | yes       | 
-| options            | 调用launchUrl时的参数类型 | LaunchOptions | yes       | 
 
-## 4. API
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
-> [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
+### launchUrl
 
 | Name  | Description  | Type       | ohos Support |
 |---------------------|-------|----------|--------------------|
-| canLaunch | 检查设备是否可以启动一个特定的URL方案   | function  | yes               |
-| launch    | 指定跳转参数Url路径 | function   | yes               |
-| launchUrl | 指定跳转浏览器并打开Url  | function  | yes               |
-| closeWebView | 关闭WebView页面 | function | yes               |
+| url                | 跳转地址 | String   | yes      |
+| options            | 调用launchUrl时的参数类型 | LaunchOptions | yes       | 
 
 ## 5. 遗留问题
-
-- [ ]  ohos 端无法跳转应用商店
 
 ## 6. 其他
 

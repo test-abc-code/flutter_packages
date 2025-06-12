@@ -48,8 +48,6 @@ This document is verified based on the following versions:
 
 ## 3. Properties
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 ### Filters
@@ -61,37 +59,44 @@ This document is verified based on the following versions:
 | PreferredLaunchMode.externalApplication  | Passes the URL to the OS to be handled by another application. | enum | yes  |
 | PreferredLaunchMode.externalNonBrowserApplication  | Passes the URL to the OS to be handled by another non-browser application. | enum | yes  |
 
-
-### Parameters
-
-| Name               | Description  | Type      | ohos Support |
-|--------------------|-------------------------|-------------------------|-------------------|
-| url                | Jump address | String   | yes               |
-| useSafariVC        | Whether or not to open the URL in the Safari view controller   | bool  | yes              |
-| useWebView         | If set to null or false, open the URL in the device's default browser; otherwise, launch the URL in the WebView. | bool     | yes     |
-| enableJavaScript   | If set to true, JavaScript is enabled in the WebView | bool  | yes       | 
-| enableDomStorage   | When this value is set to true, the WebView enables DOM storage | bool    | yes       | 
-| universalLinksOnly | Used to control whether web pages are opened only through Universal Links  | bool    | yes       |
-| headers            | The request header parameter when opening a URL on a web page | Map<String, String> headers             | yes       |
-| webOnlyWindowName  | Set the window title | String?            | yes       | 
-| options            | The type of argument when launchUrl is called | LaunchOptions | yes       | 
-
 ## 4. API
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
+| Name  | return value  | Description  | Type       | ohos Support |
+|-----------|----------|-------|----------|--------------------|
+| [canLaunch](#canLaunch)(String url) | Future<bool>  | Returns `true` if this platform is able to launch [url].   | function  | yes               |
+| [launch](#launch)(String url, {required bool useSafariVC,required bool useWebView,required bool enableJavaScript,required bool enableDomStorage,required bool universalLinksOnly,required Map<String, String> headers,String? webOnlyWindowName,})    | Future<bool>  | Passes [url] to the underlying platform for handling. | function   | yes               |
+| [launchUrl](#launchUrl)(String url, LaunchOptions options) | Future<bool>  |Passes [url] to the underlying platform for handling. | function  | yes               |
+| closeWebView() | Future<void>   |Closes the WebView, if one was opened earlier by [launch]. | function | yes               |
+
+
+### canLaunch
 | Name  | Description  | Type       | ohos Support |
 |---------------------|-------|----------|--------------------|
-| canLaunch | Returns `true` if this platform is able to launch [url].   | function  | yes               |
-| launch    | Passes [url] to the underlying platform for handling. | function   | yes               |
-| launchUrl | Passes [url] to the underlying platform for handling. | function  | yes               |
-| closeWebView | Closes the WebView, if one was opened earlier by [launch]. | function | yes               |
+| url                | Jump address | String   | yes      |
+
+### launch
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | Jump address | String   | yes      |
+| useSafariVC        | Whether or not to open the URL in the Safari view controller   | bool  | yes    |
+| useWebView         | If set to null or false, open the URL in the device's default browser; otherwise, launch the URL in the WebView. | bool     | yes     |
+| enableJavaScript   | If set to true, JavaScript is enabled in the WebView | bool  | yes       | 
+| enableDomStorage   | When this value is set to true, the WebView enables DOM storage  | bool    | yes       | 
+| universalLinksOnly | Used to control whether web pages are opened only through Universal Links  | bool                       | yes       |
+| headers            | The request header parameter when opening a URL on a web page | Map<String, String> headers             | yes       |
+| webOnlyWindowName  | 设置在浏览器打开Url窗口名称 | String?            | yes       | 
+
+### launchUrl
+
+| Name  | Description  | Type       | ohos Support |
+|---------------------|-------|----------|--------------------|
+| url                | Jump address | String   | yes      |
+| options            | 调用lauThe type of argument when launchUrl is callednchUrl时的参数类型 | LaunchOptions | yes       | 
 
 ## 5. Known Issues
 
-- [ ]  Ohos does not support jumping to the App Store at this time
 ## 6. Others
 
 ## 7. License
