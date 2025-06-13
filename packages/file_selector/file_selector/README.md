@@ -100,23 +100,23 @@ Different platforms support different type group filter options. To avoid
 filters that cover all platforms you are targeting, or that you conditionally
 pass different `XTypeGroup`s based on `Platform`.
 
-|                          | Andoid | iOS | Linux | macOS  | Web | Windows     |
-|--------------------------|--------|-----|-------|--------|-----|-------------|
-| `extensions`             | ✔️      |     | ✔️     | ✔️      | ✔️   | ✔️           |
-| `mimeTypes`              | ✔️      |     | ✔️     | ✔️†     | ✔️   |             |
-| `uniformTypeIdentifiers` |        | ✔️   |       | ✔️      |     |             |
-| `webWildCards`           |        |     |       |        | ✔️   |             |
+|                          | Andoid | iOS | Linux | macOS  | Web | Windows     | ohos     |
+|--------------------------|--------|-----|-------|--------|-----|-------------|-------------|
+| `extensions`             | ✔️      |     | ✔️     | ✔️      | ✔️   | ✔️           | ✔️           |
+| `mimeTypes`              | ✔️      |     | ✔️     | ✔️†     | ✔️   |             | ✔️           |
+| `uniformTypeIdentifiers` |        | ✔️   |       | ✔️      |     |             | ✔️           |
+| `webWildCards`           |        |     |       |        | ✔️   |             | ✔️           |
 
 † `mimeTypes` are not supported on version of macOS earlier than 11 (Big Sur).
 
 ### Features supported by platform
 
-| Feature                | Description                        | Android | iOS      | Linux      | macOS    | Windows      | Web         |
-| ---------------------- |----------------------------------- |---------|--------- | ---------- | -------- | ------------ | ----------- |
-| Choose a single file   | Pick a file/image                  | ✔️       | ✔️       | ✔️        | ✔️       | ✔️          | ✔️          |
-| Choose multiple files  | Pick multiple files/images         | ✔️       | ✔️       | ✔️        | ✔️       | ✔️          | ✔️          |
-| Choose a save location | Pick a directory to save a file in | ❌       | ❌       | ✔️        | ✔️       | ✔️          | ❌          |
-| Choose a directory     | Pick a directory and get its path  | ✔️†       | ❌       | ✔️        | ✔️       | ✔️          | ❌          |
+| Feature                | Description                        | Android | iOS      | Linux      | macOS    | Windows      | Web         | ohos         |
+| ---------------------- |----------------------------------- |---------|--------- | ---------- | -------- | ------------ | ----------- | ----------- |
+| Choose a single file   | Pick a file/image                  | ✔️       | ✔️       | ✔️        | ✔️       | ✔️          | ✔️          | ✔️          |
+| Choose multiple files  | Pick multiple files/images         | ✔️       | ✔️       | ✔️        | ✔️       | ✔️          | ✔️          | ✔️          |
+| Choose a save location | Pick a directory to save a file in | ❌       | ❌       | ✔️        | ✔️       | ✔️          | ❌          | ❌           |
+| Choose a directory     | Pick a directory and get its path  | ✔️†       | ❌       | ✔️        | ✔️       | ✔️          | ❌          | ✔️          |
 
 † Choosing a directory is no supported on versions of Android before SDK 21 (Lollipop).
 

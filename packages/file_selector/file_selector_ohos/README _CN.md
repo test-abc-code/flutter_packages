@@ -57,16 +57,16 @@ flutter pub get
 ```yaml
 ...
 "requestPermissions": [
-+  {
-+    "name": "ohos.permission.INTERNET",
-+    "reason": "$string:network_reason",
-+    "usedScene": {
-+      "abilities": [
-+        "EntryAbility"
-+      ],
-+      "when":"inuse"
-+    }
-+  },
+  {
+    "name": "ohos.permission.INTERNET",
+    "reason": "$string:network_reason",
+    "usedScene": {
+      "abilities": [
+        "EntryAbility"
+      ],
+      "when":"inuse"
+    }
+  },
 ]
 ```
 
@@ -78,10 +78,10 @@ flutter pub get
 ...
 {
   "string": [
-+    {
-+      "name": "network_reason",
-+      "value": "使用网络"
-+    },
+    {
+      "name": "network_reason",
+      "value": "使用网络"
+    },
   ]
 }
 ```
