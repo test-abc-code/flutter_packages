@@ -84,7 +84,7 @@ Usage：`flutter pub run pigeon --input <pigeon path> --dart_out<dart path> [opt
 
 ## 8. **License**
 
-This project is licensed under [The MIT License (MIT)](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/pigeon/LICENSE).
+This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/pigeon/LICENSE).
 
 
 
