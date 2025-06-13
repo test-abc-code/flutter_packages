@@ -140,6 +140,6 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 
 ## 6. License
 
-This project is licensed under [BSD-3-Clause](../url_launcher/LICENSE)
+This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher/LICENSE)
 
 > 模板版本: v0.0.1

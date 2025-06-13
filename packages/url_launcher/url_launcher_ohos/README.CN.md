@@ -139,6 +139,6 @@ flutter pub get
 
 ## 6. 开源协议
 
-本项目基于 [BSD-3-Clause](../url_launcher/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher/LICENSE) ，请自由地享受和参与开源。
 
 > 模板版本: v0.0.1
