@@ -17,7 +17,7 @@
 
 ```yaml
 dependencies:
-  shared_preferences_ohos:
+  shared_preferences:
     git:
       url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
       path: "packages/shared_preferences/shared_preferences"
