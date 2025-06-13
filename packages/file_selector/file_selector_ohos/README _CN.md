@@ -120,6 +120,6 @@ flutter pub get
 
 ## 6. 开源协议
 
-本项目基于 [BSD-3-Clause](./LICENSE) ，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/file_selector/file_selector_ohos/LICENSE).) ，请自由地享受和参与开源。
 
 > 模板版本: v0.0.1

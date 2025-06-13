@@ -118,6 +118,6 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 
 ## 6. License
 
-This project is licensed under [BSD-3-Clause](./LICENSE).
+This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/file_selector/file_selector_ohos/LICENSE).
 
 > Template version: v0.0.1
