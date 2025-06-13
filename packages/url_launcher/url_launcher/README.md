@@ -94,6 +94,9 @@ for examples of other queries.
 
 ### [OpenHarmony](../url_launcher_ohos/README.md#1-installation-and-usage)
 
+- [中文](../url_launcher_ohos/README.CN.md)
+- [EN](../url_launcher_ohos/README.md)
+
 ## Supported URL schemes
 
 The provided URL is passed directly to the host platform for handling. The
