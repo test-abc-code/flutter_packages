@@ -96,7 +96,7 @@ This document is verified based on the following versions:
 
 ## 7.**License**
 
-This project is licensed under [BSD-3-Clause](../shared_preferences/LICENSE)
+This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/shared_preferences/shared_preferences/LICENSE)
 
 > Template version:  v0.0.1.
 

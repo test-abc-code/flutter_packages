@@ -98,6 +98,6 @@ flutter pub get
 
 ## 7. 开源协议
 
-本项目基于 [BSD-3-Clause](../shared_preferences/LICENSE)，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/shared_preferences/shared_preferences/LICENSE)，请自由地享受和参与开源。
 
 > 模板版本: v0.0.1
