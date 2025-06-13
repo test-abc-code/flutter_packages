@@ -55,7 +55,6 @@ flutter pub get
 打开 `entry/src/main/module.json5`，添加：
 
 ```yaml
-...
 "requestPermissions": [
   {
     "name": "ohos.permission.INTERNET",
@@ -74,8 +73,7 @@ flutter pub get
 
 打开 `entry/src/main/resources/base/element/string.json`，添加：
 
-```
-...
+```yaml
 {
   "string": [
     {

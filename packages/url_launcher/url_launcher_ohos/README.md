@@ -48,30 +48,32 @@ This document is verified based on the following versions:
 
 ### 2.2 **Permission Requirements**
 
+The following permissions include the `system_basic` permission, but the default application permission is `normal`. Only the `normal` permission can be used. Therefore, the error **9568289** may be reported during the installation of the HAP package. For details, see [Document](https://developer.huawei.com/consumer/en/doc/harmonyos-guides-V5/bm-tool-V5#EN_TOPIC_0000001884757326__%E5%AE%89%E8%A3%85hap%E6%97%B6%E6%8F%90%E7%A4%BAcode9568289-error-install-failed-due-to-grant-request-permissions-failed) Change the application level to `system_basic`.
+
 ####  2.2.1 **Add permissions to the module.json5 file in the entry directory.**
 
 Open  `entry/src/main/module.json5` and add the following information:
 
-```diff
+```yaml
 "requestPermissions": [
-      {
-        "name": "ohos.permission.INTERNET",
-        "reason": "$string:network_reason",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "inuse"
-        }
-      },
-    ]
+  {
+    "name": "ohos.permission.INTERNET",
+    "reason": "$string:network_reason",
+    "usedScene": {
+      "abilities": [
+          "EntryAbility"
+      ],
+      "when": "inuse"
+    }
+  },
+]
 ```
 
 #### 2.2.2 **Add the reason for applying for the preceding permission to the entry directory.**
 
 Open  `entry/src/main/resources/base/element/string.json` and add the following information:
 
-```diff
+```yaml
 {
   "string": [
     {
@@ -88,9 +90,9 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 
 | Name  | return value  | Description  | Type       | ohos Support |
 |-----------|----------|-------|----------|--------------------|
-| [canLaunch](#canLaunch)(String url) | Future<bool>  | Returns `true` if this platform is able to launch [url].   | function  | yes               |
-| [launch](#launch)(String url, {required bool useSafariVC,required bool useWebView,required bool enableJavaScript,required bool enableDomStorage,required bool universalLinksOnly,required Map<String, String> headers,String? webOnlyWindowName,})    | Future<bool>  | Passes [url] to the underlying platform for handling. | function   | yes               |
-| [launchUrl](#launchUrl)(String url, LaunchOptions options) | Future<bool>  |Passes [url] to the underlying platform for handling. | function  | yes               |
+| canLaunch(String url) | Future<bool>  | Returns `true` if this platform is able to launch [url].   | function  | yes               |
+| launch(String url, {required bool useSafariVC,required bool useWebView,required bool enableJavaScript,required bool enableDomStorage,required bool universalLinksOnly,required Map<String, String> headers,String? webOnlyWindowName,})    | Future<bool>  | Passes [url] to the underlying platform for handling. | function   | yes               |
+| launchUrl(String url, LaunchOptions options) | Future<bool>  |Passes [url] to the underlying platform for handling. | function  | yes               |
 | closeWebView() | Future<void>   |Closes the WebView, if one was opened earlier by [launch]. | function | yes               |
 
 
