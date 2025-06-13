@@ -8,7 +8,7 @@ A Flutter plugin for launching a URL.
 
 |             | Android | iOS   | Linux | macOS  | Web | Windows     | Ohos |
 |-------------|---------|-------|-------|--------|-----|-------------|------|
-| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ | [12+](../url_launcher_ohos/README.md) |
+| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ | [API 12+](../url_launcher_ohos/README.md) |
 
 ## Usage
 
