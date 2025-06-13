@@ -124,6 +124,6 @@ pass different `XTypeGroup`s based on `Platform`.
 [entitlement]: https://docs.flutter.dev/desktop#entitlements-and-the-app-sandbox
 
 ## Ohos Documentation
-[中文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/file_selector/file_selector_ohos/README_CN.md)  
+[中文](../file_selector_ohos/README%20_CN.md)  
 
-[英文](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_3.7.12-ohos-1.1.1/packages/file_selector/file_selector_ohos/README.md)
+[英文](../file_selector_ohos/README.md)

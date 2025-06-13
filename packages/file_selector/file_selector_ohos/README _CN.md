@@ -1,10 +1,8 @@
-> 模板版本: v0.0.1
-
 <p align="center">
-  <h1 align="center"> <code>file_picker</code> </h1>
+  <h1 align="center"> <code>file_selector</code> </h1>
 </p>
 
-本项目基于 [file_picker@1.0.1](https://pub.dev/packages/file_selector/versions/1.0.1) 开发。
+本项目基于 [file_selector@1.0.1](https://pub.dev/packages/file_selector/versions/1.0.1) 开发。
 
 ## 1. 安装与使用
 
@@ -20,7 +18,7 @@
 ...
 
 dependencies:
-  file_picker:
+  file_selector:
     git: 
       url: https://gitcode.com/openharmony-tpc/flutter_packages.git
       path: packages/file_selector/file_selector
@@ -38,7 +36,7 @@ flutter pub get
 
 ### 1.2 使用案例
 
-使用案例详见 [packages/file_selector/file_selector_ohos/example](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/file_selector/file_selector_ohos/example/lib/main.dart)
+使用案例详见 [ohos/example](./example)
 
 ## 2. 约束与限制
 
@@ -54,33 +52,19 @@ flutter pub get
 
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
-| Name                | Description                                                                                                                                                                                                                            | Type     | ohos Support |
-|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------------------|
-| openFile           | Opens a file selection dialog and returns the path chosen by the user.                                                                                                                                                 | function | yes               |
-| openFiles    | pens a file dialog for loading files and returns a list of file responses chosen by the user.                | function | yes               |
-| getDirectoryPath | Opens a file dialog for loading directories and returns a directory paths. | function | yes               |
-| getSaveLocation | Opens a save dialog and returns the target path chosen by the user. | function | no               |
-| getDirectoryPaths | Opens a directory selection dialog and returns a list of the paths chosen by the user. | function | no               |
+| Name                                                         | return value                                          | Description                                                  | Type     | ohos Support |
+| ------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------ |
+| openFile({List<XTypeGroup>? acceptedTypeGroups, String? initialDirectory, String? confirmButtonText,})                                           | Future<XFile?> | Opens a file dialog for loading files and returns a list of file responses chosen by the user.                  | function | yes          |
+| openFiles({List<XTypeGroup>? acceptedTypeGroups, String? initialDirectory, String? confirmButtonText,})                                           | Future<List<XFile>> | Opens a file dialog for loading files and returns a list of file responses chosen by the user.                  | function | yes          |
+| getDirectoryPath({String? initialDirectory, String? confirmButtonText,})                                           | Future<String?> | Opens a file dialog for loading directories and returns a directory paths.                  | function | yes          |
 
-### openFile Parameters 
+### Parameters 
 
 | Name               | Description                                                                                                                                                                         | Type                        | ohos Support |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-------------------|
-| arg_initialDirectory  | The initial directory for file selection                                                                                                                                 | String?               | yes               |
-| arg_allowedTypes  | The allowed file types                                                                                                                                 | List<String?>               | yes               |
-
-### openFiles Parameters
-
-| Name               | Description                                                                                                                                                                         | Type                        | ohos Support |
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-------------------|
-| arg_initialDirectory  | The initial directory for file selection                                                                                                                                 | String?               | yes               |
-| arg_allowedTypes  | The allowed file types                                                                                                                                 | List<String?>               | yes               |
-
-### getDirectoryPath Parameters
-
-| Name               | Description                                                                                                                                                                         | Type                        | ohos Support |
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-------------------|
-| arg_initialDirectory  | The initial directory for file selection                                                                                                                                 | String?               | yes               |
+| acceptedTypeGroups  | a list of file type groups that can be selected in the dialog, How this is displayed depends on the pltaform .selection                                                                                                                                 | List<XTypeGroup>?               | yes               |
+| initialDirectory  | the full path to the directory that will be displayed when the dialog is opened. When not provided, the platform will pick an initial location.                                                                                                                                 | String?               | yes               |
+| confirmButtonTex  | the text in the confirmation button of the dialog. When not provided, the default OS label is used (for example, "Open"). location.                                                                                                                                 | String?               | yes               |
 
 ## 4. 遗留问题
 
@@ -88,4 +72,6 @@ flutter pub get
 
 ## 6. 开源协议
 
-本项目基于 [BSD-3-Clause](D:\code\flutter_packages_5156\packages\file_selector\file_selector_ohos/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](./LICENSE) ，请自由地享受和参与开源。
+
+> 模板版本: v0.0.1

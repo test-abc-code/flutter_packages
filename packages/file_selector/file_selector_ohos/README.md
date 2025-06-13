@@ -1,10 +1,8 @@
-> Template version: v0.0.1
-
 <p align="center">
-  <h1 align="center"> <code>file_picker</code> </h1>
+  <h1 align="center"> <code>file_selector</code> </h1>
 </p>
 
-This project is based on [file_picker@1.0.1](https://pub.dev/packages/file_selector/versions/1.0.1).
+This project is based on [file_selector@1.0.1](https://pub.dev/packages/file_selector/versions/1.0.1).
 
 ## 1. Installation and Usage
 
@@ -20,7 +18,7 @@ Go to the project directory and add the following dependencies in pubspec.yaml
 ...
 
 dependencies:
-  file_picker:
+  file_selector:
     git: 
       url: https://gitcode.com/openharmony-tpc/flutter_packages.git
       path: packages/file_selector/file_selector
@@ -38,7 +36,7 @@ flutter pub get
 
 ### 1.2 Usage
 
-For use cases [packages/file_selector/file_selector_ohos/example](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/file_selector/file_selector_ohos/example/lib/main.dart)
+For use cases [ohos/example](./example)
 
 ## 2. Constraints
 
@@ -54,33 +52,21 @@ This document is verified based on the following versions:
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
-| Name                | Description                                                                                                                                                                                                                            | Type     | ohos Support |
-|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|-------------------|
-| openFile           | Opens a file selection dialog and returns the path chosen by the user.                                                                                                                                                 | function | yes               |
-| openFiles    | pens a file dialog for loading files and returns a list of file responses chosen by the user.                | function | yes               |
-| getDirectoryPath | Opens a file dialog for loading directories and returns a directory paths. | function | yes               |
-| getSaveLocation | Opens a save dialog and returns the target path chosen by the user. | function | no               |
-| getDirectoryPaths | Opens a directory selection dialog and returns a list of the paths chosen by the user. | function | no               |
+| Name                                                         | return value                                          | Description                                                  | Type     | ohos Support |
+| ------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------ | -------- | ------------ |
+| openFile({List<XTypeGroup>? acceptedTypeGroups, String? initialDirectory, String? confirmButtonText,})                                           | Future<XFile?> | Opens a file dialog for loading files and returns a list of file responses chosen by the user.                  | function | yes          |
+| openFiles({List<XTypeGroup>? acceptedTypeGroups, String? initialDirectory, String? confirmButtonText,})                                           | Future<List<XFile>> | Opens a file dialog for loading files and returns a list of file responses chosen by the user.                  | function | yes          |
+| getDirectoryPath({String? initialDirectory, String? confirmButtonText,})                                           | Future<String?> | Opens a file dialog for loading directories and returns a directory paths.                  | function | yes          |
 
-### openFile Parameters 
+### Parameters 
 
 | Name               | Description                                                                                                                                                                         | Type                        | ohos Support |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-------------------|
-| arg_initialDirectory  | The initial directory for file selection                                                                                                                                 | String?               | yes               |
-| arg_allowedTypes  | The allowed file types                                                                                                                                 | List<String?>               | yes               |
+| acceptedTypeGroups  | a list of file type groups that can be selected in the dialog, How this is displayed depends on the pltaform .selection                                                                                                                                 | List<XTypeGroup>?               | yes               |
+| initialDirectory  | the full path to the directory that will be displayed when the dialog is opened. When not provided, the platform will pick an initial location.                                                                                                                                 | String?               | yes               |
+| confirmButtonTex  | the text in the confirmation button of the dialog. When not provided, the default OS label is used (for example, "Open"). location.                                                                                                                                 | String?               | yes               |
 
-### openFiles Parameters
 
-| Name               | Description                                                                                                                                                                         | Type                        | ohos Support |
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-------------------|
-| arg_initialDirectory  | The initial directory for file selection                                                                                                                                 | String?               | yes               |
-| arg_allowedTypes  | The allowed file types                                                                                                                                 | List<String?>               | yes               |
-
-### getDirectoryPath Parameters
-
-| Name               | Description                                                                                                                                                                         | Type                        | ohos Support |
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|-------------------|
-| arg_initialDirectory  | The initial directory for file selection                                                                                                                                 | String?               | yes               |
 
 ## 4. Known Issues
 
@@ -88,4 +74,6 @@ This document is verified based on the following versions:
 
 ## 6. License
 
-This project is licensed under [BSD-3-Clause](D:\code\flutter_packages_5156\packages\file_selector\file_selector_ohos/LICENSE).
+This project is licensed under [BSD-3-Clause](./LICENSE).
+
+> Template version: v0.0.1
