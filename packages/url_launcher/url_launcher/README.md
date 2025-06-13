@@ -218,7 +218,8 @@ in the default browser. The default behavior depends on the platform (see
 for details), but a specific mode can be used on supported platforms by
 passing a `LaunchMode`.
 
-### Ohos Documentation
+### OpenHarmony
+
 [中文](../url_launcher_ohos/README.CN.md)  
 
 [英文](../url_launcher_ohos/README.md)
