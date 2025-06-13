@@ -2,7 +2,7 @@
   <h1 align="center"> <code>url_launcher</code> </h1>
 </p>
 
-This project is based on [url_launcher@6.1.12](https://pub.dev/packages/url_launcher/versions/6.1.12) 开发。
+This project is based on [url_launcher@6.1.12](https://pub.dev/packages/url_launcher/versions/6.1.12).
 
 ## 1. Installation and Usage
 
@@ -44,7 +44,7 @@ For use cases [packages/url_launcher/url_launcher_ohos/example](./example)
 
 This document is verified based on the following versions:
 
-1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3.
 
 ### 2.2 **Permission Requirements**
 
