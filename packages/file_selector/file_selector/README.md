@@ -8,7 +8,7 @@ A Flutter plugin that manages files and interactions with file dialogs.
 
 |             | Android | iOS   | Linux | macOS  | Web | Windows     | Ohos |
 |-------------|---------|-------|-------|--------|-----|-------------|------|
-| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ | API 12+|
+| **Support** | SDK 16+ | 11.0+ | Any   | 10.14+ | Any | Windows 10+ | [API 12+](../file_selector_ohos/README.md)|
 
 ## Usage
 
@@ -126,4 +126,4 @@ pass different `XTypeGroup`s based on `Platform`.
 ## Ohos Documentation
 [中文](../file_selector_ohos/README%20_CN.md)  
 
-[英文](../file_selector_ohos/README.md)
+[EN](../file_selector_ohos/README.md)
