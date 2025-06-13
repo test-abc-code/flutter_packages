@@ -137,4 +137,4 @@ SharedPreferences.setMockInitialValues(values);
 ## Ohos Documentation
 [中文](../shared_preferences_ohos/README.OpenHarmony_CN.md)  
 
-[英文](../shared_preferences_ohos/README.OpenHarmony.md)
+[EN](../shared_preferences_ohos/README.OpenHarmony.md)

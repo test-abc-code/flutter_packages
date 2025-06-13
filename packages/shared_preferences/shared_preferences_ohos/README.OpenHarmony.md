@@ -16,14 +16,11 @@ Go to the project directory and add the following dependencies in pubspec.yamlï¼
 #### pubspec.yaml
 
 ```yaml
-...
 dependencies:
   shared_preferences_ohos:
     git:
       url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
       path: "packages/shared_preferences/shared_preferences"
-
-...
 ```
 
 Execute Command
@@ -48,8 +45,6 @@ This document is verified based on the following versions:
 
 ## 3. Properties
 
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
-
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
 #### Storage type
@@ -71,8 +66,6 @@ This document is verified based on the following versions:
 | prefix | An optional prefix for all keys to avoid naming conflicts    | String  | yes              |
 
 ## 4. API
-
-> [!TIP] The **Platform** column indicates the platform where the properties are supported in the original third-party library.
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
@@ -103,7 +96,7 @@ This document is verified based on the following versions:
 
 ## 7.**License**
 
-This project is licensed under [BSD-3-Clause](./LICENSE)
+This project is licensed under [BSD-3-Clause](../shared_preferences/LICENSE)
 
 > Template version:  v0.0.1.
 

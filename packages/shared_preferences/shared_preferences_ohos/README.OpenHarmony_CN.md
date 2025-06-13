@@ -16,14 +16,11 @@
 #### pubspec.yaml
 
 ```yaml
-...
 dependencies:
   shared_preferences_ohos:
     git:
       url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
       path: "packages/shared_preferences/shared_preferences"
-
-...
 ```
 
 执行命令
@@ -48,8 +45,6 @@ flutter pub get
 
 ## 3. 属性
 
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
-
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
 #### 存储类型
@@ -73,8 +68,6 @@ flutter pub get
 | prefix | 所有键的可选前缀，避免命名冲突                          | String  | yes              |
 
 ## 4. API
-
-> [!TIP] "Platform"列表示该属性在原三方库上支持的平台。
 
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性；no 则表示不支持；partially 表示部分支持。使用方法跨平台一致，效果对标 iOS 或 Android 的效果。
 
@@ -105,6 +98,6 @@ flutter pub get
 
 ## 7. 开源协议
 
-本项目基于 [BSD-3-Clause](./LICENSE)，请自由地享受和参与开源。
+本项目基于 [BSD-3-Clause](../shared_preferences/LICENSE)，请自由地享受和参与开源。
 
 > 模板版本: v0.0.1
