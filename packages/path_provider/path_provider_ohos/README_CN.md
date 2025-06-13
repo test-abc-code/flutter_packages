@@ -79,10 +79,10 @@ flutter pub get
 ...
 {
   "string": [
-+    {
-+      "name": "network_reason",
-+      "value": "使用网络"
-+    },
+    {
+      "name": "network_reason",
+      "value": "使用网络"
+    },
   ]
 }
 ```
@@ -125,7 +125,7 @@ flutter pub get
 
 ## 7. 开源协议
 
-本项目基于 [TBSD-3-Clause](../path_provider/LICENSE) ，请自由地享受和参与开源。
+本项目基于 [TBSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/path_provider/path_provider/LICENSE) ，请自由地享受和参与开源。
 
 
 > 模板版本: v0.0.1
