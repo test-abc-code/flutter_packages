@@ -88,11 +88,11 @@ Example:
 </queries>
 ```
 
-### [OpenHarmony](../url_launcher_ohos/README.md#1-installation-and-usage)
-
 See
 [the Android documentation](https://developer.android.com/training/package-visibility/use-cases)
 for examples of other queries.
+
+### [OpenHarmony](../url_launcher_ohos/README.md#1-installation-and-usage)
 
 ## Supported URL schemes
 
