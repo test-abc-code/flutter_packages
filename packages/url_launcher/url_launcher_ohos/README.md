@@ -46,6 +46,42 @@ This document is verified based on the following versions:
 
 1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
 
+### 2.2 **Permission Requirements**
+
+####  2.2.1 **Add permissions to the module.json5 file in the entry directory.**
+
+Open  `entry/src/main/module.json5` and add the following information:
+
+```diff
+"requestPermissions": [
+      {
+        "name": "ohos.permission.INTERNET",
+        "reason": "$string:network_reason",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+    ]
+```
+
+#### 2.2.2 **Add the reason for applying for the preceding permission to the entry directory.**
+
+Open  `entry/src/main/resources/base/element/string.json` and add the following information:
+
+```diff
+{
+  "string": [
+    {
+      "name": "network_reason",
+      "value": "use network"
+    }
+  ]
+}
+```
+
 ## 3. API
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
