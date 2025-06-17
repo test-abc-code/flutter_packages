@@ -464,9 +464,11 @@ export class Camera implements CameraCaptureStateListener {
       longitude: 0,
       altitude: 0,
     };
+    const displayRotation = display.getDefaultDisplaySync().rotation * camera.ImageRotation.ROTATION_90;
+    const photoRotation = this.photoOutPut?.getPhotoRotation(displayRotation);
     let settings: camera.PhotoCaptureSetting = {
       quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,
-      rotation: camera.ImageRotation.ROTATION_0,
+      rotation: photoRotation,
       location: captureLocation,
       mirror: false,
     };
@@ -623,6 +625,9 @@ export class Camera implements CameraCaptureStateListener {
     this.photoSession.addOutput(this.previewOutput);
     this.photoSession.addOutput(this.photoOutPut);
     await this.photoSession.commitConfig();
+    const displayRotation = display.getDefaultDisplaySync().rotation * camera.ImageRotation.ROTATION_90;
+    const previewRotation = this.previewOutput.getPreviewRotation(displayRotation);
+    this.previewOutput.setPreviewRotation(previewRotation, false);
     await this.photoSession.start();
     if (this.pausedPreview) {
       await this.previewOutput.stop();
