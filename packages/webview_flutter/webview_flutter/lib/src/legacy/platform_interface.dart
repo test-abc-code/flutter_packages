@@ -11,6 +11,8 @@ export 'package:webview_flutter_platform_interface/src/webview_flutter_platform_
     show
         AutoMediaPlaybackPolicy,
         CreationParams,
+        HttpResponseError,
+        HttpResponseErrorCallback,
         JavascriptChannel,
         JavascriptChannelRegistry,
         JavascriptMessage,

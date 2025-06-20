@@ -160,7 +160,6 @@ class _WebViewExampleState extends State<WebViewExample> {
       WebKitWebViewControllerCreationParams(allowsInlineMediaPlayback: true),
     )
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0x80000000))
       ..setPlatformNavigationDelegate(
         PlatformNavigationDelegate(
           const PlatformNavigationDelegateCreationParams(),
@@ -173,6 +172,9 @@ class _WebViewExampleState extends State<WebViewExample> {
           })
           ..setOnPageFinished((String url) {
             debugPrint('Page finished loading: $url');
+          })
+          ..setOnHttpError((HttpResponseError error) {
+            debugPrint('Error occurred on page: ${error.response?.statusCode}');
           })
           ..setOnWebResourceError((WebResourceError error) {
             debugPrint('''
@@ -319,6 +321,7 @@ Page resource error:
 }
 
 enum MenuOptions {
+  loadFlutterDev,
   showUserAgent,
   listCookies,
   clearCookies,
@@ -356,42 +359,32 @@ class SampleMenu extends StatelessWidget {
       key: const ValueKey<String>('ShowPopupMenu'),
       onSelected: (MenuOptions value) {
         switch (value) {
+          case MenuOptions.loadFlutterDev:
+            _loadFlutterDev();
           case MenuOptions.showUserAgent:
             _onShowUserAgent();
-            break;
           case MenuOptions.listCookies:
             _onListCookies(context);
-            break;
           case MenuOptions.clearCookies:
             _onClearCookies(context);
-            break;
           case MenuOptions.addToCache:
             _onAddToCache(context);
-            break;
           case MenuOptions.listCache:
             _onListCache();
-            break;
           case MenuOptions.clearCache:
             _onClearCache(context);
-            break;
           case MenuOptions.navigationDelegate:
             _onNavigationDelegateExample();
-            break;
           case MenuOptions.doPostRequest:
             _onDoPostRequest();
-            break;
           case MenuOptions.loadLocalFile:
             _onLoadLocalFileExample();
-            break;
           case MenuOptions.loadFlutterAsset:
             _onLoadFlutterAssetExample();
-            break;
           case MenuOptions.loadHtmlString:
             _onLoadHtmlStringExample();
-            break;
           case MenuOptions.transparentBackground:
             _onTransparentBackground();
-            break;
           case MenuOptions.setCookie:
             _onSetCookie();
             break;
@@ -407,6 +400,10 @@ class SampleMenu extends StatelessWidget {
         }
       },
       itemBuilder: (BuildContext context) => <PopupMenuItem<MenuOptions>>[
+        const PopupMenuItem<MenuOptions>(
+          value: MenuOptions.loadFlutterDev,
+          child: Text('Load flutter.dev'),
+        ),
         const PopupMenuItem<MenuOptions>(
           value: MenuOptions.showUserAgent,
           child: Text('Show user agent'),
@@ -474,6 +471,12 @@ class SampleMenu extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<void> _loadFlutterDev() {
+    return webViewController.loadRequest(LoadRequestParams(
+      uri: Uri.parse('https://flutter.dev'),
+    ));
   }
 
   Future<void> _onShowUserAgent() {
