@@ -4,7 +4,7 @@
 // Based on WebViewHostApiImpl.java originally written by
 // Copyright 2013 The Flutter Authors.
 
-import PlatformView, { Params } from '@ohos/flutter_ohos/src/main/ets/plugin/platform/PlatformView'
+import PlatformView, { Params, PlatformVisibleAreaEventOptions } from '@ohos/flutter_ohos/src/main/ets/plugin/platform/PlatformView'
 import { DVModel, DVModelParameters } from '@ohos/flutter_ohos/src/main/ets/view/DynamicView/dynamicView'
 import { Result, WebViewHostApi, WebViewPoint } from './GeneratedOhosWebView'
 import web_webview from '@ohos.web.webview'
@@ -478,6 +478,24 @@ export class WebViewPlatformView extends PlatformView {
   dispose(): void {
     this.controller.stopAllMedia();
     this.onDisposeCallback && this.onDisposeCallback();
+  }
+
+  getPlatformVisibleAreaEventOptions(): PlatformVisibleAreaEventOptions {
+    return {
+      enable: true,
+      ratios: [0, 0.1, 0.2, 0.5, 0.8, 1],
+      expectedUpdateInterval: 1,
+      onInactiveThreshold : 0.5,
+      onActiveThreshold : 0.8
+    } as PlatformVisibleAreaEventOptions;
+  }
+
+  onInactive(): void {
+    this.controller.onInactive();
+  }
+
+  onActive(): void {
+    this.controller.onActive();
   }
 
   getController(): web_webview.WebviewController {
