@@ -183,21 +183,35 @@ Future<void> main() async {
     await expectLater(buttonTapResizeCompleter.future, completes);
   });
 
+  testWidgets('No webview, get controller', (WidgetTester tester) async {
+
+    final WebViewController controller = WebViewController();
+
+    final String? customUserAgent = await controller.getUserAgent();
+
+    expect(customUserAgent, startsWith('Mozilla'));
+
+  });
+
   testWidgets('set custom userAgent', (WidgetTester tester) async {
     final Completer<void> pageFinished = Completer<void>();
-
+    print('aaaaa1');
     final WebViewController controller = WebViewController();
     unawaited(controller.setJavaScriptMode(JavaScriptMode.unrestricted));
     unawaited(controller.setNavigationDelegate(NavigationDelegate(
       onPageFinished: (_) => pageFinished.complete(),
     )));
+    print('aaaaa1');
     unawaited(controller.setUserAgent('Custom_User_Agent1'));
     unawaited(controller.loadRequest(Uri.parse('about:blank')));
 
+    print('aaaaa1');
     await tester.pumpWidget(WebViewWidget(controller: controller));
 
+    print('aaaaa1');
     await pageFinished.future;
 
+    print('aaaaa1');
     final String? customUserAgent = await controller.getUserAgent();
     expect(customUserAgent, 'Custom_User_Agent1');
   });
