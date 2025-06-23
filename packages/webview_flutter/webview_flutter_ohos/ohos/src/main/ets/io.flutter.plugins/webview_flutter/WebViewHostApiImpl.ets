@@ -297,6 +297,8 @@ export class WebViewPlatformView extends PlatformView {
   
   private userAgentString: string = '';
 
+  hasWebviewBngding: boolean = false;
+
   private webViewFlutterApi: WebViewFlutterApiImpl;
 
   constructor(binaryMessenger: BinaryMessenger, instanceManager: InstanceManager) {
@@ -373,7 +375,7 @@ export class WebViewPlatformView extends PlatformView {
 
   onShowFileSelector = (event: ESObject) => {
     if (this.webChromeClient) {
-      return this.webChromeClient.onShowFileChooser(this, event.result, event.fileSelector)
+      return this.webChromeClient.onShowFileChooser(this, event.result, event.fileSelector);
     }
     return false;
   }
@@ -398,7 +400,7 @@ export class WebViewPlatformView extends PlatformView {
 
   onWindowNew = (event: ESObject) => {
     if (this.webChromeClient) {
-      this.webChromeClient.onCreateWindow(this, event.isAlert, event.isUserTrigger, event.handler)
+      this.webChromeClient.onCreateWindow(this, event.isAlert, event.isUserTrigger, event.handler);
     }
   }
 
@@ -412,6 +414,11 @@ export class WebViewPlatformView extends PlatformView {
     this.webViewFlutterApi.onScrollChanged(this, event.xOffset, event.yOffset, this.scrollX, this.scrollY, {reply: () => {}})
     this.scrollX = event.xOffset;
     this.scrollY = event.yOffset;
+  }
+
+  aboutToAppear() {
+  //   此处没有调用，说明只有controller，没有webview
+    this.hasWebviewBngding = true;
   }
 
   onControllerAttached = () => {
@@ -542,7 +549,7 @@ export class WebViewPlatformView extends PlatformView {
 
   async waitControllerAttached() {
     if (!this.controllerAttached) {
-      await this.checkControllerAttached()
+      await this.checkControllerAttached();
     }
   }
 
@@ -551,12 +558,12 @@ export class WebViewPlatformView extends PlatformView {
       try {
         let intervalId = setInterval(() => {
           if (this.controllerAttached) {
-            clearInterval(intervalId)
-            resolve()
+            clearInterval(intervalId);
+            resolve();
           }
         }, 20)
       } catch (err) {
-        reject()
+        reject();
       }
     })
   }
@@ -575,6 +582,7 @@ export class WebViewProxy {
 
 class WebSettingsImpl implements WebSettings {
   private webView: WebViewPlatformView;
+  private defaultUseragen: string = '';
   params: DVModelParameters = new DVModelParameters;
   domStorageAccess: boolean = false;
   allowWindowOpenMethod : boolean = false;
@@ -641,7 +649,7 @@ class WebSettingsImpl implements WebSettings {
     await this.webView.waitControllerAttached();
     this.webView.setCustomUserAgent(userAgentString);
     // 解决webview无法返回首页的问题，参考文档：https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs-V5/faqs-arkweb-88-V5
-    this.webView.getController().loadUrl(this.webView.getUrl())
+    this.webView.getController().loadUrl(this.webView.getUrl());
   }
 
   setMediaPlaybackRequiresUserGesture(require: boolean) {
@@ -698,8 +706,18 @@ class WebSettingsImpl implements WebSettings {
   }
 
    async getUserAgentString(): Promise<string> {
-    await this.webView.waitControllerAttached();
-    return this.webView.getController().getCustomUserAgent();
+     if (this.webView.hasWebviewBngding) {
+       await this.webView.waitControllerAttached();
+       return this.webView.getController().getCustomUserAgent();
+     } 
+     
+     if (this.defaultUseragen) {
+      return this.defaultUseragen;
+     }
+
+     web_webview.WebviewController.initializeWebEngine();
+     this.defaultUseragen = web_webview.WebviewController.getDefaultUserAgent();
+     return this.defaultUseragen;
   }
 
   getTextZoom() : number{
