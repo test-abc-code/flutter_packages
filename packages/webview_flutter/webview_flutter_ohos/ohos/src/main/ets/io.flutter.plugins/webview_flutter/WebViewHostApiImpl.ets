@@ -294,8 +294,10 @@ export class WebViewPlatformView extends PlatformView {
   private onDisposeCallback?: () => void;
 
   private rotation: number = 0;
-  
-  private userAgentString: string = '';
+
+  userAgentString: string = '';
+
+  isWebviewBingding: boolean = false;
 
   private webViewFlutterApi: WebViewFlutterApiImpl;
 
@@ -373,7 +375,7 @@ export class WebViewPlatformView extends PlatformView {
 
   onShowFileSelector = (event: ESObject) => {
     if (this.webChromeClient) {
-      return this.webChromeClient.onShowFileChooser(this, event.result, event.fileSelector)
+      return this.webChromeClient.onShowFileChooser(this, event.result, event.fileSelector);
     }
     return false;
   }
@@ -398,7 +400,7 @@ export class WebViewPlatformView extends PlatformView {
 
   onWindowNew = (event: ESObject) => {
     if (this.webChromeClient) {
-      this.webChromeClient.onCreateWindow(this, event.isAlert, event.isUserTrigger, event.handler)
+      this.webChromeClient.onCreateWindow(this, event.isAlert, event.isUserTrigger, event.handler);
     }
   }
 
@@ -414,6 +416,11 @@ export class WebViewPlatformView extends PlatformView {
     this.scrollY = event.yOffset;
   }
 
+  aboutToAppear() {
+    //   此处没有调用，说明只有controller，没有webview
+    this.isWebviewBingding = true;
+  }
+
   onControllerAttached = () => {
     Log.d(TAG, "onControllerAttached");
     if (this.userAgentString) {
@@ -421,6 +428,11 @@ export class WebViewPlatformView extends PlatformView {
       this.controller.refresh();
     }
     this.controllerAttached = true
+  }
+
+  aboutToDisappear() {
+    // 解除绑定controller
+    this.isWebviewBingding = false;
   }
 
   setOnDisposeCallback(callback: () => void) {
@@ -466,7 +478,7 @@ export class WebViewPlatformView extends PlatformView {
     windowClass.setWindowSystemBarEnable(['status', 'navigation']);
     windowClass.setPreferredOrientation(this.rotation);
   }
-  
+
   getType(): string {
     return 'web';
   }
@@ -542,7 +554,7 @@ export class WebViewPlatformView extends PlatformView {
 
   async waitControllerAttached() {
     if (!this.controllerAttached) {
-      await this.checkControllerAttached()
+      await this.checkControllerAttached();
     }
   }
 
@@ -551,12 +563,12 @@ export class WebViewPlatformView extends PlatformView {
       try {
         let intervalId = setInterval(() => {
           if (this.controllerAttached) {
-            clearInterval(intervalId)
-            resolve()
+            clearInterval(intervalId);
+            resolve();
           }
         }, 20)
       } catch (err) {
-        reject()
+        reject();
       }
     })
   }
@@ -575,6 +587,7 @@ export class WebViewProxy {
 
 class WebSettingsImpl implements WebSettings {
   private webView: WebViewPlatformView;
+  private defaultUseragen: string = '';
   params: DVModelParameters = new DVModelParameters;
   domStorageAccess: boolean = false;
   allowWindowOpenMethod : boolean = false;
@@ -641,7 +654,7 @@ class WebSettingsImpl implements WebSettings {
     await this.webView.waitControllerAttached();
     this.webView.setCustomUserAgent(userAgentString);
     // 解决webview无法返回首页的问题，参考文档：https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs-V5/faqs-arkweb-88-V5
-    this.webView.getController().loadUrl(this.webView.getUrl())
+    this.webView.getController().loadUrl(this.webView.getUrl());
   }
 
   setMediaPlaybackRequiresUserGesture(require: boolean) {
@@ -697,9 +710,27 @@ class WebSettingsImpl implements WebSettings {
     this.textZoomRatioCallback && this.textZoomRatioCallback(textZoom);
   }
 
-   async getUserAgentString(): Promise<string> {
-    await this.webView.waitControllerAttached();
-    return this.webView.getController().getCustomUserAgent();
+  async getUserAgentString(): Promise<string> {
+    if (this.webView.userAgentString) {
+      //   返回缓存的controlller，webview解除绑定controller之后也是
+
+      return this.webView.userAgentString;
+    }
+
+    if (this.webView.isWebviewBingding) {
+      await this.webView.waitControllerAttached();
+      return this.webView.getController().getCustomUserAgent();
+    }
+
+    if (this.defaultUseragen) {
+      //  整个app只需要一次initializeWebEngine。
+      return this.defaultUseragen;
+    }
+
+    web_webview.WebviewController.initializeWebEngine();
+    this.defaultUseragen = web_webview.WebviewController.getDefaultUserAgent();
+    
+    return this.defaultUseragen;
   }
 
   getTextZoom() : number{
