@@ -2126,6 +2126,24 @@ export abstract class WebViewClientFlutterApi {
     );
   }
 
+  onReceivedHttpError(
+    instanceIdArg: number,
+    webViewInstanceIdArg: number,
+    requestArg: WebResourceRequestData,
+    errorArg: WebResourceErrorData,
+    callback: Reply<void>
+  ): void {
+    const channel: BasicMessageChannel<ESObject> = new BasicMessageChannel<ESObject>(
+      this.binaryMessenger,
+      "dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError",
+      WebViewClientFlutterApi.getCodec()
+    );
+    channel.send(
+      [instanceIdArg, webViewInstanceIdArg, requestArg, errorArg],
+      (channelReply: ESObject) => callback.reply(null)
+    );
+  }
+
   onReceivedHttpAuthRequest(
     instanceIdArg: number,
     webViewInstanceIdArg: number,

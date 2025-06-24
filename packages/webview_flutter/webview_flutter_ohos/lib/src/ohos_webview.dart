@@ -781,6 +781,7 @@ class WebViewClient extends OhosObject {
     this.urlLoading,
     this.doUpdateVisitedHistory,
     this.onReceivedHttpAuthRequest,
+    this.onReceivedSslError,
     @visibleForTesting super.binaryMessenger,
     @visibleForTesting super.instanceManager,
   }) : super.detached() {
@@ -802,6 +803,7 @@ class WebViewClient extends OhosObject {
     this.urlLoading,
     this.doUpdateVisitedHistory,
     this.onReceivedHttpAuthRequest,
+    this.onReceivedSslError,
     super.binaryMessenger,
     super.instanceManager,
   }) : super.detached();
@@ -929,6 +931,14 @@ class WebViewClient extends OhosObject {
     String realm,
   )? onReceivedHttpAuthRequest;
 
+  /// Notify the host application that an SSL error occurred while loading a resource.
+  final void Function(
+    WebView webView,
+    String url,
+    String certificate,
+    String description,
+  )? onReceivedSslError;
+
   /// Sets the required synchronous return value for the TS method,
   /// `WebViewClient.shouldOverrideUrlLoading(...)`.
   ///
@@ -958,6 +968,7 @@ class WebViewClient extends OhosObject {
       urlLoading: urlLoading,
       doUpdateVisitedHistory: doUpdateVisitedHistory,
       onReceivedHttpAuthRequest: onReceivedHttpAuthRequest,
+      onReceivedSslError: onReceivedSslError,
       binaryMessenger: _api.binaryMessenger,
       instanceManager: _api.instanceManager,
     );

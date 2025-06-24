@@ -334,6 +334,12 @@ export class WebViewPlatformView extends PlatformView {
     }
   }
 
+  onHttpErrorReceive = (event: ESObject) => {
+    if (this.webViewClint) {
+      this.webViewClint.onReceivedHttpError(this, event.request, event.error);
+    }
+  }
+
   onOverrideUrlLoading = (request: WebResourceRequest) => {
     Log.i(TAG, "onOverrideUrlLoading request = " + JSON.stringify(request))
     if(request.getRequestUrl() == 'loaded:///'){

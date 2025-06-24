@@ -14,6 +14,7 @@ import 'package:webview_flutter_platform_interface/webview_flutter_platform_inte
 import 'ohos_proxy.dart';
 import 'ohos_webview.dart' as ohos_webview;
 import 'ohos_webview_api_impls.dart';
+import 'ohos_ssl_auth_error.dart';
 import 'instance_manager.dart';
 import 'platform_views_service_proxy.dart';
 import 'weak_reference_utils.dart';
@@ -1298,6 +1299,22 @@ class OhosNavigationDelegate extends PlatformNavigationDelegate {
             isForMainFrame: request.isForMainFrame,
           ));
         }
+        
+        // Handle HTTP errors
+        final HttpResponseErrorCallback? httpErrorCallback =
+            weakThis.target?._onHttpError;
+        if (httpErrorCallback != null) {
+          httpErrorCallback(HttpResponseError(
+            response: WebResourceResponse(
+              uri: Uri.parse(request.url),
+              statusCode: error.errorCode,
+              headers: <String, String>{},
+            ),
+            request: WebResourceRequest(
+              uri: Uri.parse(request.url),
+            ),
+          ));
+        }
       },
       onReceivedError: (
         ohos_webview.WebView webView,
@@ -1364,6 +1381,24 @@ class OhosNavigationDelegate extends PlatformNavigationDelegate {
           httpAuthHandler.cancel();
         }
       },
+      onReceivedSslError: (
+        ohos_webview.WebView webView,
+        String url,
+        String certificate,
+        String description,
+      ) {
+        final SslAuthErrorCallback? callback = weakThis.target?._onSslAuthError;
+        if (callback != null) {
+          OhosSslAuthError.fromNativeCallback(
+            url: url,
+            certificateData: certificate,
+            description: description,
+          ).then((sslAuthError) {
+            callback(sslAuthError);
+          });
+        }
+      },
+
     );
 
     _downloadListener = (this.params as OhosNavigationDelegateCreationParams)
@@ -1419,6 +1454,9 @@ class OhosNavigationDelegate extends PlatformNavigationDelegate {
   LoadRequestCallback? _onLoadRequest;
   UrlChangeCallback? _onUrlChange;
   HttpAuthRequestCallback? _onHttpAuthRequest;
+  HttpResponseErrorCallback? _onHttpError;
+  SslAuthErrorCallback? _onSslAuthError;
+
 
   void _handleNavigation(
     String url, {
@@ -1512,4 +1550,20 @@ class OhosNavigationDelegate extends PlatformNavigationDelegate {
   ) async {
     _onHttpAuthRequest = onHttpAuthRequest;
   }
+
+  @override
+  Future<void> setOnHttpError(
+    HttpResponseErrorCallback onHttpError,
+  ) async {
+    _onHttpError = onHttpError;
+  }
+
+  @override
+  Future<void> setOnSSlAuthError(
+    SslAuthErrorCallback onSslAuthError,
+  ) async {
+    _onSslAuthError = onSslAuthError;
+  }
+
+
 }

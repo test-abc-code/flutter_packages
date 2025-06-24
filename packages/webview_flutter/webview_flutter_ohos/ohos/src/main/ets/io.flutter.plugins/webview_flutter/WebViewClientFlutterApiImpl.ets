@@ -103,6 +103,25 @@ export class WebViewClientFlutterApiImpl extends WebViewClientFlutterApi {
     )
   }
 
+  onReceivedHttpErrorImpl(
+    webViewClient: WebViewClient,
+    webView: WebViewPlatformView,
+    request: WebResourceRequest,
+    error: WebResourceError,
+    callback: Reply<void>
+  ) {
+    this.webViewFlutterApi.create(webView, this.emptyReply);
+    const webViewIdentifier: number = this.instanceManager.getIdentifier(webView);
+
+    this.onReceivedHttpError(
+      this.getIdentifierForClient(webViewClient),
+      webViewIdentifier,
+      WebViewClientFlutterApiImpl.createWebResourceRequestData(request),
+      WebViewClientFlutterApiImpl.createWebResourceErrorData(error),
+      callback
+    )
+  }
+
   requestLoadingImpl(
     webViewClient: WebViewClient,
     webView: WebViewPlatformView,

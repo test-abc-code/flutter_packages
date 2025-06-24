@@ -4,12 +4,12 @@
 
 // ignore_for_file: public_member_api_docs
 
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart';  
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:webview_flutter_ohos/webview_flutter_ohos.dart';
@@ -24,10 +24,10 @@ const String kNavigationExamplePage = '''
 <head><title>Navigation Delegate Example</title></head>
 <body>
 <p>
-The navigation delegate is set to block navigation to the youtube website.
+The navigation delegate is set to block navigation to the pub.dev website.
 </p>
 <ul>
-<ul><a href="https://www.iqiyi.com/">https://www.iqiyi.com/</a></ul>
+<ul><a href="https://pub.dev/">https://pub.dev/</a></ul>
 <ul><a href="https://www.baidu.com/">https://www.baidu.com/</a></ul>
 </ul>
 </body>
@@ -140,6 +140,26 @@ const String kAlertTestPage = '''
 </html>  
 ''';
 
+const String kViewportMetaPage = '''
+  <!DOCTYPE html>
+  <html>
+  <head>
+      <title>Viewport meta example</title>
+  </head>
+  <meta name="viewport" content="width=1000, initial-scale=1" />
+  <style type="text/css">
+      body { background: transparent; margin: 0; padding: 0; }
+      #shape { background: red; width: 50vw; height: 50vw; }
+  </style>
+  <body>
+  <div>
+      <p>Viewport meta example</p>
+      <img id="shape" src="https://storage.googleapis.com/cms-storage-bucket/4fd5520fe28ebf839174.svg"/>
+  </div>
+  </body>
+  </html>
+''';
+
 class WebViewExample extends StatefulWidget {
   const WebViewExample({super.key, this.cookieManager});
 
@@ -152,14 +172,6 @@ class WebViewExample extends StatefulWidget {
 class _WebViewExampleState extends State<WebViewExample> {
   late final PlatformWebViewController _controller;
 
-  Future<String> getUserAgent() async {
-    String userAgent = await _controller.getUserAgent() ?? '';
-    if(defaultTargetPlatform != TargetPlatform.ohos){
-      return userAgent;
-    }
-    return '$userAgent HuaweiBrower';
-  }
-
   @override
   void initState() {
     super.initState();
@@ -168,7 +180,7 @@ class _WebViewExampleState extends State<WebViewExample> {
       OhosWebViewControllerCreationParams(),
     )
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
-      ..setBackgroundColor(const Color(0x00000000))
+      ..setBackgroundColor(const Color(0x80000000))
       ..setPlatformNavigationDelegate(
         PlatformNavigationDelegate(
           const PlatformNavigationDelegateCreationParams(),
@@ -182,6 +194,11 @@ class _WebViewExampleState extends State<WebViewExample> {
           ..setOnPageFinished((String url) {
             debugPrint('Page finished loading: $url');
           })
+          ..setOnHttpError((HttpResponseError error) {
+            debugPrint(
+              'HTTP error occured on page: ${error.response?.statusCode}',
+            );
+          })
           ..setOnWebResourceError((WebResourceError error) {
             debugPrint('''
 Page resource error:
@@ -193,7 +210,7 @@ Page resource error:
           ''');
           })
           ..setOnNavigationRequest((NavigationRequest request) {
-            if (request.url.contains('iqiyi')) {
+            if (request.url.contains('pub.dev')) {
               debugPrint('blocking navigation to ${request.url}');
               return NavigationDecision.prevent;
             }
@@ -205,6 +222,10 @@ Page resource error:
           })
           ..setOnHttpAuthRequest((HttpAuthRequest request) {
             openDialog(request);
+          })
+          ..setOnSSlAuthError((PlatformSslAuthError error) {
+             debugPrint('SSL error from ${(error as OhosSslAuthError).url}');
+            error.cancel();
           }),
       )
       ..addJavaScriptChannel(JavaScriptChannelParams(
@@ -228,17 +249,12 @@ Page resource error:
           uri: Uri.parse('https://flutter.dev'),
         ),
       );
-
-    getUserAgent().then((String userAgent){
-      _controller.setUserAgent(userAgent);
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF4CAF50),
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         title: const Text('Flutter WebView example'),
         // This drop down menu demonstrates that Flutter widgets can be shown over the web view.
@@ -334,6 +350,7 @@ enum MenuOptions {
   logExample,
   basicAuthentication,
   javaScriptAlert,
+  viewportMeta,
 }
 
 class SampleMenu extends StatelessWidget {
@@ -357,55 +374,40 @@ class SampleMenu extends StatelessWidget {
         switch (value) {
           case MenuOptions.showUserAgent:
             _onShowUserAgent();
-            break;
           case MenuOptions.listCookies:
             _onListCookies(context);
-            break;
           case MenuOptions.clearCookies:
             _onClearCookies(context);
-            break;
           case MenuOptions.addToCache:
             _onAddToCache(context);
-            break;
           case MenuOptions.listCache:
             _onListCache();
-            break;
           case MenuOptions.clearCache:
             _onClearCache(context);
-            break;
           case MenuOptions.navigationDelegate:
             _onNavigationDelegateExample();
-            break;
           case MenuOptions.doPostRequest:
             _onDoPostRequest();
-            break;
           case MenuOptions.loadLocalFile:
             _onLoadLocalFileExample();
-            break;
           case MenuOptions.loadFlutterAsset:
             _onLoadFlutterAssetExample();
-            break;
           case MenuOptions.loadHtmlString:
             _onLoadHtmlStringExample();
-            break;
           case MenuOptions.transparentBackground:
             _onTransparentBackground();
-            break;
           case MenuOptions.setCookie:
             _onSetCookie();
-            break;
           case MenuOptions.videoExample:
             _onVideoExample(context);
-            break;
           case MenuOptions.logExample:
             _onLogExample();
-            break;
           case MenuOptions.basicAuthentication:
             _promptForUrl(context);
-            break;
           case MenuOptions.javaScriptAlert:
             _onJavaScriptAlertExample(context);
-            break;
+          case MenuOptions.viewportMeta:
+            _onViewportMetaExample();
         }
       },
       itemBuilder: (BuildContext context) => <PopupMenuItem<MenuOptions>>[
@@ -477,6 +479,10 @@ class SampleMenu extends StatelessWidget {
         const PopupMenuItem<MenuOptions>(
           value: MenuOptions.javaScriptAlert,
           child: Text('JavaScript Alert Example'),
+        ),
+        const PopupMenuItem<MenuOptions>(
+          value: MenuOptions.viewportMeta,
+          child: Text('Viewport meta example'),
         ),
       ],
     );
@@ -574,10 +580,10 @@ class SampleMenu extends StatelessWidget {
   }
 
   Future<void> _onVideoExample(BuildContext context) {
-    final OhosWebViewController ohosController =
+    final OhosWebViewController androidController =
         webViewController as OhosWebViewController;
     // #docregion fullscreen_example
-    ohosController.setCustomWidgetCallbacks(
+    androidController.setCustomWidgetCallbacks(
       onShowCustomWidget: (Widget widget, OnHideCustomWidgetCallback callback) {
         Navigator.of(context).push(MaterialPageRoute<void>(
           builder: (BuildContext context) => widget,
@@ -590,7 +596,7 @@ class SampleMenu extends StatelessWidget {
     );
     // #enddocregion fullscreen_example
 
-    return ohosController.loadRequest(
+    return androidController.loadRequest(
       LoadRequestParams(
         uri: Uri.parse('https://www.youtube.com/watch?v=4AoFA19gbLo'),
       ),
@@ -676,10 +682,8 @@ class SampleMenu extends StatelessWidget {
   Future<void> _onLogExample() {
     webViewController
         .setOnConsoleMessage((JavaScriptConsoleMessage consoleMessage) {
-      if (kDebugMode) {  
-        debugPrint(
+      debugPrint(
           '== JS == ${consoleMessage.level.name}: ${consoleMessage.message}');
-      } 
     });
     return webViewController.loadHtmlString(kLogExamplePage);
   }
@@ -775,6 +779,10 @@ class SampleMenu extends StatelessWidget {
               );
             }) ??
         '';
+  }
+
+  Future<void> _onViewportMetaExample() {
+    return webViewController.loadHtmlString(kViewportMetaPage);
   }
 }
 

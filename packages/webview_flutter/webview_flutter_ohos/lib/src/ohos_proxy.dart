@@ -90,6 +90,12 @@ class OhosWebViewProxy {
       String host,
       String realm,
     )? onReceivedHttpAuthRequest,
+    void Function(
+      ohos_webview.WebView webView,
+      String url,
+      String certificate,
+      String description,
+    )? onReceivedSslError,
   }) createOhosWebViewClient;
 
   /// Constructs a [ohos_webview.FlutterAssetManager].

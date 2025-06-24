@@ -16,6 +16,8 @@ export interface WebViewClient {
 
   onReceivedError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError): void;
 
+  onReceivedHttpError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError): void;
+
   shouldOverrideUrlLoading(view: WebViewPlatformView, request: WebResourceRequest): boolean;
 
   doUpdateVisitedHistory(view: WebViewPlatformView, url: string, isReload: boolean): void;
@@ -50,6 +52,10 @@ export class WebViewClientImpl implements WebViewClient {
 
   onReceivedError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError) {
     this.flutterApi.onReceivedRequestErrorImpl(this, view, request, error, this.emptyReply);
+  }
+
+  onReceivedHttpError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError) {
+    this.flutterApi.onReceivedHttpErrorImpl(this, view, request, error, this.emptyReply);
   }
 
   shouldOverrideUrlLoading(view: WebViewPlatformView, request: WebResourceRequest): boolean {

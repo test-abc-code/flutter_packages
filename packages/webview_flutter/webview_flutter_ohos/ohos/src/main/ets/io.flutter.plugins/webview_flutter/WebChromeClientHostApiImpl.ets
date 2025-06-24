@@ -261,6 +261,9 @@ class WebChromeClientImpl implements WebChromeClient {
 }
 
 class newWindowWebViewClient implements WebViewClient {
+  onReceivedHttpError(view: WebViewPlatformView, request: WebResourceRequest, error: WebResourceError): void {
+    throw new Error('Method not implemented.');
+  }
   onPageStarted(view: WebViewPlatformView, url: string) {
     Log.i(TAG, "onPageStarted");
   }
