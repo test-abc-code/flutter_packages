@@ -296,7 +296,9 @@ export class WebViewPlatformView extends PlatformView {
 
   private rotation: number = 0;
   
-  private userAgentString: string = '';
+  userAgentString: string = '';
+
+  isWebviewBinding: boolean = false;
 
   private webViewFlutterApi: WebViewFlutterApiImpl;
 
@@ -413,6 +415,14 @@ export class WebViewPlatformView extends PlatformView {
     this.scrollY = event.yOffset;
   }
 
+  aboutToAppear() {
+
+    //   此处没有调用，说明只有controller，没有webview
+
+    this.isWebviewBinding = true;
+
+  }
+
   onControllerAttached = () => {
     Log.d(TAG, "onControllerAttached");
     if (this.userAgentString) {
@@ -420,6 +430,13 @@ export class WebViewPlatformView extends PlatformView {
       this.controller.refresh();
     }
     this.controllerAttached = true
+  }
+
+  aboutToDisappear() {
+
+    // 解除绑定controller
+
+    this.isWebviewBinding = false;
   }
 
   setOnDisposeCallback(callback: () => void) {
@@ -574,6 +591,7 @@ export class WebViewProxy {
 
 class WebSettingsImpl implements WebSettings {
   private webView: WebViewPlatformView;
+  private defaultUserAgent: string = '';
   params: DVModelParameters = new DVModelParameters;
   domStorageAccess: boolean = false;
   allowWindowOpenMethod : boolean = false;
@@ -696,9 +714,32 @@ class WebSettingsImpl implements WebSettings {
     this.textZoomRatioCallback && this.textZoomRatioCallback(textZoom);
   }
 
+  /**
+  * 正常从getCustomUserAgent获取userAgent，需要先绑定webview
+  * 如果没有绑定webview或者解绑，需要从缓存中获取，或者获取默认的useragent
+
+  * 获取默认的时候，需要先initializeWebEngine，整个APP仅需调用一次
+  */
    async getUserAgentString(): Promise<string> {
-    await this.webView.waitControllerAttached();
-    return this.webView.getController().getCustomUserAgent();
+    if (this.webView.userAgentString) {
+
+      return this.webView.userAgentString;
+    }
+
+    if (this.webView.isWebviewBinding) {
+
+      await this.webView.waitControllerAttached();
+
+      return this.webView.getController().getCustomUserAgent();
+
+    }
+    if (this.defaultUserAgent) {
+      //  整个app只需要一次initializeWebEngine。
+      return this.defaultUserAgent;
+    }
+    web_webview.WebviewController.initializeWebEngine();
+    this.defaultUserAgent = web_webview.WebviewController.getDefaultUserAgent();
+    return this.defaultUserAgent;
   }
 
   getTextZoom() : number{
