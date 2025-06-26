@@ -27,6 +27,11 @@ dependency_overrides:
     path: ../../webview_flutter_ohos
   webview_flutter_platform_interface:
     path: ../../webview_flutter_platform_interface
+  path_provider_ohos:
+    git:
+      url: https://gitcode.com/openharmony-sig/flutter_packages.git
+      ref: br_optimize_har_structure
+      path: packages/path_provider/path_provider_ohos
 
 dev_dependencies:
   espresso: ^0.4.0
