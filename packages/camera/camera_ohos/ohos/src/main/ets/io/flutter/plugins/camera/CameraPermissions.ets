@@ -19,9 +19,9 @@ import { BusinessError } from '@ohos.base';
 
 type ResultCallback = (errCode: string | null, errDesc: string | null) => void;
 
-const cameraPermission: Array<Permissions> = ['ohos.permission.CAMERA'];
+const CameraPermission: Array<Permissions> = ['ohos.permission.CAMERA'];
 
-const audioPermission: Array<Permissions> = ['ohos.permission.CAMERA', 'ohos.permission.MICROPHONE'];
+export const AudioPermission: Array<Permissions> = ['ohos.permission.MICROPHONE'];
 
 async function checkAccessToken(permission: Permissions): Promise<abilityAccessCtrl.GrantStatus> {
   let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
@@ -60,14 +60,15 @@ export class CameraPermissions {
     enableAudio: boolean,
     callback: ResultCallback
   ) {
-    const hasCameraPermission: boolean = await checkPermissions(cameraPermission);
-    const hasAudioPermission: boolean = enableAudio && await checkPermissions(audioPermission);
+    const hasCameraPermission: boolean = await checkPermissions(CameraPermission);
+    const hasAudioPermission: boolean = await checkPermissions(AudioPermission);
 
-    if (!hasCameraPermission || !hasAudioPermission) {
+    if (!hasCameraPermission || (enableAudio && !hasAudioPermission)) {
       let atManager: abilityAccessCtrl.AtManager = abilityAccessCtrl.createAtManager();
 
       // requestPermissionsFromUser会判断权限的授权状态来决定是否唤起弹窗
-      atManager.requestPermissionsFromUser(context, enableAudio ? audioPermission : cameraPermission)
+      atManager.requestPermissionsFromUser(context,
+        enableAudio ? [...CameraPermission, ...AudioPermission] : CameraPermission)
         .then((data: PermissionRequestResult) => {
           let grantStatus: Array<number> = data.authResults;
           let length: number = grantStatus.length;
@@ -89,7 +90,9 @@ export class CameraPermissions {
       callback(null, null);
     }
   }
+
+  async checkPermissions(permission: Array<Permissions>): Promise<boolean> {
+    const hasPermission: boolean = await checkPermissions(permission);
+    return hasPermission;
+  }
 }
-
-
-
