@@ -89,7 +89,9 @@ export class CameraPermissions {
       callback(null, null);
     }
   }
+
+  async checkPermissions(permission: Array<Permissions>): Promise<boolean> {
+    const hasPermission: boolean = await checkPermissions(permission);
+    return hasPermission;
+  }
 }
-
-
-
