@@ -1,6 +1,8 @@
-// Copyright 2013 The Flutter Authors. All rights reserved.
+// Copyright (c) 2025 Huawei Device Co., Ltd.
 // Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+// found in the LICENSE_HW file.
+// Based on Camera.java originally written by
+// Copyright 2013 The Flutter Authors.
 
 import StandardMessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/StandardMessageCodec';
 import BasicMessageChannel, { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
@@ -23,7 +25,7 @@ export class FlutterError implements Error {
   /** The error stack. */
   public stack?: string;
 
-  constructor(code: string, name: string,  message: string, stack: string) 
+  constructor(code: string, name: string,  message: string, stack: string)
   {
     this.code = code;
     this.name = name;
@@ -150,73 +152,73 @@ export abstract class ExampleHostApi {
   static setup(binaryMessenger: BinaryMessenger, api: ExampleHostApi | null): void {
     {
       let channel: BasicMessageChannel<Object> =
-          new BasicMessageChannel(
-              binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.ExampleHostApi.getHostLanguage", ExampleHostApi.getCodec());
+        new BasicMessageChannel(
+          binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.ExampleHostApi.getHostLanguage", ExampleHostApi.getCodec());
       if (api != null) {
         channel.setMessageHandler({
-            onMessage(message: Object ,reply: Reply<Object> ) {
-              let res: Array<Object> = [];
-              try {
-                let output: string = api!.getHostLanguage();
-                res.push(output);
-              }
- catch (error) {
-                let wrappedError: Array<Object> = wrapError(error);
-                res = wrappedError;
-              }
-              reply.reply(res);
-            } });
+          onMessage(message: Object ,reply: Reply<Object> ) {
+            let res: Array<Object> = [];
+            try {
+              let output: string = api!.getHostLanguage();
+              res.push(output);
+            }
+            catch (error) {
+              let wrappedError: Array<Object> = wrapError(error);
+              res = wrappedError;
+            }
+            reply.reply(res);
+          } });
       } else {
         channel.setMessageHandler(null);
       }
     }
     {
       let channel: BasicMessageChannel<Object> =
-          new BasicMessageChannel(
-              binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.ExampleHostApi.add", ExampleHostApi.getCodec());
+        new BasicMessageChannel(
+          binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.ExampleHostApi.add", ExampleHostApi.getCodec());
       if (api != null) {
         channel.setMessageHandler({
-            onMessage(message: Object ,reply: Reply<Object> ) {
-              let args: Array<Object> = message as Array<Object>;
-              let res: Array<Object> = [];
-              try {
-                let output: number = api!.add(args[0] as number, args[1] as number);
-                res.push(output);
-              }
- catch (error) {
-                let wrappedError: Array<Object> = wrapError(error);
-                res = wrappedError;
-              }
-              reply.reply(res);
-            } });
+          onMessage(message: Object ,reply: Reply<Object> ) {
+            let args: Array<Object> = message as Array<Object>;
+            let res: Array<Object> = [];
+            try {
+              let output: number = api!.add(args[0] as number, args[1] as number);
+              res.push(output);
+            }
+            catch (error) {
+              let wrappedError: Array<Object> = wrapError(error);
+              res = wrappedError;
+            }
+            reply.reply(res);
+          } });
       } else {
         channel.setMessageHandler(null);
       }
     }
     {
       let channel: BasicMessageChannel<Object> =
-          new BasicMessageChannel(
-              binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.ExampleHostApi.sendMessage", ExampleHostApi.getCodec());
+        new BasicMessageChannel(
+          binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.ExampleHostApi.sendMessage", ExampleHostApi.getCodec());
       if (api != null) {
         channel.setMessageHandler({
-            onMessage(message: Object ,reply: Reply<Object> ) {
-              let args: Array<Object> = message as Array<Object>;
-              class ResultImp implements Result<boolean>{
-                    success(result: boolean): void {
-                      let res: Array<Object> = [];
-                      res.push(result);
-                      reply.reply(res);
-                    }
-
-                    error(error: Error): void {
-                      let wrappedError: Array<Object> = wrapError(error);
-                      reply.reply(wrappedError);
-                    }
+          onMessage(message: Object ,reply: Reply<Object> ) {
+            let args: Array<Object> = message as Array<Object>;
+            class ResultImp implements Result<boolean>{
+              success(result: boolean): void {
+                let res: Array<Object> = [];
+                res.push(result);
+                reply.reply(res);
               }
-              let resultCallback: Result<boolean> = new ResultImp();
 
-              api!.sendMessage(args[0] as MessageData, resultCallback);
-            } });
+              error(error: Error): void {
+                let wrappedError: Array<Object> = wrapError(error);
+                reply.reply(wrappedError);
+              }
+            }
+            let resultCallback: Result<boolean> = new ResultImp();
+
+            api!.sendMessage(args[0] as MessageData, resultCallback);
+          } });
       } else {
         channel.setMessageHandler(null);
       }
@@ -237,14 +239,14 @@ export class MessageFlutterApi {
   }
 
   flutterMethod(aStringArg: string, callback: Reply<string>) {
-    let channel: BasicMessageChannel<Object> = 
-        new BasicMessageChannel<Object>(
-            this.binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.MessageFlutterApi.flutterMethod", MessageFlutterApi.getCodec());
+    let channel: BasicMessageChannel<Object> =
+      new BasicMessageChannel<Object>(
+        this.binaryMessenger, "dev.flutter.pigeon.pigeon_example_package.MessageFlutterApi.flutterMethod", MessageFlutterApi.getCodec());
     channel.send(
-        [aStringArg],
-        channelReply => {
-          let output: string = channelReply as string;
-          callback.reply(output);
-        });
+      [aStringArg],
+      channelReply => {
+        let output: string = channelReply as string;
+        callback.reply(output);
+      });
   }
 }

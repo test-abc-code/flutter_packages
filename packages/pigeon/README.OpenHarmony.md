@@ -3,7 +3,7 @@
   <h1 align="center"> <code>pigeon</code> </h1>
 </p>
 
-This project is based on [pigeon@14.0.0](https://pub.dev/packages/pigeon/versions/14.0.0) 
+This project is based on [pigeon@25.3.2](https://pub.dev/packages/pigeon/versions/25.3.2) 
 
 ## 1. Installation and Usage
 
@@ -35,7 +35,7 @@ flutter pub get
 
 ### 1.2 Usage
 
-For use cases [ohos/example](example)
+For use cases [example/app](example)
 
 ## 2. Constraints
 
@@ -43,7 +43,7 @@ For use cases [ohos/example](example)
 
 This document is verified based on the following versions:
 
-1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+1. Flutter: 3.27.0; SDK: 5.0.1(17); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;  
 
 ## 3. API
 

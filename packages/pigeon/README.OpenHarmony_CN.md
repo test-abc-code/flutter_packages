@@ -3,7 +3,7 @@
   <h1 align="center"> <code>pigeon</code> </h1>
 </p>
 
-本项目基于 [pigeon@14.0.0](https://pub.dev/packages/pigeon/versions/14.0.0) 开发。
+本项目基于 [pigeon@25.3.2](https://pub.dev/packages/pigeon/versions/25.3.2) 开发。
 
 ## 1. 安装与使用
 
@@ -35,7 +35,7 @@ flutter pub get
 
 ### 1.2 使用案例
 
-使用案例详见 [ohos/example](example)
+使用案例详见 [example/app](example)
 
 ## 2. 约束与限制
 
@@ -43,7 +43,7 @@ flutter pub get
 
 在以下版本中已测试通过
 
-1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+1. Flutter: 3.27.0; SDK: 5.0.1(17); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;  
 
 ## 3. API
 

@@ -1,5 +1,12 @@
-import { FlutterAbility } from '@ohos/flutter_ohos'
+// Copyright (c) 2025 Huawei Device Co., Ltd.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE_HW file.
+// Based on Camera.java originally written by
+// Copyright 2013 The Flutter Authors.
+
+import { FlutterAbility } from '@ohos/flutter_ohos';
 import MessagePlugin from '../plugins/MessagePlugin';
+import EventChannelPlugin from '../plugins/EventChannelPlugin';
 import { FlutterPlugin } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/FlutterPlugin';
 import { GeneratedPluginRegistrant } from '../plugins/GeneratedPluginRegistrant';
 import List from '@ohos.util.List';
@@ -10,5 +17,7 @@ export default class EntryAbility extends FlutterAbility {
     super.configureFlutterEngine(flutterEngine)
     GeneratedPluginRegistrant.registerWith(flutterEngine);
     this.addPlugin(new MessagePlugin())
+    // 添加EventChannel插件
+    this.addPlugin(new EventChannelPlugin())
   }
 }

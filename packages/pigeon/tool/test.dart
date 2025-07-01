@@ -9,6 +9,8 @@
 ///
 /// usage: dart run tool/test.dart
 ////////////////////////////////////////////////////////////////////////////////
+library;
+
 import 'dart:io' show Platform, exit;
 import 'dart:math';
 
@@ -20,12 +22,20 @@ import 'shared/test_suites.dart';
 const String _testFlag = 'test';
 const String _noGen = 'no-generation';
 const String _listFlag = 'list';
+const String _format = 'format';
+const String _overflow = 'overflow';
 
 Future<void> main(List<String> args) async {
   final ArgParser parser = ArgParser()
     ..addMultiOption(_testFlag, abbr: 't', help: 'Only run specified tests.')
     ..addFlag(_noGen,
         abbr: 'g', help: 'Skips the generation step.', negatable: false)
+    ..addFlag(_format,
+        abbr: 'f', help: 'Formats generated test files before running tests.')
+    ..addFlag(_overflow,
+        help:
+            'Generates overflow files for integration tests, runs tests with and without overflow files.',
+        abbr: 'o')
     ..addFlag(_listFlag,
         negatable: false, abbr: 'l', help: 'List available tests.')
     ..addFlag('help',
@@ -68,12 +78,17 @@ ${parser.usage}''');
       androidJavaIntegrationTests,
       androidKotlinIntegrationTests,
       androidJavaLint,
+      androidKotlinLint,
     ];
     const List<String> iOSTests = <String>[
       iOSObjCUnitTests,
       iOSObjCIntegrationTests,
       iOSSwiftUnitTests,
       iOSSwiftIntegrationTests,
+    ];
+    const List<String> linuxTests = <String>[
+      linuxUnitTests,
+      linuxIntegrationTests,
     ];
     const List<String> macOSTests = <String>[
       macOSObjCIntegrationTests,
@@ -101,6 +116,7 @@ ${parser.usage}''');
       testsToRun = <String>[
         ...dartTests,
         ...androidTests,
+        ...linuxTests,
       ];
     } else {
       print('Unsupported host platform.');
@@ -108,5 +124,10 @@ ${parser.usage}''');
     }
   }
 
-  await runTests(testsToRun, runGeneration: !argResults.wasParsed(_noGen));
+  await runTests(
+    testsToRun,
+    runGeneration: !argResults.wasParsed(_noGen),
+    runFormat: argResults.wasParsed(_format),
+    includeOverflow: argResults.wasParsed(_overflow),
+  );
 }
