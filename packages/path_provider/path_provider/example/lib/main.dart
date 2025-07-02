@@ -198,11 +198,10 @@ class _MyHomePageState extends State<MyHomePage> {
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: ElevatedButton(
-                    onPressed: (Platform.isAndroid || Platform.isOhos)
-                        ? null
-                        : _requestAppLibraryDirectory,
+                    onPressed:
+                        Platform.isAndroid ? null : _requestAppLibraryDirectory,
                     child: Text(
-                      (Platform.isAndroid || Platform.isOhos)
+                      Platform.isAndroid
                           ? 'Application Library Directory unavailable'
                           : 'Get Application Library Directory',
                     ),
@@ -236,11 +235,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: ElevatedButton(
-                    onPressed: !(Platform.isAndroid || Platform.isOhos)
+                    onPressed: !Platform.isAndroid
                         ? null
                         : _requestExternalStorageDirectory,
                     child: Text(
-                      !(Platform.isAndroid || Platform.isOhos)
+                      !Platform.isAndroid
                           ? 'External storage is unavailable'
                           : 'Get External Storage Directory',
                     ),
@@ -257,7 +256,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: ElevatedButton(
-                    onPressed: !(Platform.isAndroid || Platform.isOhos)
+                    onPressed: !Platform.isAndroid
                         ? null
                         : () {
                             _requestExternalStorageDirectories(
@@ -265,7 +264,7 @@ class _MyHomePageState extends State<MyHomePage> {
                             );
                           },
                     child: Text(
-                      !(Platform.isAndroid || Platform.isOhos)
+                      !Platform.isAndroid
                           ? 'External directories are unavailable'
                           : 'Get External Storage Directories',
                     ),
@@ -282,11 +281,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 Padding(
                   padding: const EdgeInsets.all(16.0),
                   child: ElevatedButton(
-                    onPressed: !(Platform.isAndroid || Platform.isOhos)
+                    onPressed: !Platform.isAndroid
                         ? null
                         : _requestExternalCacheDirectories,
                     child: Text(
-                      !(Platform.isAndroid || Platform.isOhos)
+                      !Platform.isAndroid
                           ? 'External directories are unavailable'
                           : 'Get External Cache Directories',
                     ),
