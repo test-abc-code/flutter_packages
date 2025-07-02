@@ -56,6 +56,7 @@ import photoAccessHelper from '@ohos.file.photoAccessHelper';
 import { picker } from '@kit.CoreFileKit';
 import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 import display from '@ohos.display';
+import { AudioPermission, CameraPermissions } from './CameraPermissions';
 
 const TAG = "Camera";
 
@@ -84,7 +85,8 @@ export class Camera implements CameraCaptureStateListener {
   private cameraDevice: camera.CameraDevice | null = null;
   private cameraInput: camera.CameraInput | null = null;
   imageStreamReader: ImageStreamReader | null = null;
-  private previewOutput: camera.PreviewOutput | null = null;
+  private previewOutput: camera.PreviewOutput | null = null; // 第一路预览流
+  private previewOutput2: camera.PreviewOutput | null = null; // 第二路预览流
   private pausedPreview: boolean = false; // 暂停预览
   private captureTimeouts: CaptureTimeoutsWrapper;
   private captureProps: CameraCaptureProperties;
@@ -118,6 +120,7 @@ export class Camera implements CameraCaptureStateListener {
   private videoId: string | undefined = undefined;
   private takePictureResult: MethodResult | undefined;
   private takePictureName: string = '';
+  private permissions: CameraPermissions;
 
   constructor(
     ability: UIAbility,
@@ -126,7 +129,8 @@ export class Camera implements CameraCaptureStateListener {
     dartMessenger: DartMessenger,
     cameraProperties: CameraProperties,
     resolutionPreset: ResolutionPreset,
-    enableAudio: boolean
+    enableAudio: boolean,
+    permissions: CameraPermissions,
   ) {
     if (ability == null) {
       throw new Error('No Ability available!');
@@ -134,6 +138,7 @@ export class Camera implements CameraCaptureStateListener {
 
     this.ability = ability;
     this.enableAudio = enableAudio;
+    this.permissions = permissions;
     this.flutterTexture = flutterTexture;
     this.dartMessenger = dartMessenger;
     this.applicationContext = ability.context;
@@ -333,6 +338,7 @@ export class Camera implements CameraCaptureStateListener {
   public async pausePreview(result: MethodResult) {
     try {
       await this.previewOutput?.stop();
+      await this.previewOutput2?.stop();
     } catch (e) {
     }
     this.pausedPreview = true;
@@ -344,6 +350,7 @@ export class Camera implements CameraCaptureStateListener {
     try {
       if (this.pausedPreview) {
         await this.previewOutput?.start();
+        await this.previewOutput2?.start();
       }
     } catch (e) {
     }
@@ -501,7 +508,7 @@ export class Camera implements CameraCaptureStateListener {
     }
   }
 
-  startVideoRecording(result: MethodResult, imageStreamChannel: EventChannel) {
+  startVideoRecording(result: MethodResult, imageStreamChannel: EventChannel | null) {
     this.prepareRecording(result);
 
     if (imageStreamChannel != null) {
@@ -629,6 +636,11 @@ export class Camera implements CameraCaptureStateListener {
     const previewRotation = this.previewOutput.getPreviewRotation(displayRotation);
     this.previewOutput.setPreviewRotation(previewRotation, false);
     await this.photoSession.start();
+    
+    if (!this.photoSession.getFlashMode()) {
+      this.photoSession.setFlashMode(camera.FlashMode.FLASH_MODE_AUTO)
+    }
+ 
     if (this.pausedPreview) {
       await this.previewOutput.stop();
     }
@@ -734,15 +746,28 @@ export class Camera implements CameraCaptureStateListener {
     this.previewOutput =
       this.cameraManager.createPreviewOutput(previewProfilesObj, this.flutterTexture.getSurfaceId().toString());
     let imageReceiverSurfaceId: string = await this.imageStreamReader!.getReceivingSurfaceId();
-    let previewOutput2: camera.PreviewOutput =
+    this.previewOutput2 =
       this.cameraManager.createPreviewOutput(previewProfilesObj2, imageReceiverSurfaceId);
+
+    let photoProfile = profiles.photoProfiles.find((profile: camera.Profile) => {
+      return profile.size.width === captureSize.width && profile.size.height === captureSize.height;
+    });
+    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+    this.photoOutPut.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset): void => {
+      if (err) {
+        this.takePictureResult?.error(err.code.toString(), err.message, err.data);
+        return;
+      }
+      this.mediaLibRequestBuffer(photoAsset);
+    });
 
     this.photoSession = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO) as camera.PhotoSession;
     this.photoSession.beginConfig();
     await this.cameraInput?.open();
     this.photoSession.addInput(this.cameraInput);
     this.photoSession.addOutput(this.previewOutput);
-    this.photoSession.addOutput(previewOutput2);
+    this.photoSession.addOutput(this.previewOutput2);
+    this.photoSession.addOutput(this.photoOutPut);
     await this.photoSession.commitConfig();
     await this.photoSession.start();
   }
@@ -768,16 +793,9 @@ export class Camera implements CameraCaptureStateListener {
         this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         let fd = this.captureFile.fd;
         let displayRotation = display.getDefaultDisplaySync().rotation;
-        let previewRotation: camera.ImageRotation | undefined = this.previewOutput?.getPreviewRotation(displayRotation);
-        // 当前录像配置
-        let aVRecorderConfig: media.AVRecorderConfig = {
-          audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
-          videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
-          profile: this.aVRecorderProfile,
-          url: `fd://${fd}`,
-          rotation: previewRotation,
-        };
-        await this.avRecorder.prepare(aVRecorderConfig).then(async () => {
+        let previewRotation = this.previewOutput!.getPreviewRotation(displayRotation);
+        const avRecorderConfig = await this.getAVRecorderConfig(fd, previewRotation);
+        await this.avRecorder.prepare(avRecorderConfig).then(async () => {
           this.videoId = await this.avRecorder?.getInputSurface();
         });
         this.cameraOutputCapability =
@@ -800,6 +818,11 @@ export class Camera implements CameraCaptureStateListener {
         await this.cameraInput?.open();
         this.videoSession?.addInput(this.cameraInput);
         this.videoSession?.addOutput(this.previewOutput);
+        if (stream && this.imageStreamReader != null) {
+          let surfaceId: string = await this.imageStreamReader.getReceivingSurfaceId();
+          this.previewOutput2 = this.cameraManager.createPreviewOutput(previewProfile, surfaceId);
+          this.videoSession.addOutput(this.previewOutput2);
+        }
         this.videoSession?.addOutput(this.videoOutput);
         await this.videoSession?.commitConfig();
         await this.videoSession?.start();
@@ -818,6 +841,31 @@ export class Camera implements CameraCaptureStateListener {
         Log.e(TAG, "startVideo createAVRecorder fail :" + error.message);
       }
     });
+  }
+
+  async getAVRecorderConfig(fd: number, rotation: camera.ImageRotation): Promise<media.AVRecorderConfig> {
+    let aVRecorderConfig: media.AVRecorderConfig | undefined = undefined;
+    if (this.enableAudio) {
+      const hasAudioPermission = await this.permissions.checkPermissions(AudioPermission);
+      if (hasAudioPermission) {
+        aVRecorderConfig = {
+          audioSourceType: media.AudioSourceType.AUDIO_SOURCE_TYPE_MIC,
+          videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
+          profile: this.aVRecorderProfile,
+          url: `fd://${fd}`,
+          rotation: rotation,
+        };
+      }
+    }
+    if (aVRecorderConfig == undefined) {
+      aVRecorderConfig = {
+        videoSourceType: media.VideoSourceType.VIDEO_SOURCE_TYPE_SURFACE_YUV,
+        profile: this.aVRecorderProfile,
+        url: `fd://${fd}`,
+        rotation: rotation,
+      };
+    }
+    return aVRecorderConfig;
   }
 
   async prepareRecording(result: MethodResult): Promise<void> {
