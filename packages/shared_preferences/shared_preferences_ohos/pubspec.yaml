@@ -2,11 +2,11 @@ name: shared_preferences_ohos
 description: Ohos implementation of the shared_preferences plugin
 repository: https://gitcode.com/openharmony-tpc/flutter_packages/tree/master/packages/shared_preferences/shared_preferences_ohos
 issue_tracker: https://gitcode.com/openharmony-tpc/flutter_packages/issues
-version: 2.2.0
+version: 2.5.3
 
 environment:
-  sdk: ">=2.18.0 <4.0.0"
-  flutter: ">=3.3.0"
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
 
 flutter:
   plugin:
@@ -20,9 +20,16 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
+
   shared_preferences_platform_interface: ^2.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  path: ^1.9.0
   pigeon: ^9.2.3
+
+topics:
+  - persistence
+  - shared-preferences
+  - storage

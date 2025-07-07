@@ -13,6 +13,9 @@
     "@ohos/flutter_ohos": "file:./har/flutter.har"
   },
   "overrides": {
-    "@ohos/flutter_ohos": "file:./har/flutter.har"
+    "@ohos/flutter_ohos": "file:./har/flutter.har",
+    "integration_test": "file:./har/integration_test.har",
+    "shared_preferences_ohos": "file:./har/shared_preferences_ohos.har",
+    "@ohos/flutter_module": "file:./entry"
   }
 }
