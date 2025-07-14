@@ -4,19 +4,22 @@
 
 package io.flutter.plugins.camerax;
 
-import static org.mockito.Mockito.any;
-import static org.mockito.Mockito.doNothing;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.spy;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.Context;
 import androidx.lifecycle.LifecycleOwner;
 import io.flutter.embedding.engine.plugins.FlutterPlugin.FlutterPluginBinding;
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding;
+import io.flutter.plugin.common.BinaryMessenger;
+import io.flutter.view.TextureRegistry;
 import org.junit.Rule;
 import org.junit.Test;
 import org.mockito.Mock;
@@ -30,50 +33,185 @@ public class CameraAndroidCameraxPluginTest {
   @Mock FlutterPluginBinding flutterPluginBinding;
 
   @Test
-  public void onAttachedToActivity_setsLifecycleOwnerAsActivityIfLifecycleOwner() {
-    CameraAndroidCameraxPlugin plugin = spy(new CameraAndroidCameraxPlugin());
-    Activity mockActivity =
+  public void onAttachedToActivity_setsLifecycleOwnerAsActivityIfLifecycleOwnerAsNeeded() {
+    final Activity mockActivity =
         mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
-    ProcessCameraProviderHostApiImpl mockProcessCameraProviderHostApiImpl =
-        mock(ProcessCameraProviderHostApiImpl.class);
-    LiveDataHostApiImpl mockLiveDataHostApiImpl = mock(LiveDataHostApiImpl.class);
 
-    doNothing().when(plugin).setUp(any(), any(), any());
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
     when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
 
-    plugin.processCameraProviderHostApiImpl = mockProcessCameraProviderHostApiImpl;
-    plugin.liveDataHostApiImpl = mockLiveDataHostApiImpl;
-    plugin.systemServicesHostApiImpl = mock(SystemServicesHostApiImpl.class);
-
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
     plugin.onAttachedToEngine(flutterPluginBinding);
     plugin.onAttachedToActivity(activityPluginBinding);
 
-    verify(mockProcessCameraProviderHostApiImpl).setLifecycleOwner(any(LifecycleOwner.class));
-    verify(mockLiveDataHostApiImpl).setLifecycleOwner(any(LifecycleOwner.class));
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertEquals(plugin.proxyApiRegistrar.getActivity(), mockActivity);
+    assertEquals(plugin.proxyApiRegistrar.getLifecycleOwner(), mockActivity);
   }
 
   @Test
   public void
-      onAttachedToActivity_setsLifecycleOwnerAsProxyLifecycleProviderIfActivityNotLifecycleOwner() {
-    CameraAndroidCameraxPlugin plugin = spy(new CameraAndroidCameraxPlugin());
-    Activity mockActivity = mock(Activity.class);
-    ProcessCameraProviderHostApiImpl mockProcessCameraProviderHostApiImpl =
-        mock(ProcessCameraProviderHostApiImpl.class);
-    LiveDataHostApiImpl mockLiveDataHostApiImpl = mock(LiveDataHostApiImpl.class);
-
-    doNothing().when(plugin).setUp(any(), any(), any());
-    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+      onAttachedToActivity_setsLifecycleOwnerAsProxyLifecycleProviderIfActivityNotLifecycleOwnerAsNeeded() {
+    final Activity mockActivity = mock(Activity.class);
     when(mockActivity.getApplication()).thenReturn(mock(Application.class));
 
-    plugin.processCameraProviderHostApiImpl = mockProcessCameraProviderHostApiImpl;
-    plugin.liveDataHostApiImpl = mockLiveDataHostApiImpl;
-    plugin.systemServicesHostApiImpl = mock(SystemServicesHostApiImpl.class);
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
 
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
     plugin.onAttachedToEngine(flutterPluginBinding);
     plugin.onAttachedToActivity(activityPluginBinding);
 
-    verify(mockProcessCameraProviderHostApiImpl)
-        .setLifecycleOwner(any(ProxyLifecycleProvider.class));
-    verify(mockLiveDataHostApiImpl).setLifecycleOwner(any(ProxyLifecycleProvider.class));
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertTrue(plugin.proxyApiRegistrar.getLifecycleOwner() instanceof ProxyLifecycleProvider);
+  }
+
+  @Test
+  public void onAttachedToActivity_setsActivityAsNeededAndPermissionsRegistry() {
+    final Activity mockActivity =
+        mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onAttachedToActivity(activityPluginBinding);
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertEquals(plugin.proxyApiRegistrar.getActivity(), mockActivity);
+    assertEquals(plugin.proxyApiRegistrar.getLifecycleOwner(), mockActivity);
+    assertNotNull(plugin.proxyApiRegistrar.getPermissionsRegistry());
+  }
+
+  @Test
+  public void
+      onDetachedFromActivityForConfigChanges_removesReferencesToActivityPluginBindingAndActivity() {
+    final Activity mockActivity =
+        mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onAttachedToActivity(activityPluginBinding);
+    plugin.onDetachedFromActivity();
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertNull(plugin.proxyApiRegistrar.getActivity());
+    assertNull(plugin.proxyApiRegistrar.getLifecycleOwner());
+  }
+
+  @Test
+  public void
+      onDetachedFromActivityForConfigChanges_setsContextReferencesBasedOnFlutterPluginBinding() {
+    final Context mockContext = mock(Context.class);
+    final Activity mockActivity =
+        mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mockContext);
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onAttachedToActivity(activityPluginBinding);
+    plugin.onDetachedFromActivityForConfigChanges();
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertEquals(plugin.proxyApiRegistrar.getContext(), mockContext);
+    assertNull(plugin.proxyApiRegistrar.getActivity());
+    assertNull(plugin.proxyApiRegistrar.getLifecycleOwner());
+  }
+
+  @Test
+  public void
+      onReattachedToActivityForConfigChanges_setsLifecycleOwnerAsActivityIfLifecycleOwnerAsNeeded() {
+    final Activity mockActivity =
+        mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onAttachedToActivity(activityPluginBinding);
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertEquals(plugin.proxyApiRegistrar.getActivity(), mockActivity);
+    assertEquals(plugin.proxyApiRegistrar.getLifecycleOwner(), mockActivity);
+  }
+
+  @Test
+  public void
+      onReattachedToActivityForConfigChanges_setsLifecycleOwnerAsProxyLifecycleProviderIfActivityNotLifecycleOwnerAsNeeded() {
+    final Activity mockActivity = mock(Activity.class);
+    when(mockActivity.getApplication()).thenReturn(mock(Application.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onReattachedToActivityForConfigChanges(activityPluginBinding);
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertTrue(plugin.proxyApiRegistrar.getLifecycleOwner() instanceof ProxyLifecycleProvider);
+  }
+
+  @Test
+  public void onReattachedToActivityForConfigChanges_setsActivityAndPermissionsRegistryAsNeeded() {
+    final Activity mockActivity =
+        mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mock(Context.class));
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onReattachedToActivityForConfigChanges(activityPluginBinding);
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertEquals(plugin.proxyApiRegistrar.getActivity(), mockActivity);
+    assertEquals(plugin.proxyApiRegistrar.getLifecycleOwner(), mockActivity);
+    assertNotNull(plugin.proxyApiRegistrar.getPermissionsRegistry());
+  }
+
+  @Test
+  public void onDetachedFromActivity_setsContextReferencesBasedOnFlutterPluginBinding() {
+    final Context mockContext = mock(Context.class);
+    final Activity mockActivity =
+        mock(Activity.class, withSettings().extraInterfaces(LifecycleOwner.class));
+
+    when(flutterPluginBinding.getBinaryMessenger()).thenReturn(mock(BinaryMessenger.class));
+    when(flutterPluginBinding.getApplicationContext()).thenReturn(mockContext);
+    when(flutterPluginBinding.getTextureRegistry()).thenReturn(mock(TextureRegistry.class));
+    when(activityPluginBinding.getActivity()).thenReturn(mockActivity);
+
+    final CameraAndroidCameraxPlugin plugin = new CameraAndroidCameraxPlugin();
+    plugin.onAttachedToEngine(flutterPluginBinding);
+    plugin.onAttachedToActivity(activityPluginBinding);
+    plugin.onDetachedFromActivity();
+
+    assertNotNull(plugin.proxyApiRegistrar);
+    assertEquals(plugin.proxyApiRegistrar.getContext(), mockContext);
+    assertNull(plugin.proxyApiRegistrar.getActivity());
+    assertNull(plugin.proxyApiRegistrar.getLifecycleOwner());
   }
 }

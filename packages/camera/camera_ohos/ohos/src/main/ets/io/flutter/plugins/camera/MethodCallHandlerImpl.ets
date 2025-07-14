@@ -401,6 +401,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
     let preset: string = call.argument('resolutionPreset');
     let enableAudio: boolean = call.argument('enableAudio');
 
+
     const dartMessenger: DartMessenger =
       new DartMessenger(this.messenger, this.textureId);
     const cameraProperties: CameraProperties =
@@ -415,7 +416,8 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         dartMessenger,
         cameraProperties,
         resolutionPreset,
-        enableAudio);
+        enableAudio,
+        this.cameraPermissions);
 
     const reply: HashMap<String, Object> = new HashMap();
     reply.set('cameraId', this.textureId);

@@ -22,17 +22,19 @@ import PlatformViewFactory from '@ohos/flutter_ohos/src/main/ets/plugin/platform
 import common from '@ohos.app.ability.common';
 import "@ohos/flutter_ohos/src/main/ets/component/FlutterComponent"
 import { CameraPermissions } from './CameraPermissions';
+import { CameraApi } from './Messages';
+import { CameraApiImpl } from './CameraApiImpl';
 
 export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   private TAG: string = 'CameraPlugin';
   private flutterPluginBinding: FlutterPluginBinding | null = null;
   private methodCallHandler: MethodCallHandlerImpl | null = null;
   private textureRegistry : TextureRegistry  | null = null
-
-
+  private cameraApiImpl: CameraApiImpl | null = null;
 
   constructor() {
   }
+
 
   getUniqueClassName(): string {
     return this.TAG;
@@ -40,7 +42,7 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
     this.flutterPluginBinding = binding;
-    this.textureRegistry =  binding.getTextureRegistry();
+    this.textureRegistry = binding.getTextureRegistry();
   }
 
   onDetachedFromEngine(binding: FlutterPluginBinding): void {
@@ -48,19 +50,31 @@ export default class CameraPlugin implements FlutterPlugin, AbilityAware {
   }
 
   onAttachedToAbility(binding: AbilityPluginBinding): void {
-    if (this.flutterPluginBinding != null) {
 
+    if (this.flutterPluginBinding != null) {
       this.methodCallHandler = new MethodCallHandlerImpl(binding.getAbility(),
         this.flutterPluginBinding.getBinaryMessenger(), new CameraPermissions(), this.flutterPluginBinding.getTextureRegistry());
+      
+      // Fix: Add the third parameter (TextureRegistry)
+      const applicationContext = binding.getAbility().context.getApplicationContext();
+      this.cameraApiImpl = new CameraApiImpl(
+        binding.getAbility(),
+        this.flutterPluginBinding.getBinaryMessenger(),
+        this.flutterPluginBinding.getTextureRegistry()
+      );
+      
+      CameraApi.setUp(this.flutterPluginBinding.getBinaryMessenger(), this.cameraApiImpl);
     }
   }
 
   onDetachedFromAbility(): void {
+    if (this.cameraApiImpl != null) {
+      CameraApi.setUp(this.flutterPluginBinding!.getBinaryMessenger(), null);
+      this.cameraApiImpl = null;
+    }
     if (this.methodCallHandler != null) {
       this.methodCallHandler.stopListening();
       this.methodCallHandler = null;
     }
   }
-
-
 }

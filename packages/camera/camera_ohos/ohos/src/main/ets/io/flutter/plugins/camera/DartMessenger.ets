@@ -24,13 +24,16 @@ enum CameraEventType {
 }
 
 export class DartMessenger {
-  cameraChannel: MethodChannel;
-  deviceChannel: MethodChannel;
+  private binaryMessenger: BinaryMessenger;
+  private cameraChannel: MethodChannel;
+  private deviceChannel: MethodChannel;
 
-  constructor(messenger: BinaryMessenger, cameraId: Number) {
-    this.cameraChannel =
-      new MethodChannel(messenger, "plugins.flutter.io/camera_ohos/camera" + cameraId);
-    this.deviceChannel = new MethodChannel(messenger, "plugins.flutter.io/camera_ohos/fromPlatform");
+  constructor(messenger: BinaryMessenger, textureId?: number) {
+    this.binaryMessenger = messenger;
+    // 初始化相机事件通道
+    this.cameraChannel = new MethodChannel(messenger, `flutter.io/cameraPlugin/camera${textureId || ''}`);
+    // 初始化设备事件通道
+    this.deviceChannel = new MethodChannel(messenger, 'flutter.io/cameraPlugin/device');
   }
 
   sendDeviceOrientationChangeEvent(orientation: DeviceOrientation) {
@@ -96,5 +99,9 @@ export class DartMessenger {
     errorMessage?: string,
     errorDetails?: Object) {
     result.error(errorCode, errorMessage, errorDetails);
+  }
+
+  getBinaryMessenger(): BinaryMessenger {
+    return this.binaryMessenger;
   }
 }

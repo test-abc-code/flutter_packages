@@ -13,11 +13,16 @@ import { Rect } from '@ohos.application.AccessibilityExtensionAbility';
 export class CameraPropertiesImpl implements CameraProperties {
   // private cameraCharacteristics: CameraCharacteristics; //ohos没有对应实现，需要通过cameraDevice去找
   private cameraName: string;
-  private cameraDevice: camera.CameraDevice;
+  private cameraDevice: camera.CameraDevice | null;
 
   constructor(cameraName: string, cameraManager: camera.CameraManager) {
     this.cameraName = cameraName;
     this.cameraDevice = CameraUtils.getCameraDevice(cameraName, cameraManager);
+    
+    // 如果获取相机设备失败，抛出错误
+    if (!this.cameraDevice) {
+      throw new Error(`无法获取相机设备: ${cameraName}`);
+    }
   }
 
   getSensorInfoActiveArraySize(): Rect {

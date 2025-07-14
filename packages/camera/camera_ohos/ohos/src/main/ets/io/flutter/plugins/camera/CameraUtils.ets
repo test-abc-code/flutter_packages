@@ -22,12 +22,14 @@ const CameraDeviceMap = (cameraManager: camera.CameraManager): HashMap<string, c
   try {
     let cameras: Array<camera.CameraDevice> = [];
     cameras = cameraManager.getSupportedCameras();
+    
     for (let element of cameras) {
+    
       deviceMap.set(element.cameraId, element);
     }
   } catch (error) {
     let err = error as BusinessError;
-    console.error(`The getSupportedCameras call failed. error code: ${err.code}`);
+  
   }
   return deviceMap;
 }
@@ -41,8 +43,22 @@ export class CameraUtils {
     return camera.getCameraManager(context);
   }
 
-  static getCameraDevice(cameraId: string, cameraManager: camera.CameraManager): camera.CameraDevice {
-    return CameraDeviceMap(cameraManager).get(cameraId);
+  static getCameraDevice(cameraId: string, cameraManager: camera.CameraManager): camera.CameraDevice | null {
+    try {
+      const deviceMap = CameraDeviceMap(cameraManager);
+      const device = deviceMap.get(cameraId);
+      
+      if (!device) {
+        
+        return null;
+      }
+      
+  
+      return device;
+    } catch (error) {
+  
+      return null;
+    }
   }
 
   static getCameraInput(cameraDevice: camera.CameraDevice | undefined, cameraManager: camera.CameraManager): camera.CameraInput | undefined {
