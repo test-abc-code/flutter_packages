@@ -15,9 +15,12 @@ import userAuth from '@ohos.userIAM.userAuth';
 import { AuthenticationHelper } from './AuthenticationHelper';
 import screenLock from '@ohos.screenLock';
 import { BusinessError } from '@ohos.base';
+import { LocalAuthApi } from './Messages';
+import { LocalAuthApiImpl } from './LocalAuthApiImpl';
 
 const TAG = "LocalAuthPlugin";
 const CHANNEL_NAME = "plugins.flutter.io/local_auth_ohos";
+
 
 /**
  * Flutter plugin providing access to local authentication.
@@ -29,8 +32,9 @@ let authInProgress: boolean = false;
 export default class LocalAuthPlugin implements FlutterPlugin, AbilityAware, MethodCallHandler {
   private authHelper: AuthenticationHelper | null = null;
   private abilityPluginBinding: AbilityPluginBinding | null = null;
-
+  private flutterPluginBinding: FlutterPluginBinding | null = null; // Add this line
   private channel: MethodChannel | null = null;
+  private localAuthApiImpl: LocalAuthApiImpl | null = null;
 
   getUniqueClassName(): string {
     return "LocalAuthPlugin";
@@ -39,18 +43,33 @@ export default class LocalAuthPlugin implements FlutterPlugin, AbilityAware, Met
   onAttachedToAbility(binding: AbilityPluginBinding) {
     this.abilityPluginBinding = binding;
     this.channel?.setMethodCallHandler(this);
+
+    this.localAuthApiImpl = new LocalAuthApiImpl(this.abilityPluginBinding);
+
+    if (this.flutterPluginBinding) {
+      LocalAuthApi.setup(this.flutterPluginBinding.getBinaryMessenger(), this.localAuthApiImpl);
+    }
   }
 
   onDetachedFromAbility() {
+    // 清理 Pigeon API
+    if (this.flutterPluginBinding) {
+      LocalAuthApi.setup(this.flutterPluginBinding.getBinaryMessenger(), null);
+    }
+    this.localAuthApiImpl = null;
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
     Log.d(TAG, 'onAttachedToEngine local auth')
+    this.flutterPluginBinding = binding; // Store the FlutterPluginBinding
     this.channel = new MethodChannel(binding.getBinaryMessenger(), CHANNEL_NAME);
     this.channel.setMethodCallHandler(this);
   }
 
   onDetachedFromEngine(binding: FlutterPluginBinding): void {
+    // 清理 Pigeon API
+    LocalAuthApi.setup(binding.getBinaryMessenger(), null);
+    this.flutterPluginBinding = null;
   }
 
   onMethodCall(call: MethodCall, result: MethodResult): void {

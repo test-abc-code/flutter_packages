@@ -1,3 +1,32 @@
+## NEXT
+
+* Updates README to indicate that Andoid SDK <21 is no longer supported.
+* Updates minimum supported SDK version to Flutter 3.27/Dart 3.6.
+
+## 2.3.0
+
+* Adds endorsed macOS support.
+
+## 2.2.0
+
+* Switches endorsed iOS implementation to `local_auth_darwin`.
+  * Clients directly importing `local_auth_ios` for auth strings should switch
+    dependencies and imports to `local_auth_darwin`. No other change is necessary.
+* Updates support matrix in README to indicate that iOS 11 is no longer supported.
+* Updates minimum supported SDK version to Flutter 3.16.6.
+
+## 2.1.8
+
+* Updates minimum required plugin_platform_interface version to 2.1.7.
+
+## 2.1.7
+
+* Adds pub topics to package metadata.
+* Updates minimum supported SDK version to Flutter 3.7/Dart 2.19.
+* Aligns Dart and Flutter SDK constraints.
+* Fixes stale ignore: prefer_const_constructors.
+* Updates minimum supported SDK version to Flutter 3.10/Dart 3.0.
+
 ## 2.1.6
 
 * Updates iOS minimum version in README.

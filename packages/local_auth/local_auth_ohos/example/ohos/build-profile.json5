@@ -1,6 +1,20 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\liwei\\.ohos\\config\\default_ohos_DCPUmvBxKXSFzRuE_kv8A45HuBjVoBpQNty2AVUwOxo=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BE4DC937AE7C5CB9DE2E4E5D26896303653EFFF2B27D0890D370C7F0B10597821FBA09E9717A861",
+          "profile": "C:\\Users\\liwei\\.ohos\\config\\default_ohos_DCPUmvBxKXSFzRuE_kv8A45HuBjVoBpQNty2AVUwOxo=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\liwei\\.ohos\\config\\default_ohos_DCPUmvBxKXSFzRuE_kv8A45HuBjVoBpQNty2AVUwOxo=.p12",
+          "storePassword": "0000001BD32615FCBDCBCB7F0CCF5CB80D47B584F4EDFEBAE29E454D23E0DB37DC6D1F176FE39C7E937274"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",

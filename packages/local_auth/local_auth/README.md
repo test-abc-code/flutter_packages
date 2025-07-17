@@ -1,6 +1,6 @@
 # local_auth
 
-<?code-excerpt path-base="excerpts/packages/local_auth_example"?>
+<?code-excerpt path-base="example/lib"?>
 
 This Flutter plugin provides means to perform local, on-device authentication of
 the user.
@@ -8,9 +8,9 @@ the user.
 On supported devices, this includes authentication with biometrics such as
 fingerprint or facial recognition.
 
-|             | Android   | iOS   | Windows     | Ohos                                    |
-| ----------- | --------- | ----- | ----------- | --------------------------------------- |
-| **Support** | SDK 16+\* | 11.0+ | Windows 10+ | [API 12+](../local_auth_ohos/README.md) |
+|             | Android   | iOS   | macOS  | Windows     |
+|-------------|-----------|-------|--------|-------------|
+| **Support** | SDK 21+\* | 12.0+ | 10.14+ | Windows 10+ |
 
 ## Usage
 
@@ -136,7 +136,7 @@ instance, to customize Android and iOS:
 <?code-excerpt "readme_excerpts.dart (CustomMessages)"?>
 ```dart
 import 'package:local_auth_android/local_auth_android.dart';
-import 'package:local_auth_ios/local_auth_ios.dart';
+import 'package:local_auth_darwin/local_auth_darwin.dart';
 // ···
     final bool didAuthenticate = await auth.authenticate(
         localizedReason: 'Please authenticate to show account balance',
@@ -200,7 +200,7 @@ app has not been updated to use Face ID.
 
 ## Android Integration
 
-\* The plugin will build and run on SDK 16+, but `isDeviceSupported()` will
+\* The plugin will build and run on SDK 21+, but `isDeviceSupported()` will
 always return false before SDK 23 (Android 6.0).
 
 ### Activity Changes
@@ -214,7 +214,7 @@ Note that `local_auth` requires the use of a `FragmentActivity` instead of an
 
     ```java
     import io.flutter.embedding.android.FlutterFragmentActivity;
-    
+
     public class MainActivity extends FlutterFragmentActivity {
         // ...
     }
@@ -224,7 +224,7 @@ Note that `local_auth` requires the use of a `FragmentActivity` instead of an
 
     ```kotlin
     import io.flutter.embedding.android.FlutterFragmentActivity
-    
+
     class MainActivity: FlutterFragmentActivity() {
         // ...
     }
@@ -281,18 +281,12 @@ the Android theme directly in `android/app/src/main/AndroidManifest.xml`:
 		<activity
 			...
 			android:theme="@style/Theme.AppCompat.DayNight"
-			...	
+			...
 		>
 		</activity>
 	</application>
 ...
 ```
-
-## OpenHarmony
-
-- [中文](../local_auth_ohos/README_CN.md)
-
-- [EN](../local_auth_ohos/README.md)
 
 ## Sticky Auth
 

@@ -20,7 +20,7 @@ import 'package:local_auth/local_auth.dart';
 
 // #docregion CustomMessages
 import 'package:local_auth_android/local_auth_android.dart';
-import 'package:local_auth_ios/local_auth_ios.dart';
+import 'package:local_auth_darwin/local_auth_darwin.dart';
 // #enddocregion CustomMessages
 
 void main() {
@@ -28,7 +28,7 @@ void main() {
 }
 
 class MyApp extends StatefulWidget {
-  const MyApp({Key? key}) : super(key: key);
+  const MyApp({super.key});
 
   @override
   State<MyApp> createState() => _MyAppState();
