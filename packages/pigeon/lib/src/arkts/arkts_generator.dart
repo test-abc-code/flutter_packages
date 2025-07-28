@@ -1,12 +1,23 @@
-// Copyright 2013 The Flutter Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+/*
+ * Copyright (C) 2024 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 import '../ast.dart';
 import '../functional.dart';
 import '../generator.dart';
 import '../generator_tools.dart';
-import 'pigeon_lib.dart' show TaskQueueType;
+import '../types/task_queue.dart' show TaskQueueType;
 
 /// Documentation open symbol.
 const String _docCommentPrefix = '/*';
@@ -17,6 +28,16 @@ const String _docCommentContinuation = '* ';
 /// Documentation close symbol.
 const String _docCommentSuffix = '*/';
 
+/// The standard codec for Flutter, used for any non custom codecs and extended for custom codecs.
+const String _codecName = 'PigeonCodec';
+const String _overflowClassName = '${classNamePrefix}CodecOverflow';
+// Used to create classes with type number rather than long.
+const String _forceInt = '${varNamePrefix}forceInt';
+
+///Enum companion suffix
+const String _enumCompanionSuffix = 'Enum';
+const String _string_Param_Suffix = 'Str';
+
 /// Documentation comment spec.
 const DocumentCommentSpecification _docCommentSpec =
     DocumentCommentSpecification(
@@ -25,12 +46,7 @@ const DocumentCommentSpecification _docCommentSpec =
   blockContinuationToken: _docCommentContinuation,
 );
 
-/// The standard codec for Flutter, used for any non custom codecs and extended for custom codecs.
-const String _standardMessageCodec = 'StandardMessageCodec';
-
-/// arkts参数
 class ArkTSOptions {
-  /// 构造
   const ArkTSOptions({
     this.copyrightHeader,
   });
@@ -43,7 +59,6 @@ class ArkTSOptions {
     return ArkTSOptions(copyrightHeader: copyrightHeader?.cast<String>());
   }
 
-  /// 转为map对象
   Map<String, Object> toMap() {
     final Map<String, Object> result = <String, Object>{
       if (copyrightHeader != null) 'copyrightHeader': copyrightHeader!,
@@ -58,14 +73,33 @@ class ArkTSOptions {
   }
 }
 
+/// Internal ArkTS options that extend InternalOptions.
+class InternalArkTSOptions extends InternalOptions {
+  const InternalArkTSOptions({
+    this.copyrightHeader,
+  });
+
+  final Iterable<String>? copyrightHeader;
+
+  /// Creates [InternalArkTSOptions] from [ArkTSOptions].
+  static InternalArkTSOptions fromArkTSOptions(
+    ArkTSOptions options, {
+    required String arkTSOut,
+  }) {
+    return InternalArkTSOptions(
+      copyrightHeader: options.copyrightHeader,
+    );
+  }
+}
+
 /// arkts code generator
-class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
+class ArkTSGenerator extends StructuredGenerator<InternalArkTSOptions> {
   /// Instantiates a ArkTS Generator.
   const ArkTSGenerator();
 
   @override
   void writeFilePrologue(
-      ArkTSOptions generatorOptions, Root root, Indent indent,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent,
       {required String dartPackageName}) {
     if (generatorOptions.copyrightHeader != null) {
       indent.writeln('/*');
@@ -75,7 +109,8 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
   }
 
   @override
-  void writeFileImports(ArkTSOptions generatorOptions, Root root, Indent indent,
+  void writeFileImports(
+      InternalArkTSOptions generatorOptions, Root root, Indent indent,
       {required String dartPackageName}) {
     indent.writeln(
         "import StandardMessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/StandardMessageCodec';");
@@ -90,10 +125,9 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
     indent.newln();
   }
 
-  /// 输出枚举
   @override
   void writeEnum(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
     Enum anEnum, {
@@ -106,10 +140,13 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
           .toUpperCase();
     }
 
+    const List<String> generatedEnumMessages = <String>[
+      ' Generated enum from Pigeon that represents data sent in messages.'
+    ];
     indent.newln();
     addDocumentationComments(
-        indent, anEnum.documentationComments, _docCommentSpec);
-
+        indent, anEnum.documentationComments, _docCommentSpec,
+        generatorComments: generatedEnumMessages);
     indent.write('export enum ${anEnum.name} ');
     indent.addScoped('{', '}', () {
       enumerate(anEnum.members, (int index, final EnumMember member) {
@@ -119,11 +156,27 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
             '${camelToSnake(member.name)}${index == anEnum.members.length - 1 ? '' : ','}');
       });
     });
+    const List<String> generatedEnumCompanionMessages = <String>[
+      '''
+ Generated enum Companion class from Pigeon that represents data sent 
+   in messages.Do not delete otherwise enum type data transfer will be failed'''
+    ];
+    indent.newln();
+    addDocumentationComments(
+        indent, anEnum.documentationComments, _docCommentSpec,
+        generatorComments: generatedEnumCompanionMessages);
+    indent.write('export class ${anEnum.name}$_enumCompanionSuffix ');
+    indent.addScoped('{', '}', () {
+      indent.writeln('index: string|null = null;');
+      indent.addScoped('\tconstructor(index: string){', '}', () {
+        indent.writeln('this.index = index;');
+      });
+    });
   }
 
   @override
-  void writeDataClass(
-      ArkTSOptions generatorOptions, Root root, Indent indent, Class klass,
+  void writeDataClass(InternalArkTSOptions generatorOptions, Root root,
+      Indent indent, Class klass,
       {required String dartPackageName}) {
     final Set<String> customClassNames =
         root.classes.map((Class x) => x.name).toSet();
@@ -141,7 +194,8 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
     indent.write('export class ${klass.name} ');
     indent.addScoped('{', '}', () {
       for (final NamedType field in getFieldsInSerializationOrder(klass)) {
-        _writeClassField(generatorOptions, root, indent, field);
+        //for里面这里不一样，可能需要改造
+        _writeClassField(generatorOptions, indent, field);
         indent.newln();
       }
 
@@ -151,8 +205,6 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
         root,
         indent,
         klass,
-        customClassNames,
-        customEnumNames,
         dartPackageName: dartPackageName,
       );
       writeClassDecode(
@@ -160,28 +212,77 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
         root,
         indent,
         klass,
-        customClassNames,
-        customEnumNames,
         dartPackageName: dartPackageName,
       );
     });
   }
 
-  void _writeClassField(ArkTSOptions generatorOptions, Root root, Indent indent,
-      NamedType field) {
-    final HostDatatype hostDatatype = getFieldHostDatatype(field, root.classes,
-        root.enums, (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
-    indent.writeln('private ${field.name}: ${hostDatatype.datatype};');
-    indent.newln();
-    indent.write('${_makeGetter(field)}(): ${hostDatatype.datatype} ');
+  void _writeClassField(
+    InternalArkTSOptions generatorOptions,
+    Indent indent,
+    NamedType field, {
+    bool isPrimitive = false,
+  }) {
+    final HostDatatype hostDatatype = getFieldHostDatatype(
+        field, (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
+    if (field.type.isEnum) {
+      indent.writeln('private ${field.name}?: ${hostDatatype.datatype};');
+      indent.newln();
+      indent.writeScoped(
+          'public ${_makeSetter(field)}(${field.name}:${hostDatatype.datatype}):void {',
+          '}', () {
+        indent.writeln('this.${field.name} = ${field.name};');
+      });
+      indent.newln();
+      indent.write(
+          '${_makeGetter(field)}(): ${hostDatatype.datatype} | undefined');
+      indent.addScoped('{', '}', () {
+        indent.writeln('return this.${field.name};');
+      });
+    } else {
+      indent.writeln('private ${field.name}?: ${hostDatatype.datatype};');
+      indent.newln();
+      indent.writeScoped(
+          'public ${_makeSetter(field)}(${field.name}:${hostDatatype.datatype}):void {',
+          '}', () {
+        indent.writeln('this.${field.name} = ${field.name};');
+      });
+      indent.newln();
+      indent.write(
+          '${_makeGetter(field)}(): ${hostDatatype.datatype} | undefined');
+      indent.addScoped('{', '}', () {
+        indent.writeln('return this.${field.name};');
+      });
+    }
+  }
+
+  void _writeDataClassSignature(
+    InternalArkTSOptions generatorOptions,
+    Indent indent,
+    Class classDefinition,
+    void Function() dataClassBody, {
+    bool private = false,
+  }) {
+    indent.write(
+        '${private ? 'private' : 'public'} static final class ${classDefinition.name} ');
     indent.addScoped('{', '}', () {
-      indent.writeln('return this.${field.name};');
+      for (final NamedType field
+          in getFieldsInSerializationOrder(classDefinition)) {
+        _writeClassField(
+          generatorOptions,
+          indent,
+          field,
+          isPrimitive: field.type.baseName == _forceInt,
+        );
+        indent.newln();
+      }
+      dataClassBody();
     });
   }
 
   // 构造函数
   void _writeClassBuilder(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
     Class klass,
@@ -192,7 +293,11 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
       for (final NamedType element in klass.fields) {
         final String type = _arkTSTypeForDartType(element.type);
         final String name = getSafeConstructorArgument(element.name);
-        argSignature.add('$name: $type');
+        if (element.type.isEnum) {
+          argSignature.add('$name?: $type');
+        } else {
+          argSignature.add('$name?: $type');
+        }
       }
     }
     indent.add('(${argSignature.join(', ')}) ');
@@ -204,21 +309,12 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
     });
   }
 
-  /// 编写dataclass的tolist()方法
-  /// toList(): Object[]{
-  ///	  let arr: Object[] = new Array();
-  ///	  arr.push(field1);
-  ///	  arr.push(field2);
-  ///	  return arr;
-  /// }
   @override
   void writeClassEncode(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
-    Class klass,
-    Set<String> customClassNames,
-    Set<String> customEnumNames, {
+    Class klass, {
     required String dartPackageName,
   }) {
     indent.newln();
@@ -227,74 +323,77 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
       indent.writeln('let arr: Object[] = new Array();');
       for (final NamedType field in getFieldsInSerializationOrder(klass)) {
         final String fieldName = field.name;
-        final HostDatatype hostDatatype = getFieldHostDatatype(
-            field,
-            root.classes,
-            root.enums,
-            (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
-        if (!hostDatatype.isBuiltin &&
-            customClassNames.contains(field.type.baseName)) {
-          indent.writeln('''
-if (this.$fieldName instanceof Array) {
-      arr.push(this.$fieldName);
-    } else {
-      arr.push(this.$fieldName.toList());
-    }''');
+        if (field.type.isEnum) {
+          indent.writeScoped('if(this.$fieldName !==undefined){', '}', () {
+            indent.writeln(
+                'const $fieldName$_string_Param_Suffix = ${field.type.baseName}[this.$fieldName as number];');
+            indent.writeln(
+                'arr.push(new ${field.type.baseName}$_enumCompanionSuffix($fieldName$_string_Param_Suffix));');
+          });
         } else {
-          indent.writeln('arr.push(this.$fieldName);');
+          indent.writeScoped('if(this.$fieldName !==undefined){', '}', () {
+            indent.writeln('arr.push(this.$fieldName);');
+          });
         }
       }
       indent.writeln('return arr;');
     });
   }
 
-  /// 编写dataclass的fromlist方法
-  /// fromList(arr: Object[]):Class {
-  /// 	let instance: Class = new Class(arr[0] as xxx,arr[1] as  xxx);
-  /// 	return instance;
-  /// }
   @override
   void writeClassDecode(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
-    Class klass,
-    Set<String> customClassNames,
-    Set<String> customEnumNames, {
+    Class klass, {
     required String dartPackageName,
   }) {
     indent.newln();
     indent.write('static fromList(arr: Object[]): ${klass.name} ');
     indent.addScoped('{', '}', () {
-      indent.write('let instance: ${klass.name} = new ${klass.name}(');
-      for (int i = 0; i < klass.fields.length; i++) {
-        final NamedType field = klass.fields[i];
-        if (customEnumNames.contains(field.type.baseName)) {
-          indent.add(
-              '${field.type.baseName}[${field.type.baseName}[arr[$i] as number]]');
-        } else if (customClassNames.contains(field.type.baseName)) {
-          indent.add('arr[$i] instanceof Array ? ${field.type.baseName}.fromList(arr[$i] as Object[]) : null');
+      const String result = 'pigeonResult';
+      indent.writeln('let $result: ${klass.name} = new ${klass.name}();');
+
+      enumerate(getFieldsInSerializationOrder(klass),
+          (int index, final NamedType field) {
+        final String fieldVariable = field.name;
+        final String setter = _makeSetter(field);
+        if (field.type.isEnum) {
+          indent.writeln(
+              'const $fieldVariable$_string_Param_Suffix: string = arr[$index]! as string;');
+          indent.writeln(
+              '$result.$setter(${field.type.baseName}[$fieldVariable$_string_Param_Suffix]);');
         } else {
-          final String type = _arkTSTypeForDartType(field.type);
-          indent.add('arr[$i] as $type');
+          indent.writeln('let $fieldVariable: Object = arr[$index];');
+          indent.writeln(
+              '$result.$setter(${_castObject(field, fieldVariable)});');
         }
-        if (i != klass.fields.length - 1) {
-          indent.add(', ');
-        }
-      }
-      indent.add(');');
-      indent.newln();
-      indent.writeln('return instance;');
+      });
+      indent.writeln('return ${result};');
     });
+  }
+
+  String _makeSetter(NamedType field) {
+    final String uppercased =
+        field.name.substring(0, 1).toUpperCase() + field.name.substring(1);
+    return 'set$uppercased';
+  }
+
+  /// Casts variable named [varName] to the correct host datatype for [field].
+  /// This is for use in codecs where we may have a map representation of an
+  /// object.
+  String _castObject(NamedType field, String varName) {
+    final HostDatatype hostDatatype = getFieldHostDatatype(
+        field, (TypeDeclaration x) => _arkTSTypeForDartType(x));
+    return _cast(varName, artTSType: hostDatatype.datatype);
   }
 
   @override
   void writeFlutterApi(
-      ArkTSOptions generatorOptions, Root root, Indent indent, Api api,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent, Api api,
       {required String dartPackageName}) {
-    assert(api.location == ApiLocation.flutter);
-    if (getCodecClasses(api, root).isNotEmpty) {
-      _writeCodec(indent, api, root);
+    String getSafeArgumentExpression(int count, NamedType argument) {
+      return '${_getArgumentName(count, argument)}Arg';
     }
 
     const List<String> generatedMessages = <String>[
@@ -304,59 +403,52 @@ if (this.$fieldName instanceof Array) {
         generatorComments: generatedMessages);
 
     indent.write('export class ${api.name} ');
+
+    ///MessageFlutterApi
     indent.addScoped('{', '}', () {
       indent.writeln('binaryMessenger: BinaryMessenger;');
       indent.newln();
+
       indent.write('constructor(binaryMessenger: BinaryMessenger) ');
       indent.addScoped('{', '}', () {
         indent.writeln('this.binaryMessenger = binaryMessenger;');
       });
 
       indent.newln();
-      final String codecName = _getCodecName(api);
+
+      ///final String codecName = _getCodecName(api);
       indent.writeln('/** The codec used by ${api.name}. */');
       indent.write('static getCodec(): MessageCodec<Object> ');
       indent.addScoped('{', '}', () {
-        indent.write('return ');
-        if (getCodecClasses(api, root).isNotEmpty) {
-          indent.addln('$codecName.INSTANCE;');
-        } else {
-          indent.addln('new $_standardMessageCodec();');
-        }
+        indent.writeln('return $_codecName.INSTANCE;');
       });
 
       indent.newln();
 
-      /// Returns an argument name that can be used in a context where it is possible to collide
-      /// and append `.index` to enums.
-      String getEnumSafeArgumentExpression(int count, NamedType argument) {
-        if (isEnum(root, argument.type)) {
-          return argument.type.isNullable
-              ? '${_getArgumentName(count, argument)}Arg == null ? null : ${_getArgumentName(count, argument)}Arg.index'
-              : '${_getArgumentName(count, argument)}Arg.index';
-        }
-        return '${_getArgumentName(count, argument)}Arg';
-      }
-
       for (final Method func in api.methods) {
-        final String channelName = makeChannelName(api, func, dartPackageName);
         final String returnType = func.returnType.isVoid
             ? 'void'
             : _arkTSTypeForDartType(func.returnType);
         String sendArgument;
         addDocumentationComments(
             indent, func.documentationComments, _docCommentSpec);
-        if (func.arguments.isEmpty) {
+        if (func.parameters.isEmpty) {
           indent.write('${func.name}(callback: Reply<$returnType>):void ');
           sendArgument = 'null';
         } else {
-          final Iterable<String> argTypes = func.arguments
+          final Iterable<String> argTypes = func.parameters
               .map((NamedType e) => _arkTSTypeForDartType(e.type));
           final Iterable<String> argNames =
-              indexMap(func.arguments, _getSafeArgumentName);
+              indexMap(func.parameters, _getSafeArgumentName);
           final Iterable<String> enumSafeArgNames =
-              indexMap(func.arguments, getEnumSafeArgumentExpression);
-          sendArgument = '[${argNames.join(', ')}]';
+              indexMap(func.parameters, getSafeArgumentExpression);
+
+          if (func.parameters.length == 1) {
+            sendArgument = '[${enumSafeArgNames.first}]';
+          } else {
+            sendArgument = '[${enumSafeArgNames.join(', ')}]';
+          }
+
           final String argsSignature =
               map2(argTypes, argNames, (String x, String y) => '$y: $x')
                   .join(',');
@@ -365,36 +457,79 @@ if (this.$fieldName instanceof Array) {
         }
         indent.addScoped('{', '}', () {
           const String channel = 'channel';
+          indent.writeln(
+              'const channelName: string = \'${makeChannelName(api, func, dartPackageName)}\';');
           indent.writeln('let $channel: BasicMessageChannel<Object> = ');
           indent.nest(2, () {
             indent.writeln('new BasicMessageChannel<Object>(');
             indent.nest(2, () {
               indent.writeln(
-                  'this.binaryMessenger, "$channelName", ${api.name}.getCodec());');
+                  'this.binaryMessenger, channelName, ${api.name}.getCodec());');
             });
           });
           indent.writeln('$channel.send(');
+
           indent.nest(2, () {
             indent.writeln('$sendArgument,');
             indent.write('channelReply => ');
-            if (func.returnType.isVoid) {
-              indent.addln('callback.reply(null));');
-            } else {
-              indent.addScoped('{', '});', () {
+
+            indent.addScoped('{', '});', () {
+              indent.writeScoped('if (Array.isArray(channelReply)) {', '} ',
+                  () {
                 const String output = 'output';
-                if (func.returnType.baseName == 'number') {
+
+                indent.writeln(
+                    'let listReply: Object[] = channelReply as Object[] ;');
+                indent.writeScoped('if (listReply.length > 1) {', '} ', () {
                   indent.writeln(
-                      'let $output: $returnType = channelReply == null ? null : channelReply as number;');
-                } else if (isEnum(root, func.returnType)) {
+                      'let arrFirst:$returnType = listReply[0] as string;');
                   indent.writeln(
-                      'let $output: $returnType = channelReply == null ? null : $returnType[channelReply as number];');
-                } else {
+                      'let arrSecond:$returnType = listReply[1] as string;');
                   indent.writeln(
-                      'let $output: $returnType = ${_cast('channelReply', artTSType: returnType)};');
+                      'let arrThird:$returnType = listReply[2] as string;');
+                  String replyArr =
+                      '\'FlutterError:{"code":\'+arrFirst+\',"name":\'+arrSecond+\',"message":\'+arrThird+\'}\';';
+                  indent.writeln('let replyArr:$returnType = $replyArr');
+                  indent.writeln('callback.reply(replyArr);');
+                }, addTrailingNewline: false);
+
+                if (!func.returnType.isVoid) {
+                  indent.addScoped('else if (listReply[0] == null) {', '} ',
+                      () {
+                    String replyNull =
+                        'FlutterError:{"code":null-error,"name":Flutter api returned null value for non-null return value.,"message":}';
+                    indent
+                        .writeln('let replyNull:$returnType = \'$replyNull\'');
+                    indent.writeln('callback.reply(replyNull);');
+                  }, addTrailingNewline: false);
                 }
-                indent.writeln('callback.reply($output);');
+
+                indent.addScoped('else {', '}', () {
+                  if (func.returnType.isVoid) {
+                    indent.writeln('callback.reply();');
+                  } else {
+                    const String output = 'output';
+                    final String outputExpression;
+                    if (func.returnType.baseName == 'number') {
+                      outputExpression =
+                          'listReply[0] == null ? null : (listReply[0] as number).valueOf();';
+                    } else {
+                      outputExpression =
+                          '${_cast('listReply[0]', artTSType: returnType)};';
+                    }
+                    indent
+                        .writeln('let $output:$returnType = $outputExpression');
+                    indent.writeln('callback.reply($output);');
+                  }
+                });
+              }, addTrailingNewline: false);
+              indent.addScoped(' else {', '} ', () {
+                String connErr =
+                    'FlutterError:{"code":channel-error,"name":Unable to establish connection on channel:channelName,"message":.}';
+                indent.writeln('let connErr:$returnType = \'$connErr\'');
+                indent.writeln('callback.reply(connErr);');
               });
-            }
+            });
           });
         });
       }
@@ -403,14 +538,15 @@ if (this.$fieldName instanceof Array) {
 
   @override
   void writeApis(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
   }) {
     if (root.apis.any((Api api) =>
-        api.location == ApiLocation.host &&
-        api.methods.any((Method it) => it.isAsynchronous))) {
+        api is AstHostApi &&
+            api.methods.any((Method it) => it.isAsynchronous) ||
+        api is AstFlutterApi)) {
       indent.newln();
       _writeResultInterface(indent);
     }
@@ -418,14 +554,11 @@ if (this.$fieldName instanceof Array) {
         dartPackageName: dartPackageName);
   }
 
+  /// public interface ExampleHostApi
   @override
   void writeHostApi(
-      ArkTSOptions generatorOptions, Root root, Indent indent, Api api,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent, Api api,
       {required String dartPackageName}) {
-    assert(api.location == ApiLocation.host);
-    if (getCodecClasses(api, root).isNotEmpty) {
-      _writeCodec(indent, api, root);
-    }
     const List<String> generatedMessages = <String>[
       ' Generated abstract class from Pigeon that represents a handler of messages from Flutter.'
     ];
@@ -437,20 +570,17 @@ if (this.$fieldName instanceof Array) {
       for (final Method method in api.methods) {
         _writeInterfaceMethod(generatorOptions, root, indent, api, method);
       }
-      final String codecName = _getCodecName(api);
+
+      ///final String codecName = _getCodecName(api);
       indent.writeln('/** The codec used by ${api.name}. */');
       indent.write('static getCodec(): MessageCodec<Object>');
       indent.addScoped('{', '}', () {
-        indent.write('return ');
-        if (getCodecClasses(api, root).isNotEmpty) {
-          indent.addln('$codecName.INSTANCE;');
-        } else {
-          indent.addln('new $_standardMessageCodec();');
-        }
+        indent.writeln('return $_codecName.INSTANCE;');
       });
 
       indent.writeln(
           '${_docCommentPrefix}Sets up an instance of `${api.name}` to handle messages through the `binaryMessenger`.$_docCommentSuffix');
+
       indent.write(
           'static setup(binaryMessenger: BinaryMessenger, api: ${api.name} | null): void ');
       indent.addScoped('{', '}', () {
@@ -472,7 +602,7 @@ if (this.$fieldName instanceof Array) {
   /// Example:
   ///   static void setup(BinaryMessenger binaryMessenger, Foo api) {...}
   void _writeMethodSetup(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
     Api api,
@@ -482,12 +612,6 @@ if (this.$fieldName instanceof Array) {
     final String channelName = makeChannelName(api, method, dartPackageName);
     indent.write('');
     indent.addScoped('{', '}', () {
-      String? taskQueue;
-      if (method.taskQueueType != TaskQueueType.serial) {
-        taskQueue = 'taskQueue';
-        indent.writeln(
-            'let taskQueue: TaskQueue = binaryMessenger.makeBackgroundTaskQueue();');
-      }
       indent.writeln('let channel: BasicMessageChannel<Object> =');
       indent.nest(2, () {
         indent.writeln('new BasicMessageChannel(');
@@ -503,28 +627,27 @@ if (this.$fieldName instanceof Array) {
         indent.nest(2, () {
           indent.write('onMessage(message: Object ,reply: Reply<Object> ) ');
           indent.addScoped('{', '} });', () {
-            String enumTag = '';
             final String returnType = method.returnType.isVoid
                 ? 'void'
                 : _arkTSTypeForDartType(method.returnType);
             final List<String> methodArgument = <String>[];
-            if (method.arguments.isNotEmpty) {
+            if (method.parameters.isNotEmpty) {
               indent.writeln(
                   'let args: Array<Object> = message as Array<Object>;');
-              enumerate(method.arguments, (int index, NamedType arg) {
-                final String argExpression =
+              enumerate(method.parameters, (int index, NamedType arg) {
+                String argExpression =
                     'args[$index] as ${_arkTSTypeForDartType(arg.type)}';
+                if (method.returnType.isEnum) {
+                  argExpression =
+                      'new ${_arkTSTypeForDartType(arg.type)}$_enumCompanionSuffix'
+                      '${'(args[$index] as string)'}';
+                }
                 methodArgument.add(argExpression);
               });
             }
             if (method.isAsynchronous) {
               final String resultValue =
                   method.returnType.isVoid ? 'null' : 'result';
-              if (isEnum(root, method.returnType)) {
-                enumTag = method.returnType.isNullable
-                    ? ' == null ? null : $resultValue.index'
-                    : '.index';
-              }
               const String resultName = 'resultCallback';
               indent.format('''
 class ResultImp implements Result<$returnType>{
@@ -549,11 +672,6 @@ let $resultName: Result<$returnType> = new ResultImp();
             if (method.isAsynchronous) {
               indent.writeln('$call;');
             } else {
-              // indent.writeln('let res: Array<Object> = [];');
-              // indent.writeln('let output: $returnType = $call;');
-              // indent.writeln('res[0] = output;');
-              // indent.writeln('reply.reply(res);');
-
               indent.writeln('let res: Array<Object> = [];');
               indent.write('try ');
               indent.addScoped('{', '}', () {
@@ -561,7 +679,14 @@ let $resultName: Result<$returnType> = new ResultImp();
                   indent.writeln('$call;');
                   indent.writeln('res.push(null);');
                 } else {
-                  indent.writeln('let output: $returnType = $call;');
+                  if (method.returnType.isEnum) {
+                    final String newCall =
+                        'api!.${method.name}(args[0] as $returnType).toString()';
+                    indent.writeln(
+                        'let output: $returnType$_enumCompanionSuffix = new $returnType$_enumCompanionSuffix($newCall);');
+                  } else {
+                    indent.writeln('let output: $returnType = $call;');
+                  }
                   indent.writeln('res.push(output);');
                 }
               });
@@ -586,80 +711,18 @@ let $resultName: Result<$returnType> = new ResultImp();
     });
   }
 
-  /// Writes the codec class that will be used by [api].
-  /// Example:
-  /// private static class FooCodec extends StandardMessageCodec {...}
-  void _writeCodec(Indent indent, Api api, Root root) {
-    assert(getCodecClasses(api, root).isNotEmpty);
-    final Iterable<EnumeratedClass> codecClasses = getCodecClasses(api, root);
-    final String codecName = _getCodecName(api);
-    indent.newln();
-    indent.write('class $codecName extends $_standardMessageCodec ');
-    indent.addScoped('{', '}', () {
-      indent.writeln('static INSTANCE: $codecName = new $codecName();');
-      indent.newln();
-      _writeGetByteMethoe(indent);
-      indent.newln();
-      indent.write(
-          'readValueOfType(type: number, buffer: ByteBuffer): ESObject ');
-      indent.addScoped('{', '}', () {
-        indent.write('switch (type) ');
-        indent.addScoped('{', '}', () {
-          for (final EnumeratedClass customClass in codecClasses) {
-            indent.writeln('case this.getByte(${customClass.enumeration}):');
-            indent.nest(1, () {
-              indent.writeln(
-                  'return ${customClass.name}.fromList(super.readValue(buffer));');
-            });
-          }
-          indent.writeln('default:');
-          indent.nest(1, () {
-            indent.writeln('return super.readValueOfType(type, buffer);');
-          });
-        });
-      });
-      indent.newln();
-      // todo 这里的解析，要更精确一点
-      indent
-          .write('writeValue(stream: ByteBuffer, value: ESObject): ESObject ');
-      indent.addScoped('{', '}', () {
-        bool firstClass = true;
-        for (final EnumeratedClass customClass in codecClasses) {
-          if (firstClass) {
-            indent.write('');
-            firstClass = false;
-          }
-          indent.add('if (value instanceof ${customClass.name}) ');
-          indent.addScoped('{', '} else ', () {
-            indent.writeln(
-                'stream.writeUint8(this.getByte(${customClass.enumeration}));');
-            indent.writeln(
-                'this.writeValue(stream, (value as ${customClass.name}).toList());');
-          }, addTrailingNewline: false);
-        }
-        indent.addScoped('{', '}', () {
-          indent.writeln('super.writeValue(stream, value);');
-        });
-      });
-    });
-    indent.newln();
-  }
-
-  /// Write a method in the interface.
-  /// Example:
-  ///   int add(int x, int y);
-  void _writeInterfaceMethod(ArkTSOptions generatorOptions, Root root,
+  void _writeInterfaceMethod(InternalArkTSOptions generatorOptions, Root root,
       Indent indent, Api api, final Method method) {
     final String returnType = method.isAsynchronous
         ? 'void'
         : _arkTSTypeForDartType(method.returnType);
 
     final List<String> argSignature = <String>[];
-    if (method.arguments.isNotEmpty) {
+    if (method.parameters.isNotEmpty) {
       final Iterable<String> argTypes =
-          method.arguments.map((NamedType e) => _arkTSTypeForDartType(e.type));
+          method.parameters.map((NamedType e) => _arkTSTypeForDartType(e.type));
       final Iterable<String> argNames =
-          method.arguments.map((NamedType e) => e.name);
+          method.parameters.map((NamedType e) => e.name);
       argSignature
           .addAll(map2(argTypes, argNames, (String argType, String argName) {
         return '$argName: $argType ';
@@ -708,7 +771,7 @@ let $resultName: Result<$returnType> = new ResultImp();
       indent.writeln('public stack?: string;');
       indent.newln();
       indent.writeln(
-          'constructor(code: string, name: string,  message: string, stack: string) ');
+          'constructor(code: string, name: string,  message: string, stack?: string) ');
       indent.writeScoped('{', '}', () {
         indent.writeln('this.code = code;');
         indent.writeln('this.name = name;');
@@ -736,6 +799,15 @@ function wrapError(error: Error): Array<Object> {
 }''');
   }
 
+  void _writeCreateConnectionError(Indent indent) {
+    indent.writeScoped(
+        'function createConnectionError(channelName: string ): FlutterError {',
+        '}', () {
+      indent.writeln(
+          'return new FlutterError("channel-error",  "Unable to establish connection on channel: " + channelName + ".", "");');
+    });
+  }
+
   void _writeGetByteMethoe(Indent indent) {
     indent.format('''
 getByte(n: number): number {
@@ -747,34 +819,44 @@ getByte(n: number): number {
 
   @override
   void writeGeneralUtilities(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
   }) {
+    final bool hasHostApi = root.apis
+        .whereType<AstHostApi>()
+        .any((Api api) => api.methods.isNotEmpty);
+    final bool hasFlutterApi = root.apis
+        .whereType<AstFlutterApi>()
+        .any((Api api) => api.methods.isNotEmpty);
+
     indent.newln();
     _writeErrorClass(indent);
-    indent.newln();
-    _writeWrapError(indent);
-  }
 
-  /// Calculates the name of the codec that will be generated for [api].
-  String _getCodecName(Api api) => '${api.name}Codec';
+    if (hasHostApi) {
+      indent.newln();
+      _writeWrapError(indent);
+    }
+    if (hasFlutterApi) {
+      indent.newln();
+
+      ///_writeCreateConnectionError(indent);
+    }
+  }
 
   /// Converts an expression that evaluates to an nullable int to an expression
   /// that evaluates to a nullable enum.
   String _intToEnum(String expression, String enumName, bool nullable) =>
       nullable
-          ? '$expression == null ? null : $enumName.values()[$expression]'
-          : '$enumName.values()[$expression]';
+          ? '$expression == null ? null : $enumName[$expression as number]'
+          : '$enumName[$expression as number]';
 
   String _getArgumentName(int count, NamedType argument) =>
       argument.name.isEmpty ? 'arg$count' : argument.name;
 
   String _getSafeArgumentName(int count, NamedType argument) =>
       '${_getArgumentName(count, argument)}Arg';
-
-  /// arkts方法参数如果是arguments，会与参数关键字冲突
   String getSafeConstructorArgument(String argument) {
     return (argument == 'arguments') ? 'argumentsArg' : argument;
   }
@@ -798,12 +880,10 @@ getByte(n: number): number {
   }
 
   /// Converts a [List] of [TypeDeclaration]s to a comma separated [String] to be
-  /// used in Java code.
   String _flattenTypeArguments(List<TypeDeclaration> args) {
     return args.map<String>(_arkTSTypeForDartType).join(', ');
   }
 
-  /// 泛型转换
   String _arkTSTypeForBuiltinGenericDartType(
     TypeDeclaration type,
     int numberTypeArguments,
@@ -827,6 +907,7 @@ getByte(n: number): number {
       'Int64List': 'number[]',
       'Float64List': 'number[]',
       'Object': 'Object',
+      _forceInt: 'number',
     };
     if (arkTSTypeForDartTypeMap.containsKey(type.baseName)) {
       return arkTSTypeForDartTypeMap[type.baseName];
@@ -837,5 +918,207 @@ getByte(n: number): number {
     } else {
       return null;
     }
+  }
+
+  @override
+  void writeGeneralCodec(
+      InternalArkTSOptions generatorOptions, Root root, Indent indent,
+      {required String dartPackageName}) {
+    final List<EnumeratedType> enumeratedTypes =
+        getEnumeratedTypes(root).toList();
+    void writeEncodeLogic(EnumeratedType customType) {
+      bool isEnum = customType.type == CustomTypes.customEnum;
+      final String nullCheck = customType.type == CustomTypes.customEnum
+          ? 'value == null ? null : '
+          : '';
+      String valueString = '';
+      if (isEnum) {
+        valueString = customType.enumeration < maximumCodecFieldKey
+            ? '$nullCheck${customType.name}[value.index as string]'
+            : 'wrap.toList()';
+      } else {
+        valueString = customType.enumeration < maximumCodecFieldKey
+            ? '$nullCheck(value as ${customType.name}).toList()'
+            : 'wrap.toList()';
+      }
+
+      final int enumeration = customType.enumeration < maximumCodecFieldKey
+          ? customType.enumeration
+          : maximumCodecFieldKey;
+      final bool isCustom = customType.type == CustomTypes.customClass;
+      if (isCustom) {
+        indent.add('if (value instanceof ${customType.name}) ');
+        indent.addScoped('{', '} else ', () {
+          if (customType.enumeration >= maximumCodecFieldKey) {
+            indent.writeln(
+                'let wrap:$_overflowClassName = new $_overflowClassName();');
+            indent.writeln(
+                'wrap.setType(${customType.enumeration - maximumCodecFieldKey});');
+
+            indent.writeln(
+                'wrap.setWrapped($nullCheck(value as ${customType.name}).toList());');
+          }
+          indent.writeln('stream.writeUint8(this.getByte(${enumeration}));');
+          indent.writeln('this.writeValue(stream, $valueString);');
+        }, addTrailingNewline: false);
+      } else {
+        indent.add(
+            'if (value instanceof ${customType.name}$_enumCompanionSuffix) ');
+        indent.addScoped('{', '} else ', () {
+          if (customType.enumeration >= maximumCodecFieldKey) {
+            indent.writeln(
+                'let wrap:$_overflowClassName = new $_overflowClassName();');
+            indent.writeln(
+                'wrap.setType(${customType.enumeration - maximumCodecFieldKey});');
+            indent.writeln(
+                'wrap.setWrapped($nullCheck(value as ${customType.name}).toList());');
+          }
+          indent.writeln('stream.writeUint8(this.getByte($enumeration));');
+          indent.writeln('this.writeValue(stream, $valueString);');
+        }, addTrailingNewline: false);
+      }
+    }
+
+    void writeDecodeLogic(EnumeratedType customType) {
+      indent.write('case this.getByte(${customType.enumeration}):');
+      if (customType.type == CustomTypes.customClass) {
+        indent.newln();
+        indent.nest(1, () {
+          indent.writeln(
+              'return ${customType.name}.fromList(super.readValue(buffer) as Object[]);');
+        });
+      } else if (customType.type == CustomTypes.customEnum) {
+        indent.addScoped(' {', '}', () {
+          indent.writeln('let value: Object= super.readValue(buffer);');
+          indent
+              .writeln('return ${_intToEnum('value', customType.name, true)};');
+        });
+      }
+    }
+
+    final EnumeratedType overflowClass = EnumeratedType(
+        _overflowClassName, maximumCodecFieldKey, CustomTypes.customClass);
+
+    if (root.requiresOverflowClass) {
+      _writeCodecOverflowUtilities(
+        generatorOptions,
+        root,
+        indent,
+        enumeratedTypes,
+        dartPackageName: dartPackageName,
+      );
+    }
+    indent.newln();
+    indent.write('class $_codecName extends StandardMessageCodec ');
+    indent.addScoped('{', '}', () {
+      indent.writeln(
+          'static readonly INSTANCE: $_codecName  = new $_codecName();');
+      indent.newln();
+      _writeGetByteMethoe(indent);
+
+      ///构造
+      indent.writeScoped('private constructor() {', '}', () {
+        indent.writeln('super();');
+      });
+      indent.newln();
+      indent.writeScoped(
+          'readValueOfType(type: number,  buffer: ByteBuffer): ESObject {', '}',
+          () {
+        indent.writeScoped('switch (type) {', '}', () {
+          for (final EnumeratedType customType in enumeratedTypes) {
+            if (customType.enumeration < maximumCodecFieldKey) {
+              writeDecodeLogic(customType);
+            }
+          }
+          if (root.requiresOverflowClass) {
+            writeDecodeLogic(overflowClass);
+          }
+          indent.writeln('default:');
+          indent.nest(1, () {
+            indent.writeln('return super.readValueOfType(type, buffer);');
+          });
+        });
+      });
+      indent.newln();
+      indent
+          .write('writeValue(stream: ByteBuffer , value: ESObject): ESObject');
+      indent.addScoped('{', '}', () {
+        indent.write('');
+        enumeratedTypes.forEach(writeEncodeLogic);
+        indent.addScoped('{', '}', () {
+          indent.writeln('super.writeValue(stream, value);');
+        });
+      });
+    });
+    indent.newln();
+  }
+
+  void _writeCodecOverflowUtilities(
+    InternalArkTSOptions generatorOptions,
+    Root root,
+    Indent indent,
+    List<EnumeratedType> types, {
+    required String dartPackageName,
+  }) {
+    final NamedType overflowInteration = NamedType(
+        name: 'type',
+        type: const TypeDeclaration(baseName: _forceInt, isNullable: false));
+    final NamedType overflowObject = NamedType(
+        name: 'wrapped',
+        type: const TypeDeclaration(baseName: 'Object', isNullable: true));
+    final List<NamedType> overflowFields = <NamedType>[
+      overflowInteration,
+      overflowObject,
+    ];
+    final Class overflowClass =
+        Class(name: _overflowClassName, fields: overflowFields);
+
+    _writeDataClassSignature(
+      generatorOptions,
+      indent,
+      overflowClass,
+      () {
+        writeClassEncode(
+          generatorOptions,
+          root,
+          indent,
+          overflowClass,
+          dartPackageName: dartPackageName,
+        );
+
+        indent.format('''
+static @Nullable Object fromList(@NonNull ArrayList<Object> ${varNamePrefix}list) {
+  $_overflowClassName wrapper = new $_overflowClassName();
+  wrapper.setType((int) ${varNamePrefix}list.get(0));
+  wrapper.setWrapped(${varNamePrefix}list.get(1));
+  return wrapper.unwrap();
+}
+''');
+
+        indent.writeScoped('@Nullable Object unwrap() {', '}', () {
+          indent.format('''
+if (wrapped == null) {
+  return null;
+}
+    ''');
+          indent.writeScoped('switch (type) {', '}', () {
+            for (int i = totalCustomCodecKeysAllowed; i < types.length; i++) {
+              indent.writeln('case ${i - totalCustomCodecKeysAllowed}:');
+              indent.nest(1, () {
+                if (types[i].type == CustomTypes.customClass) {
+                  indent.writeln(
+                      'return ${types[i].name}.fromList((ArrayList<Object>) wrapped);');
+                } else if (types[i].type == CustomTypes.customEnum) {
+                  indent.writeln(
+                      'return ${types[i].name}.values()[(int) wrapped];');
+                }
+              });
+            }
+          });
+          indent.writeln('return null;');
+        });
+      },
+      private: true,
+    );
   }
 }

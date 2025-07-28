@@ -8,7 +8,7 @@ import '../ast.dart';
 import '../functional.dart';
 import '../generator.dart';
 import '../generator_tools.dart';
-import '../types/task_queue.dart';
+import '../pigeon_lib.dart' show TaskQueueType;
 import 'templates.dart';
 
 /// Documentation open symbol.

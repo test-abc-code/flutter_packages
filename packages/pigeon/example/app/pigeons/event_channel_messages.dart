@@ -17,11 +17,6 @@ import 'package:pigeon/pigeon.dart';
   swiftOptions: SwiftOptions(
     includeErrorClass: false,
   ),
-  // Remove these lines:
-  // arktsOut: 'ohos/entry/src/main/ets/plugins/EventChannelMessages.g.ets',
-  // arktsOptions: ArktsOptions(
-  //   includeErrorClass: false,
-  // ),
   copyrightHeader: 'pigeons/copyright.txt',
   dartPackageName: 'pigeon_example_package',
 ))

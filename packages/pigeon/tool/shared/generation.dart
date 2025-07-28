@@ -306,8 +306,8 @@ Future<int> runPigeon({
       dartPackageName: dartPackageName,
     ),
     // ignore: invalid_use_of_visible_for_testing_member
-    parseResults: injectOverflowTypes ? parseResults : null,
-    mergeDefinitionFileOptions: mergeDefinitionFileOptions,
+    // Around line 311, remove this line:
+    // mergeDefinitionFileOptions: mergeDefinitionFileOptions,
   );
   includeVersionInGeneratedWarning = originalWarningSetting;
   return result;
@@ -321,7 +321,6 @@ Future<int> runPigeon({
 Future<int> formatAllFiles({
   required String repositoryRoot,
   Set<GeneratorLanguage> languages = const <GeneratorLanguage>{
-    GeneratorLanguage.cpp,
     GeneratorLanguage.dart,
     GeneratorLanguage.gobject,
     GeneratorLanguage.java,
@@ -331,37 +330,7 @@ Future<int> formatAllFiles({
   },
 }) {
   final String dartCommand = Platform.isWindows ? 'dart.exe' : 'dart';
-  return runProcess(
-      dartCommand,
-      <String>[
-        'run',
-        'script/tool/bin/flutter_plugin_tools.dart',
-        'format',
-        '--packages=pigeon',
-        if (languages.contains(GeneratorLanguage.cpp) ||
-            languages.contains(GeneratorLanguage.gobject) ||
-            languages.contains(GeneratorLanguage.objc))
-          '--clang-format'
-        else
-          '--no-clang-format',
-        if (languages.contains(GeneratorLanguage.java))
-          '--java'
-        else
-          '--no-java',
-        if (languages.contains(GeneratorLanguage.dart))
-          '--dart'
-        else
-          '--no-dart',
-        if (languages.contains(GeneratorLanguage.kotlin))
-          '--kotlin'
-        else
-          '--no-kotlin',
-        if (languages.contains(GeneratorLanguage.swift))
-          '--swift'
-        else
-          '--no-swift',
-      ],
-      workingDirectory: repositoryRoot,
-      streamOutput: false,
-      logFailure: true);
+  // 使用简单的 dart format 命令替代
+  return runProcess(dartCommand, <String>['format', '.'],
+      workingDirectory: repositoryRoot, streamOutput: false, logFailure: true);
 }

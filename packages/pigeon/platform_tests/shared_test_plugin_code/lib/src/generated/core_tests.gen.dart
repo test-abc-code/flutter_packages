@@ -12,24 +12,6 @@ import 'dart:typed_data' show Float64List, Int32List, Int64List, Uint8List;
 import 'package:flutter/foundation.dart' show ReadBuffer, WriteBuffer;
 import 'package:flutter/services.dart';
 
-PlatformException _createConnectionError(String channelName) {
-  return PlatformException(
-    code: 'channel-error',
-    message: 'Unable to establish connection on channel: "$channelName".',
-  );
-}
-
-List<Object?> wrapResponse(
-    {Object? result, PlatformException? error, bool empty = false}) {
-  if (empty) {
-    return <Object?>[];
-  }
-  if (error == null) {
-    return <Object?>[result];
-  }
-  return <Object?>[error.code, error.message, error.details];
-}
-
 bool _deepEquals(Object? a, Object? b) {
   if (a is List && b is List) {
     return a.length == b.length &&
@@ -55,47 +37,6 @@ enum AnEnum {
 
 enum AnotherEnum {
   justInCase,
-}
-
-class UnusedClass {
-  UnusedClass({
-    this.aField,
-  });
-
-  Object? aField;
-
-  List<Object?> _toList() {
-    return <Object?>[
-      aField,
-    ];
-  }
-
-  Object encode() {
-    return _toList();
-  }
-
-  static UnusedClass decode(Object result) {
-    result as List<Object?>;
-    return UnusedClass(
-      aField: result[0],
-    );
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  bool operator ==(Object other) {
-    if (other is! UnusedClass || other.runtimeType != runtimeType) {
-      return false;
-    }
-    if (identical(this, other)) {
-      return true;
-    }
-    return _deepEquals(encode(), other.encode());
-  }
-
-  @override
-  // ignore: avoid_equals_and_hash_code_on_mutable_classes
-  int get hashCode => Object.hashAll(_toList());
 }
 
 /// A class containing all supported types.
@@ -157,35 +98,35 @@ class AllTypes {
 
   List<Object?> list;
 
-  List<String> stringList;
+  List<String?> stringList;
 
-  List<int> intList;
+  List<int?> intList;
 
-  List<double> doubleList;
+  List<double?> doubleList;
 
-  List<bool> boolList;
+  List<bool?> boolList;
 
-  List<AnEnum> enumList;
+  List<Object?> enumList;
 
-  List<Object> objectList;
+  List<Object?> objectList;
 
-  List<List<Object?>> listList;
+  List<List<Object?>?> listList;
 
-  List<Map<Object?, Object?>> mapList;
+  List<Map<Object?, Object?>?> mapList;
 
   Map<Object?, Object?> map;
 
-  Map<String, String> stringMap;
+  Map<String?, String?> stringMap;
 
-  Map<int, int> intMap;
+  Map<int?, int?> intMap;
 
-  Map<AnEnum, AnEnum> enumMap;
+  Map<Object?, Object?> enumMap;
 
-  Map<Object, Object> objectMap;
+  Map<Object?, Object?> objectMap;
 
-  Map<int, List<Object?>> listMap;
+  Map<int?, List<Object?>?> listMap;
 
-  Map<int, Map<Object?, Object?>> mapMap;
+  Map<int?, Map<Object?, Object?>?> mapMap;
 
   List<Object?> _toList() {
     return <Object?>[
@@ -240,23 +181,25 @@ class AllTypes {
       aString: result[10]! as String,
       anObject: result[11]!,
       list: result[12]! as List<Object?>,
-      stringList: (result[13] as List<Object?>?)!.cast<String>(),
-      intList: (result[14] as List<Object?>?)!.cast<int>(),
-      doubleList: (result[15] as List<Object?>?)!.cast<double>(),
-      boolList: (result[16] as List<Object?>?)!.cast<bool>(),
-      enumList: (result[17] as List<Object?>?)!.cast<AnEnum>(),
-      objectList: (result[18] as List<Object?>?)!.cast<Object>(),
-      listList: (result[19] as List<Object?>?)!.cast<List<Object?>>(),
-      mapList: (result[20] as List<Object?>?)!.cast<Map<Object?, Object?>>(),
+      stringList: (result[13] as List<Object?>?)!.cast<String?>(),
+      intList: (result[14] as List<Object?>?)!.cast<int?>(),
+      doubleList: (result[15] as List<Object?>?)!.cast<double?>(),
+      boolList: (result[16] as List<Object?>?)!.cast<bool?>(),
+      enumList: (result[17] as List<Object?>?)!.cast<Object?>(),
+      objectList: (result[18] as List<Object?>?)!.cast<Object?>(),
+      listList: (result[19] as List<Object?>?)!.cast<List<Object?>?>(),
+      mapList: (result[20] as List<Object?>?)!.cast<Map<Object?, Object?>?>(),
       map: result[21]! as Map<Object?, Object?>,
-      stringMap: (result[22] as Map<Object?, Object?>?)!.cast<String, String>(),
-      intMap: (result[23] as Map<Object?, Object?>?)!.cast<int, int>(),
-      enumMap: (result[24] as Map<Object?, Object?>?)!.cast<AnEnum, AnEnum>(),
-      objectMap: (result[25] as Map<Object?, Object?>?)!.cast<Object, Object>(),
+      stringMap:
+          (result[22] as Map<Object?, Object?>?)!.cast<String?, String?>(),
+      intMap: (result[23] as Map<Object?, Object?>?)!.cast<int?, int?>(),
+      enumMap: (result[24] as Map<Object?, Object?>?)!.cast<Object?, Object?>(),
+      objectMap:
+          (result[25] as Map<Object?, Object?>?)!.cast<Object?, Object?>(),
       listMap:
-          (result[26] as Map<Object?, Object?>?)!.cast<int, List<Object?>>(),
+          (result[26] as Map<Object?, Object?>?)!.cast<int?, List<Object?>?>(),
       mapMap: (result[27] as Map<Object?, Object?>?)!
-          .cast<int, Map<Object?, Object?>>(),
+          .cast<int?, Map<Object?, Object?>?>(),
     );
   }
 
@@ -349,7 +292,7 @@ class AllNullableTypes {
 
   List<bool?>? boolList;
 
-  List<AnEnum?>? enumList;
+  List<Object?>? enumList;
 
   List<Object?>? objectList;
 
@@ -365,7 +308,7 @@ class AllNullableTypes {
 
   Map<int?, int?>? intMap;
 
-  Map<AnEnum?, AnEnum?>? enumMap;
+  Map<Object?, Object?>? enumMap;
 
   Map<Object?, Object?>? objectMap;
 
@@ -436,7 +379,7 @@ class AllNullableTypes {
       intList: (result[15] as List<Object?>?)?.cast<int?>(),
       doubleList: (result[16] as List<Object?>?)?.cast<double?>(),
       boolList: (result[17] as List<Object?>?)?.cast<bool?>(),
-      enumList: (result[18] as List<Object?>?)?.cast<AnEnum?>(),
+      enumList: (result[18] as List<Object?>?)?.cast<Object?>(),
       objectList: (result[19] as List<Object?>?)?.cast<Object?>(),
       listList: (result[20] as List<Object?>?)?.cast<List<Object?>?>(),
       mapList: (result[21] as List<Object?>?)?.cast<Map<Object?, Object?>?>(),
@@ -446,7 +389,7 @@ class AllNullableTypes {
       stringMap:
           (result[24] as Map<Object?, Object?>?)?.cast<String?, String?>(),
       intMap: (result[25] as Map<Object?, Object?>?)?.cast<int?, int?>(),
-      enumMap: (result[26] as Map<Object?, Object?>?)?.cast<AnEnum?, AnEnum?>(),
+      enumMap: (result[26] as Map<Object?, Object?>?)?.cast<Object?, Object?>(),
       objectMap:
           (result[27] as Map<Object?, Object?>?)?.cast<Object?, Object?>(),
       listMap:
@@ -544,7 +487,7 @@ class AllNullableTypesWithoutRecursion {
 
   List<bool?>? boolList;
 
-  List<AnEnum?>? enumList;
+  List<Object?>? enumList;
 
   List<Object?>? objectList;
 
@@ -558,7 +501,7 @@ class AllNullableTypesWithoutRecursion {
 
   Map<int?, int?>? intMap;
 
-  Map<AnEnum?, AnEnum?>? enumMap;
+  Map<Object?, Object?>? enumMap;
 
   Map<Object?, Object?>? objectMap;
 
@@ -623,7 +566,7 @@ class AllNullableTypesWithoutRecursion {
       intList: (result[14] as List<Object?>?)?.cast<int?>(),
       doubleList: (result[15] as List<Object?>?)?.cast<double?>(),
       boolList: (result[16] as List<Object?>?)?.cast<bool?>(),
-      enumList: (result[17] as List<Object?>?)?.cast<AnEnum?>(),
+      enumList: (result[17] as List<Object?>?)?.cast<Object?>(),
       objectList: (result[18] as List<Object?>?)?.cast<Object?>(),
       listList: (result[19] as List<Object?>?)?.cast<List<Object?>?>(),
       mapList: (result[20] as List<Object?>?)?.cast<Map<Object?, Object?>?>(),
@@ -631,7 +574,7 @@ class AllNullableTypesWithoutRecursion {
       stringMap:
           (result[22] as Map<Object?, Object?>?)?.cast<String?, String?>(),
       intMap: (result[23] as Map<Object?, Object?>?)?.cast<int?, int?>(),
-      enumMap: (result[24] as Map<Object?, Object?>?)?.cast<AnEnum?, AnEnum?>(),
+      enumMap: (result[24] as Map<Object?, Object?>?)?.cast<Object?, Object?>(),
       objectMap:
           (result[25] as Map<Object?, Object?>?)?.cast<Object?, Object?>(),
       listMap:
@@ -793,23 +736,20 @@ class _PigeonCodec extends StandardMessageCodec {
     } else if (value is AnotherEnum) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
-    } else if (value is UnusedClass) {
+    } else if (value is AllTypes) {
       buffer.putUint8(131);
       writeValue(buffer, value.encode());
-    } else if (value is AllTypes) {
+    } else if (value is AllNullableTypes) {
       buffer.putUint8(132);
       writeValue(buffer, value.encode());
-    } else if (value is AllNullableTypes) {
+    } else if (value is AllNullableTypesWithoutRecursion) {
       buffer.putUint8(133);
       writeValue(buffer, value.encode());
-    } else if (value is AllNullableTypesWithoutRecursion) {
+    } else if (value is AllClassesWrapper) {
       buffer.putUint8(134);
       writeValue(buffer, value.encode());
-    } else if (value is AllClassesWrapper) {
-      buffer.putUint8(135);
-      writeValue(buffer, value.encode());
     } else if (value is TestMessage) {
-      buffer.putUint8(136);
+      buffer.putUint8(135);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -826,16 +766,14 @@ class _PigeonCodec extends StandardMessageCodec {
         final int? value = readValue(buffer) as int?;
         return value == null ? null : AnotherEnum.values[value];
       case 131:
-        return UnusedClass.decode(readValue(buffer)!);
-      case 132:
         return AllTypes.decode(readValue(buffer)!);
-      case 133:
+      case 132:
         return AllNullableTypes.decode(readValue(buffer)!);
-      case 134:
+      case 133:
         return AllNullableTypesWithoutRecursion.decode(readValue(buffer)!);
-      case 135:
+      case 134:
         return AllClassesWrapper.decode(readValue(buffer)!);
-      case 136:
+      case 135:
         return TestMessage.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
