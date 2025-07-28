@@ -1034,6 +1034,11 @@ class HostIntegrationCoreApiSetup {
   /// Sets up an instance of `HostIntegrationCoreApi` to handle messages through the `binaryMessenger`.
   static func setUp(binaryMessenger: FlutterBinaryMessenger, api: HostIntegrationCoreApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
+    #if os(iOS)
+      let taskQueue = binaryMessenger.makeBackgroundTaskQueue?()
+    #else
+      let taskQueue: FlutterTaskQueue? = nil
+    #endif
     /// A no-op function taking no arguments and returning no value, to sanity
     /// test basic calling.
     let noopChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.pigeon_integration_tests.HostIntegrationCoreApi.noop\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
@@ -2719,7 +2724,9 @@ class HostIntegrationCoreApiSetup {
     }
     /// Returns true if the handler is run on a non-main thread, which should be
     /// true for any platform with TaskQueue support.
-    let taskQueueIsBackgroundThreadChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.pigeon_integration_tests.HostIntegrationCoreApi.taskQueueIsBackgroundThread\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    let taskQueueIsBackgroundThreadChannel = taskQueue == nil
+      ? FlutterBasicMessageChannel(name: "dev.flutter.pigeon.pigeon_integration_tests.HostIntegrationCoreApi.taskQueueIsBackgroundThread\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+      : FlutterBasicMessageChannel(name: "dev.flutter.pigeon.pigeon_integration_tests.HostIntegrationCoreApi.taskQueueIsBackgroundThread\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec, taskQueue: taskQueue)
     if let api = api {
       taskQueueIsBackgroundThreadChannel.setMessageHandler { _, reply in
         do {

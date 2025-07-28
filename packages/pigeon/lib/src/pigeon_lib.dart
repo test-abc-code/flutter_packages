@@ -145,7 +145,7 @@ class FlutterApi {
 /// methods.
 class ProxyApi {
   /// Parametric constructor for [ProxyApi].
-  const ProxyApi({this.superClass});
+  const ProxyApi({this.superClass, this.kotlinOptions, this.swiftOptions});
 
   /// The proxy api that is a super class to this one.
   ///
@@ -155,6 +155,32 @@ class ProxyApi {
   /// Note that using this instead of `extends` can cause unexpected conflicts
   /// with inherited method names.
   final Type? superClass;
+
+  /// Options that control how Swift code will be generated for a specific
+  /// ProxyApi.
+  final SwiftProxyApiOptions? swiftOptions;
+
+  /// Options that control how Kotlin code will be generated for a specific
+  /// ProxyApi.
+  final KotlinProxyApiOptions? kotlinOptions;
+}
+
+/// Metadata to annotate a pigeon API that contains event channels.
+///
+/// This class is a tool to designate a set of event channel methods,
+/// the class itself will not be generated.
+///
+/// All methods contained within the class will return a `Stream` of the
+/// defined return type of the method definition.
+class EventChannelApi {
+  /// Constructor.
+  const EventChannelApi({this.kotlinOptions, this.swiftOptions});
+
+  /// Options for Kotlin generated code for Event Channels.
+  final KotlinEventChannelOptions? kotlinOptions;
+
+  /// Options for Swift generated code for Event Channels.
+  final SwiftEventChannelOptions? swiftOptions;
 }
 
 /// Metadata to annotation methods to control the selector used for objc output.
@@ -188,21 +214,6 @@ class SwiftFunction {
 class SwiftClass {
   /// Constructor.
   const SwiftClass();
-}
-
-/// Type of TaskQueue which determines how handlers are dispatched for
-/// HostApi's.
-enum TaskQueueType {
-  /// Handlers are invoked serially on the default thread. This is the value if
-  /// unspecified.
-  serial,
-
-  /// Handlers are invoked serially on a background thread.
-  serialBackgroundThread,
-
-  // TODO(gaaclarke): Add support for concurrent task queues.
-  // /// Handlers are invoked concurrently on a background thread.
-  // concurrentBackgroundThread,
 }
 
 /// Metadata annotation to control how handlers are dispatched for HostApi's.

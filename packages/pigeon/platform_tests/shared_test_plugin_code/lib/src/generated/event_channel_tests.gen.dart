@@ -24,6 +24,7 @@ enum AnotherEventEnum {
   justInCase,
 }
 
+
 class _PigeonCodec extends StandardMessageCodec {
   const _PigeonCodec();
   @override
@@ -31,10 +32,10 @@ class _PigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    } else if (value is EventEnum) {
+    }    else if (value is EventEnum) {
       buffer.putUint8(129);
       writeValue(buffer, value.index);
-    } else if (value is AnotherEventEnum) {
+    }    else if (value is AnotherEventEnum) {
       buffer.putUint8(130);
       writeValue(buffer, value.index);
     } else {
@@ -45,10 +46,10 @@ class _PigeonCodec extends StandardMessageCodec {
   @override
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
-      case 129:
+      case 129: 
         final int? value = readValue(buffer) as int?;
         return value == null ? null : EventEnum.values[value];
-      case 130:
+      case 130: 
         final int? value = readValue(buffer) as int?;
         return value == null ? null : AnotherEventEnum.values[value];
       default:
