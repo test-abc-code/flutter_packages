@@ -237,6 +237,7 @@
 | 227 | [flutter_blurhash](https://pub.dev/packages/flutter_blurhash) | 0.7.0                                                                                                                           | -                                                                                                                                     | - | - |
 | 228 | [globbing](https://pub.dev/packages/globbing) | 0.3.1                                                                                                                           | -                                                                                                                                     | - | - |
 | 229 | [graphs](https://pub.dev/packages/graphs) | 2.3.1                                                                                                                           | -                                                                                                                                     | - | - |
+| 230 | [swipeable_page_route](https://pub.dev/packages/swipeable_page_route) | 0.4.4                                                                                                                           | -                                                                                                                                     | - | - |
 
 - 注意：状态为`-`表示为纯Dart库
 
