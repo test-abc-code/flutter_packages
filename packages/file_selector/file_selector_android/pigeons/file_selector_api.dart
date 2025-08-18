@@ -23,6 +23,9 @@ class FileResponse {
   late final int size;
   late final Uint8List bytes;
 }
+class SaveResponse {
+  late final String path;
+}
 
 class FileTypes {
   late List<String?> mimeTypes;
@@ -42,6 +45,13 @@ abstract class FileSelectorApi {
   /// chosen by the user.
   @async
   List<FileResponse?> openFiles(
+    String? initialDirectory,
+    FileTypes allowedTypes,
+  );
+
+  @async
+  SaveResponse? getSaveLocation(
+    String? suggestedName,
     String? initialDirectory,
     FileTypes allowedTypes,
   );

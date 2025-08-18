@@ -62,6 +62,20 @@ class FileSelectorOhos extends FileSelectorPlatform {
   }
 
   @override
+  Future<FileSaveLocation?> getSaveLocation({
+    List<XTypeGroup>? acceptedTypeGroups,
+    SaveDialogOptions options = const SaveDialogOptions(),
+  }) async {
+    final SaveResponse? resp = await _api.getSaveLocation(
+      options.suggestedName,
+      options.initialDirectory,
+      _fileTypesFromTypeGroups(acceptedTypeGroups),
+    );
+
+    return resp == null ? null : FileSaveLocation(resp.path);
+  }
+
+  @override
   Future<String?> getDirectoryPath({
     String? initialDirectory,
     String? confirmButtonText,

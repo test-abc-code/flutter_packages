@@ -168,3 +168,33 @@ export async function filePicker(initialDirectory: string, allowedTypes: FileTyp
     return new Promise<ESObject> ((resolve) => {resolve(undefined)});
   }
 }
+
+export async function savePicker(suggestedName: string, initialDirectory: string, allowedTypes: FileTypes): Promise<ESObject> {
+  // 创建文件管理器选项实例。
+  const documentSaveOptions = new picker.DocumentSaveOptions();
+  // 保存文件名（可选）。 默认为空。
+  if (suggestedName != null && suggestedName.length != 0) {
+    documentSaveOptions.newFileNames = [suggestedName];
+  }
+  if (initialDirectory != null && initialDirectory.length != 0) {
+    documentSaveOptions.defaultFilePathUri = initialDirectory;
+  }
+  if (allowedTypes != null && allowedTypes.extensions != null) {
+    let file_suffix: Array<string> = [];
+    for (let extensionType of allowedTypes.extensions) {
+      file_suffix.push("." + extensionType);
+    }
+    documentSaveOptions.fileSuffixChoices = file_suffix;
+  }
+
+  try {
+    let uris: Array<string> = [];
+    const documentViewPicker = new picker.DocumentViewPicker();
+    let documentSaveResult = await documentViewPicker.save(documentSaveOptions);
+    Log.i(TAG, "documentViewPicker save file succeed.");
+    return new Promise<ESObject> ((resolve) => {resolve(documentSaveResult)});
+  } catch (err) {
+    Log.e(TAG, "documentViewPicker save file failed.")
+    return new Promise<ESObject> ((resolve) => {resolve(undefined)});
+  }
+}

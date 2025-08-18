@@ -15,14 +15,15 @@
 
 import fs from '@ohos.file.fs';
 import picker from '@ohos.file.picker';
+import { uri } from '@kit.ArkTS';
 import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
-import { Result, FileTypes, FileResponse, FileSelectorApiCodec, wrapError } from './GeneratedFileSelectorApi'
+import { Result, FileTypes, FileResponse, SaveResponse, FileSelectorApiCodec, wrapError } from './GeneratedFileSelectorApi'
 import { BinaryMessenger } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BinaryMessenger';
 import MessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/MessageCodec';
 import BasicMessageChannel, { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 import { AbilityPluginBinding } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
 import common from '@ohos.app.ability.common';
-import { photoPickerSelect, documentPickerSelect, filePicker } from './FIleSelectorUtil'
+import { photoPickerSelect, documentPickerSelect, filePicker, savePicker } from './FIleSelectorUtil'
 import ArrayList from '@ohos.util.ArrayList';
 import List from '@ohos.util.List';
 
@@ -214,6 +215,27 @@ export class FileSelectorApiImpl {
     }
   }
 
+  getSaveLocation(suggestedName: string, initialDirectory: string, allowedTypes: FileTypes, result: Result<SaveResponse>): void {
+    Log.d(TAG, 'getSaveLocation name:' + suggestedName + ' types:' + allowedTypes.extensions + ' dir:' + initialDirectory)
+    savePicker(suggestedName, initialDirectory, allowedTypes).then(async (savePickerResult: ESObject) => {
+      if (savePickerResult != undefined) {
+        const uriObj = new uri.URI(savePickerResult[0]);
+        const path = uriObj.path;
+        Log.i(TAG,'documentPickerSelect save file successfully, documentPicker path:' + path);
+        FileSelectorApiImpl.toSaveResponse(path)
+          .then((file) => {
+            result.success(file);
+          }).catch((err: ESObject) => {
+            Log.e(TAG, 'documentPickerSelect save file failed with err: ' + err);
+            result.error(err);
+          });
+      } else {
+        Log.e(TAG, 'documentPickerSelect save file failed with errCode: ' + savePickerResult);
+        result.error(new Error("Failed to save file with errCode: " + savePickerResult))
+      }
+    });
+  }
+
   getDirectoryPath(initialDirectory: string, result: Result<string>): void {
     throw new Error('Method not implemented.')
   }
@@ -288,6 +310,29 @@ export class FileSelectorApiImpl {
         }
       });
     }
+    {
+      this.binding = abilityPluginBinding;
+      const channel: BasicMessageChannel<ESObject>  = new BasicMessageChannel<ESObject>(
+        binaryMessenger, "dev.flutter.pigeon.FileSelectorApi.getSaveLocation", FileSelectorApiImpl.getCodec());
+      channel.setMessageHandler({
+        onMessage(msg: ESObject, reply: Reply<ESObject>): void {
+          Log.d(TAG, 'onMessage reply:' + reply)
+          const wrapped: Array<ESObject> = new Array<ESObject>();
+          const args: Array<ESObject> = msg as Array<ESObject>;
+          const suggestedNameArg = args[0] as string;
+          const initialDirectoryArg = args[1] as string;
+          const allowedTypesArg = args[2] as FileTypes;
+          const resultCallback: Result<SaveResponse> = new SaveResultBuilder((result: SaveResponse): void => {
+            wrapped.push(result);
+            reply.reply(wrapped);
+          },(error: Error): void => {
+            const wrappedError: ArrayList<ESObject> = msg.wrapError(error);
+            reply.reply(wrappedError);
+          })
+          api.getSaveLocation(suggestedNameArg, initialDirectoryArg, allowedTypesArg, resultCallback);
+        }
+      });
+    }
   }
 
   static async toFileResponse(uri: string, type: string, name: string): Promise<FileResponse> {
@@ -326,6 +371,13 @@ export class FileSelectorApiImpl {
       } else {
         reject(new Error('Read file list failed'))
       }
+    })
+  }
+
+  static async toSaveResponse(path: string): Promise<SaveResponse> {
+    let response = new SaveResponse(path);
+    return new Promise((resolve) => {
+      resolve(response);
     })
   }
 }
@@ -368,6 +420,15 @@ class ResultBuilder{
 }
 class ResultsBuilder{
   success : (result: Array<FileResponse>)=>void
+  error: (error: Error) =>void
+
+  constructor(success:ESObject , error:ESObject) {
+    this.success = success
+    this.error = error
+  }
+}
+class SaveResultBuilder{
+  success : (result: SaveResponse)=>void
   error: (error: Error) =>void
 
   constructor(success:ESObject , error:ESObject) {

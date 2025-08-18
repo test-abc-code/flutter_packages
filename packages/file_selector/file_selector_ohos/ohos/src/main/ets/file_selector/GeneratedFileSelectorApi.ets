@@ -139,6 +139,26 @@ export class FileResponse {
   }
 }
 
+export class SaveResponse {
+  path: string;
+
+  constructor(path: string) {
+    this.path = path;
+  }
+
+  toList(): Array<ESObject> {
+    let toListResult: Array<ESObject> = new Array<ESObject>();
+    toListResult.push(this.path);
+    return toListResult;
+  }
+
+  static fromList(list: Array<ESObject>): SaveResponse {
+    let path: ESObject = list[0];
+    let response = new SaveResponse(path);
+    return response;
+  }
+}
+
 export class FileTypes {
   mimeTypes: Array<string> = [];
 
@@ -207,9 +227,12 @@ export class FileSelectorApiCodec extends StandardMessageCodec {
           let vur: ESObject = super.readValue(buffer)
           let res1 =  FileTypes.fromList(vur as Array<ESObject>);
           return res1;
-        default:
-          let res2: ESObject = super.readValueOfType(type, buffer);
+        case 130:
+          let res2 =  SaveResponse.fromList(super.readValue(buffer) as Array<ESObject>);
           return res2;
+        default:
+          let res3: ESObject = super.readValueOfType(type, buffer);
+          return res3;
       }
     }
 
@@ -220,6 +243,9 @@ export class FileSelectorApiCodec extends StandardMessageCodec {
       } else if (value instanceof FileTypes) {
         stream.writeInt8(129);
         return this.writeValue(stream, (value as FileTypes).toList());
+      } else if (value instanceof SaveResponse) {
+        stream.writeInt8(130);
+        return this.writeValue(stream, (value as SaveResponse).toList());
       } else {
         return super.writeValue(stream, value);
       }
