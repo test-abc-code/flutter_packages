@@ -252,7 +252,6 @@ flutter pub get
   
 
 ## 6. 其他
-
 ## 7. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/camera/camera_ohos/LICENSE) ，请自由地享受和参与开源。
