@@ -138,7 +138,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
     });
     const List<String> generatedEnumCompanionMessages = <String>[
       '''
- Generated enum Companion class from Pigeon that represents data sent 
+ Generated enum Companion class from Pigeon that represents data sent
    in messages.Do not delete otherwise enum type data transfer will be failed'''
     ];
     indent.newln();
@@ -298,22 +298,18 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
     required String dartPackageName,
   }) {
     indent.newln();
-    indent.write('toList(): Object[] ');
+    indent.write('toList(): ESObject[] ');
     indent.addScoped('{', '}', () {
-      indent.writeln('let arr: Object[] = new Array();');
+      indent.writeln('let arr: ESObject[] = new Array();');
       for (final NamedType field in getFieldsInSerializationOrder(klass)) {
         final String fieldName = field.name;
         if (field.type.isEnum) {
-          indent.writeScoped('if(this.$fieldName !==undefined){', '}', () {
-            indent.writeln(
-                'const $fieldName$_string_Param_Suffix = ${field.type.baseName}[this.$fieldName as number];');
-            indent.writeln(
-                'arr.push(new ${field.type.baseName}$_enumCompanionSuffix($fieldName$_string_Param_Suffix));');
-          });
+          indent.writeln(
+              'const $fieldName$_string_Param_Suffix = ${field.type.baseName}[this.$fieldName as number];');
+          indent.writeln(
+              'arr.push(new ${field.type.baseName}$_enumCompanionSuffix($fieldName$_string_Param_Suffix));');
         } else {
-          indent.writeScoped('if(this.$fieldName !==undefined){', '}', () {
-            indent.writeln('arr.push(this.$fieldName);');
-          });
+          indent.writeln('arr.push(this.$fieldName);');
         }
       }
       indent.writeln('return arr;');
@@ -384,7 +380,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
 
     indent.write('export class ${api.name} ');
 
-    ///MessageFlutterApi
+    /// MessageFlutterApi
     indent.addScoped('{', '}', () {
       indent.writeln('binaryMessenger: BinaryMessenger;');
       indent.newln();
@@ -396,7 +392,6 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
 
       indent.newln();
 
-      ///final String codecName = _getCodecName(api);
       indent.writeln('/** The codec used by ${api.name}. */');
       indent.write('static getCodec(): MessageCodec<Object> ');
       indent.addScoped('{', '}', () {
@@ -409,11 +404,14 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
         final String returnType = func.returnType.isVoid
             ? 'void'
             : _arkTSTypeForDartType(func.returnType);
+
         String sendArgument;
         addDocumentationComments(
             indent, func.documentationComments, _docCommentSpec);
+
         if (func.parameters.isEmpty) {
-          indent.write('${func.name}(callback: Reply<$returnType>):void ');
+          indent.write(
+              '${func.name}(callback: Reply<$returnType>, onError?: (err: string) => void): void ');
           sendArgument = 'null';
         } else {
           final Iterable<String> argTypes = func.parameters
@@ -423,18 +421,18 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
           final Iterable<String> enumSafeArgNames =
               indexMap(func.parameters, getSafeArgumentExpression);
 
-          if (func.parameters.length == 1) {
-            sendArgument = '[${enumSafeArgNames.first}]';
-          } else {
-            sendArgument = '[${enumSafeArgNames.join(', ')}]';
-          }
+          sendArgument = func.parameters.length == 1
+              ? '[${enumSafeArgNames.first}]'
+              : '[${enumSafeArgNames.join(', ')}]';
 
           final String argsSignature =
               map2(argTypes, argNames, (String x, String y) => '$y: $x')
                   .join(',');
+
           indent.write(
-              '${func.name}($argsSignature, callback: Reply<$returnType>) ');
+              '${func.name}($argsSignature, callback: Reply<$returnType>, onError?: (err: string) => void) ');
         }
+
         indent.addScoped('{', '}', () {
           const String channel = 'channel';
           indent.writeln(
@@ -456,66 +454,52 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
             indent.addScoped('{', '});', () {
               indent.writeScoped('if (Array.isArray(channelReply)) {', '} ',
                   () {
-                const String output = 'output';
-
                 indent.writeln(
-                    'let listReply: ESObject[] = channelReply as ESObject[] ;');
-                indent.writeScoped('if (listReply.length > 1) {', '} ', () {
-                  indent
-                      .writeln('let arrFirst:string = listReply[0] as string;');
-                  indent.writeln(
-                      'let arrSecond:string = listReply[1] as string;');
-                  indent
-                      .writeln('let arrThird:string = listReply[2] as string;');
-                  String replyArr =
-                      '\'FlutterError:{"code":\'+arrFirst+\',"name":\'+arrSecond+\',"message":\'+arrThird+\'}\';';
-                  if (func.returnType.isVoid) {
-                    indent.writeln('let replyArr:ESObject = new FlutterError(arrFirst, arrSecond, arrThird)');
-                  } else {
-                    indent.writeln('let replyArr:$returnType = $replyArr');
-                  }
-                  indent.writeln('callback.reply(replyArr);');
-                }, addTrailingNewline: false);
+                    'let listReply: Object[] = channelReply as Object[];');
 
-                if (!func.returnType.isVoid) {
-                  indent.addScoped('else if (listReply[0] == null) {', '} ',
-                      () {
-                    String replyNull =
-                        'FlutterError:{"code":null-error,"name":Flutter api returned null value for non-null return value.,"message":}';
-                    indent
-                        .writeln('let replyNull:$returnType = \'$replyNull\'');
-                    indent.writeln('callback.reply(replyNull);');
-                  }, addTrailingNewline: false);
-                }
+                // 错误：[code, message, details]（长度 > 1）
+                indent.writeScoped('if (listReply.length > 1) {', '} ', () {
+                  indent.writeln(
+                      'let arrFirst: string = listReply[0] as string;');
+                  indent.writeln(
+                      'let arrSecond: string = listReply[1] as string;');
+                  indent.writeln(
+                      'let arrThird: Object = listReply[2] as Object;');
+                  indent.writeln(
+                      'let replyErr: string = \'FlutterError:{"code":"\' + String(arrFirst) + \'","message":"\' + String(arrSecond) + \'","details":"\' + String(arrThird) + \'"}\';');
+                  indent.writeln('if (onError) { onError(replyErr); }');
+                }, addTrailingNewline: false);
 
                 indent.addScoped('else {', '}', () {
                   if (func.returnType.isVoid) {
                     indent.writeln('callback.reply();');
                   } else {
-                    const String output = 'output';
-                    final String outputExpression;
-                    if (func.returnType.baseName == 'number') {
-                      outputExpression =
-                          'listReply[0] == null ? null : (listReply[0] as number).valueOf();';
-                    } else {
-                      outputExpression =
-                          '${_cast('listReply[0]', artTSType: returnType)};';
-                    }
-                    indent
-                        .writeln('let $output:$returnType = $outputExpression');
-                    indent.writeln('callback.reply($output);');
+                    indent.writeScoped('if (listReply[0] == null) {', '} ', () {
+                      indent.writeln(
+                          'let replyNull: string = \'FlutterError:{"code":"null-error","message":"Flutter api returned null value for non-null return value.","details":null}\';');
+                      indent.writeln('if (onError) { onError(replyNull); }');
+                    }, addTrailingNewline: false);
+
+                    indent.addScoped('else {', '}', () {
+                      const String output = 'output';
+                      final String outputExpression = (func
+                                  .returnType.baseName ==
+                              'number')
+                          ? 'listReply[0] == null ? null : (listReply[0] as number).valueOf();'
+                          : '${_cast('listReply[0]', artTSType: returnType)};';
+
+                      indent.writeln(
+                          'let $output:$returnType = $outputExpression');
+                      indent.writeln('callback.reply($output);');
+                    });
                   }
                 });
               }, addTrailingNewline: false);
+
               indent.addScoped(' else {', '} ', () {
-                if (func.returnType.isVoid) {
-                  String connErr = 'let connErr:ESObject = new FlutterError('+"'channel-error'" + ', "Unable to establish connection on channel: " + channelName + ".", "")';
-                  indent.writeln(connErr);
-                } else {
-                  String connErr = 'FlutterError:{"code":channel-error,"name":Unable to establish connection on channel:channelName,"message":.}';
-                  indent.writeln('let connErr:$returnType = \'$connErr\'');
-                }
-                indent.writeln('callback.reply(connErr);');
+                indent.writeln(
+                    'let connErr: string = \'FlutterError:{"code":"channel-error","message":"Unable to establish connection on channel: \' + channelName + \'","details":null}\';');
+                indent.writeln('if (onError) { onError(connErr); }');
               });
             });
           });
@@ -570,7 +554,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
           '${_docCommentPrefix}Sets up an instance of `${api.name}` to handle messages through the `binaryMessenger`.$_docCommentSuffix');
 
       indent.write(
-          'static setup(binaryMessenger: BinaryMessenger, api: ${api.name} | null): void ');
+          'static setUp(binaryMessenger: BinaryMessenger, api: ${api.name} | null): void ');
       indent.addScoped('{', '}', () {
         for (final Method method in api.methods) {
           _writeMethodSetup(
@@ -837,8 +821,12 @@ getByte(n: number): number {
   /// that evaluates to a nullable enum.
   String _intToEnum(String expression, String enumName, bool nullable) =>
       nullable
-          ? '$expression == null ? null : $enumName[$expression as number]'
-          : '$enumName[$expression as number]';
+          ? '$expression == null ? null : $expression as $enumName'
+          : '$expression as $enumName';
+  // String _intToEnum(String expression, String enumName, bool nullable) =>
+  //     nullable
+  //         ? '$expression == null ? null : $enumName[$expression as number]'
+  //         : '$enumName[$expression as number]';
 
   String _getArgumentName(int count, NamedType argument) =>
       argument.name.isEmpty ? 'arg$count' : argument.name;
