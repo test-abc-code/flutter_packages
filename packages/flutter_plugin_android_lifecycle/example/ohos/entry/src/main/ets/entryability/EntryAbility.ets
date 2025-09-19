@@ -20,18 +20,18 @@ import FlutterPluginAndroidLifecyclePlugin from 'flutter_plugin_android_lifecycl
 
 export default class EntryAbility extends FlutterAbility {
   private lifecycle: FlutterPluginAndroidLifecyclePlugin | null = null;
-  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
-    super.onCreate(want,launchParam)
+  onCreate(want: Want, launchParam: AbilityConstant.LaunchParam):void {
+    return super.onCreate(want, launchParam)
   }
 
-  configureFlutterEngine(flutterEngine: FlutterEngine) {
+  configureFlutterEngine(flutterEngine: FlutterEngine): Promise<void> {
     super.configureFlutterEngine(flutterEngine)
     GeneratedPluginRegistrant.registerWith(flutterEngine)
     if (flutterEngine?.getPlugins()?.get("FlutterPluginAndroidLifecyclePlugin")) {
       this.lifecycle = flutterEngine?.getPlugins()?.get("FlutterPluginAndroidLifecyclePlugin") as FlutterPluginAndroidLifecyclePlugin
       if (this.lifecycle == null) {
         console.log("Couldn't obtained Lifecycle!");
-        return;
+        return Promise.resolve();
       }
       console.log('Successfully obtained Lifecycle:'+this.lifecycle)
 
@@ -41,10 +41,12 @@ export default class EntryAbility extends FlutterAbility {
         console.error('Failed to trigger onAbilityCreate:', error);
       }
     }
+    return Promise.resolve();
   }
 
-  onDestroy() {
+  onDestroy(): Promise<void> {
     super.onDestroy();
     this.lifecycle = null;
+    return Promise.resolve();
   }
 }
