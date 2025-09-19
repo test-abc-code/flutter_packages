@@ -16,7 +16,7 @@ flutter:
         pluginClass: FlutterAndroidLifecyclePlugin
       ohos:
         package: io.flutter.plugins.flutter_plugin_android_lifecycle
-        pluginClass: FlutterAndroidLifecyclePlugin
+        pluginClass: FlutterPluginAndroidLifecyclePlugin
 
 dependencies:
   flutter:
