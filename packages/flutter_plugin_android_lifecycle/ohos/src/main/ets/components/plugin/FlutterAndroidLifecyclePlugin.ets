@@ -24,7 +24,7 @@ import { AbilityLifecycleCallback } from '@kit.AbilityKit';
 import { EventSink } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
 import common from '@ohos.app.ability.common';
 
-export default class FlutterPluginAndroidLifecyclePlugin extends AbilityLifecycleCallback implements FlutterPlugin, MethodCallHandler{
+export default class FlutterAndroidLifecyclePlugin extends AbilityLifecycleCallback implements FlutterPlugin, MethodCallHandler{
   private eventChannel: EventChannel | null = null;
   private eventSink: EventSink | null = null;
   private mContext: common.Context | null = null;
@@ -37,7 +37,7 @@ export default class FlutterPluginAndroidLifecyclePlugin extends AbilityLifecycl
   }
 
   getUniqueClassName(): string {
-    return "FlutterPluginAndroidLifecyclePlugin"
+    return "FlutterAndroidLifecyclePlugin"
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {

@@ -2,16 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'dart:async';                       // ← 新增
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';  
-import 'package:flutter_plugin_android_lifecycle/platform_utils_ohos.dart';  // ← 新增
+import 'package:flutter_plugin_android_lifecycle/platform_utils_ohos.dart';
 
 void main() => runApp(const MyApp());
 
-/// 生命周期监听工具（直接放主文件）
 class _LifeCycleObserver {
-  // 单例模式
+
   static final _LifeCycleObserver _instance = _LifeCycleObserver._internal();
   factory _LifeCycleObserver() => _instance;
   _LifeCycleObserver._internal();

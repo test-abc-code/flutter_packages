@@ -2,7 +2,7 @@
   "string": [
     {
       "name": "app_name",
-      "value": "flutter_plugin_android_lifecycle_example"
+      "value": "flutter_plugin_lifecycle_example"
     }
   ]
 }
