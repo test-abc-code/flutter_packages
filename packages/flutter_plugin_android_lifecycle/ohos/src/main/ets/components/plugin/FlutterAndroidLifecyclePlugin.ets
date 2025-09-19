@@ -24,7 +24,7 @@ import { AbilityLifecycleCallback } from '@kit.AbilityKit';
 import { EventSink } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';
 import common from '@ohos.app.ability.common';
 
-export default class FlutterPluginAndroidLifecyclePlugin extends AbilityLifecycleCallback implements FlutterPlugin, MethodCallHandler{
+export default class FlutterAndroidLifecyclePlugin extends AbilityLifecycleCallback implements FlutterPlugin, MethodCallHandler{
   private eventChannel: EventChannel | null = null;
   private eventSink: EventSink | null = null;
   private mContext: common.Context | null = null;
@@ -34,6 +34,10 @@ export default class FlutterPluginAndroidLifecyclePlugin extends AbilityLifecycl
 
   constructor() {
     super();
+  }
+
+  onMethodCall(call: MethodCall, result: MethodResult): void {
+    result.notImplemented();
   }
 
   getUniqueClassName(): string {
@@ -51,7 +55,7 @@ export default class FlutterPluginAndroidLifecyclePlugin extends AbilityLifecycl
       if (this.eventChannel != null) {
         this.eventChannel.setStreamHandler(null)
       }
-      if (this.binding != null && this.lifecycleCallbackId != -1) {
+      if (this.binding != null && this.lifecycleCallbackId != null && this.lifecycleCallbackId != -1) {
         this.binding.getApplicationContext().getApplicationContext().off('abilityLifecycle', this.lifecycleCallbackId);
         console.info('off lifecycle');
       }
@@ -60,27 +64,23 @@ export default class FlutterPluginAndroidLifecyclePlugin extends AbilityLifecycl
     }
   }
 
-  onMethodCall(call: MethodCall, result: MethodResult): void {
-    if (call.method == "getPlatformVersion") {
-      result.success("OpenHarmony ^ ^ ")
-    } else {
-      result.notImplemented()
-    }
-  }
   onCancel() {
     this.eventSink = null;
   }
 
   onListen(args: object, events: EventSink): void {
     this.eventSink = events;
-
-    if (events != null) {
-      this.sendEvent("foreground")
-    }
     if (this.binding == null) {
       return;
     }
     this.setEvent(events, this.binding.getApplicationContext());
+
+    try {
+      this.lifecycleCallbackId = this.binding.getApplicationContext().getApplicationContext().on('abilityLifecycle', this);
+      console.info('Lifecycle callback registered with id: ' + this.lifecycleCallbackId);
+    } catch (e) {
+      console.error('Failed to register lifecycle callback: ' + JSON.stringify(e));
+    }
   }
 
   onAbilityCreate(): void {
