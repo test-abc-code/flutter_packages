@@ -1,0 +1,60 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\xylika\\.ohos\\config\\default_aisparser_Fo-jaWYCQ13fx97Gxhp9VdEeaecHLZtJ_J65BgzOBhs=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001A89B60E1053C52124E2154EAE8D146348E20612748C7BD2395487D2F04D851CCA3DA8E27B6DDC",
+          "profile": "C:\\Users\\xylika\\.ohos\\config\\default_aisparser_Fo-jaWYCQ13fx97Gxhp9VdEeaecHLZtJ_J65BgzOBhs=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\xylika\\.ohos\\config\\default_aisparser_Fo-jaWYCQ13fx97Gxhp9VdEeaecHLZtJ_J65BgzOBhs=.p12",
+          "storePassword": "0000001AFEDDD92676CE0563693F5760981351085FD9A5650D53C716E6AF808A7FFAC12F81029A1D4B4F"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "targetSdkVersion": "6.0.1(21)",
+        "compatibleSdkVersion": "6.0.1(21)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Aisparser",
+      "srcPath": "./Aisparser",
+    }
+  ]
+}

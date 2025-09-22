@@ -1,0 +1,14 @@
+{
+  "name": "@ohos/aisparser",
+  "version": "1.0.0",
+  "description": "Aisparser provides AIS data parsing capability.",
+  "main": "Index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "libaisparser.so": "file:./src/main/cpp/types/libaisparser",
+    "@ohos/aki": "^1.2.24"
+  },
+  "devDependencies": {},
+  "dynamicDependencies": {}
+}

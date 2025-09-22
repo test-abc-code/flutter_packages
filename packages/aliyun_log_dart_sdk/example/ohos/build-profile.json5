@@ -1,0 +1,52 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "C:\\Users\\xylika\\.ohos\\config\\default_ohos_HCOLnLnXXO6ID4y8J2nlpmkkjWUBH8zXxwDnSnRL8-s=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B907F7B3533421DA463907DCC92F077DD3978DC8B454D0D18BA22799859501E73039B3E020DBFFA",
+          "profile": "C:\\Users\\xylika\\.ohos\\config\\default_ohos_HCOLnLnXXO6ID4y8J2nlpmkkjWUBH8zXxwDnSnRL8-s=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "C:\\Users\\xylika\\.ohos\\config\\default_ohos_HCOLnLnXXO6ID4y8J2nlpmkkjWUBH8zXxwDnSnRL8-s=.p12",
+          "storePassword": "0000001B8402CD3EC6BCA15127907FC2AF897181BF52A7127742FD2FEB77BA56A5DE752B8AC5A9B0D8CF14"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS"
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug"
+      },
+      {
+        "name": "profile"
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

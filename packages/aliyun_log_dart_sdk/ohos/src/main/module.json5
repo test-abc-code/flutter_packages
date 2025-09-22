@@ -1,0 +1,10 @@
+{
+  "module": {
+    "name": "aliyun_log_dart_sdk",
+    "type": "har",
+    "deviceTypes": [
+      "default",
+      "tablet"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "aliyun_log_dart_sdk",
+  "version": "1.0.0",
+  "description": "Please describe the basic information.",
+  "main": "index.ets",
+  "author": "",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@aliyunsls/producer": "^0.3.2"
+  },
+  "devDependencies": {},
+  "dynamicDependencies": {}
+}

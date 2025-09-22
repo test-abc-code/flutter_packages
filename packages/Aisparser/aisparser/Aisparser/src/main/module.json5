@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "Aisparser",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}
