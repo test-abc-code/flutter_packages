@@ -6,8 +6,12 @@ homepage: https://swipelab.co/
 
 environment:
 <<<<<<< HEAD
+<<<<<<< HEAD
   sdk: '>=2.12.0 <4.0.0'
   flutter: ">=2.5.0"
+=======
+  sdk: ">=2.1.0 <3.0.0"
+>>>>>>> 9071fa69c61702e316129ca7e2a561120c3c526a
 =======
   sdk: ">=2.1.0 <3.0.0"
 >>>>>>> 9071fa69c61702e316129ca7e2a561120c3c526a
@@ -16,7 +20,10 @@ dependencies:
   flutter:
     sdk: flutter
 <<<<<<< HEAD
+<<<<<<< HEAD
   plugin_platform_interface: ^2.0.2
+=======
+>>>>>>> 9071fa69c61702e316129ca7e2a561120c3c526a
 =======
 >>>>>>> 9071fa69c61702e316129ca7e2a561120c3c526a
 
@@ -35,6 +42,7 @@ flutter:
   # adding or updating assets for this project.
   plugin:
 <<<<<<< HEAD
+<<<<<<< HEAD
     platforms:
       android:
         package: io.swipelab.x
@@ -42,6 +50,10 @@ flutter:
       ohos:
         package: com.x.example
         pluginClass: XPlugin
+=======
+    androidPackage: io.swipelab.x
+    pluginClass: XPlugin
+>>>>>>> 9071fa69c61702e316129ca7e2a561120c3c526a
 =======
     androidPackage: io.swipelab.x
     pluginClass: XPlugin
