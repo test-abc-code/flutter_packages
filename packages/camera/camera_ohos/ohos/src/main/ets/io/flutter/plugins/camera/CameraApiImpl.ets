@@ -354,7 +354,7 @@ export class CameraApiImpl extends CameraApi {
       const cameras = CameraUtils.getAvailableCameras(this.context);
       return cameras.map(cameraMap => {
         const name = cameraMap.get('name') as string || '';
-        const lensDirection = cameraMap.get('lensDirection') as PlatformCameraLensDirection || PlatformCameraLensDirection.back;
+        const lensDirection = cameraMap.get('lensFacing') == "back" ? PlatformCameraLensDirection.back : PlatformCameraLensDirection.front;
         const sensorOrientation = cameraMap.get('sensorOrientation') as number || 0;
         
         return new PlatformCameraDescription(name, lensDirection, sensorOrientation);
