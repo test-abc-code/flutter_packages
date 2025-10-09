@@ -31,6 +31,12 @@ const enum STATUS {
   INITIALIZE_ING,
 }
 
+enum CAMERA {
+  Back = 'back',
+  Front = 'front',
+  External = 'external',
+}
+
 // 定义参数对象接口
 interface InitializeParams {
   imageFormatGroup: PlatformImageFormatGroup;
@@ -356,11 +362,11 @@ export class CameraApiImpl extends CameraApi {
         const name = cameraMap.get('name') as string || '';
         const lensFacing = cameraMap.get('lensFacing')
         let lensDirection:PlatformCameraLensDirection = PlatformCameraLensDirection.back
-        if (lensFacing === "back") {
+        if (lensFacing === CAMERA.Back) {
           lensDirection = PlatformCameraLensDirection.back;
-        } else if (lensFacing === "front") {
+        } else if (lensFacing === CAMERA.Front) {
           lensDirection = PlatformCameraLensDirection.front;
-        } else if (lensFacing === "external") {
+        } else if (lensFacing === CAMERA.External) {
           lensDirection = PlatformCameraLensDirection.external;
         }
         const sensorOrientation = cameraMap.get('sensorOrientation') as number || 0;
