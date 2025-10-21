@@ -575,8 +575,6 @@ export class VideoPlayer {
     } else if (infoType == media.BufferingInfoType.BUFFERING_END) {
       event.set("event", "bufferingEnd");
     } else if (infoType == media.BufferingInfoType.CACHED_DURATION) {
-      event.set("event", "cachedDuration");
-    } else {
       event.set("event", "bufferingUpdate");
       let range: ArrayList<number> = new ArrayList<number>();
       range.add(0);
@@ -584,6 +582,8 @@ export class VideoPlayer {
       let valuesList: ArrayList<ArrayList<number>> = new ArrayList<ArrayList<number>>();
       valuesList.add(range);
       event.set("values", valuesList);
+    } else {
+      event.set("event", "unknown");
     }
     this.eventSink?.success(event);
   }
