@@ -23,6 +23,7 @@ IKPaymentWrapper _$IKPaymentWrapperFromJson(Map json) => IKPaymentWrapper(
       promotionalOfferId: json['promotionalOfferId'] as String?,
       applicationUserName: json['applicationUserName'] as String?,
       jwsRepresentation: json['jwsRepresentation'] as String?,
+      quantity: json['quantity'] as int?,
     );
 
 Map<String, dynamic> _$IKPaymentWrapperToJson(IKPaymentWrapper instance) =>
@@ -34,6 +35,7 @@ Map<String, dynamic> _$IKPaymentWrapperToJson(IKPaymentWrapper instance) =>
       'promotionalOfferId': instance.promotionalOfferId,
       'applicationUserName': instance.applicationUserName,
       'jwsRepresentation': instance.jwsRepresentation,
+      'quantity': instance.quantity,
     };
 
 ProductType _$IKProductTypeFromInt(int type) {

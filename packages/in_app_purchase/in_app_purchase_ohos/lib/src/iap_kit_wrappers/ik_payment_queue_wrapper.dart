@@ -185,6 +185,7 @@ class IKPaymentWrapper {
   /// Creates a new [IKPaymentWrapper] with the provided information.
   const IKPaymentWrapper({
     required this.productId,
+    this.quantity,
     this.productType,
     this.developerPayload,
     this.reservedInfo,
@@ -205,6 +206,7 @@ class IKPaymentWrapper {
   /// Creates a Map object describes the payment object.
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
+      'quantity': quantity,
       'productId': productId,
       'productType': productType,
       'developerPayload': developerPayload,
@@ -237,6 +239,9 @@ class IKPaymentWrapper {
   /// 包含购买参数信息的JWS格式签名数据。购买参数，如促销优惠等。
   final String? jwsRepresentation;
 
+  /// 购买数量
+  final int? quantity;
+
   @override
   bool operator ==(Object other) {
     if (identical(other, this)) {
@@ -246,6 +251,7 @@ class IKPaymentWrapper {
       return false;
     }
     return other is IKPaymentWrapper &&
+        other.quantity == quantity &&
         other.productId == productId &&
         other.productType == productType &&
         other.developerPayload == developerPayload &&
