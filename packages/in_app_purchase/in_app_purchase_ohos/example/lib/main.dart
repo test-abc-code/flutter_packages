@@ -252,8 +252,10 @@ class _MyAppState extends State<_MyApp> {
                       foregroundColor: Colors.white,
                     ),
                     onPressed: () {
-                      final PurchaseParam purchaseParam = PurchaseParam(
+                      final PurchaseParam purchaseParam = AppGalleryPurchaseParam(
                         productDetails: productDetails,
+                        developerPayload: "yyy",
+                        applicationUserName: "xxx"
                       );
                       if (productDetails.id == _kConsumableId) {
                         _iapStoreKitPlatform.buyConsumable(
