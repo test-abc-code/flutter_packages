@@ -7,6 +7,9 @@ import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_inte
 /// Apple AppStore specific parameter object for generating a purchase.
 class AppGalleryPurchaseParam extends PurchaseParam {
   final String? developerPayload;
+  final String? promotionalOfferId;
+  final String? reservedInfo;
+  final String? jwsRepresentation;
 
   /// Creates a new [AppGalleryPurchaseParam] object with the given data.
   AppGalleryPurchaseParam({
@@ -14,6 +17,9 @@ class AppGalleryPurchaseParam extends PurchaseParam {
     super.applicationUserName,
     this.developerPayload,
     this.quantity = 1,
+    this.promotionalOfferId,
+    this.reservedInfo,
+    this.jwsRepresentation,
   });
 
   /// Quantity of the product user requested to buy.
