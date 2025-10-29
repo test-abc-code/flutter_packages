@@ -1,4 +1,4 @@
-// Copyright (c) 2025 Huawei Device Co., Ltd.
+// Copyright (c) 2024 Huawei Device Co., Ltd.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE_HW file.
 // Based on Camera.java originally written by
@@ -606,7 +606,8 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
     try {
       // 仅在started和paused状态下调用stop为合理状态切换
-      if (this.avRecorder != undefined && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused')) {
+      // 解决快速点击的场景下调用stopVideoRecording时状态为state==prepared的情况
+      if (this.avRecorder != undefined && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused' || this.avRecorder.state === 'prepared')) {
         // 停止录像
         await this.avRecorder?.stop();
         this.avRecorder?.release().then(() => {
@@ -623,6 +624,7 @@ export class Camera implements CameraCaptureStateListener {
       }
     } catch (e) {
       Log.d(TAG, "videoSession stop error")
+      result.error("Camera", "stopVideoRecordingFailed", e);
     }
 
   }
