@@ -604,17 +604,17 @@ export class Camera implements CameraCaptureStateListener {
   async startPreviewWithPhoto() {
     this.cameraOutputCapability =
       CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_PHOTO, this.cameraManager)
-    let captureSize: camera.Size = this.cameraFeatures.getResolution().getCaptureSize();
-
-    let previewProfile = this.cameraOutputCapability.previewProfiles.find((profile: camera.Profile) => {
-      return profile.size.width === captureSize.width && profile.size.height === captureSize.height;
-    });
-    this.previewOutput =
-      this.cameraManager.createPreviewOutput(previewProfile, this.flutterTexture.getSurfaceId().toString());
-    let photoProfile = this.cameraOutputCapability.photoProfiles.find((profile: camera.Profile) => {
-      return profile.size.width === captureSize.width && profile.size.height === captureSize.height;
-    });
-    this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+    let previewProfileIndex = this.cameraFeatures
+                                  .getResolution()
+                                  .getPreviewProfileIndex(this.cameraOutputCapability.previewProfiles);
+    this.previewOutput = this.cameraManager.createPreviewOutput(
+      this.cameraOutputCapability.previewProfiles[previewProfileIndex],
+      this.flutterTexture.getSurfaceId().toString());
+    let photoProfileIndex = this.cameraFeatures
+                                .getResolution()
+                                .getPhotoProfileIndex(this.cameraOutputCapability.photoProfiles);
+    this.photoOutPut = this.cameraManager.createPhotoOutput(
+      this.cameraOutputCapability.photoProfiles[photoProfileIndex]);
 
     this.photoOutPut.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset): void => {
       if (err) {
