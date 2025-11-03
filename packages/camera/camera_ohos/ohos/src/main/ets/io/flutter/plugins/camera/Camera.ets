@@ -692,42 +692,20 @@ export class Camera implements CameraCaptureStateListener {
       this.cameraOutputCapability =
         CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_PHOTO, this.cameraManager);
       
-      if (!this.cameraOutputCapability) {
+      if (!this.cameraOutputCapability ||
+          this.cameraOutputCapability.previewProfiles.length === 0 ||
+          this.cameraOutputCapability.photoProfiles.length === 0) {
         throw new Error('无法获取相机输出能力');
       }
-      
-
-      
-      let captureSize: camera.Size = this.cameraFeatures.getResolution().getCaptureSize();
-
 
       // 查找匹配的预览配置
-      let previewProfile = this.cameraOutputCapability.previewProfiles.find((profile: camera.Profile) => {
-        return profile.size.width === captureSize.width && profile.size.height === captureSize.height;
-      });
-      
-      if (!previewProfile && this.cameraOutputCapability.previewProfiles.length > 0) {
-        previewProfile = this.cameraOutputCapability.previewProfiles[0];
-
-      }
-      
-      if (!previewProfile) {
-        throw new Error('无法找到合适的预览配置');
-      }
-      
+      let previewProfileIndex = this.cameraFeatures
+                                    .getResolution()
+                                    .getPreviewProfileIndex(this.cameraOutputCapability.previewProfiles);
       // 查找匹配的拍照配置
-      let photoProfile = this.cameraOutputCapability.photoProfiles.find((profile: camera.Profile) => {
-        return profile.size.width === captureSize.width && profile.size.height === captureSize.height;
-      });
-      
-      if (!photoProfile && this.cameraOutputCapability.photoProfiles.length > 0) {
-        photoProfile = this.cameraOutputCapability.photoProfiles[0];
-
-      }
-      
-      if (!photoProfile) {
-        throw new Error('无法找到合适的拍照配置');
-      }
+      let photoProfileIndex = this.cameraFeatures
+                                  .getResolution()
+                                  .getPhotoProfileIndex(this.cameraOutputCapability.photoProfiles);
       
       // 验证 Surface ID
       const surfaceId = this.flutterTexture.getSurfaceId();
@@ -738,11 +716,12 @@ export class Camera implements CameraCaptureStateListener {
       
       const surfaceIdString = surfaceId.toString();
       
-
-      this.previewOutput = this.cameraManager.createPreviewOutput(previewProfile, surfaceIdString);
+      this.previewOutput = this.cameraManager.createPreviewOutput(
+          this.cameraOutputCapability.previewProfiles[previewProfileIndex],
+          surfaceIdString);
       
-
-      this.photoOutPut = this.cameraManager.createPhotoOutput(photoProfile);
+      this.photoOutPut = this.cameraManager.createPhotoOutput(
+          this.cameraOutputCapability.photoProfiles[photoProfileIndex]);
 
       // 设置拍照回调
       this.photoOutPut.on('photoAssetAvailable', (err: BusinessError, photoAsset: photoAccessHelper.PhotoAsset): void => {
