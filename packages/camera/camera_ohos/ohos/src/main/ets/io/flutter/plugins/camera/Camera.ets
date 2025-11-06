@@ -1,7 +1,7 @@
-// Copyright (c) 2024 Huawei Device Co., Ltd.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE_HW file.
-// Based on Camera.java originally written by
+// Copyright (c) 2024 Huawei Device Co., Ltd.	
+// Use of this source code is governed by a BSD-style license that can be	
+// found in the LICENSE_HW file.	
+// Based on Camera.java originally written by	
 // Copyright 2013 The Flutter Authors.
 
 import { media } from '@kit.MediaKit';
@@ -48,6 +48,8 @@ import { picker } from '@kit.CoreFileKit';
 import { DeviceOrientation } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/systemchannels/PlatformChannel';
 import display from '@ohos.display';
 import { AudioPermission, CameraPermissions } from './CameraPermissions';
+import { Decimal } from '@kit.ArkTS';
+import { sensor } from '@kit.SensorServiceKit';
 
 const TAG = "Camera";
 
@@ -112,6 +114,7 @@ export class Camera implements CameraCaptureStateListener {
   private takePictureResult: MethodResult | undefined;
   private takePictureName: string = '';
   private permissions: CameraPermissions;
+  private photoRotation: camera.ImageRotation | undefined;
 
   constructor(
     ability: UIAbility,
@@ -462,9 +465,12 @@ export class Camera implements CameraCaptureStateListener {
       longitude: 0,
       altitude: 0,
     };
+    let deviceDegree: number = await this.getDeviceDegree();
+    this.photoRotation = this.photoOutPut?.getPhotoRotation(deviceDegree);
+
     let settings: camera.PhotoCaptureSetting = {
       quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,
-      rotation: camera.ImageRotation.ROTATION_0,
+      rotation: this.photoRotation,
       location: captureLocation,
       mirror: false,
     };
@@ -481,6 +487,35 @@ export class Camera implements CameraCaptureStateListener {
         return;
       }
       // 拍照成功
+    });
+  }
+
+  getDeviceDegree(): Promise<number> {
+    return new Promise<number>((resolve) => {
+      try {
+        sensor.once(sensor.SensorId.GRAVITY, (data: sensor.GravityResponse) => {
+          console.info('Succeeded in invoking once. X-coordinate component: ' + data.x);
+          console.info('Succeeded in invoking once. Y-coordinate component: ' + data.y);
+          console.info('Succeeded in invoking once. Z-coordinate component: ' + data.z);
+          let x: number = data.x;
+          let y: number = data.y;
+          let z: number = data.z;
+          let deviceDegree: number;
+          if ((x * x + y * y) * 3 < z * z) {
+            deviceDegree = -1;
+          } else {
+            let sd: Decimal = Decimal.atan2(y, -x);
+            let sc: Decimal = Decimal.round(Number(sd) / 3.141592653589 * 180)
+            deviceDegree = 90 - Number(sc);
+            deviceDegree = deviceDegree >= 0 ? deviceDegree% 360 : deviceDegree% 360 + 360;
+          }
+          resolve(deviceDegree);
+        });
+      } catch (error) {
+        let err = error as BusinessError;
+        console.error('Failed to register gravity sensor: ' + JSON.stringify(err));
+        resolve(-1); // 异常时返回默认值
+      }
     });
   }
 
@@ -596,14 +631,14 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraOutputCapability =
       CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_PHOTO, this.cameraManager)
     let previewProfileIndex = this.cameraFeatures
-                                  .getResolution()
-                                  .getPreviewProfileIndex(this.cameraOutputCapability.previewProfiles);
+      .getResolution()
+      .getPreviewProfileIndex(this.cameraOutputCapability.previewProfiles);
     this.previewOutput = this.cameraManager.createPreviewOutput(
       this.cameraOutputCapability.previewProfiles[previewProfileIndex],
       this.flutterTexture.getSurfaceId().toString());
     let photoProfileIndex = this.cameraFeatures
-                                .getResolution()
-                                .getPhotoProfileIndex(this.cameraOutputCapability.photoProfiles);
+      .getResolution()
+      .getPhotoProfileIndex(this.cameraOutputCapability.photoProfiles);
     this.photoOutPut = this.cameraManager.createPhotoOutput(
       this.cameraOutputCapability.photoProfiles[photoProfileIndex]);
 
@@ -622,11 +657,11 @@ export class Camera implements CameraCaptureStateListener {
     this.photoSession.addOutput(this.photoOutPut);
     await this.photoSession.commitConfig();
     await this.photoSession.start();
-    
+
     if (!this.photoSession.getFlashMode()) {
       this.photoSession.setFlashMode(camera.FlashMode.FLASH_MODE_AUTO)
     }
- 
+
     if (this.pausedPreview) {
       await this.previewOutput.stop();
     }
