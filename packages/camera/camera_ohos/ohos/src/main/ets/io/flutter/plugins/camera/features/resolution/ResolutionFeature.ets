@@ -46,6 +46,7 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
     }
 
     this.cameraId = cameraName;
+    this.configureResolution(resolutionPreset);
   }
 
   public getPreviewSize(): camera.Size {
@@ -107,6 +108,7 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
 
   public setValue(value: ResolutionPreset): void {
     this.currentSetting = value;
+    this.configureResolution(value);
   }
 
   public getValue(): ResolutionPreset {
@@ -115,5 +117,25 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
 
   public checkIsSupported(): boolean {
     return this.cameraId != null;
+  }
+
+  public configureResolution(preset: ResolutionPreset): boolean {
+    if (preset == null) {
+      console.error("ResolutionFeature: ResolutionPreset is null");
+      return false;
+    }
+
+    let presetSize: camera.Size | undefined = ResolutionFeature.PRESET_SIZE_MAP.get(preset);
+
+    try {
+      this.previewSize = {
+        width: presetSize!.width,
+        height: presetSize!.height
+      };
+      return true;
+    } catch (error) {
+      console.error(`ResolutionFeature: configureResolution fail`);
+      return false;
+    }
   }
 }
