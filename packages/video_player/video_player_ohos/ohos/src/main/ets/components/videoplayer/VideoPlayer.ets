@@ -108,7 +108,7 @@ export class VideoPlayer {
           preferredHdr: false,
         };
         if (deviceInfo.sdkApiVersion >= 17) {
-          playbackStrategy = { showFirstFrameOnPrepare:true } as media.PlaybackStrategy;
+          (playbackStrategy as ESObject).showFirstFrameOnPrepare = true;
         }
         // 设置媒体来源和播放策略
         await this.avPlayer.setMediaSource(mediaSource, playbackStrategy);
