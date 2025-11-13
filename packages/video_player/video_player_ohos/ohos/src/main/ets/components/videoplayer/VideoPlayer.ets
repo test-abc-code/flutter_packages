@@ -105,7 +105,7 @@ export class VideoPlayer {
       } else {
         let mediaSource: media.MediaSource = media.createMediaSourceWithUrl(this.url, this.headers);
         /// 网络直播视频必须设置之后才能正常缓存
-        let playbackStrategy = media.PlaybackStrategy | undefined = undefined;
+        let playbackStrategy:media.PlaybackStrategy | undefined = undefined;
         if (deviceInfo.sdkApiVersion >= 17) {
           playbackStrategy = { showFirstFrameOnPrepare:true } as media.PlaybackStrategy;
         }
