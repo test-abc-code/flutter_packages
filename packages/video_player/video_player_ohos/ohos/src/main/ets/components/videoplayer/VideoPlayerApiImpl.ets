@@ -88,6 +88,12 @@ export class VideoPlayerApiImpl {
     let flutterRenderer = this.flutterState.getTextureRegistry();
     let uri: string = arg.getUri();
     let asset: string = arg.getAsset();
+    let packageName: String = arg.getPackageName();
+    Log.i(TAG, "asset create called, package is " + packageName);
+    if(asset != null && packageName !== null && packageName !== undefined && packageName.valueOf().trim() !== '') {
+      asset = `packages/${packageName}/${asset}`;
+      Log.i(TAG, "new asset create called, full asset is " + asset);
+    }
     let header: Record<string, string> | null = null;
     arg.getHttpHeaders().forEach((value, key) => {
       if (!header) {
