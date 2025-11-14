@@ -71,7 +71,7 @@ class InAppPurchaseOhosPlatform extends InAppPurchasePlatform {
   Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) async {
     if (purchaseParam is AppGalleryPurchaseParam) {
       final appGalleryPurchaseParam = purchaseParam as AppGalleryPurchaseParam;
-      return await _skPaymentQueueWrapper.addPayment(IKPaymentWrapper(
+      await _skPaymentQueueWrapper.addPayment(IKPaymentWrapper(
         productId: appGalleryPurchaseParam.productDetails.id,
         developerPayload: appGalleryPurchaseParam.developerPayload,
         applicationUserName: appGalleryPurchaseParam.applicationUserName,

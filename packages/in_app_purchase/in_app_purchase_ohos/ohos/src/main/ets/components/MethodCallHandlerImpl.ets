@@ -131,16 +131,15 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
   createPurchase(id: string, args: Map<string, Object>, result: MethodResult) {
     try {
-      let developerPayload = (args.get('developerPayload') as string) ?? ''
-      let applicationUserName = (args.get('applicationUserName') as string) ?? ''
-      let promotionalOfferId = (args.get('promotionalOfferId') as string) ?? ''
-      let reservedInfo = (args.get('reservedInfo') as string) ?? ''
+      let developerPayload = (args.get('developerPayload') as string)
+      let applicationUserName = (args.get('applicationUserName') as string)
+      let promotionalOfferId = (args.get('promotionalOfferId') as string)
+      let reservedInfo = (args.get('reservedInfo') as string)
       let quantity = (args.get('quantity') as number) ?? 1
-      let jwsRepresentation = (args.get('jwsRepresentation') as string) ?? ''
-      let productType = ProductType[(args.get("productType") as number) ?? 0] ?? this.productDetailsMap.get(id).type
+      let jwsRepresentation = (args.get('jwsRepresentation') as string)
       let createPurchaseParam: iap.PurchaseParameter = {
         productId: id,
-        productType: productType,
+        productType: (args.get("productType") as number) as iap.ProductType,
         applicationUserName: applicationUserName,
         developerPayload: developerPayload,
         promotionalOfferId: promotionalOfferId,

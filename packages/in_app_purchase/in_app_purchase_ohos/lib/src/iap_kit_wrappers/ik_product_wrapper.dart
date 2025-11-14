@@ -214,6 +214,18 @@ class IKProductWrapper {
   /// 商品类型
   final ProductType type;
 
+  int get typeValue {
+    switch (type) {
+      case ProductType.CONSUMABLE:
+        return 0;
+      case ProductType.NONCONSUMABLE:
+        return 1;
+      case ProductType.AUTORENEWABLE:
+        return 2;
+    }
+    return 0;
+  }
+
   /// 商品名称，为配置商品信息时配置的名称。用于显示在应用内支付收银台
   final String name;
 
@@ -259,7 +271,7 @@ enum ProductType {
   NONCONSUMABLE,
 
   /// 自动续期订阅商品
-  @JsonValue(3)
+  @JsonValue(2)
   AUTORENEWABLE,
 }
 

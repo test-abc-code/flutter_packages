@@ -41,7 +41,7 @@ class _MyAppState extends State<_MyApp> {
       InAppPurchasePlatform.instance as InAppPurchaseOhosPlatform;
   late StreamSubscription<List<PurchaseDetails>> _subscription;
   List<String> _notFoundIds = <String>[];
-  List<ProductDetails> _products = <ProductDetails>[];
+  List<AppGalleryProductDetails> _products = <AppGalleryProductDetails>[];
   List<PurchaseDetails> _purchases = <PurchaseDetails>[];
   List<String> _consumables = <String>[];
   bool _isAvailable = false;
@@ -71,7 +71,7 @@ class _MyAppState extends State<_MyApp> {
     if (!isAvailable) {
       setState(() {
         _isAvailable = isAvailable;
-        _products = <ProductDetails>[];
+        _products = <AppGalleryProductDetails>[];
         _purchases = <PurchaseDetails>[];
         _notFoundIds = <String>[];
         _consumables = <String>[];
@@ -86,7 +86,8 @@ class _MyAppState extends State<_MyApp> {
       setState(() {
         _queryProductError = productDetailResponse.error!.message;
         _isAvailable = isAvailable;
-        _products = productDetailResponse.productDetails;
+        _products = productDetailResponse.productDetails
+            .cast<AppGalleryProductDetails>();
         _purchases = <PurchaseDetails>[];
         _notFoundIds = productDetailResponse.notFoundIDs;
         _consumables = <String>[];
@@ -100,7 +101,8 @@ class _MyAppState extends State<_MyApp> {
       setState(() {
         _queryProductError = null;
         _isAvailable = isAvailable;
-        _products = productDetailResponse.productDetails;
+        _products = productDetailResponse.productDetails
+            .cast<AppGalleryProductDetails>();
         _purchases = <PurchaseDetails>[];
         _notFoundIds = productDetailResponse.notFoundIDs;
         _consumables = <String>[];
@@ -113,7 +115,8 @@ class _MyAppState extends State<_MyApp> {
     final List<String> consumables = await ConsumableStore.load();
     setState(() {
       _isAvailable = isAvailable;
-      _products = productDetailResponse.productDetails;
+      _products =
+          productDetailResponse.productDetails.cast<AppGalleryProductDetails>();
       _notFoundIds = productDetailResponse.notFoundIDs;
       _consumables = consumables;
       _purchasePending = false;
@@ -235,7 +238,7 @@ class _MyAppState extends State<_MyApp> {
       return MapEntry<String, PurchaseDetails>(purchase.productID, purchase);
     }));
     productList.addAll(_products.map(
-      (ProductDetails productDetails) {
+      (AppGalleryProductDetails productDetails) {
         final PurchaseDetails? previousPurchase = purchases[productDetails.id];
         return ListTile(
             title: Text(
@@ -251,11 +254,11 @@ class _MyAppState extends State<_MyApp> {
                       backgroundColor: Colors.green[800],
                       foregroundColor: Colors.white,
                     ),
-                    onPressed: () {
-                      final PurchaseParam purchaseParam = AppGalleryPurchaseParam(
+                    onPressed: () async {
+                      final PurchaseParam purchaseParam =
+                          AppGalleryPurchaseParam(
                         productDetails: productDetails,
-                        developerPayload: "yyy",
-                        applicationUserName: "xxx"
+                        productType: productDetails.skProduct.typeValue,
                       );
                       if (productDetails.id == _kConsumableId) {
                         _iapStoreKitPlatform.buyConsumable(
