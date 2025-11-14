@@ -258,7 +258,7 @@ class _MyAppState extends State<_MyApp> {
                       final PurchaseParam purchaseParam =
                           AppGalleryPurchaseParam(
                         productDetails: productDetails,
-                        productType: productDetails.skProduct.typeValue,
+                        productType: productDetails.skProduct.type,
                       );
                       if (productDetails.id == _kConsumableId) {
                         _iapStoreKitPlatform.buyConsumable(

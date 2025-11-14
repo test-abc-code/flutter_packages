@@ -3,10 +3,11 @@
 // found in the LICENSE file.
 
 import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
+import 'package:in_app_purchase_ohos/src/iap_kit_wrappers/ik_product_wrapper.dart';
 
 /// Apple AppStore specific parameter object for generating a purchase.
 class AppGalleryPurchaseParam extends PurchaseParam {
-  final int productType;
+  final ProductType productType;
   final String? developerPayload;
   final String? promotionalOfferId;
   final String? reservedInfo;
@@ -15,7 +16,7 @@ class AppGalleryPurchaseParam extends PurchaseParam {
   /// Creates a new [AppGalleryPurchaseParam] object with the given data.
   AppGalleryPurchaseParam({
     required super.productDetails,
-    this.productType = 0,
+    this.productType = ProductType.CONSUMABLE,
     super.applicationUserName,
     this.developerPayload,
     this.quantity = 1,

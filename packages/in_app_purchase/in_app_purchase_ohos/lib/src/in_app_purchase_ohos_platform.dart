@@ -73,6 +73,7 @@ class InAppPurchaseOhosPlatform extends InAppPurchasePlatform {
       final appGalleryPurchaseParam = purchaseParam as AppGalleryPurchaseParam;
       await _skPaymentQueueWrapper.addPayment(IKPaymentWrapper(
         productId: appGalleryPurchaseParam.productDetails.id,
+        productType: appGalleryPurchaseParam.productType,
         developerPayload: appGalleryPurchaseParam.developerPayload,
         applicationUserName: appGalleryPurchaseParam.applicationUserName,
         quantity: appGalleryPurchaseParam.quantity,
