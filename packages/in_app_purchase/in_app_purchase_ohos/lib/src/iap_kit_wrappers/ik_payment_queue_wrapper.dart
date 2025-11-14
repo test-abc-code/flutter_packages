@@ -208,7 +208,7 @@ class IKPaymentWrapper {
     return <String, dynamic>{
       'quantity': quantity,
       'productId': productId,
-      'productType': productType,
+      'productType': productType?.index ?? 0,
       'developerPayload': developerPayload,
       'reservedInfo': reservedInfo,
       'promotionalOfferId': promotionalOfferId,
