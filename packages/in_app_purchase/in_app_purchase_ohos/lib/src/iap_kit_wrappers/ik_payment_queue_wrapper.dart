@@ -59,8 +59,18 @@ class IKPaymentQueueWrapper {
     );
   }
 
-  Future<void> finishTransaction(
-      IKPaymentTransactionWrapper transaction) async {
+  Future<dynamic> queryPurchases(int? productType, int? queryType) async {
+    final Map<String, dynamic> requestMap = {
+      'product_type': productType,
+      'query_type': queryType,
+    };
+    await channel.invokeMethod<void>(
+      'iap#queryPurchases',
+      requestMap,
+    );
+  }
+
+  Future<void> finishTransaction(IKPaymentTransactionWrapper transaction) async {
     final Map<String, String?> requestMap = transaction.toFinishMap();
     await channel.invokeMethod<void>(
       'iap#finishPurchase',

@@ -5,6 +5,7 @@
 export class MethodNames {
   static QUERY_ENVIRONMENT_STATUS: string = "iap#queryEnvironmentStatus";
   static QUERY_PRODUCTS: string = "iap#queryProducts";
+  static QUERY_PURCHASES: string = "iap#queryPurchases";
   static CREATE_PURCHASE: string = "iap#createPurchase";
   static START_OBSERVING_TRANSACTION_QUEUE: string = "iap#startObservingTransactionQueue";
   static STOP_OBSERVING_TRANSACTION_QUEUE: string = "iap#stopObservingTransactionQueue";

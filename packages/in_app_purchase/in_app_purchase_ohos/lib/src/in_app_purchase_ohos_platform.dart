@@ -116,6 +116,11 @@ class InAppPurchaseOhosPlatform extends InAppPurchasePlatform {
         .whenComplete(() => _observer.cleanUpRestoredTransactions());
   }
 
+  @override
+  Future<dynamic> queryPurchases({int? productType, int? queryType}) async {
+    return _skPaymentQueueWrapper.queryPurchases(productType, queryType);
+  }
+
   /// Query the product detail list.
   ///
   /// This method only returns [ProductDetailsResponse].

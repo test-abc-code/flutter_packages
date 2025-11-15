@@ -194,4 +194,8 @@ abstract class InAppPurchasePlatform extends PlatformInterface {
   ///    [PurchaseDetails.verificationData].
   Future<void> restorePurchases({String? applicationUserName}) =>
       throw UnimplementedError('restorePurchases() has not been implemented.');
+
+  Future<dynamic> queryPurchases({int? productType, int? queryType}) =>
+      throw UnimplementedError('queryPurchases() has not been implemented.');
+
 }

@@ -54,6 +54,55 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         let productList: Array<string> = call.args as Array<string> ?? []
         this.queryProductDetails(productList, result)
         break;
+      case MethodNames.QUERY_PURCHASES:
+        let params: Map<string, Object> = call.args as Map<string, Object>
+        let productType: iap.ProductType = (params['product_type'] as number) ?? 0 as iap.ProductType
+        let queryType: iap.PurchaseQueryType = (params['product_type'] as number) ?? 1 as iap.PurchaseQueryType
+        let param: iap.QueryPurchasesParameter = {
+          productType: productType,
+          queryType: queryType
+        };
+        iap.queryPurchases(this.context, param).then((res: iap.QueryPurchaseResult) => {
+          let purchaseDataList: string[] = res.purchaseDataList;
+          if (purchaseDataList === undefined || purchaseDataList.length <= 0) {
+            /* 购买成功后， 查询不到购买订单 返回失败. */
+            Log.i(TAG, 'queryPurchases, purchaseDataList empty');
+            result.error('UNAVAILABLE', 'purchaseDataList empty!', null);
+            return;
+          }
+
+          let purchaseOrderPayloads: string[] = [];
+          for (let i = 0; i < purchaseDataList.length; i++) {
+            let purchaseData = purchaseDataList[i];
+            let type: number = JSON.parse(purchaseData).type
+            let purchaseToken = ''
+            let purchaseOrderId = ''
+            //自动订阅类型
+            if (type == iap.ProductType.AUTORENEWABLE) {
+              let jwsSubscriptionStatus = (JSON.parse(purchaseData) as PurchaseData).jwsSubscriptionStatus;
+              if (!jwsSubscriptionStatus) {
+                Log.e(TAG, 'queryPurchases, jwsSubscriptionStatus invalid');
+                continue;
+              }
+              let purchaseStr = JWTUtil.decodeJwtObj(jwsSubscriptionStatus);
+              purchaseOrderPayloads.push(purchaseStr)
+            } else {
+              //非自动订阅类型
+              let jwsPurchaseOrder = (JSON.parse(purchaseData) as PurchaseData).jwsPurchaseOrder;
+              if (!jwsPurchaseOrder) {
+                Log.e(TAG, 'queryPurchases, jwsPurchaseOrder invalid');
+                continue;
+              }
+              let purchaseStr = JWTUtil.decodeJwtObj(jwsPurchaseOrder);
+              purchaseOrderPayloads.push(purchaseStr)
+            }
+          }
+          result.success(purchaseOrderPayloads)
+        }).catch((err: BusinessError) => {
+          Log.e(TAG, `Failed to query purchases. Code is ${err.code}, message is ${err.message}`);
+          result.error('' + err.code, err.message, err);
+        });
+        break;
       case MethodNames.CREATE_PURCHASE:
         this.purchaseGoods(call.args, result)
         break;
