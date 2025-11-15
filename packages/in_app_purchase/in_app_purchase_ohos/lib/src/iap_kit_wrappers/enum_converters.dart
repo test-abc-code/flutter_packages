@@ -45,7 +45,7 @@ class IKTransactionStatusConverter
         // According to the Apple documentation the error code "2" indicates
         // the user cancelled the payment (IKErrorPaymentCancelled) and error
         // code "15" indicates the cancellation of the overlay (IKErrorOverlayCancelled).
-        if (error != null && (error.code == 2 || error.code == 15)) {
+        if (error != null && (error.code == 1001860000)) {
           return PurchaseStatus.canceled;
         }
         return PurchaseStatus.error;
