@@ -212,4 +212,10 @@ class InAppPurchase implements InAppPurchasePlatformAdditionProvider {
       InAppPurchasePlatform.instance.restorePurchases(
         applicationUserName: applicationUserName,
       );
+
+  Future<dynamic> queryPurchases({int? productType, int? productType}) =>
+      InAppPurchasePlatform.instance.queryPurchases(
+        productType: productType,
+        productType: productType,
+      );
 }
