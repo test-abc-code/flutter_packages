@@ -135,7 +135,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       let applicationUserName = (args.get('applicationUserName') as string)
       let promotionalOfferId = (args.get('promotionalOfferId') as string)
       let reservedInfo = (args.get('reservedInfo') as string)
-      let quantity = (args.get('quantity') as number) ?? 1
       let jwsRepresentation = (args.get('jwsRepresentation') as string)
       let createPurchaseParam: iap.PurchaseParameter = {
         productId: id,
@@ -145,7 +144,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         promotionalOfferId: promotionalOfferId,
         reservedInfo: reservedInfo,
         jwsRepresentation: jwsRepresentation,
-        quantity: quantity
       }
       iap.createPurchase(this.context, createPurchaseParam).then(async (createPurchaseResult) => {
         let type: number = JSON.parse(createPurchaseResult.purchaseData).type
