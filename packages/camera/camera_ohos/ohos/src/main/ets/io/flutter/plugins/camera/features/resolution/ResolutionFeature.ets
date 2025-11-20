@@ -18,6 +18,26 @@ import { CameraFeature } from '../CameraFeature';
 import { ResolutionPreset } from './ResolutionPreset';
 import { CameraProperties } from '../../CameraProperties';
 
+export class VideoSessionProfile {
+  private previewProfile: camera.Profile | undefined = undefined;
+  private captureProfile: camera.VideoProfile | undefined = undefined;
+
+  public setPreviewProfile(profile: camera.Profile): void {
+    this.previewProfile = profile;
+  }
+
+  public getPreviewProfile(): camera.Profile | undefined {
+    return this.previewProfile;
+  }
+
+  public setCaptureProfile(profile: camera.VideoProfile): void {
+    this.captureProfile = profile;
+  }
+
+  public getCaptureProfile(): camera.VideoProfile | undefined {
+    return this.captureProfile;
+  }
+}
 
 export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   private captureSize: camera.Size = { width: 1920, height: 1080 } as camera.Size;
@@ -112,6 +132,113 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
       }
     }
     return index;
+  }
+
+  public getVideoSessionProfile(
+    previewProfilesArray: Array<camera.Profile>,
+    videoProfilesArray: Array<camera.VideoProfile>): VideoSessionProfile {
+    let aspectRatioSet: Set<string> = new Set();
+    previewProfilesArray.forEach((profile: camera.Profile) => {
+      const width = profile.size.width;
+      const height = profile.size.height;
+      const aspectRatio = this.simplifyAspectRatio(width, height);
+      aspectRatioSet.add(aspectRatio);
+    });
+    let captureProfileRatioArray: Array<string> = [];
+    videoProfilesArray.forEach((profile: camera.VideoProfile) => {
+      const width = profile.size.width;
+      const height = profile.size.height;
+      const aspectRatio = this.simplifyAspectRatio(width, height);
+      captureProfileRatioArray.push(aspectRatio);
+    });
+    let profileArray: camera.VideoProfile[] = new Array(4);
+    const targetRatios = ["16:9", "4:3", "3:2", "1:1"];
+    for (let i = 0; i < videoProfilesArray.length; i++) {
+      const profile = videoProfilesArray[i];
+      const width = profile.size.width;
+      const height = profile.size.height;
+      const aspectRatio = this.simplifyAspectRatio(width, height);
+      if (aspectRatioSet.has(aspectRatio)) {
+        const ratioIndex = targetRatios.indexOf(aspectRatio);
+        if (ratioIndex !== -1) {
+          if (!profileArray[ratioIndex] ||
+          this.isCloserToCurrentSetting(profile, profileArray[ratioIndex])) {
+            profileArray[ratioIndex] = profile;
+          }
+        }
+      }
+    }
+    let closestVideoProfile: camera.VideoProfile | undefined = undefined;
+    let minDifference = Number.MAX_VALUE;
+    for (let i = 0; i < profileArray.length; i++) {
+      if (profileArray[i]) {
+        const difference = this.calculateDifference(profileArray[i]);
+        if (difference < minDifference) {
+          minDifference = difference;
+          closestVideoProfile = profileArray[i];
+        }
+      }
+    }
+    let closestPreviewProfile: camera.Profile | undefined = undefined;
+    if (closestVideoProfile) {
+      const targetRatio = this.simplifyAspectRatio(
+        closestVideoProfile.size.width,
+        closestVideoProfile.size.height
+      );
+      const targetWidth = closestVideoProfile.size.width;
+      let minWidthDiff = Number.MAX_VALUE;
+
+      for (let i = 0; i < previewProfilesArray.length; i++) {
+        const profile = previewProfilesArray[i];
+        const ratio = this.simplifyAspectRatio(profile.size.width, profile.size.height);
+        if (ratio === targetRatio) {
+          const widthDiff = Math.abs(profile.size.width - targetWidth);
+          if (widthDiff < minWidthDiff) {
+            minWidthDiff = widthDiff;
+            closestPreviewProfile = profile;
+          }
+        }
+      }
+    }
+    let videoSessionProfile: VideoSessionProfile = new VideoSessionProfile();
+    if (!closestVideoProfile || !closestPreviewProfile) {
+      closestVideoProfile = videoProfilesArray.find(profile =>
+        profile.size.width === 1920 &&
+        profile.size.height === 1080 &&
+        profile.format === camera.CameraFormat.CAMERA_FORMAT_YUV_420_SP
+      );
+      closestPreviewProfile = previewProfilesArray.find(profile =>
+        profile.size.width === 1920 &&
+        profile.size.height === 1080 &&
+        profile.format === camera.CameraFormat.CAMERA_FORMAT_YUV_420_SP
+      );
+    }
+    videoSessionProfile.setPreviewProfile(closestPreviewProfile!);
+    videoSessionProfile.setCaptureProfile(closestVideoProfile!);
+    return videoSessionProfile;
+  }
+
+  private simplifyAspectRatio(width: number, height: number): string {
+    const gcd = (a: number, b: number): number => {
+      return b === 0 ? a : gcd(b, a % b);
+    };
+    const divisor = gcd(width, height);
+    const simplifiedWidth = width / divisor;
+    const simplifiedHeight = height / divisor;
+    return `${simplifiedWidth}:${simplifiedHeight}`;
+  }
+
+  private isCloserToCurrentSetting(profile1: camera.VideoProfile, profile2: camera.VideoProfile): boolean {
+    const diff1 = this.calculateDifference(profile1);
+    const diff2 = this.calculateDifference(profile2);
+    return diff1 < diff2;
+  }
+
+  private calculateDifference(profile: camera.VideoProfile): number {
+    let presetSize: camera.Size | undefined = ResolutionFeature.PRESET_SIZE_MAP.get(this.currentSetting);
+    const widthDiff = profile.size.width - presetSize!.width;
+    const heightDiff = profile.size.height - presetSize!.height;
+    return widthDiff * widthDiff + heightDiff * heightDiff;
   }
 
   public getDebugName(): string {
