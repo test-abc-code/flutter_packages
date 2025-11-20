@@ -397,7 +397,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
 
   private instantiateCamera(call: MethodCall, result: MethodResult): void {
     let cameraName: string = call.argument('cameraName');
-    let preset: string = call.argument('resolutionPreset');
+    let preset: number = call.argument('resolutionPreset');
     let enableAudio: boolean = call.argument('enableAudio');
 
 

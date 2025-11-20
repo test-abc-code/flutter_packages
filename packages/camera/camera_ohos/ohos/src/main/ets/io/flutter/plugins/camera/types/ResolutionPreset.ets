@@ -13,19 +13,19 @@ export enum ResolutionPreset {
   max,
 }
 
-export const ResolutionPreset_valueOf = (v: string): ResolutionPreset => {
+export const ResolutionPreset_valueOf = (v: number): ResolutionPreset => {
   switch (v) {
-    case 'low':
+    case ResolutionPreset.low:
       return ResolutionPreset.low;
-    case 'medium':
+    case ResolutionPreset.medium:
       return ResolutionPreset.medium;
-    case 'high':
+    case ResolutionPreset.high:
       return ResolutionPreset.high;
-    case 'veryHigh':
+    case ResolutionPreset.veryHigh:
       return ResolutionPreset.veryHigh;
-    case 'ultraHigh':
+    case ResolutionPreset.ultraHigh:
       return ResolutionPreset.ultraHigh;
-    case 'max':
+    case ResolutionPreset.max:
       return ResolutionPreset.max;
     default:
       return ResolutionPreset.low;

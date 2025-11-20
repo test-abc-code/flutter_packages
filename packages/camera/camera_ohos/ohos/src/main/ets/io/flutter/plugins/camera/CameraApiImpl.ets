@@ -737,7 +737,7 @@ export class CameraApiImpl extends CameraApi {
 
   private instantiateCamera(call: CallArgument, result: Result<number>): void {
     let cameraName: string = call.argument('cameraName') as string;
-    let preset: string = call.argument('resolutionPreset') as string;
+    let preset: number = call.argument('resolutionPreset') as number;
     let enableAudio: boolean = call.argument('enableAudio') as boolean;
 
     // 在 instantiateCamera 方法中
