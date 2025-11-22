@@ -57,7 +57,7 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
       case MethodNames.QUERY_PURCHASES:
         let params: Map<string, Object> = call.args as Map<string, Object>
         let productType: iap.ProductType = (params['product_type'] as number) ?? 0 as iap.ProductType
-        let queryType: iap.PurchaseQueryType = (params['query_type'] as number) ?? 1 as iap.PurchaseQueryType
+        let queryType: iap.PurchaseQueryType = (params['query_type'] as number) ?? 0 as iap.PurchaseQueryType
         let param: iap.QueryPurchasesParameter = {
           productType: productType,
           queryType: queryType
