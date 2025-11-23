@@ -64,7 +64,7 @@ class IKPaymentQueueWrapper {
       'product_type': productType,
       'query_type': queryType,
     };
-    await channel.invokeMethod<void>(
+    return await channel.invokeMethod<void>(
       'iap#queryPurchases',
       requestMap,
     );
