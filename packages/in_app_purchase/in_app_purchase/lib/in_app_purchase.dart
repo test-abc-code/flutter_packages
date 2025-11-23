@@ -214,7 +214,7 @@ class InAppPurchase implements InAppPurchasePlatformAdditionProvider {
       );
 
   Future<dynamic> queryPurchases({int? productType, int? queryType}) =>
-      InAppPurchasePlatform.instance.queryPurchases(
+      return InAppPurchasePlatform.instance.queryPurchases(
         productType: productType,
         queryType: queryType,
       );
