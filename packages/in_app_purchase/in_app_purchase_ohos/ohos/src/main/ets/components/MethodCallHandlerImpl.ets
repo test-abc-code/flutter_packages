@@ -64,13 +64,6 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         };
         iap.queryPurchases(this.context, param).then((res: iap.QueryPurchaseResult) => {
           let purchaseDataList: string[] = res.purchaseDataList;
-          if (purchaseDataList === undefined || purchaseDataList.length <= 0) {
-            /* 购买成功后， 查询不到购买订单 返回失败. */
-            Log.i(TAG, 'queryPurchases, purchaseDataList empty');
-            result.error('UNAVAILABLE', 'purchaseDataList empty!', null);
-            return;
-          }
-
           let purchaseOrderPayloads: string[] = [];
           for (let i = 0; i < purchaseDataList.length; i++) {
             let purchaseData = purchaseDataList[i];
