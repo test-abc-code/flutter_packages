@@ -127,7 +127,7 @@ export interface SharedPreferencesAsyncApi {
   getString(key: string, options: SharedPreferencesPigeonOptions): Promise<string | null>;
   getBool(key: string, options: SharedPreferencesPigeonOptions): Promise<boolean | null>;
   getDouble(key: string, options: SharedPreferencesPigeonOptions): Promise<number | null>;
-  getInt(key: string, options: SharedPreferencesPigeonOptions): Promise<number | null>;
+  getInt(key: string, options: SharedPreferencesPigeonOptions): Promise<number | string | null>;
   getPlatformEncodedStringList(key: string, options: SharedPreferencesPigeonOptions): Promise<Array<string> | null>;
   getStringList(key: string, options: SharedPreferencesPigeonOptions): Promise<StringListResult | null>;
   clear(allowList: Array<string> | null, options: SharedPreferencesPigeonOptions): Promise<void>;

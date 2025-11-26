@@ -393,6 +393,9 @@ class SharedPreferencesAsyncApi {
         message: pigeonVar_replyList[1] as String?,
         details: pigeonVar_replyList[2],
       );
+    } else if (pigeonVar_replyList[0] is String) {
+        final result = int.tryParse(pigeonVar_replyList[0] as String); 
+        return result;
     } else {
       return (pigeonVar_replyList[0] as int?);
     }

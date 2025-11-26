@@ -108,7 +108,7 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
     }
   }
 
-  async getInt(key: string, options: SharedPreferencesPigeonOptions): Promise<number | null> {
+  async getInt(key: string, options: SharedPreferencesPigeonOptions): Promise<number | string | null> {
     try {
       if (this.plugin.preferences == null) {
         return null;
@@ -116,8 +116,9 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
       const value = await this.plugin.preferences.get(key, null) as ExtendedPreferenceValue;
       if (typeof value === 'number') {
         return value;
-      } else if (typeof value === 'bigint') {
-        return Number(value);
+      } else if ((typeof value === 'string' && !value.startsWith(LIST_IDENTIFIER)) ||
+        typeof value === 'bigint') {
+        return String(value);
       }
       return null;
     } catch (err) {
@@ -522,10 +523,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   async setInt(key: string, value: number): Promise<void> {
-    if (typeof value == "bigint") {
-      return this.put(key, Number(value));
-    }
-    return this.put(key, value);
+    return this.setString(key, String(value));
   }
 
   put(key: string, value: ESObject): Promise<void> {
