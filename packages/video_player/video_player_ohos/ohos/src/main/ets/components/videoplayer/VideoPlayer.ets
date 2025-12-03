@@ -25,6 +25,7 @@ import { QueuingEventSink } from './QueuingEventSink';
 import { ArrayList, HashMap } from '@kit.ArkTS';
 import { audio } from '@kit.AudioKit';
 import fs from '@ohos.file.fs';
+import deviceInfo from '@ohos.deviceInfo';
 
 const FORMAT_SS: String = 'ss';
 const FORMAT_DASH: String = 'dash';
@@ -57,6 +58,10 @@ export class VideoPlayer {
   private interruptMode: audio.InterruptMode = audio.InterruptMode.INDEPENDENT_MODE;
   private fd: number | null = null;
   private headers: Record<string, string> | null;
+  private playTime: number = 0;
+  private bufferTimeTemp: number = 0;
+  private isSeeking: boolean = false;
+  private seekPosition: number = 0;
 
   constructor(playerModel: PlayerModel, textureEntry: SurfaceTextureEntry, rawFile: resourceManager.RawFileDescriptor | null, url: string | null, eventChannel: EventChannel, AudioFocus: Boolean, headers: Record<string, string> | null) {
     this.playerModel = playerModel;
@@ -100,7 +105,10 @@ export class VideoPlayer {
       } else {
         let mediaSource: media.MediaSource = media.createMediaSourceWithUrl(this.url, this.headers);
         /// 网络直播视频必须设置之后才能正常缓存
-        let playbackStrategy: media.PlaybackStrategy = {showFirstFrameOnPrepare:true};
+        let playbackStrategy:media.PlaybackStrategy | undefined = undefined;
+        if (deviceInfo.sdkApiVersion >= 17) {
+          playbackStrategy = { showFirstFrameOnPrepare:true } as media.PlaybackStrategy;
+        }
         // 设置媒体来源和播放策略
         await this.avPlayer.setMediaSource(mediaSource, playbackStrategy);
       }
@@ -188,7 +196,9 @@ export class VideoPlayer {
     });
 
     this.avPlayer.on(Events.TIME_UPDATE, (time: number) => {
+      this.isSeeking = false;
       this.initProgress(time);
+      this.playTime = time;
     });
 
     this.avPlayer.on(Events.BUFFER_UPDATE, (infoType: media.BufferingInfoType, value: number) => {
@@ -241,10 +251,15 @@ export class VideoPlayer {
   seekTo(position: number) {
     if (this.avPlayer !== null) {
       this.avPlayer.seek(position, media.SeekMode.SEEK_CLOSEST);
+      this.isSeeking = true;
+      this.seekPosition = position;
     }
   }
 
   getPosition(): number {
+    if (this.isSeeking) {
+      return this.seekPosition;
+    }
     if (this.avPlayer !== null) {
       return this.avPlayer.currentTime;
     } else {
@@ -575,15 +590,22 @@ export class VideoPlayer {
     } else if (infoType == media.BufferingInfoType.BUFFERING_END) {
       event.set("event", "bufferingEnd");
     } else if (infoType == media.BufferingInfoType.CACHED_DURATION) {
-      event.set("event", "cachedDuration");
-    } else {
       event.set("event", "bufferingUpdate");
+      let bufferedDuration = this.playTime + bufferingPosition;
+      if (bufferedDuration > this.bufferTimeTemp) {
+        this.bufferTimeTemp = bufferedDuration;
+      }
+      if (this.duration !== 0 && this.bufferTimeTemp > this.duration) {
+        this.bufferTimeTemp = this.duration;
+      }
       let range: ArrayList<number> = new ArrayList<number>();
       range.add(0);
-      range.add(bufferingPosition);
+      range.add(this.bufferTimeTemp);
       let valuesList: ArrayList<ArrayList<number>> = new ArrayList<ArrayList<number>>();
       valuesList.add(range);
       event.set("values", valuesList);
+    } else {
+      event.set("event", "unknown");
     }
     this.eventSink?.success(event);
   }
