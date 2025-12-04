@@ -113,7 +113,7 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
       if (this.plugin.preferences == null) {
         return null;
       }
-      //调用的鸿蒙原生get接口第二个参数，需要指定返回bigint类型的
+      
       const value = await this.plugin.preferences.get(key, BigInt(0)) as ExtendedPreferenceValue;
       if (typeof value ==='bigint' || typeof value === 'number'){
         return BigInt(value);
