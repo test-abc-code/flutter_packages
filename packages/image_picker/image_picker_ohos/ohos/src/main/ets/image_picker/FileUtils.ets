@@ -60,9 +60,9 @@ export default class FileUtils {
       }
       if(!extension){
         if (defExtension) {
-          extension = defExtension;	
-        } else {	
-          extension = "jpg";	
+          extension = defExtension;
+        } else {
+          extension = "jpg";
         }
       }
 
