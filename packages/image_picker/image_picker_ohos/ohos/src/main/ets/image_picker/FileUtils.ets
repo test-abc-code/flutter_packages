@@ -45,10 +45,10 @@ export default class FileUtils {
       Log.i(TAG, "getPathFromUri inputFilePath: " + inputFilePath);
       let outputFileName: string = "";
       let extension: string = "";
-      if (inputFilePathSplits.length == 1) {
+      if (inputFilePathSplits.length === 1) {
         outputFileName = inputFilePathSplits[0];
         extension = "jpg";
-      } else if (inputFilePathSplits.length == 2) {
+      } else if (inputFilePathSplits.length === 2) {
         outputFileName = inputFilePathSplits[0];
         extension = inputFilePathSplits[1];
       } else if (inputFilePathSplits.length > 2) {
@@ -59,7 +59,11 @@ export default class FileUtils {
         outputFileName = "image_picker";
       }
       if(!extension){
-        extension = "jpg";
+        if (defExtension) {
+          extension = defExtension;	
+        } else {	
+          extension = "jpg";	
+        }
       }
 
       const outputFilePath = targetDirectoryPath + "/" + outputFileName + "." + extension;
