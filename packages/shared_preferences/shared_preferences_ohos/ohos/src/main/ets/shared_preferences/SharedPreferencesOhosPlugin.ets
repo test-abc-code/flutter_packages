@@ -1,17 +1,9 @@
-/*
- * Copyright (c) 2023 Hunan OpenValley Digital Industry Development Co., Ltd.
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
+// Copyright (c) 2023 Hunan OpenValley Digital Industry Development Co., Ltd.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE_ODID file.
+// Based on SharedPreferencesPlugin.java originally written by
+// Copyright 2013 The Flutter Authors.
+
 import {
   FlutterPlugin,
   FlutterPluginBinding
@@ -46,7 +38,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesApi | null): void {
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.remove", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.remove", this.getCodec());
       Log.d(TAG, 'setup')
       if (api != null) {
         Log.d(TAG, 'setMessageHandler')
@@ -71,7 +63,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.getAll", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.getAll", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
@@ -98,7 +90,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.clear", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.clear", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
@@ -124,14 +116,14 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setInt", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.setInt", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
             let wrapped = new Array<Object>();
             let args = msg as Array<Object>;
             let keyArg = args[0] as string;
-            let valueArg = args[1] as number;
+            let valueArg = BigInt(args[1] as bigint);
             api.setInt(keyArg, valueArg).then(() => {
               wrapped.push(true);
               reply.reply(wrapped)
@@ -149,7 +141,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setString", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.setString", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
@@ -174,7 +166,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setDouble", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.setDouble", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
@@ -199,7 +191,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setBool", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.setBool", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
@@ -224,7 +216,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     }
     {
       let channel = new BasicMessageChannel<Object>(
-        binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setStringList", this.getCodec());
+        binaryMessenger, "dev.flutter.pigeon.SharedPreferencesApi.setStringList", this.getCodec());
       if (api != null) {
         channel.setMessageHandler({
           onMessage(msg: Object, reply: Reply<Object>): void {
@@ -275,10 +267,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     return this.put(key, value);
   }
 
-  setInt(key: string, value: number): Promise<void> {
-    if(typeof value == "bigint") {
-      return this.put(key, Number(value));
-    }
+  setInt(key: string, value: bigint): Promise<void> {
     return this.put(key, value);
   }
 
@@ -413,6 +402,9 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
         let t: ESObject = JSON.parse(strList);
         return t;
       }
+    }
+    if (typeof value === "bigint") {
+      return BigInt(value);
     }
     return value;
   }
