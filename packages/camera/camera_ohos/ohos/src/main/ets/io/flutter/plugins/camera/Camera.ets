@@ -115,6 +115,7 @@ export class Camera implements CameraCaptureStateListener {
   private takePictureName: string = '';
   private permissions: CameraPermissions;
   private photoRotation: camera.ImageRotation | undefined;
+  private initZoom: boolean = false;
 
   constructor(
     ability: UIAbility,
@@ -659,8 +660,13 @@ export class Camera implements CameraCaptureStateListener {
     this.photoSession.addOutput(this.previewOutput);
     this.photoSession.addOutput(this.photoOutPut);
     await this.photoSession.commitConfig();
-    const NowZoom:number = this.getCurSession().getZoomRatio();
-    this.getCurSession().setZoomRatio(NowZoom);
+
+    if (!this.initZoom) {
+      this.initZoom = true
+    } else {
+      const nowZoom:number = this.getCurSession().getZoomRatio();
+      this.getCurSession().setZoomRatio(nowZoom);
+    }
     await this.photoSession.start();
     
     if (!this.photoSession.getFlashMode()) {
@@ -852,9 +858,9 @@ export class Camera implements CameraCaptureStateListener {
         }
         this.videoSession?.addOutput(this.videoOutput);
         await this.videoSession?.commitConfig();
+        const nowZoom:number = this.getCurSession().getZoomRatio();
+        this.getCurSession().setZoomRatio(nowZoom);
         await this.videoSession?.start();
-        const NowZoom:number = this.getCurSession().getZoomRatio();
-        this.getCurSession().setZoomRatio(NowZoom);
         await this.videoOutput.start();
         try {
           if (this.pausedPreview) {
