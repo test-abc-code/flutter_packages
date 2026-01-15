@@ -198,6 +198,10 @@ export class Camera implements CameraCaptureStateListener {
       return;
     }
 
+    if (this.cameraInput) {
+      await this.cameraInput.close();
+    }
+
     this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
     try{
       await this.cameraInput.open();
