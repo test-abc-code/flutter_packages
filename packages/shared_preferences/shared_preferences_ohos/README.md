@@ -42,7 +42,7 @@ For use cases [shared_preferences_ohos/example](./example)
 
 This document is verified based on the following versions:
 
-1. Flutter: 3.27.5-ohos-0.0.1; SDK: 5.0.0(12); IDE: DevEco Studio: 5.1.0.828; ROM: 5.1.0.130 SP8;
+1. Flutter: 3.35.7; SDK: 5.0.0(12); IDE: DevEco Studio: 5.1.0.828; ROM: 5.1.0.130 SP8;
 
 ## 3. Properties
 
@@ -97,7 +97,7 @@ This document is verified based on the following versions:
 
 ## 7.**License**
 
-This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_shared_preferences-v2.5.3_ohos/packages/shared_preferences/shared_preferences/LICENSE)
+This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_shared_preferences-v2.5.4_ohos/packages/shared_preferences/shared_preferences/LICENSE)
 
 > Template version:  v0.0.1.
 
