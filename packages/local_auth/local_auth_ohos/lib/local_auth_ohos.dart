@@ -31,7 +31,7 @@ class LocalAuthOhos extends LocalAuthPlatform {
     assert(localizedReason.isNotEmpty);
     final Map<String, Object> args = <String, Object>{
       'localizedReason': localizedReason,
-      'useErrorDialogs': options.useErrorDialogs,
+      // useErrorDialogs is ignored in local_auth 3.0+
       'stickyAuth': options.stickyAuth,
       'sensitiveTransaction': options.sensitiveTransaction,
       'biometricOnly': options.biometricOnly,
@@ -42,7 +42,13 @@ class LocalAuthOhos extends LocalAuthPlatform {
         args.addAll(messages.args);
       }
     }
-    return (await _channel.invokeMethod<bool>('authenticate', args)) ?? false;
+
+    try {
+      final bool? result = await _channel.invokeMethod<bool>('authenticate', args);
+      return result ?? false;
+    } on PlatformException catch (e) {
+      throw _mapPlatformExceptionToLocalAuthException(e);
+    }
   }
 
   @override
@@ -62,10 +68,8 @@ class LocalAuthOhos extends LocalAuthPlatform {
       switch (value) {
         case 'face':
           biometrics.add(BiometricType.face);
-          break;
         case 'fingerprint':
           biometrics.add(BiometricType.fingerprint);
-          break;
       }
     }
     return biometrics;
@@ -78,4 +82,67 @@ class LocalAuthOhos extends LocalAuthPlatform {
   @override
   Future<bool> stopAuthentication() async =>
       await _channel.invokeMethod<bool>('stopAuthentication') ?? false;
+
+  /// Maps OHOS platform exceptions to LocalAuthException.
+  LocalAuthException _mapPlatformExceptionToLocalAuthException(
+    PlatformException e,
+  ) {
+    switch (e.code) {
+      case 'auth_in_progress':
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.authInProgress,
+        );
+      case 'no_ability':
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.uiUnavailable,
+          description: 'No Activity available.',
+        );
+      case 'NotAvailable':
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.noCredentialsSet,
+          description: 'Required security features not enabled',
+        );
+      case '12500001': // CANCELED
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.userCanceled,
+        );
+      case '12500002': // TIMEOUT
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.timeout,
+        );
+      case '12500003': // GENERAL_ERROR
+        return LocalAuthException(
+          code: LocalAuthExceptionCode.unknownError,
+          description: e.message,
+        );
+      case '12500004': // TYPE_NOT_SUPPORT
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.noBiometricHardware,
+        );
+      case '12500006': // BUSY
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.biometricHardwareTemporarilyUnavailable,
+          description: 'The device is busy',
+        );
+      case '12500009': // LOCKED
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.temporaryLockout,
+          description: 'Locked out due to too many attempts',
+        );
+      case '12500010': // NOT_ENROLLED
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.noBiometricsEnrolled,
+        );
+      case '12500011': // CANCELED_FROM_WIDGET
+        return const LocalAuthException(
+          code: LocalAuthExceptionCode.userCanceled,
+        );
+      default:
+        return LocalAuthException(
+          code: LocalAuthExceptionCode.unknownError,
+          description: e.message,
+          details: e.details,
+        );
+    }
+  }
 }

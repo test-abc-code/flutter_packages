@@ -1,3 +1,62 @@
+## 2.0.0
+
+**BREAKING CHANGES:**
+
+* **Structured Exception Handling**: Throws `LocalAuthException` instead of `PlatformException` for authentication failures. This provides type-safe error codes through the `LocalAuthExceptionCode` enum.
+
+  **Migration Required**: Update all error handling code:
+  ```dart
+  // Before (1.x)
+  try {
+    await authenticate(...);
+  } on PlatformException catch (e) {
+    if (e.code == 'NotAvailable') { ... }
+  }
+
+  // After (2.x)
+  try {
+    await authenticate(...);
+  } on LocalAuthException catch (e) {
+    switch (e.code) {
+      case LocalAuthExceptionCode.noCredentialsSet: ...
+    }
+  }
+  ```
+
+* **Removed Error Dialog Support**: The `useErrorDialogs` parameter is now ignored. Applications must implement their own error UI instead of relying on native error dialogs.
+
+* **Standardized Error Codes**: Native layer now returns standardized error code strings (e.g., "12500002" for timeout) that are mapped to `LocalAuthExceptionCode` values in the Dart layer.
+
+**Updates:**
+
+* Updates `local_auth_platform_interface` dependency to ^1.1.0 to support structured exceptions.
+* Aligns with local_auth 3.0.0 API changes.
+* Improves error handling with detailed error descriptions.
+* Updates example app to demonstrate new exception handling patterns.
+
+**Error Code Mapping:**
+
+| OHOS Error | Error Code | LocalAuthExceptionCode |
+|------------|------------|----------------------|
+| CANCELED | 12500001 | userCanceled |
+| TIMEOUT | 12500002 | timeout |
+| GENERAL_ERROR | 12500003 | unknownError |
+| TYPE_NOT_SUPPORT | 12500004 | noBiometricHardware |
+| BUSY | 12500006 | biometricHardwareTemporarilyUnavailable |
+| LOCKED | 12500009 | temporaryLockout |
+| NOT_ENROLLED | 12500010 | noBiometricsEnrolled |
+| CANCELED_FROM_WIDGET | 12500011 | userCanceled |
+
+**Documentation:**
+
+* Adds comprehensive migration design document (MIGRATION_DESIGN.md).
+* Updates example app with improved error handling demonstrations.
+
+**See Also:**
+
+* [Migration Design Document](MIGRATION_DESIGN.md) for detailed technical specifications.
+* [local_auth 3.0.0 changelog](https://pub.dev/packages/local_auth/changelog) for upstream changes.
+
 ## NEXT
 
 * Updates compileSdkVersion to 33.

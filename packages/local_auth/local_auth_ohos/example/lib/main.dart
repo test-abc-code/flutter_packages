@@ -7,11 +7,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:local_auth_ohos/local_auth_ohos.dart';
 import 'package:local_auth_platform_interface/local_auth_platform_interface.dart';
 
 void main() {
+  // 确保 OHOS 插件已注册
+  LocalAuthOhos.registerWith();
   runApp(const MyApp());
 }
 
@@ -32,21 +33,36 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
+    print('Initializing local_auth_ohos example...');
+    print('Platform instance: ${LocalAuthPlatform.instance.runtimeType}');
+
     LocalAuthPlatform.instance.isDeviceSupported().then(
-          (bool isSupported) => setState(() => _supportState = isSupported
-              ? _SupportState.supported
-              : _SupportState.unsupported),
-        );
+          (bool isSupported) {
+            print('Device supported: $isSupported');
+            setState(() => _supportState = isSupported
+                ? _SupportState.supported
+                : _SupportState.unsupported);
+          },
+        ).catchError((error) {
+          print('Error checking device support: $error');
+          setState(() => _supportState = _SupportState.unsupported);
+        });
   }
 
   Future<void> _checkBiometrics() async {
     late bool deviceSupportsBiometrics;
     try {
+      print('Calling deviceSupportsBiometrics...');
       deviceSupportsBiometrics =
           await LocalAuthPlatform.instance.deviceSupportsBiometrics();
-    } on PlatformException catch (e) {
+      print('deviceSupportsBiometrics result: $deviceSupportsBiometrics');
+    } on LocalAuthException catch (e) {
       deviceSupportsBiometrics = false;
-      print(e);
+      print('LocalAuthException: ${e.code.name} - ${e.description}');
+    } catch (e, stackTrace) {
+      deviceSupportsBiometrics = false;
+      print('Unexpected error checking biometrics: $e');
+      print('Stack trace: $stackTrace');
     }
     if (!mounted) {
       return;
@@ -60,11 +76,17 @@ class _MyAppState extends State<MyApp> {
   Future<void> _getEnrolledBiometrics() async {
     late List<BiometricType> availableBiometrics;
     try {
+      print('Calling getEnrolledBiometrics...');
       availableBiometrics =
           await LocalAuthPlatform.instance.getEnrolledBiometrics();
-    } on PlatformException catch (e) {
+      print('Enrolled biometrics: $availableBiometrics');
+    } on LocalAuthException catch (e) {
       availableBiometrics = <BiometricType>[];
-      print(e);
+      print('LocalAuthException: ${e.code.name} - ${e.description}');
+    } catch (e, stackTrace) {
+      availableBiometrics = <BiometricType>[];
+      print('Unexpected error getting enrolled biometrics: $e');
+      print('Stack trace: $stackTrace');
     }
     if (!mounted) {
       return;
@@ -82,6 +104,7 @@ class _MyAppState extends State<MyApp> {
         _isAuthenticating = true;
         _authorized = 'Authenticating';
       });
+      print('Calling authenticate...');
       authenticated = await LocalAuthPlatform.instance.authenticate(
         localizedReason: 'Let OS determine authentication method',
         authMessages: <AuthMessages>[const OhosAuthMessages()],
@@ -89,14 +112,23 @@ class _MyAppState extends State<MyApp> {
           stickyAuth: true,
         ),
       );
+      print('Authentication result: $authenticated');
       setState(() {
         _isAuthenticating = false;
       });
-    } on PlatformException catch (e) {
-      print(e);
+    } on LocalAuthException catch (e) {
+      print('LocalAuthException: ${e.code.name} - ${e.description}');
       setState(() {
         _isAuthenticating = false;
-        _authorized = 'Error - ${e.message}';
+        _authorized = 'Error - ${e.code.name}: ${e.description ?? "Unknown error"}';
+      });
+      return;
+    } catch (e, stackTrace) {
+      print('Unexpected authentication error: $e');
+      print('Stack trace: $stackTrace');
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Unexpected error: $e';
       });
       return;
     }
@@ -115,6 +147,7 @@ class _MyAppState extends State<MyApp> {
         _isAuthenticating = true;
         _authorized = 'Authenticating';
       });
+      print('Calling authenticate with biometrics only...');
       authenticated = await LocalAuthPlatform.instance.authenticate(
         localizedReason:
             'Scan your fingerprint (or face or whatever) to authenticate',
@@ -124,15 +157,23 @@ class _MyAppState extends State<MyApp> {
           biometricOnly: true,
         ),
       );
+      print('Biometric authentication result: $authenticated');
       setState(() {
         _isAuthenticating = false;
-        _authorized = 'Authenticating';
       });
-    } on PlatformException catch (e) {
-      print(e);
+    } on LocalAuthException catch (e) {
+      print('LocalAuthException: ${e.code.name} - ${e.description}');
       setState(() {
         _isAuthenticating = false;
-        _authorized = 'Error - ${e.message}';
+        _authorized = 'Error - ${e.code.name}: ${e.description ?? "Unknown error"}';
+      });
+      return;
+    } catch (e, stackTrace) {
+      print('Unexpected biometric authentication error: $e');
+      print('Stack trace: $stackTrace');
+      setState(() {
+        _isAuthenticating = false;
+        _authorized = 'Unexpected error: $e';
       });
       return;
     }

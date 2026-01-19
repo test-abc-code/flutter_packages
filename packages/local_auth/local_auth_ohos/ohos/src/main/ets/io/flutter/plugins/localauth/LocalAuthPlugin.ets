@@ -245,33 +245,35 @@ export class AuthCallback implements userAuth.IAuthCallback {
         this.result.success(false);
         break;
       case userAuth.UserAuthResultCode.GENERAL_ERROR:
-        this.result.error(result.result.toLocaleString(), "General error occured.", null);
+        this.result.error("12500003", "General error occurred.", null);
         break;
       case userAuth.UserAuthResultCode.TIMEOUT:
-        this.result.error(result.result.toLocaleString(), "This operation is time out.", null);
+        this.result.error("12500002", "This operation is time out.", null);
         break;
       case userAuth.UserAuthResultCode.TYPE_NOT_SUPPORT:
-        this.result.error(result.result.toLocaleString(), "Security credentials not available.", null);
+        this.result.error("12500004", "Security credentials not available.", null);
         break;
       case userAuth.UserAuthResultCode.TRUST_LEVEL_NOT_SUPPORT:
-        this.result.error(result.result.toLocaleString(), "Unsupported authentication level.", null);
+        this.result.error("12500005", "Unsupported authentication level.", null);
         break;
       case userAuth.UserAuthResultCode.BUSY:
-        this.result.error(result.result.toLocaleString(), "The device is busy.", null);
+        this.result.error("12500006", "The device is busy.", null);
         break;
       case userAuth.UserAuthResultCode.LOCKED:
-        this.result.error(result.result.toLocaleString(), "The operation was canceled because the API is locked out" +
+        this.result.error("12500009", "The operation was canceled because the API is locked out" +
           " due to too many attempts. This occurs after 5 failed attempts, and lasts for 60 seconds.", null);
         break;
       case userAuth.UserAuthResultCode.NOT_ENROLLED:
-        this.result.error(result.result.toLocaleString(), "No Biometrics enrolled on this device.", null);
+        this.result.error("12500010", "No Biometrics enrolled on this device.", null);
         break;
       case userAuth.UserAuthResultCode.CANCELED_FROM_WIDGET:
-        this.result.error(result.result.toLocaleString(), "The operation was cancelled by the user from the widget.", null);
+        this.result.error("12500011", "The operation was cancelled by the user from the widget.", null);
         break;
       case userAuth.UserAuthResultCode.CANCELED:
+        this.result.error("12500001", "The operation was cancelled by the user.", null);
+        break;
       default:
-        this.result.success(false);
+        this.result.error("12500003", "Unknown error occurred.", null);
     }
   }
 
