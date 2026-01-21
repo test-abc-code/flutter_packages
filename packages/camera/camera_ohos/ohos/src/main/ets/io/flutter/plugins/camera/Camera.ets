@@ -315,8 +315,11 @@ export class Camera implements CameraCaptureStateListener {
     const focusPointFeature: FocusPointFeature = this.cameraFeatures.getFocusPoint();
     focusPointFeature.setValue(point);
 
+    //参考：https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-camera-focus#setfocuspoint11
+    //应用的预览界面布局以设备充电口在下侧时的竖向方向为基准，布局宽高为{w，h}，且触碰点为{x，y}，则转换后的坐标点为{y/h，1-x/w}
+    //这里dart传入的坐标是竖向方向为基准的
     const focusPoint: camera.Point | null
-      = (point.x == null || point.y == null) ? null : { x: point.x, y: point.y };
+      = (point.x == null || point.y == null) ? null : { x: point.y, y: 1-point.x };
     try {
       this.getCurSession().setFocusPoint(focusPoint);
       result.success(null);
