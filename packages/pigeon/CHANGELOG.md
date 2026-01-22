@@ -1,3 +1,8 @@
+## 26.1.1
+
+* Updates supported `analyzer` versions to 8.x or 9.x.
+* Updates minimum supported SDK version to Flutter 3.32/Dart 3.8.
+
 ## 26.1.0
 
 * Deprecates `dartHostTestHandler` and `dartTestOut`.
