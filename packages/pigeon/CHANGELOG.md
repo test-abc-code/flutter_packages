@@ -1,3 +1,8 @@
+## 26.1.3
+
+* [dart] Fixes error from constructor parameter sharing name with attached field for a ProxyApi.
+* Updates minimum supported SDK version to Flutter 3.35/Dart 3.9.
+
 ## 26.1.2
 
 * [kotlin] Fixes compilation error with unbounded type parameter for InstanceManager.
