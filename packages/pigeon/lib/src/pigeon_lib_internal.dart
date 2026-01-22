@@ -16,6 +16,7 @@ import 'package:collection/collection.dart' as collection;
 import 'package:path/path.dart' as path;
 import 'package:pub_semver/pub_semver.dart';
 
+import '../../arkts_generator.dart';
 import 'ast.dart';
 import 'ast_generator.dart';
 import 'cpp/cpp_generator.dart';
@@ -40,6 +41,7 @@ class InternalPigeonOptions {
     required this.cppOptions,
     required this.gobjectOptions,
     required this.dartOptions,
+    this.arkTSOptions,
     this.copyrightHeader,
     this.astOut,
     this.debugGenerators,
@@ -116,6 +118,13 @@ class InternalPigeonOptions {
               testOut: options.dartTestOut,
               copyrightHeader: copyrightHeader,
             ),
+      arkTSOptions = options.arkTSOut == null
+          ? null
+          : InternalArkTSOptions.fromArkTSOptions(
+              options.arkTSOptions ?? const ArkTSOptions(),
+              arkTSOut: options.arkTSOut!,
+              copyrightHeader: copyrightHeader,
+            ),
       copyrightHeader = options.copyrightHeader != null
           ? _lineReader(
               path.posix.join(options.basePath ?? '', options.copyrightHeader),
@@ -163,6 +172,9 @@ class InternalPigeonOptions {
 
   /// Options that control how GObject source will be generated.
   final InternalGObjectOptions? gobjectOptions;
+
+  /// Options that control how ArkTS will be generated.
+  final InternalArkTSOptions? arkTSOptions;
 
   /// Path to a copyright header that will get prepended to generated code.
   final Iterable<String>? copyrightHeader;
@@ -644,6 +656,45 @@ class GObjectGeneratorAdapter implements GeneratorAdapter {
 
     return errors;
   }
+}
+
+/// A [GeneratorAdapter] that generates ArkTS source code.
+class ArkTSGeneratorAdapter implements GeneratorAdapter {
+  @override
+  List<FileType> fileTypeList = const <FileType>[FileType.na];
+
+  @override
+  void generate(
+      StringSink sink, InternalPigeonOptions options, Root root, FileType fileType) {
+    if (options.arkTSOptions == null) {
+      return;
+    }
+    final InternalArkTSOptions internalOptions = options.arkTSOptions!;
+    final ArkTSOptions arkTSOptions = ArkTSOptions(
+      copyrightHeader: internalOptions.copyrightHeader,
+    );
+    const ArkTSGenerator generator = ArkTSGenerator();
+    generator.generate(
+      arkTSOptions,
+      root,
+      sink,
+      dartPackageName: options.dartPackageName,
+    );
+  }
+
+  @override
+  IOSink? shouldGenerate(InternalPigeonOptions options, FileType fileType) {
+    if (options.arkTSOptions == null) {
+      return null;
+    }
+    return _openSink(
+      options.arkTSOptions!.arkTSOut,
+      basePath: options.basePath ?? '',
+    );
+  }
+
+  @override
+  List<Error> validate(InternalPigeonOptions options, Root root) => <Error>[];
 }
 
 /// A [GeneratorAdapter] that generates Kotlin source code.

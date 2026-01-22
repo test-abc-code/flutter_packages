@@ -2,11 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import 'ast.dart';
-import 'functional.dart';
-import 'generator.dart';
-import 'generator_tools.dart';
-import 'pigeon_lib.dart' show TaskQueueType;
+import 'src/ast.dart';
+import 'src/functional.dart';
+import 'src/generator.dart';
+import 'src/generator_tools.dart';
+import 'src/pigeon_lib.dart' show TaskQueueType;
 
 /// Documentation open symbol.
 const String _docCommentPrefix = '/*';
@@ -56,6 +56,28 @@ class ArkTSOptions {
   ArkTSOptions merge(ArkTSOptions options) {
     return ArkTSOptions.fromMap(mergeMaps(toMap(), options.toMap()));
   }
+}
+
+/// Options that control how ArkTS code will be generated.
+class InternalArkTSOptions extends InternalOptions {
+  /// Creates a [InternalArkTSOptions] object
+  const InternalArkTSOptions({
+    this.copyrightHeader,
+    required this.arkTSOut,
+  });
+
+  /// Creates InternalArkTSOptions from ArkTSOptions.
+  InternalArkTSOptions.fromArkTSOptions(
+    ArkTSOptions options, {
+    required this.arkTSOut,
+    Iterable<String>? copyrightHeader,
+  }) : copyrightHeader = options.copyrightHeader ?? copyrightHeader;
+
+  /// A copyright header that will get prepended to generated code.
+  final Iterable<String>? copyrightHeader;
+
+  /// Path to the arkTS file that will be generated.
+  final String arkTSOut;
 }
 
 /// arkts code generator

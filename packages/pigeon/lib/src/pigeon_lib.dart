@@ -19,6 +19,7 @@ import 'package:args/args.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:path/path.dart' as path;
 
+import '../arkts_generator.dart';
 import 'ast.dart';
 import 'cpp/cpp_generator.dart';
 import 'dart/dart_generator.dart';
@@ -250,6 +251,8 @@ class PigeonOptions {
     this.javaOptions,
     this.swiftOut,
     this.swiftOptions,
+    this.arkTSOut,
+    this.arkTSOptions,
     this.kotlinOut,
     this.kotlinOptions,
     this.cppHeaderOut,
@@ -296,6 +299,12 @@ class PigeonOptions {
 
   /// Options that control how Swift will be generated.
   final SwiftOptions? swiftOptions;
+
+  /// Path to the arkTS file that will be generated.
+  final String? arkTSOut;
+
+  /// Options that control how ArkTS will be generated.
+  final ArkTSOptions? arkTSOptions;
 
   /// Path to the kotlin file that will be generated.
   final String? kotlinOut;
@@ -359,6 +368,10 @@ class PigeonOptions {
       swiftOptions: map.containsKey('swiftOptions')
           ? SwiftOptions.fromList(map['swiftOptions']! as Map<String, Object>)
           : null,
+      arkTSOut: map['arkTSOut'] as String?,
+      arkTSOptions: map.containsKey('arkTSOptions')
+          ? ArkTSOptions.fromMap(map['arkTSOptions']! as Map<String, Object>)
+          : null,
       kotlinOut: map['kotlinOut'] as String?,
       kotlinOptions: map.containsKey('kotlinOptions')
           ? KotlinOptions.fromMap(map['kotlinOptions']! as Map<String, Object>)
@@ -400,6 +413,8 @@ class PigeonOptions {
       if (javaOptions != null) 'javaOptions': javaOptions!.toMap(),
       if (swiftOut != null) 'swiftOut': swiftOut!,
       if (swiftOptions != null) 'swiftOptions': swiftOptions!.toMap(),
+      if (arkTSOut != null) 'arkTSOut': arkTSOut!,
+      if (arkTSOptions != null) 'arkTSOptions': arkTSOptions!.toMap(),
       if (kotlinOut != null) 'kotlinOut': kotlinOut!,
       if (kotlinOptions != null) 'kotlinOptions': kotlinOptions!.toMap(),
       if (cppHeaderOut != null) 'cppHeaderOut': cppHeaderOut!,
@@ -715,6 +730,7 @@ ${_argParser.usage}''';
           DartTestGeneratorAdapter(),
           ObjcGeneratorAdapter(),
           AstGeneratorAdapter(),
+          ArkTSGeneratorAdapter(),
         ];
     _executeConfigurePigeon(options);
 
