@@ -765,7 +765,6 @@ abstract class Api {
   });
 
   test('enums argument flutter', () {
-    // TODO(gaaclarke): Make this not an error: https://github.com/flutter/flutter/issues/87307
     const String code = '''
 
 enum Foo {
@@ -783,7 +782,6 @@ abstract class Api {
   });
 
   test('enums list argument', () {
-    // TODO(tarrinneal): Make this not an error: https://github.com/flutter/flutter/issues/87307
     const String code = '''
 enum Foo { one, two }
 
@@ -797,7 +795,6 @@ abstract class Api {
   });
 
   test('enums map argument key', () {
-    // TODO(tarrinneal): Make this not an error: https://github.com/flutter/flutter/issues/87307
     const String code = '''
 enum Foo { one, two }
 
@@ -811,7 +808,6 @@ abstract class Api {
   });
 
   test('enums map argument value', () {
-    // TODO(tarrinneal): Make this not an error: https://github.com/flutter/flutter/issues/87307
     const String code = '''
 enum Foo { one, two }
 
@@ -825,7 +821,6 @@ abstract class Api {
   });
 
   test('enums return value', () {
-    // TODO(gaaclarke): Make this not an error: https://github.com/flutter/flutter/issues/87307
     const String code = '''
 
 enum Foo {
