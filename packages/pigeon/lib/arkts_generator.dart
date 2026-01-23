@@ -81,13 +81,13 @@ class InternalArkTSOptions extends InternalOptions {
 }
 
 /// arkts code generator
-class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
+class ArkTSGenerator extends StructuredGenerator<InternalArkTSOptions> {
   /// Instantiates a ArkTS Generator.
   const ArkTSGenerator();
 
   @override
   void writeFilePrologue(
-      ArkTSOptions generatorOptions, Root root, Indent indent,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent,
       {required String dartPackageName}) {
     if (generatorOptions.copyrightHeader != null) {
       indent.writeln('/*');
@@ -97,7 +97,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
   }
 
   @override
-  void writeFileImports(ArkTSOptions generatorOptions, Root root, Indent indent,
+  void writeFileImports(InternalArkTSOptions generatorOptions, Root root, Indent indent,
       {required String dartPackageName}) {
     indent.writeln(
         "import StandardMessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/StandardMessageCodec';");
@@ -115,7 +115,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
   /// 输出枚举
   @override
   void writeEnum(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
     Enum anEnum, {
@@ -145,13 +145,8 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
 
   @override
   void writeDataClass(
-      ArkTSOptions generatorOptions, Root root, Indent indent, Class klass,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent, Class klass,
       {required String dartPackageName}) {
-    final Set<String> customClassNames =
-        root.classes.map((Class x) => x.name).toSet();
-    final Set<String> customEnumNames =
-        root.enums.map((Enum x) => x.name).toSet();
-
     const List<String> generatedMessages = <String>[
       ' Generated class from Pigeon that represents data sent in messages.'
     ];
@@ -173,8 +168,6 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
         root,
         indent,
         klass,
-        customClassNames,
-        customEnumNames,
         dartPackageName: dartPackageName,
       );
       writeClassDecode(
@@ -182,17 +175,15 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
         root,
         indent,
         klass,
-        customClassNames,
-        customEnumNames,
         dartPackageName: dartPackageName,
       );
     });
   }
 
-  void _writeClassField(ArkTSOptions generatorOptions, Root root, Indent indent,
+  void _writeClassField(InternalArkTSOptions generatorOptions, Root root, Indent indent,
       NamedType field) {
-    final HostDatatype hostDatatype = getFieldHostDatatype(field, root.classes,
-        root.enums, (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
+    final HostDatatype hostDatatype = getFieldHostDatatype(
+        field, (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
     indent.writeln('private ${field.name}?: ${hostDatatype.datatype};');
     indent.newln();
     indent.write('${_makeGetter(field)}(): ${hostDatatype.datatype} | undefined ');
@@ -203,7 +194,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
 
   // 构造函数
   void _writeClassBuilder(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
     Class klass,
@@ -235,14 +226,14 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
   /// }
   @override
   void writeClassEncode(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
-    Class klass,
-    Set<String> customClassNames,
-    Set<String> customEnumNames, {
+    Class klass, {
     required String dartPackageName,
   }) {
+    final Set<String> customClassNames =
+        root.classes.map((Class x) => x.name).toSet();
     indent.newln();
     indent.write('toList(): Object[] ');
     indent.addScoped('{', '}', () {
@@ -250,10 +241,7 @@ class ArkTSGenerator extends StructuredGenerator<ArkTSOptions> {
       for (final NamedType field in getFieldsInSerializationOrder(klass)) {
         final String fieldName = field.name;
         final HostDatatype hostDatatype = getFieldHostDatatype(
-            field,
-            root.classes,
-            root.enums,
-            (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
+            field, (TypeDeclaration x) => _arkTSTypeForBuiltinDartType(x));
         if (!hostDatatype.isBuiltin &&
             customClassNames.contains(field.type.baseName)) {
           indent.writeln('''
@@ -280,14 +268,16 @@ if (this.$fieldName !==undefined) {
   /// }
   @override
   void writeClassDecode(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
-    Class klass,
-    Set<String> customClassNames,
-    Set<String> customEnumNames, {
+    Class klass, {
     required String dartPackageName,
   }) {
+    final Set<String> customClassNames =
+        root.classes.map((Class x) => x.name).toSet();
+    final Set<String> customEnumNames =
+        root.enums.map((Enum x) => x.name).toSet();
     indent.newln();
     indent.write('static fromList(arr: Object[]): ${klass.name} ');
     indent.addScoped('{', '}', () {
@@ -314,11 +304,23 @@ if (this.$fieldName !==undefined) {
   }
 
   @override
+  void writeGeneralCodec(
+    InternalArkTSOptions generatorOptions,
+    Root root,
+    Indent indent, {
+    required String dartPackageName,
+  }) {
+    // ArkTS doesn't need a general codec like Swift/Kotlin
+    // Each API has its own codec if needed
+  }
+
+  @override
   void writeFlutterApi(
-      ArkTSOptions generatorOptions, Root root, Indent indent, Api api,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent, Api api,
       {required String dartPackageName}) {
-    assert(api.location == ApiLocation.flutter);
-    if (getCodecClasses(api, root).isNotEmpty) {
+    assert(api is AstFlutterApi);
+    final referencedTypes = getReferencedTypes([api], root.classes);
+    if (referencedTypes.isNotEmpty) {
       _writeCodec(indent, api, root);
     }
 
@@ -343,7 +345,8 @@ if (this.$fieldName !==undefined) {
       indent.write('static getCodec(): MessageCodec<Object> ');
       indent.addScoped('{', '}', () {
         indent.write('return ');
-        if (getCodecClasses(api, root).isNotEmpty) {
+        final referencedTypes = getReferencedTypes([api], root.classes);
+        if (referencedTypes.isNotEmpty) {
           indent.addln('$codecName.INSTANCE;');
         } else {
           indent.addln('new $_standardMessageCodec();');
@@ -355,7 +358,7 @@ if (this.$fieldName !==undefined) {
       /// Returns an argument name that can be used in a context where it is possible to collide
       /// and append `.index` to enums.
       String getEnumSafeArgumentExpression(int count, NamedType argument) {
-        if (isEnum(root, argument.type)) {
+        if (argument.type.isEnum) {
           return argument.type.isNullable
               ? '${_getArgumentName(count, argument)}Arg == null ? null : ${_getArgumentName(count, argument)}Arg.index'
               : '${_getArgumentName(count, argument)}Arg.index';
@@ -371,16 +374,14 @@ if (this.$fieldName !==undefined) {
         String sendArgument;
         addDocumentationComments(
             indent, func.documentationComments, _docCommentSpec);
-        if (func.arguments.isEmpty) {
+        if (func.parameters.isEmpty) {
           indent.write('${func.name}(callback: Reply<$returnType>):void ');
           sendArgument = 'null';
         } else {
-          final Iterable<String> argTypes = func.arguments
+          final Iterable<String> argTypes = func.parameters
               .map((NamedType e) => _arkTSTypeForDartType(e.type));
           final Iterable<String> argNames =
-              indexMap(func.arguments, _getSafeArgumentName);
-          final Iterable<String> enumSafeArgNames =
-              indexMap(func.arguments, getEnumSafeArgumentExpression);
+              indexMap(func.parameters, _getSafeArgumentName);
           sendArgument = '[${argNames.join(', ')}]';
           final String argsSignature =
               map2(argTypes, argNames, (String x, String y) => '$y: $x')
@@ -410,7 +411,7 @@ if (this.$fieldName !==undefined) {
                 if (func.returnType.baseName == 'number') {
                   indent.writeln(
                       'let $output: $returnType = channelReply == null ? null : channelReply as number;');
-                } else if (isEnum(root, func.returnType)) {
+                } else if (func.returnType.isEnum) {
                   indent.writeln(
                       'let $output: $returnType = channelReply == null ? null : $returnType[channelReply as number];');
                 } else {
@@ -428,13 +429,13 @@ if (this.$fieldName !==undefined) {
 
   @override
   void writeApis(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,
   }) {
     if (root.apis.any((Api api) =>
-        api.location == ApiLocation.host &&
+        api is AstHostApi &&
         api.methods.any((Method it) => it.isAsynchronous))) {
       indent.newln();
       _writeResultInterface(indent);
@@ -445,10 +446,11 @@ if (this.$fieldName !==undefined) {
 
   @override
   void writeHostApi(
-      ArkTSOptions generatorOptions, Root root, Indent indent, Api api,
+      InternalArkTSOptions generatorOptions, Root root, Indent indent, Api api,
       {required String dartPackageName}) {
-    assert(api.location == ApiLocation.host);
-    if (getCodecClasses(api, root).isNotEmpty) {
+    assert(api is AstHostApi);
+    final referencedTypes = getReferencedTypes([api], root.classes);
+    if (referencedTypes.isNotEmpty) {
       _writeCodec(indent, api, root);
     }
     const List<String> generatedMessages = <String>[
@@ -467,7 +469,8 @@ if (this.$fieldName !==undefined) {
       indent.write('static getCodec(): MessageCodec<Object>');
       indent.addScoped('{', '}', () {
         indent.write('return ');
-        if (getCodecClasses(api, root).isNotEmpty) {
+        final referencedTypes = getReferencedTypes([api], root.classes);
+        if (referencedTypes.isNotEmpty) {
           indent.addln('$codecName.INSTANCE;');
         } else {
           indent.addln('new $_standardMessageCodec();');
@@ -497,7 +500,7 @@ if (this.$fieldName !==undefined) {
   /// Example:
   ///   static void setup(BinaryMessenger binaryMessenger, Foo api) {...}
   void _writeMethodSetup(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent,
     Api api,
@@ -533,10 +536,10 @@ if (this.$fieldName !==undefined) {
                 ? 'void'
                 : _arkTSTypeForDartType(method.returnType);
             final List<String> methodArgument = <String>[];
-            if (method.arguments.isNotEmpty) {
+            if (method.parameters.isNotEmpty) {
               indent.writeln(
                   'let args: Array<Object> = message as Array<Object>;');
-              enumerate(method.arguments, (int index, NamedType arg) {
+              enumerate(method.parameters, (int index, NamedType arg) {
                 final String argExpression =
                     'args[$index] as ${_arkTSTypeForDartType(arg.type)}';
                 methodArgument.add(argExpression);
@@ -545,7 +548,7 @@ if (this.$fieldName !==undefined) {
             if (method.isAsynchronous) {
               final String resultValue =
                   method.returnType.isVoid ? 'null' : 'result';
-              if (isEnum(root, method.returnType)) {
+              if (method.returnType.isEnum) {
                 enumTag = method.returnType.isNullable
                     ? ' == null ? null : $resultValue.index'
                     : '.index';
@@ -615,8 +618,11 @@ let $resultName: Result<$returnType> = new ResultImp();
   /// Example:
   /// private static class FooCodec extends StandardMessageCodec {...}
   void _writeCodec(Indent indent, Api api, Root root) {
-    assert(getCodecClasses(api, root).isNotEmpty);
-    final Iterable<EnumeratedClass> codecClasses = getCodecClasses(api, root);
+    final referencedTypes = getReferencedTypes([api], root.classes);
+    if (referencedTypes.isEmpty) {
+      return;
+    }
+    final enumeratedTypes = getEnumeratedTypes(root).toList();
     final String codecName = _getCodecName(api);
     indent.newln();
     indent.write('class $codecName extends $_standardMessageCodec ');
@@ -630,12 +636,14 @@ let $resultName: Result<$returnType> = new ResultImp();
       indent.addScoped('{', '}', () {
         indent.write('switch (type) ');
         indent.addScoped('{', '}', () {
-          for (final EnumeratedClass customClass in codecClasses) {
-            indent.writeln('case this.getByte(${customClass.enumeration}):');
-            indent.nest(1, () {
-              indent.writeln(
-                  'return ${customClass.name}.fromList(super.readValue(buffer));');
-            });
+          for (final EnumeratedType customType in enumeratedTypes) {
+            if (customType.type == CustomTypes.customClass) {
+              indent.writeln('case this.getByte(${customType.enumeration}):');
+              indent.nest(1, () {
+                indent.writeln(
+                    'return ${customType.name}.fromList(super.readValue(buffer));');
+              });
+            }
           }
           indent.writeln('default:');
           indent.nest(1, () {
@@ -649,18 +657,20 @@ let $resultName: Result<$returnType> = new ResultImp();
           .write('writeValue(stream: ByteBuffer, value: ESObject): ESObject ');
       indent.addScoped('{', '}', () {
         bool firstClass = true;
-        for (final EnumeratedClass customClass in codecClasses) {
-          if (firstClass) {
-            indent.write('');
-            firstClass = false;
+        for (final EnumeratedType customType in enumeratedTypes) {
+          if (customType.type == CustomTypes.customClass) {
+            if (firstClass) {
+              indent.write('');
+              firstClass = false;
+            }
+            indent.add('if (value instanceof ${customType.name}) ');
+            indent.addScoped('{', '} else ', () {
+              indent.writeln(
+                  'stream.writeUint8(this.getByte(${customType.enumeration}));');
+              indent.writeln(
+                  'this.writeValue(stream, (value as ${customType.name}).toList());');
+            }, addTrailingNewline: false);
           }
-          indent.add('if (value instanceof ${customClass.name}) ');
-          indent.addScoped('{', '} else ', () {
-            indent.writeln(
-                'stream.writeUint8(this.getByte(${customClass.enumeration}));');
-            indent.writeln(
-                'this.writeValue(stream, (value as ${customClass.name}).toList());');
-          }, addTrailingNewline: false);
         }
         indent.addScoped('{', '}', () {
           indent.writeln('super.writeValue(stream, value);');
@@ -673,18 +683,18 @@ let $resultName: Result<$returnType> = new ResultImp();
   /// Write a method in the interface.
   /// Example:
   ///   int add(int x, int y);
-  void _writeInterfaceMethod(ArkTSOptions generatorOptions, Root root,
+  void _writeInterfaceMethod(InternalArkTSOptions generatorOptions, Root root,
       Indent indent, Api api, final Method method) {
     final String returnType = method.isAsynchronous
         ? 'void'
         : _arkTSTypeForDartType(method.returnType);
 
     final List<String> argSignature = <String>[];
-    if (method.arguments.isNotEmpty) {
+    if (method.parameters.isNotEmpty) {
       final Iterable<String> argTypes =
-          method.arguments.map((NamedType e) => _arkTSTypeForDartType(e.type));
+          method.parameters.map((NamedType e) => _arkTSTypeForDartType(e.type));
       final Iterable<String> argNames =
-          method.arguments.map((NamedType e) => e.name);
+          method.parameters.map((NamedType e) => e.name);
       argSignature
           .addAll(map2(argTypes, argNames, (String argType, String argName) {
         return '$argName: $argType ';
@@ -772,7 +782,7 @@ getByte(n: number): number {
 
   @override
   void writeGeneralUtilities(
-    ArkTSOptions generatorOptions,
+    InternalArkTSOptions generatorOptions,
     Root root,
     Indent indent, {
     required String dartPackageName,

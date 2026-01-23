@@ -670,12 +670,9 @@ class ArkTSGeneratorAdapter implements GeneratorAdapter {
       return;
     }
     final InternalArkTSOptions internalOptions = options.arkTSOptions!;
-    final ArkTSOptions arkTSOptions = ArkTSOptions(
-      copyrightHeader: internalOptions.copyrightHeader,
-    );
     const ArkTSGenerator generator = ArkTSGenerator();
     generator.generate(
-      arkTSOptions,
+      internalOptions,
       root,
       sink,
       dartPackageName: options.dartPackageName,
