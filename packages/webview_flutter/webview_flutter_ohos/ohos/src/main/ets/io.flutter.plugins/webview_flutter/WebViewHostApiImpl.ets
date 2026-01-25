@@ -28,6 +28,15 @@ import display from '@ohos.display'
 
 const TAG: string = "WebViewHostApiImpl";
 
+type VisibleAreaOptionsLike = {
+  enable?: boolean
+  ratios?: Array<number>
+  expectedUpdateInterval?: number
+  onInactiveThreshold?: number
+  onActiveThreshold?: number
+}
+
+
 export class WebViewHostApiImpl extends WebViewHostApi {
   private instanceManager: InstanceManager;
 
@@ -301,6 +310,16 @@ export class WebViewPlatformView extends PlatformView {
 
   private webViewFlutterApi: WebViewFlutterApiImpl;
 
+  private visibleAreaEventEnable: boolean = true;
+
+  private visibleAreaEventRatios: Array<number> = [0, 0.1, 0.2, 0.5, 0.8, 1];
+
+  private visibleAreaEventExpectedUpdateInterval: number = 1;
+
+  private visibleAreaEventInactiveThreshold: number = 0;
+
+  private visibleAreaEventActiveThreshold: number = 0.1;
+
   constructor(binaryMessenger: BinaryMessenger, instanceManager: InstanceManager) {
     super();
     this.webViewFlutterApi = new WebViewFlutterApiImpl(binaryMessenger, instanceManager);
@@ -490,6 +509,24 @@ export class WebViewPlatformView extends PlatformView {
   dispose(): void {
     this.controller.stopAllMedia();
     this.onDisposeCallback && this.onDisposeCallback();
+  }
+
+  getPlatformViewVisibleAreaEventOptions(): any {
+    return {
+      enable: this.visibleAreaEventEnable,
+      ratios: this.visibleAreaEventRatios,
+      expectedUpdateInterval: this.visibleAreaEventExpectedUpdateInterval,
+      onInactiveThreshold : this.visibleAreaEventInactiveThreshold,
+      onActiveThreshold : this.visibleAreaEventActiveThreshold
+    } as any;
+  }
+
+  onInactive(): void {
+    this.controller.onInactive();
+  }
+
+  onActive(): void {
+    this.controller.onActive();
   }
 
   getController(): web_webview.WebviewController {
