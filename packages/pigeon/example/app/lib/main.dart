@@ -134,7 +134,9 @@ class _MyHomePageState extends State<MyHomePage> {
           children: <Widget>[
             Text(_hostCallResult ?? 'Waiting for host language...'),
             if (_hostCallResult == null) const CircularProgressIndicator(),
-            if (Platform.isAndroid || Platform.isIOS)
+            if (Platform.isAndroid || 
+                Platform.isIOS || 
+                (Platform.operatingSystem == 'ohos'))
               StreamBuilder<String>(
                 stream: getEventStream(),
                 builder:
