@@ -17,6 +17,8 @@ flutter:
         default_package: in_app_purchase_storekit
       macos:
         default_package: in_app_purchase_storekit
+      ohos:
+        default_package: in_app_purchase_ohos
 
 dependencies:
   flutter:
@@ -24,6 +26,8 @@ dependencies:
   in_app_purchase_android: ^0.4.0
   in_app_purchase_platform_interface: ^1.4.0
   in_app_purchase_storekit: ^0.4.0
+  in_app_purchase_ohos: 
+      path: ../in_app_purchase_ohos/
 
 dev_dependencies:
   flutter_test:
