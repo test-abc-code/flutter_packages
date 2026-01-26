@@ -14,6 +14,8 @@ import 'package:pigeon/pigeon.dart';
     kotlinOptions: KotlinOptions(includeErrorClass: false),
     swiftOut: 'ios/Runner/EventChannelMessages.g.swift',
     swiftOptions: SwiftOptions(includeErrorClass: false),
+    arkTSOut: 'ohos/entry/src/main/ets/plugins/EventChannelMessages.ets',
+    arkTSOptions: ArkTSOptions(),
     copyrightHeader: 'pigeons/copyright.txt',
     dartPackageName: 'pigeon_example_package',
   ),
