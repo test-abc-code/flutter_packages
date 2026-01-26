@@ -246,15 +246,15 @@ export class PlatformSize {
 
   toList(): Object[] {
     let arr: Object[] = new Array();
-    arr.push(Math.round(this.width));
-    arr.push(Math.round(this.height));
+    arr.push(this.x);
+ 	  arr.push(this.y);
     return arr;
   }
 
   static fromList(arr: Object[]): PlatformSize {
     let instance: PlatformSize = new PlatformSize(
-      Math.round(arr[0] as number),
-      Math.round(arr[1] as number)
+      arr[0] as number,
+ 	    arr[1] as number
     );
     return instance;
   }
