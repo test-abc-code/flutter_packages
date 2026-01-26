@@ -16,6 +16,7 @@ import 'package:collection/collection.dart' as collection;
 import 'package:path/path.dart' as path;
 import 'package:pub_semver/pub_semver.dart';
 
+import 'arkts/arkts_generator.dart';
 import 'ast.dart';
 import 'ast_generator.dart';
 import 'cpp/cpp_generator.dart';
@@ -39,6 +40,7 @@ class InternalPigeonOptions {
     required this.kotlinOptions,
     required this.cppOptions,
     required this.gobjectOptions,
+    required this.arktsOptions,
     required this.dartOptions,
     this.copyrightHeader,
     this.astOut,
@@ -106,6 +108,13 @@ class InternalPigeonOptions {
               gobjectSourceOut: options.gobjectSourceOut!,
               copyrightHeader: copyrightHeader,
             ),
+      arktsOptions = options.arktsOut == null
+          ? null
+          : InternalArkTSOptions.fromArkTSOptions(
+              options.arktsOptions ?? const ArkTSOptions(),
+              arkTSOut: options.arktsOut!,
+              copyrightHeader: copyrightHeader,
+            ),
       dartOptions =
           (options.dartOut == null &&
               options.dartOptions?.sourceOutPath == null)
@@ -163,6 +172,9 @@ class InternalPigeonOptions {
 
   /// Options that control how GObject source will be generated.
   final InternalGObjectOptions? gobjectOptions;
+
+  /// Options that control how ArkTS will be generated.
+  final InternalArkTSOptions? arktsOptions;
 
   /// Path to a copyright header that will get prepended to generated code.
   final Iterable<String>? copyrightHeader;
@@ -682,6 +694,53 @@ class KotlinGeneratorAdapter implements GeneratorAdapter {
 
   @override
   List<Error> validate(InternalPigeonOptions options, Root root) => <Error>[];
+}
+
+/// A [GeneratorAdapter] that generates ArkTS source code.
+class ArkTSGeneratorAdapter implements GeneratorAdapter {
+  /// Constructor for [ArkTSGeneratorAdapter].
+  ArkTSGeneratorAdapter();
+
+  /// A string representing the name of the language being generated.
+  String languageString = 'ArkTS';
+
+  @override
+  List<FileType> fileTypeList = const <FileType>[FileType.na];
+
+  @override
+  void generate(
+    StringSink sink,
+    InternalPigeonOptions options,
+    Root root,
+    FileType fileType,
+  ) {
+    if (options.arktsOptions == null) {
+      return;
+    }
+    const generator = ArkTSGenerator();
+    generator.generate(
+      options.arktsOptions!,
+      root,
+      sink,
+      dartPackageName: options.dartPackageName,
+    );
+  }
+
+  @override
+  IOSink? shouldGenerate(InternalPigeonOptions options, FileType _) =>
+      _openSink(
+        options.arktsOptions?.arkTSOut,
+        basePath: options.basePath ?? '',
+      );
+
+  @override
+  List<Error> validate(InternalPigeonOptions options, Root root) {
+    final errors = <Error>[];
+    _errorOnEventChannelApi(errors, languageString, root);
+    _errorOnSealedClass(errors, languageString, root);
+    _errorOnInheritedClass(errors, languageString, root);
+    return errors;
+  }
 }
 
 dart_ast.Annotation? _findMetadata(

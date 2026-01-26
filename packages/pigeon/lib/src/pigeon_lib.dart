@@ -19,6 +19,7 @@ import 'package:args/args.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
 import 'package:path/path.dart' as path;
 
+import 'arkts/arkts_generator.dart';
 import 'ast.dart';
 import 'cpp/cpp_generator.dart';
 import 'dart/dart_generator.dart';
@@ -258,6 +259,8 @@ class PigeonOptions {
     this.gobjectHeaderOut,
     this.gobjectSourceOut,
     this.gobjectOptions,
+    this.arktsOut,
+    this.arktsOptions,
     this.dartOptions,
     this.copyrightHeader,
     this.astOut,
@@ -321,6 +324,12 @@ class PigeonOptions {
   /// Options that control how GObject source will be generated.
   final GObjectOptions? gobjectOptions;
 
+  /// Path to the arkts file that will be generated.
+  final String? arktsOut;
+
+  /// Options that control how ArkTS will be generated.
+  final ArkTSOptions? arktsOptions;
+
   /// Options that control how Dart will be generated.
   final DartOptions? dartOptions;
 
@@ -375,6 +384,12 @@ class PigeonOptions {
               map['gobjectOptions']! as Map<String, Object>,
             )
           : null,
+      arktsOut: map['arktsOut'] as String?,
+      arktsOptions: map.containsKey('arktsOptions')
+          ? ArkTSOptions.fromMap(
+              map['arktsOptions']! as Map<String, Object>,
+            )
+          : null,
       dartOptions: map.containsKey('dartOptions')
           ? DartOptions.fromMap(map['dartOptions']! as Map<String, Object>)
           : null,
@@ -408,6 +423,8 @@ class PigeonOptions {
       if (gobjectHeaderOut != null) 'gobjectHeaderOut': gobjectHeaderOut!,
       if (gobjectSourceOut != null) 'gobjectSourceOut': gobjectSourceOut!,
       if (gobjectOptions != null) 'gobjectOptions': gobjectOptions!.toMap(),
+      if (arktsOut != null) 'arktsOut': arktsOut!,
+      if (arktsOptions != null) 'arktsOptions': arktsOptions!.toMap(),
       if (dartOptions != null) 'dartOptions': dartOptions!.toMap(),
       if (copyrightHeader != null) 'copyrightHeader': copyrightHeader!,
       if (astOut != null) 'astOut': astOut!,
@@ -576,6 +593,10 @@ ${_argParser.usage}''';
       help: 'The module that generated GObject code will be in.',
     )
     ..addOption(
+      'arkts_out',
+      help: 'Path to generated ArkTS file (.ets).',
+    )
+    ..addOption(
       'objc_header_out',
       help: 'Path to generated Objective-C header file (.h).',
     )
@@ -647,6 +668,8 @@ ${_argParser.usage}''';
       gobjectOptions: GObjectOptions(
         module: results['gobject_module'] as String?,
       ),
+      arktsOut: results['arkts_out'] as String?,
+      arktsOptions: const ArkTSOptions(),
       copyrightHeader: results['copyright_header'] as String?,
       astOut: results['ast_out'] as String?,
       debugGenerators: results['debug_generators'] as bool?,
@@ -712,6 +735,7 @@ ${_argParser.usage}''';
           KotlinGeneratorAdapter(),
           CppGeneratorAdapter(),
           GObjectGeneratorAdapter(),
+          ArkTSGeneratorAdapter(),
           DartTestGeneratorAdapter(),
           ObjcGeneratorAdapter(),
           AstGeneratorAdapter(),
