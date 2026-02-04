@@ -1,10 +1,26 @@
+# Flutter Packages
+
 ## 仓库介绍
 
-[原始仓来源](https://github.com/flutter/packages/)
+本仓库基于 Flutter 社区官方插件库（[flutter/packages](https://github.com/flutter/packages/)）进行扩展，新增对 OpenHarmony 平台的兼容适配。通过本仓库，开发者可在 Flutter 应用中无缝集成常用插件，通过最小化业务改动获得完整的OpenHarmony原生能力支持。
 
-该仓库主要新增对OpenHarmony平台的兼容。
 
-## 如何引用这些库
+
+## 开始使用
+
+使用本仓库插件前，请确保已完成 Flutter SDK 的 OpenHarmony 环境配置。
+
+- **环境搭建**
+
+  参考 [flutter_flutter](https://gitcode.com/openharmony-tpc/flutter_flutter) 仓库文档 `【环境配置】`。
+
+- **示例参考**
+
+  前往 [flutter_samples](https://gitcode.com/openharmony-tpc/flutter_samples) 仓库获取集成示例 Demo。
+
+
+
+## 引用方式
 
 ### 一、工具库pigeon使用
 
