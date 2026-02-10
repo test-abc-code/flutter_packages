@@ -10,7 +10,7 @@ import { FlashMode } from './FlashMode';
 import camera from '@ohos.multimedia.camera';
 
 export class FlashFeature extends CameraFeature<camera.FlashMode> {
-  private currentSetting: camera.FlashMode = camera.FlashMode.FLASH_MODE_AUTO;
+  private currentSetting: camera.FlashMode = camera.FlashMode.FLASH_MODE_CLOSE;
 
   constructor(cameraProperties: CameraProperties) {
     super(cameraProperties)

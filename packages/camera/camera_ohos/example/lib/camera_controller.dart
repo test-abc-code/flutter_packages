@@ -39,7 +39,7 @@ class CameraValue {
           isTakingPicture: false,
           isStreamingImages: false,
           isRecordingPaused: false,
-          flashMode: FlashMode.auto,
+          flashMode: FlashMode.off,
           exposureMode: ExposureMode.auto,
           focusMode: FocusMode.auto,
           deviceOrientation: DeviceOrientation.portraitUp,
