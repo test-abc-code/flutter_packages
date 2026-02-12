@@ -47,6 +47,8 @@ For use cases [ohos/example](./example)
 This document is verified based on the following versions:
 
 1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+2. Flutter: 3.22.0-ohos-1.0.4; SDK: 5.0.0(12); IDE: DevEco Studio: 6.0.1.251; ROM: 6.0.0.130 SP15;
+3. Flutter: oh-3.27.4-dev; SDK: 5.0.0(12); IDE: DevEco Studio: 6.0.1.251; ROM: 6.0.0.130 SP15;
 
 ### 2.2 **Permission Requirements**
 
@@ -96,9 +98,13 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 }
 ```
 
+## 3. 版本和框架对应关系
 
+|       | 3.7 | 3.22 | 3.27 |
+|-------|:---:|:----:|:----:|
+| 1.0.0 |  ✅  |  ✅   |  ✅   |
 
-## 3. API
+## 4. API
 
 > [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
 
@@ -133,7 +139,7 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 | resumePreview(int cameraId)                                  | Future<void>                                          | Resume the paused preview for the selected camera.           | function | yes          |
 | setDescriptionWhileRecording([CameraDescription](#CameraDescription) description) | Future<void>                                          | Sets the active camera while recording.                      | function | no           |
 
-## 4. Properties
+## 5. Properties
 
 ### CameraDescription
 
@@ -246,7 +252,7 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 
 
 
-## 5. Known Issues
+## 6. Known Issues
 
 - [ ] On the OpenHarmony platform, invoking `setDescriptionWhileRecording` has no effect and returns an error message: 
 
@@ -256,9 +262,9 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 
   
 
-## 6. **Others**
+## 7. **Others**
 
-## 7. **License**
+## 8. **License**
 
 This project is licensed under [The MIT License (MIT)](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/camera/camera_ohos/LICENSE).
 

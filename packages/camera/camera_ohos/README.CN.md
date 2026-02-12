@@ -46,6 +46,8 @@ flutter pub get
 在以下版本中已测试通过
 
 1. Flutter: 3.7.12-ohos-1.0.6; SDK: 5.0.0(12); IDE: DevEco Studio: 5.0.13.200; ROM: 5.1.0.120 SP3;
+2. Flutter: 3.22.0-ohos-1.0.4; SDK: 5.0.0(12); IDE: DevEco Studio: 6.0.1.251; ROM: 6.0.0.130 SP15;
+3. Flutter: oh-3.27.4-dev; SDK: 5.0.0(12); IDE: DevEco Studio: 6.0.1.251; ROM: 6.0.0.130 SP15;
 
 ### 2.2 权限要求
 
@@ -95,7 +97,13 @@ flutter pub get
 }
 ```
 
-## 3. API
+## 3. 版本和框架对应关系
+
+|       | 3.7 | 3.22 | 3.27 |
+|-------|:---:|:----:|:----:|
+| 1.0.0 |  ✅  |  ✅   |  ✅   |
+
+## 4. API
 
 > [!TIP] "ohos Support"列为 yes 表示 ohos 平台支持该属性，no 则表示不支持。使用方法跨平台一致，效果对标 IOS 或 Android 的效果。
 
@@ -130,7 +138,7 @@ flutter pub get
 | resumePreview(int cameraId)                                  | Future<void>                                          | 恢复已暂停的预览显示                         | function | yes          |
 | setDescriptionWhileRecording([CameraDescription](#CameraDescription) description) | Future<void>                                          | 在录制过程中切换当前使用的摄像头             | function | no           |
 
-## 4. 属性
+## 5. 属性
 
 ### CameraDescription
 
@@ -241,7 +249,7 @@ flutter pub get
 | FocusMode.auto   | 自动确定焦点设置       | Uint8List | yes          |
 | FocusMode.locked | 锁定当前确定的焦点设置 | int       | yes          |
 
-## 5. 遗留问题
+## 6. 遗留问题
 
 - [ ] ohos 端 执行setDescriptionWhileRecording 设置无效，并返回错误提示：
 
@@ -251,9 +259,9 @@ flutter pub get
 
   
 
-## 6. 其他
+## 7. 其他
 
-## 7. 开源协议
+## 8. 开源协议
 
 本项目基于 [The MIT License (MIT)](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/camera/camera_ohos/LICENSE) ，请自由地享受和参与开源。
 
