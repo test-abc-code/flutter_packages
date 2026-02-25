@@ -73,6 +73,15 @@ class ArkTSOptions {
   }
 }
 
+/// Options for ArkTS EventChannel code generation.
+class ArkTSEventChannelOptions {
+  /// Construct a [ArkTSEventChannelOptions].
+  const ArkTSEventChannelOptions({this.includeSharedClasses = true});
+
+  /// Whether to include shared EventChannel classes like PigeonEventSink.
+  final bool includeSharedClasses;
+}
+
 /// Internal ArkTS options that extend InternalOptions.
 class InternalArkTSOptions extends InternalOptions {
   const InternalArkTSOptions({
@@ -128,6 +137,10 @@ class ArkTSGenerator extends StructuredGenerator<InternalArkTSOptions> {
         "import MessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/MessageCodec';");
     indent.writeln(
         "import { ByteBuffer } from '@ohos/flutter_ohos/src/main/ets/util/ByteBuffer';");
+    if (root.containsEventChannel) {
+      indent.writeln(
+          "import EventChannel, { StreamHandler, EventSink } from '@ohos/flutter_ohos/src/main/ets/plugin/common/EventChannel';");
+    }
     indent.newln();
   }
 
@@ -496,7 +509,8 @@ class ArkTSGenerator extends StructuredGenerator<InternalArkTSOptions> {
                   String replyArr =
                       '\'FlutterError:{"code":\'+arrFirst+\',"name":\'+arrSecond+\',"message":\'+arrThird+\'}\';';
                   if (func.returnType.isVoid) {
-                    indent.writeln('let replyArr:ESObject = new FlutterError(arrFirst, arrSecond, arrThird)');
+                    indent.writeln(
+                        'let replyArr:ESObject = new FlutterError(arrFirst, arrSecond, arrThird)');
                   } else {
                     indent.writeln('let replyArr:$returnType = $replyArr');
                   }
@@ -535,10 +549,13 @@ class ArkTSGenerator extends StructuredGenerator<InternalArkTSOptions> {
               }, addTrailingNewline: false);
               indent.addScoped(' else {', '} ', () {
                 if (func.returnType.isVoid) {
-                  String connErr = 'let connErr:ESObject = new FlutterError('+"'channel-error'" + ', "Unable to establish connection on channel: " + channelName + ".", "")';
+                  String connErr = 'let connErr:ESObject = new FlutterError(' +
+                      "'channel-error'" +
+                      ', "Unable to establish connection on channel: " + channelName + ".", "")';
                   indent.writeln(connErr);
                 } else {
-                  String connErr = 'FlutterError:{"code":channel-error,"name":Unable to establish connection on channel:channelName,"message":.}';
+                  String connErr =
+                      'FlutterError:{"code":channel-error,"name":Unable to establish connection on channel:channelName,"message":.}';
                   indent.writeln('let connErr:$returnType = \'$connErr\'');
                 }
                 indent.writeln('callback.reply(connErr);');
@@ -829,6 +846,91 @@ getByte(n: number): number {
 \tbyteArray[0] = n;
 \treturn byteArray[0] as number;
 }''');
+  }
+
+  @override
+  void writeEventChannelApi(
+    InternalArkTSOptions generatorOptions,
+    Root root,
+    Indent indent,
+    AstEventChannelApi api, {
+    required String dartPackageName,
+  }) {
+    indent.newln();
+    indent.format('''
+class PigeonStreamHandler<T> implements StreamHandler<ESObject> {
+  private wrapper: PigeonEventChannelWrapper<T>;
+  private pigeonSink: PigeonEventSink<T> | null = null;
+
+  constructor(wrapper: PigeonEventChannelWrapper<T>) {
+    this.wrapper = wrapper;
+  }
+
+  onListen(args: ESObject, events: EventSink<ESObject>): void {
+    this.pigeonSink = new PigeonEventSink<T>(events);
+    this.wrapper.onListen(args, this.pigeonSink);
+  }
+
+  onCancel(args: ESObject): void {
+    this.pigeonSink = null;
+    this.wrapper.onCancel(args);
+  }
+}
+
+interface PigeonEventChannelWrapper<T> {
+  onListen(args: ESObject, sink: PigeonEventSink<T>): void;
+  onCancel(args: ESObject): void;
+}
+''');
+
+    if (api.arkTSOptions?.includeSharedClasses ?? true) {
+      indent.format('''
+class PigeonEventSink<T> {
+  private sink: EventSink<ESObject>;
+
+  constructor(sink: EventSink<ESObject>) {
+    this.sink = sink;
+  }
+
+  success(value: T): void {
+    this.sink.success(value);
+  }
+
+  error(errorCode: string, errorMessage: string, errorDetails: ESObject): void {
+    this.sink.error(errorCode, errorMessage, errorDetails);
+  }
+
+  endOfStream(): void {
+    this.sink.endOfStream();
+  }
+}
+''');
+    }
+
+    addDocumentationComments(
+        indent, api.documentationComments, _docCommentSpec);
+    for (final Method func in api.methods) {
+      final String returnType = _arkTSTypeForDartType(func.returnType);
+      indent.format('''
+export abstract class ${toUpperCamelCase(func.name)}StreamHandler implements PigeonEventChannelWrapper<$returnType> {
+  static register(messenger: BinaryMessenger, streamHandler: ${toUpperCamelCase(func.name)}StreamHandler, instanceName: string = ""): void {
+    let channelName: string = "${makeChannelName(api, func, dartPackageName)}";
+    if (instanceName !== "") {
+      channelName += "." + instanceName;
+    }
+    const internalStreamHandler = new PigeonStreamHandler<$returnType>(streamHandler);
+    const channel = new EventChannel(messenger, channelName, $_codecName.INSTANCE);
+    channel.setStreamHandler(internalStreamHandler);
+  }
+
+  abstract onListen(args: ESObject, sink: PigeonEventSink<$returnType>): void;
+
+  onCancel(args: ESObject): void {
+    // Default implementation
+  }
+}
+''');
+    }
   }
 
   @override

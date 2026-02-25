@@ -166,7 +166,7 @@ class InternalPigeonOptions {
   /// Options that control how GObject source will be generated.
   final InternalGObjectOptions? gobjectOptions;
 
-    /// Options that control how ArkTS will be generated.
+  /// Options that control how ArkTS will be generated.
   final InternalArkTSOptions? arkTSOptions;
 
   /// Path to a copyright header that will get prepended to generated code.
@@ -1610,6 +1610,7 @@ class RootBuilder extends dart_ast_visitor.RecursiveAstVisitor<Object?> {
 
         SwiftEventChannelOptions? swiftOptions;
         KotlinEventChannelOptions? kotlinOptions;
+        ArkTSEventChannelOptions? arkTSOptions;
         final Map<String, Object?>? swiftOptionsMap =
             annotationMap['swiftOptions'] as Map<String, Object?>?;
         if (swiftOptionsMap != null) {
@@ -1626,11 +1627,20 @@ class RootBuilder extends dart_ast_visitor.RecursiveAstVisitor<Object?> {
                 kotlinOptionsMap['includeSharedClasses'] as bool? ?? true,
           );
         }
+        final Map<String, Object?>? arkTSOptionsMap =
+            annotationMap['arkTSOptions'] as Map<String, Object?>?;
+        if (arkTSOptionsMap != null) {
+          arkTSOptions = ArkTSEventChannelOptions(
+            includeSharedClasses:
+                arkTSOptionsMap['includeSharedClasses'] as bool? ?? true,
+          );
+        }
         _currentApi = AstEventChannelApi(
           name: node.name.lexeme,
           methods: <Method>[],
           swiftOptions: swiftOptions,
           kotlinOptions: kotlinOptions,
+          arkTSOptions: arkTSOptions,
           documentationComments:
               _documentationCommentsParser(node.documentationComment?.tokens),
         );

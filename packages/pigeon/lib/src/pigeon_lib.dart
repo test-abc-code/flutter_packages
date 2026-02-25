@@ -167,13 +167,17 @@ class ProxyApi {
 /// defined return type of the method definition.
 class EventChannelApi {
   /// Constructor.
-  const EventChannelApi({this.kotlinOptions, this.swiftOptions});
+  const EventChannelApi(
+      {this.kotlinOptions, this.swiftOptions, this.arkTSOptions});
 
   /// Options for Kotlin generated code for Event Channels.
   final KotlinEventChannelOptions? kotlinOptions;
 
   /// Options for Swift generated code for Event Channels.
   final SwiftEventChannelOptions? swiftOptions;
+
+  /// Options for ArkTS generated code for Event Channels.
+  final ArkTSEventChannelOptions? arkTSOptions;
 }
 
 /// Metadata to annotation methods to control the selector used for objc output.
@@ -277,7 +281,7 @@ class PigeonOptions {
   /// Options that control how Java will be generated.
   final JavaOptions? javaOptions;
 
-    /// Path to the arkTS file that will be generated.
+  /// Path to the arkTS file that will be generated.
   final String? arkTSOut;
 
   /// Options that control how ArkTS will be generated.
