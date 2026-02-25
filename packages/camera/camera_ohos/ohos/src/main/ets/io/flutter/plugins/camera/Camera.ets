@@ -682,6 +682,8 @@ export class Camera implements CameraCaptureStateListener {
           this.isVideoMode = false;
           this.open(this.imageFormatGroup);
         });
+      } else {
+        result.error("stopVideoRecordingFailed", "AVRecorder is not in a valid state to stop recording", null);
       }
     } catch (e) {
       Log.d(TAG, "videoSession stop error")
