@@ -658,38 +658,6 @@ export class Camera implements CameraCaptureStateListener {
     }
   }
 
-  async stopVideoRecording(result: MethodResult) {
-
-    if (!this.recordingVideo) {
-      result.success(null);
-      return;
-    }
-
-    this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
-    try {
-      // 在started和paused，prepared状态下调用stop为合理状态切换
-      if (this.avRecorder && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused' || this.avRecorder.state === 'prepared')) {
-        // 停止录像
-        await this.avRecorder.stop();
-        this.avRecorder.release().then(() => {
-          this.recordingVideo = false;
-          // 停止录像输出流
-          this.videoOutput?.stop();
-          this.videoPath = this.captureFile?.path;
-          fs.close(this.captureFile);
-          result.success(this.videoPath);
-          this.captureFile = null;
-          this.isVideoMode = false;
-          this.open(this.imageFormatGroup);
-        });
-      }
-    } catch (e) {
-      Log.d(TAG, "videoSession stop error")
-      result.error("Camera", "stopVideoRecordingFailed", e);
-    }
-
-  }
-
   async startPreview() {
 
     
