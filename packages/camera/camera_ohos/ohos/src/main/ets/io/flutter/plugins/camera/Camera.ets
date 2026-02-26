@@ -668,7 +668,7 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
     try {
       // 在started和paused，prepared状态下调用stop为合理状态切换
-      if (this.avRecorder && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused' || this.avRecorder.state === 'prepared')) {
+      if (this.avRecorder && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused')) {
         // 停止录像
         await this.avRecorder.stop();
         this.avRecorder.release().then(() => {
