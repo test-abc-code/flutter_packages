@@ -1225,4 +1225,35 @@ export class Camera implements CameraCaptureStateListener {
     await this.releaseVideoOutput();
     await this.releasePhotoOutput();
   }
+
+  async stopVideoRecordingBuggyExample(result: MethodResult) {
+    if (!this.recordingVideo) {
+      result.success(null);
+      return;
+    }
+
+    try {
+      if (this.avRecorder && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused')) {
+        await this.avRecorder.stop();
+        await this.avRecorder.release();
+        
+        this.recordingVideo = false;
+        await this.videoOutput?.stop();
+        
+        this.videoPath = this.captureFile?.path;
+        if (this.captureFile) {
+          fs.closeSync(this.captureFile);
+        }
+        
+        result.success(this.videoPath);
+        this.captureFile = null;
+        this.isVideoMode = false;
+      }
+    } catch (e) {
+      Log.e(TAG, "stopVideoRecording error: " + e.message);
+      this.recordingVideo = false;
+      result.error("stopVideoRecordingFailed", e.message, null);
+    }
+  }
+
 }
