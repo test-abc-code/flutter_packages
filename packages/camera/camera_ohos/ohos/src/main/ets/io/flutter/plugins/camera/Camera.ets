@@ -590,7 +590,7 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraFeatures.setAutoFocus(this.cameraFeatureFactory.createAutoFocusFeature(this.cameraProperties, false));
     try {
       // 仅在started和paused状态下调用stop为合理状态切换
-      if (this.avRecorder != undefined && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused')) {
+      if (this.avRecorder != undefined && (this.avRecorder.state === 'started' || this.avRecorder.state === 'paused' || this.avRecorder.state === 'prepared')) {
         // 停止录像
         await this.avRecorder?.stop();
         this.avRecorder?.release().then(() => {
@@ -604,9 +604,12 @@ export class Camera implements CameraCaptureStateListener {
           this.isVideoMode = false;
           this.open(this.imageFormatGroup);
         });
+      } else {
+        result.error("stopVideoRecordingFailed", "AVRecorder is not in a valid state to stop recording", null);
       }
     } catch (e) {
-      Log.d(TAG, "videoSession stop error")
+      Log.d(TAG, "videoSession stop error");
+      result.error("Camera", "stopVideoRecordingFailed", e);
     }
 
   }
