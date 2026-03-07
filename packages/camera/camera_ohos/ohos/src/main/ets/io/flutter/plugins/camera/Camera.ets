@@ -993,7 +993,12 @@ export class Camera implements CameraCaptureStateListener {
         this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         let fd = this.captureFile.fd;
         let displayRotation = display.getDefaultDisplaySync().rotation;
-        let previewRotation = this.previewOutput!.getPreviewRotation(displayRotation);
+        let previewRotation =  camera.ImageRotation.ROTATION_0
+        try {
+          previewRotation = this.previewOutput!.getPreviewRotation(displayRotation);
+        } catch(error) {
+          Log.e(TAG, "startCapture getPreviewRotation fail :" + error.code);
+        }
 
         this.cameraOutputCapability =
           CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_VIDEO,
