@@ -493,8 +493,31 @@ export class Camera implements CameraCaptureStateListener {
       longitude: 0,
       altitude: 0,
     };
-    let deviceDegree: number = await this.getDeviceDegree();
-    this.photoRotation = this.photoOutPut?.getPhotoRotation(deviceDegree);
+    const sensorOrientationFeature = this.cameraFeatures.getSensorOrientation();
+    if (!sensorOrientationFeature) {
+      const errMsg = "[lockAutoFocus] sensorOrientationFeature null";
+      console.error(TAG, errMsg);
+      this.cameraCaptureCallback.setCameraState(CameraState.STATE_PREVIEW);
+      this.takePictureResult?.error("sensorOrientationFeature null", errMsg, -1);
+      return;
+    }
+    
+    const lockedOrientation = sensorOrientationFeature.getLockedCaptureOrientation();
+    if (lockedOrientation !== null) {
+      const deviceOrientationManager = sensorOrientationFeature.getDeviceOrientationManager();
+      if (!deviceOrientationManager) {
+        const errMsg = "[lockAutoFocus] deviceOrientationManager null";
+        console.error(TAG, errMsg);
+        this.cameraCaptureCallback.setCameraState(CameraState.STATE_PREVIEW);
+        this.takePictureResult?.error("deviceOrientationManager null", errMsg, -1);
+        return;
+      }
+      const rotationDegree = deviceOrientationManager.getPhotoOrientation(lockedOrientation) as number;
+      this.photoRotation = rotationDegree as camera.ImageRotation;
+    } else {
+      let deviceDegree: number = await this.getDeviceDegree();
+      this.photoRotation = this.photoOutPut?.getPhotoRotation(deviceDegree);
+    }
 
     let settings: camera.PhotoCaptureSetting = {
       quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,
