@@ -571,8 +571,17 @@ export class Camera implements CameraCaptureStateListener {
       longitude: 0,
       altitude: 0,
     };
-    let deviceDegree: number = await this.getDeviceDegree();
-    this.photoRotation = this.photoOutPut?.getPhotoRotation(deviceDegree);
+    const sensorOrientationFeature = this.cameraFeatures.getSensorOrientation();
+    const lockedOrientation = sensorOrientationFeature.getLockedCaptureOrientation();
+    if (lockedOrientation != null) {
+      const rotationDegree = sensorOrientationFeature
+        .getDeviceOrientationManager()
+        .getPhotoOrientation(lockedOrientation) as number;
+      this.photoRotation = rotationDegree as camera.ImageRotation;
+    } else {
+      let deviceDegree: number = await this.getDeviceDegree();
+      this.photoRotation = this.photoOutPut?.getPhotoRotation(deviceDegree);
+    }
 
     let settings: camera.PhotoCaptureSetting = {
       quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,
