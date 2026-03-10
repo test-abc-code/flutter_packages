@@ -11,6 +11,7 @@ import UIAbility from '@ohos.app.ability.UIAbility';
 import camera from '@ohos.multimedia.camera';
 import image from '@ohos.multimedia.image';
 import { buffer, HashMap, List } from '@kit.ArkTS';
+import AbilityLifecycleCallback from '@ohos.app.ability.AbilityLifecycleCallback';
 import { EventChannel, Log } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
 import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
@@ -117,6 +118,67 @@ export class Camera implements CameraCaptureStateListener {
   private photoRotation: camera.ImageRotation | undefined;
   private nowZoom: number = 1;
 
+  private isSuspended: boolean = false;
+
+  private async suspendCamera() {
+    if (this.cameraInput == null) {
+      return;
+    }
+    this.isSuspended = true;
+    await this.releaseCamera();
+  }
+
+  private async resumeCamera() {
+    if (!this.isSuspended) {
+      return;
+    }
+    this.isSuspended = false;
+    if (this.cameraInput == null) {
+      this.cameraDevice = CameraUtils.getCameraDevice(this.cameraProperties.getCameraName(), this.cameraManager);
+      this.cameraInput = this.cameraManager.createCameraInput(this.cameraDevice);
+      await this.cameraInput.open();
+      this.startPreview();
+    }
+  }
+  
+  private lifecycleId: number = -1;
+  private abilityLifecycleCallback: AbilityLifecycleCallback = {
+    onAbilityCreate(ability) {},
+    onWindowStageCreate(ability, windowStage) {},
+    onWindowStageActive(ability, windowStage) {},
+    onWindowStageInactive(ability, windowStage) {},
+    onWindowStageDestroy(ability, windowStage) {},
+    onAbilityDestroy(ability) {},
+    onAbilityForeground: async (ability) => {
+      // 过滤非当前 ability 的生命周期
+      let currentAbilityInfoName = (this.ability as UIAbility).context.abilityInfo.name;
+      let targetAbilityInfoName = (ability as UIAbility).context.abilityInfo.name;
+      if (currentAbilityInfoName !== targetAbilityInfoName) {
+        return;
+      }
+      Log.i(Camera.TAG, "onAbilityForeground: 应用进入前台/解锁，重新初始化相机流");
+      try {
+        await this.resumeCamera();
+      } catch (e) {
+        Log.e(Camera.TAG, "onAbilityForeground: 相机恢复失败 " + JSON.stringify(e));
+      }
+    },
+    onAbilityBackground: async (ability) => {
+      let currentAbilityInfoName = (this.ability as UIAbility).context.abilityInfo.name;
+      let targetAbilityInfoName = (ability as UIAbility).context.abilityInfo.name;
+      if (currentAbilityInfoName !== targetAbilityInfoName) {
+        return;
+      }
+      Log.i(Camera.TAG, "onAbilityBackground: 应用进入后台/锁屏，彻底释放相机资源");
+      try {
+        await this.suspendCamera();
+      } catch (e) {
+        Log.e(Camera.TAG, "onAbilityBackground: 相机挂起失败 " + JSON.stringify(e));
+      }
+    },
+    onAbilityContinue(ability) {}
+  };
+
   constructor(
     ability: UIAbility,
     flutterTexture: SurfaceTextureEntry,
@@ -151,6 +213,14 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraCaptureCallback = CameraCaptureCallback.create(this, this.captureTimeouts, this.captureProps);
 
     this.phAccessHelper = photoAccessHelper.getPhotoAccessHelper(getContext(this));
+
+    try {
+      let appCtx = ability.context.getApplicationContext();
+      this.lifecycleId = appCtx.on('abilityLifecycle', this.abilityLifecycleCallback);
+      Log.i(Camera.TAG, "Registered abilityLifecycleCallback with ID: " + this.lifecycleId);
+    } catch (err) {
+      Log.e(Camera.TAG, "Failed to register abilityLifecycleCallback: " + JSON.stringify(err));
+    }
   }
 
 
@@ -1014,6 +1084,17 @@ export class Camera implements CameraCaptureStateListener {
     console.error(TAG, 'dispose');
     this.close();
     this.getDeviceOrientationManager().stop();
+    
+    if (this.lifecycleId !== -1) {
+      try {
+        let appCtx = (this.ability as UIAbility).context.getApplicationContext();
+        appCtx.off('abilityLifecycle', this.lifecycleId);
+        Log.i(Camera.TAG, "Unregistered abilityLifecycleCallback");
+      } catch (err) {
+        Log.e(Camera.TAG, "Failed to unregister abilityLifecycleCallback: " + JSON.stringify(err));
+      }
+      this.lifecycleId = -1;
+    }
   }
 
   // 释放Session
@@ -1045,6 +1126,13 @@ export class Camera implements CameraCaptureStateListener {
       try {
         await this.previewOutput.release();
         this.previewOutput = null;
+      } catch (e) {
+      }
+    }
+    if (this.previewOutput2 != null) {
+      try {
+        await this.previewOutput2.release();
+        this.previewOutput2 = null;
       } catch (e) {
       }
     }
