@@ -18,14 +18,40 @@ Before using the plugins from this repository, please ensure that you have compl
 
 ### 1. Use of tool library pigeon
 
-1. Introduce the pigeon library and add new configuration to dev_dependencies in pubspec.yaml:
-  ```
-dev_dependencies:
-   pigeon:
-     git:
-       url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-       path: "packages/pigeons"
-  ```
+1. Introduce the pigeon library and add new configuration to dependencies in pubspec.yaml:
+
+    - reference by branch（branch）:
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: pigeon-v21.2.0
+    ```
+
+    - reference by tag（tag)：
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: pigeon-v11.0.1 # 发布标签，便于锁定版本
+    ```
+
+    - Reference by commit ID (recommended for version pinning)：
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: f5a64d90e140a378ffc18962590f57c8d81bff9c # 完整 commit SHA, 与唱K历史一一对应
+    ```
 2. Run `flutter pub get` in the project root directory;
 
 3. Run `flutter pub run pigeon in the project root directory --input <dart communication model file path> --arkts_out <arkts platform method code output file path, example./ohos/entry/src/main/ets/xxx.ets> `
