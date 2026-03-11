@@ -24,14 +24,39 @@
 
 ### 一、工具库pigeon使用
 
-1. 引入pigeon库，在pubspec.yaml中dev_dependencies新增配置：
+1. 引入pigeon库，在pubspec.yaml中dependencies新增配置：
 
-    ```
-    dev_dependencies:
+    - 按分支引用（branch）:
+
+    ```yaml
+    dependencies:
       pigeon:
         git:
-          url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-          path: "packages/pigeon"
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: pigeon-v21.2.0 # 鸿蒙适配分支名
+    ```
+
+    - 按标签引用（tag)：
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: pigeon-v11.0.1 # 发布标签，便于锁定版本
+    ```
+
+    - 按 commit id 引用（推荐用于精确锁定版本）：
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: f5a64d90e140a378ffc18962590f57c8d81bff9c # 完整 commit SHA, 与唱K历史一一对应
     ```
 
 2. 项目根目录运行 `flutter pub get`。
@@ -109,7 +134,7 @@
 
 ## OpenHarmony平台已兼容三方库
 
-[查看](https://gitcode.com/OpenHarmony-Flutter/docs/blob/main/ThirdpartyLibrarites.md)
+[OpenHarmony平台已适配三方库列表](https://gitcode.com/OpenHarmony-Flutter/docs/blob/main/ThirdpartyLibrarites.md)
 
 ## FAQ
 
@@ -120,3 +145,7 @@
     ``` 
       git config --global core.longpaths true
     ```
+
+## 问题交流
+
+- 问题反馈：欢迎在[Flutter框架仓库](https://gitcode.com/openharmony-tpc/flutter_flutter)以及各个Flutter三方库提交issues
