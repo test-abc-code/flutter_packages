@@ -18,14 +18,40 @@ Before using the plugins from this repository, please ensure that you have compl
 
 ### 1. Use of tool library pigeon
 
-1. Introduce the pigeon library and add new configuration to dev_dependencies in pubspec.yaml:
-  ```
-dev_dependencies:
-   pigeon:
-     git:
-       url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-       path: "packages/pigeons"
-  ```
+1. Introduce the pigeon library and add new configuration to dependencies in pubspec.yaml:
+
+    - reference by branch（branch）:
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: pigeon-v21.2.0
+    ```
+
+    - reference by tag（tag)：
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: pigeon-v11.0.1
+    ```
+
+    - Reference by commit ID (recommended for version pinning)：
+
+    ```yaml
+    dependencies:
+      pigeon:
+        git:
+          url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+          path: packages/pigeon
+          ref: f5a64d90e140a378ffc18962590f57c8d81bff9c
+    ```
 2. Run `flutter pub get` in the project root directory;
 
 3. Run `flutter pub run pigeon in the project root directory --input <dart communication model file path> --arkts_out <arkts platform method code output file path, example./ohos/entry/src/main/ets/xxx.ets> `
@@ -38,13 +64,39 @@ The template code for communication between Flutter and the OpenHarmony platform
 
 Take path_provider as an example:
 1. In the referenced project, add new dependencies configuration in pubspec.yaml:
-```
-dependencies:
-   path_provider:
-     git:
-       url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
-       path: "packages/path_provider/path_provider"
-```
+
+   - reference by branch（branch）:
+
+   ```yaml
+   dependencies:
+     path_provider:
+       git:
+         url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+         path: packages/path_provider/path_provider
+         ref: br_path_provider-v2.1.5_ohos
+   ```
+
+   - reference by tag（tag)：
+
+   ```yaml
+   dependencies:
+     path_provider:
+       git:
+         url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+         path: packages/path_provider/path_provider
+         ref: gitee/path_provider_ohos-v2.2.1
+   ```
+
+   - Reference by commit ID (recommended for version pinning)：
+
+   ```yaml
+   dependencies:
+     path_provider:
+       git:
+         url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+         path: packages/path_provider/path_provider
+         ref: 4ef399d82d6a9800abaa2e5fc6a1da0db37388cc
+   ```
 
 2. Run `flutter pub get` in the project root directory; (ohos/entry/oh-package.json5 will automatically add related plug-in har dependencies)
 
