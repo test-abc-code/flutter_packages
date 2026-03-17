@@ -44,6 +44,7 @@ export class DownloadListenerHostApiImpl extends DownloadListenerHostApi {
   }
 }
 
+
 export class DownloadListenerCreator {
   createDownloadListener(flutterApi: DownloadListenerFlutterApiImpl): DownloadListenerImpl {
     return new DownloadListenerImpl(flutterApi);
