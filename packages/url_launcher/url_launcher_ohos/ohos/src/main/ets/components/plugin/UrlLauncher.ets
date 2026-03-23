@@ -168,7 +168,7 @@ export class UrlLauncher implements UrlLauncherApi {
 
   launchTel(url: string): boolean {
     let phoneNum = this.parseUrl(url, UrlLauncher.LAUNCH_TYPE_TEL);
-    phoneNum = decodeURI(phoneNum).trim()
+    phoneNum = decodeURI(phoneNum).replace(/\s+/g, '');
     Log.d(TAG, 'launchTel:' + phoneNum);
     call.makeCall(phoneNum).then(() => {
       Log.e(TAG, `launchTel success`);
