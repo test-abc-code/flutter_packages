@@ -13,7 +13,7 @@ import image from '@ohos.multimedia.image';
 import { buffer, HashMap, List } from '@kit.ArkTS';
 import { EventChannel, Log } from '@ohos/flutter_ohos';
 import { MethodResult } from '@ohos/flutter_ohos/src/main/ets/plugin/common/MethodChannel';
-import { SurfaceTextureEntry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
+import { SurfaceTextureEntry, TextureRegistry } from '@ohos/flutter_ohos/src/main/ets/view/TextureRegistry';
 import { CameraFeatureFactory } from './features/CameraFeatureFactory';
 import { DartMessenger } from './DartMessenger';
 import { CameraProperties } from './CameraProperties';
@@ -72,6 +72,7 @@ export class Camera implements CameraCaptureStateListener {
   private resolutionPreset: ResolutionPreset;
   private enableAudio: boolean;
   private applicationContext: Context;
+  private textureRegistry: TextureRegistry | null = null;
   dartMessenger: DartMessenger;
   private cameraProperties: CameraProperties;
   private cameraFeatureFactory: CameraFeatureFactory;
@@ -118,6 +119,8 @@ export class Camera implements CameraCaptureStateListener {
   private permissions: CameraPermissions;
   private photoRotation: camera.ImageRotation | undefined;
   private nowZoom: number = 1;
+  private displayChangeCallback: ((_displayId: number) => void) | null = null;
+  private lastDisplayRotation: number = -1;
 
   constructor(
     ability: UIAbility,
@@ -128,6 +131,7 @@ export class Camera implements CameraCaptureStateListener {
     resolutionPreset: ResolutionPreset,
     enableAudio: boolean,
     permissions: CameraPermissions,
+    textureRegistry?: TextureRegistry,
   ) {
     if (ability == null) {
       throw new Error('No Ability available!');
@@ -142,6 +146,7 @@ export class Camera implements CameraCaptureStateListener {
     this.cameraProperties = cameraProperties;
     this.cameraFeatureFactory = cameraFeatureFactory;
     this.resolutionPreset = resolutionPreset;
+    this.textureRegistry = textureRegistry || null;
     this.cameraFeatures =
       CameraFeatures.init(
         cameraFeatureFactory, cameraProperties, ability, dartMessenger, resolutionPreset);
@@ -258,24 +263,24 @@ export class Camera implements CameraCaptureStateListener {
       // 获取 BinaryMessenger 实例
       const binaryMessenger: BinaryMessenger = this.dartMessenger.getBinaryMessenger();
       const cameraEventApi = new CameraEventApi(binaryMessenger);
-      
+
       // 从相机特性中获取所需的值
       const previewSize = new PlatformSize(
         resolutionFeature.getPreviewSize().width,
         resolutionFeature.getPreviewSize().height
       );
-      
+
       const exposureMode = this.convertExposureMode(
         this.cameraFeatures.getExposureLock().getValue()
       );
-      
+
       const focusMode = this.convertFocusMode(
         this.cameraFeatures.getAutoFocus().getValue()
       );
-      
+
       const exposurePointSupported = this.cameraFeatures.getExposurePoint().checkIsSupported();
       const focusPointSupported = this.cameraFeatures.getFocusPoint().checkIsSupported();
-      
+
       const initialState = new PlatformCameraState(
         previewSize,
         exposureMode,
@@ -283,7 +288,7 @@ export class Camera implements CameraCaptureStateListener {
         exposurePointSupported,
         focusPointSupported
       );
-      
+
       cameraEventApi.initialized(initialState, { reply: () => {} });
     } catch (e) {
       Log.e(TAG, "Failed to send camera initialized event: " + e.message);
@@ -704,14 +709,11 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   async startPreview() {
-
-    
     if (this.recordingVideo) {
       await this.startPreviewWithVideo();
     } else {
       await this.startPreviewWithPhoto();
     }
-    
   }
 
   // 开启录像预览
@@ -739,6 +741,9 @@ export class Camera implements CameraCaptureStateListener {
     this.videoSession?.addOutput(this.previewOutput);
     this.videoSession?.addOutput(this.videoOutput);
     await this.videoSession?.commitConfig();
+
+    this.updatePreviewRotation();
+    this.registerDisplayChangeListener();
     await this.videoSession?.start();
 
     await this.applyFlashMode(this.videoSession!);
@@ -755,21 +760,20 @@ export class Camera implements CameraCaptureStateListener {
 
   // 开启拍照预览
   async startPreviewWithPhoto() {
-
     try {
       // 验证前置条件
       if (!this.cameraDevice) {
         throw new Error('相机设备未初始化');
       }
-      
+
       if (!this.cameraInput) {
         throw new Error('相机输入未初始化');
       }
-      
+
       if (!this.flutterTexture) {
         throw new Error('Flutter纹理未初始化');
       }
-      
+
       this.cameraOutputCapability =
         CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_PHOTO, this.cameraManager);
 
@@ -786,22 +790,17 @@ export class Camera implements CameraCaptureStateListener {
       let photoProfileIndex = this.cameraFeatures
                                   .getResolution()
                                   .getPhotoProfileIndex(this.cameraOutputCapability.photoProfiles);
-      
       // 验证 Surface ID
       const surfaceId = this.flutterTexture.getSurfaceId();
-      
       if (surfaceId <= 0) {
         throw new Error(`无效的Flutter纹理Surface ID: ${surfaceId}`);
       }
-      
       const surfaceIdString = surfaceId.toString();
-
       let previewSize: camera.Size = this.cameraOutputCapability.previewProfiles[previewProfileIndex].size;
       this.cameraFeatures.getResolution().setPreviewSize(previewSize);
       this.previewOutput = this.cameraManager.createPreviewOutput(
         this.cameraOutputCapability.previewProfiles[previewProfileIndex],
         surfaceIdString);
-
       this.photoOutPut = this.cameraManager.createPhotoOutput(
         this.cameraOutputCapability.photoProfiles[photoProfileIndex]);
 
@@ -814,31 +813,24 @@ export class Camera implements CameraCaptureStateListener {
         this.mediaLibRequestBuffer(photoAsset);
       });
 
-
       this.photoSession = this.cameraManager.createSession(camera.SceneMode.NORMAL_PHOTO) as camera.PhotoSession;
-
       this.photoSession.beginConfig();
-      
-
       this.photoSession.addInput(this.cameraInput);
       this.photoSession.addOutput(this.previewOutput);
       this.photoSession.addOutput(this.photoOutPut);
-      
-
       await this.photoSession.commitConfig();
+
+      this.updatePreviewRotation();
+      this.registerDisplayChangeListener();
       this.getCurSession().setZoomRatio(this.nowZoom);
       await this.photoSession.start();
-      
       await this.applyFlashMode(this.photoSession);
-   
       if (this.pausedPreview) {
-
         await this.previewOutput.stop();
       }
-      
     } catch (error) {
-      
       // 清理资源
+      this.unregisterDisplayChangeListener();
       try {
         if (this.photoSession) {
           await this.photoSession.stop();
@@ -976,6 +968,8 @@ export class Camera implements CameraCaptureStateListener {
     this.photoSession.addOutput(this.previewOutput2);
     this.photoSession.addOutput(this.photoOutPut);
     await this.photoSession.commitConfig();
+    this.updatePreviewRotation();
+    this.registerDisplayChangeListener();
     await this.photoSession.start();
   }
 
@@ -999,8 +993,6 @@ export class Camera implements CameraCaptureStateListener {
         let videoUri: string = getContext(this).cacheDir + '/REC' + Date.now().toString() + '.mp4';
         this.captureFile = fs.openSync(videoUri, fs.OpenMode.READ_WRITE | fs.OpenMode.CREATE);
         let fd = this.captureFile.fd;
-        let displayRotation = display.getDefaultDisplaySync().rotation * camera.ImageRotation.ROTATION_90;
-        let previewRotation = this.previewOutput!.getPreviewRotation(displayRotation);
 
         this.cameraOutputCapability =
           CameraUtils.getSupportedOutputCapability(this.cameraDevice!, camera.SceneMode.NORMAL_VIDEO,
@@ -1013,7 +1005,7 @@ export class Camera implements CameraCaptureStateListener {
 
         this.aVRecorderProfile.videoFrameWidth = videoSessionProfile.getCaptureProfile()?.size.width;
         this.aVRecorderProfile.videoFrameHeight = videoSessionProfile.getCaptureProfile()?.size.height;
-        const avRecorderConfig = await this.getAVRecorderConfig(fd, previewRotation);
+        const avRecorderConfig = await this.getAVRecorderConfig(fd, this.getCurrentPreviewRotation());
         await this.avRecorder.prepare(avRecorderConfig).then(async () => {
           this.videoId = await this.avRecorder?.getInputSurface();
         });
@@ -1038,6 +1030,8 @@ export class Camera implements CameraCaptureStateListener {
         }
         this.videoSession?.addOutput(this.videoOutput);
         await this.videoSession?.commitConfig();
+        this.updatePreviewRotation();
+        this.registerDisplayChangeListener();
         this.getCurSession().setZoomRatio(this.nowZoom);
         await this.videoSession?.start();
 
@@ -1112,8 +1106,85 @@ export class Camera implements CameraCaptureStateListener {
     this.imageStreamReader.subscribeListener(this.captureProps, imageStreamSink);
   }
 
+  private getCurrentPreviewRotation(): camera.ImageRotation {
+    try {
+      const displayRotation = display.getDefaultDisplaySync().rotation * camera.ImageRotation.ROTATION_90;
+      return this.previewOutput!.getPreviewRotation(displayRotation);
+    } catch (e) {
+      Log.w(TAG, "Failed to get current preview rotation: " + e.message);
+      return camera.ImageRotation.ROTATION_0;
+    }
+  }
+
+  private setTextureBufferSize(width: number, height: number): void {
+    if (this.textureRegistry != null) {
+      const textureId = this.flutterTexture.getTextureId();
+      try {
+        this.textureRegistry.setTextureBufferSize(textureId, width, height);
+        Log.d(TAG, `setTextureBufferSize: textureId=${textureId}, size=${width}x${height}`);
+      } catch (e) {
+        Log.e(TAG, "Failed to set texture buffer size: " + e.message);
+      }
+    } else {
+      Log.w(TAG, "Cannot set texture buffer size: textureRegistry is null");
+    }
+  }
+
+  private updatePreviewRotation(): void {
+    if (this.previewOutput == null) {
+      Log.w(TAG, "updatePreviewRotation: previewOutput is null");
+      return;
+    }
+    try {
+      let previewRotation = this.getCurrentPreviewRotation();
+      const previewSize = this.cameraFeatures.getResolution().getPreviewSize();
+      const needSwap = (previewRotation === camera.ImageRotation.ROTATION_90 ||
+                       previewRotation === camera.ImageRotation.ROTATION_270);
+      const bufferWidth = needSwap ? previewSize.height : previewSize.width;
+      const bufferHeight = needSwap ? previewSize.width : previewSize.height;
+      this.setTextureBufferSize(bufferWidth, bufferHeight);
+      this.previewOutput.setPreviewRotation(previewRotation, false);
+
+      Log.d(TAG, `Preview rotation updated: previewRotation=${previewRotation}, bufferSize=${bufferWidth}x${bufferHeight}, cameraProfileSize=${previewSize.width}x${previewSize.height}`);
+    } catch (error) {
+      Log.e(TAG, "Failed to update preview rotation: " + error.message);
+    }
+  }
+
+  private registerDisplayChangeListener(): void {
+    this.unregisterDisplayChangeListener();
+
+    try {
+      this.lastDisplayRotation = display.getDefaultDisplaySync().rotation;
+      this.displayChangeCallback = (_displayId: number) => {
+        const rotation = display.getDefaultDisplaySync().rotation;
+        if (rotation !== this.lastDisplayRotation) {
+          this.lastDisplayRotation = rotation;
+          this.updatePreviewRotation();
+        }
+      };
+      display.on('change', this.displayChangeCallback);
+      Log.d(TAG, "Display change listener registered");
+    } catch (error) {
+      Log.e(TAG, "Failed to register display change listener: " + error.message);
+    }
+  }
+
+  private unregisterDisplayChangeListener(): void {
+    if (this.displayChangeCallback != null) {
+      try {
+        display.off('change', this.displayChangeCallback);
+        this.displayChangeCallback = null;
+        Log.d(TAG, "Display change listener unregistered");
+      } catch (error) {
+        Log.e(TAG, "Failed to unregister display change listener: " + error.message);
+      }
+    }
+  }
+
   // 关闭
   public close(): void {
+    this.unregisterDisplayChangeListener();
     this.stopAndReleaseCamera();
 
     this.avRecorder?.reset();

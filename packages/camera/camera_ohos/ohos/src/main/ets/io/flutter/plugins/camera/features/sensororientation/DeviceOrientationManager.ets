@@ -137,32 +137,15 @@ export class DeviceOrientationManager {
 
   getUIOrientation(): DeviceOrientation {
     const rotation: number | undefined = display.getDefaultDisplaySync().rotation;
-    const orientation: display.Orientation | undefined = display.getDefaultDisplaySync().orientation
-    switch (orientation) {
-      case display.Orientation.PORTRAIT:
-        if (rotation == 0 || rotation == 90) {
-          return DeviceOrientation.PORTRAIT_UP;
-        } else {
-          return DeviceOrientation.PORTRAIT_DOWN;
-        }
-      case display.Orientation.LANDSCAPE:
-        if (rotation == 0 || rotation == 90) {
-          return DeviceOrientation.LANDSCAPE_LEFT;
-        } else {
-          return DeviceOrientation.LANDSCAPE_RIGHT;
-        }
-      case display.Orientation.PORTRAIT_INVERTED:
-        if (rotation == 0 || rotation == 90) {
-          return DeviceOrientation.PORTRAIT_UP;
-        } else {
-          return DeviceOrientation.PORTRAIT_DOWN;
-        }
-      case display.Orientation.LANDSCAPE_INVERTED:
-        if (rotation == 0 || rotation == 90) {
-          return DeviceOrientation.LANDSCAPE_RIGHT;
-        } else {
-          return DeviceOrientation.LANDSCAPE_LEFT;
-        }
+    switch (rotation) {
+      case 0:
+        return DeviceOrientation.PORTRAIT_UP;
+      case 1:
+        return DeviceOrientation.LANDSCAPE_LEFT;
+      case 2:
+        return DeviceOrientation.PORTRAIT_DOWN;
+      case 3:
+        return DeviceOrientation.LANDSCAPE_RIGHT;
       default:
         return DeviceOrientation.PORTRAIT_UP;
     }
