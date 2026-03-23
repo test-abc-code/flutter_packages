@@ -582,11 +582,13 @@ export class Camera implements CameraCaptureStateListener {
       this.photoRotation = this.photoOutPut?.getPhotoRotation(deviceDegree);
     }
 
+    const enableMirror = this.isFrontCamera() && (this.photoOutPut?.isMirrorSupported() ?? false);
+
     let settings: camera.PhotoCaptureSetting = {
       quality: camera.QualityLevel.QUALITY_LEVEL_HIGH,
       rotation: this.photoRotation,
       location: captureLocation,
-      mirror: false,
+      mirror: enableMirror,
     };
 
     this.cameraCaptureCallback.setCameraState(CameraState.STATE_CAPTURING);
@@ -602,6 +604,26 @@ export class Camera implements CameraCaptureStateListener {
       }
       // 拍照成功
     });
+  }
+
+  private isFrontCamera(): boolean {
+    return this.cameraDevice?.cameraPosition === camera.CameraPosition.CAMERA_POSITION_FRONT;
+  }
+
+  private async enableVideoMirrorIfNeeded(): Promise<void> {
+    if (!this.isFrontCamera() || !this.videoOutput?.isMirrorSupported()) {
+      return;
+    }
+    this.videoOutput.enableMirror(true);
+    if (this.avRecorder != null && this.avRecorder.state === 'prepared') {
+      try {
+        const deviceDegree = await this.getDeviceDegree();
+        const videoRotation = this.videoOutput.getVideoRotation(deviceDegree);
+        await this.avRecorder.updateRotation(videoRotation);
+      } catch (e) {
+        Log.d(TAG, 'enableVideoMirrorIfNeeded updateRotation error: ' + e.toString());
+      }
+    }
   }
 
   getDeviceDegree(): Promise<number> {
@@ -739,6 +761,7 @@ export class Camera implements CameraCaptureStateListener {
     this.videoSession?.addOutput(this.previewOutput);
     this.videoSession?.addOutput(this.videoOutput);
     await this.videoSession?.commitConfig();
+    await this.enableVideoMirrorIfNeeded();
     await this.videoSession?.start();
 
     await this.applyFlashMode(this.videoSession!);
@@ -1038,6 +1061,7 @@ export class Camera implements CameraCaptureStateListener {
         }
         this.videoSession?.addOutput(this.videoOutput);
         await this.videoSession?.commitConfig();
+        await this.enableVideoMirrorIfNeeded();
         this.getCurSession().setZoomRatio(this.nowZoom);
         await this.videoSession?.start();
 
