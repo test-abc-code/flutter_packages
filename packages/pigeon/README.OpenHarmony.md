@@ -3,7 +3,7 @@
   <h1 align="center"> <code>pigeon</code> </h1>
 </p>
 
-This project is based on [pigeon@26.1.5](https://pub.dev/packages/pigeon/versions/26.1.5) 
+This project is based on [pigeon@26.3.2](https://pub.dev/packages/pigeon/versions/26.3.2) 
 
 ## 1. Installation and Usage
 
