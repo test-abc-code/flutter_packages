@@ -306,6 +306,8 @@ export class WebViewPlatformView extends PlatformView {
   
   private userAgentString: string = '';
 
+  isWebviewBinding: boolean = false;
+
   private webViewFlutterApi: WebViewFlutterApiImpl;
 
   private visibleAreaEventEnable: boolean = true;
@@ -437,6 +439,16 @@ export class WebViewPlatformView extends PlatformView {
     this.webViewFlutterApi.onScrollChanged(this, event.xOffset, event.yOffset, this.scrollX, this.scrollY, {reply: () => {}})
     this.scrollX = event.xOffset;
     this.scrollY = event.yOffset;
+  }
+
+  aboutToAppear = () => {
+    // binding controller
+    this.isWebviewBinding = true;
+  }
+
+  aboutToDisappear() {
+    // unbinding controller
+    this.isWebviewBinding = false;
   }
 
   onControllerAttached = () => {
