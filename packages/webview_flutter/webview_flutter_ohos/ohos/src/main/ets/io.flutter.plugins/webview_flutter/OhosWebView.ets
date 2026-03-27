@@ -48,7 +48,9 @@ export struct OhosWebView {
       if(subscriber !== null) {
         commonEventManager.subscribe(subscriber, (err, data) => {
           this.throttle(() => {
-            this.controller?.scrollTo(0, 0, 1000);
+            this.webView.onControllerAttached(() => {
+              this.controller?.scrollTo(0, 0, 1000);
+            })
           }, 1000)
         })
       }
