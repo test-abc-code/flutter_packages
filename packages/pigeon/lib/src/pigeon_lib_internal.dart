@@ -16,7 +16,6 @@ import 'package:collection/collection.dart' as collection;
 import 'package:path/path.dart' as path;
 import 'package:pub_semver/pub_semver.dart';
 
-import 'arkts/arkts_generator.dart';
 import 'ast.dart';
 import 'ast_generator.dart';
 import 'cpp/cpp_generator.dart';
@@ -41,7 +40,6 @@ class InternalPigeonOptions {
     required this.cppOptions,
     required this.gobjectOptions,
     required this.dartOptions,
-    required this.arkTSOptions,
     this.copyrightHeader,
     this.astOut,
     this.debugGenerators,
@@ -113,16 +111,10 @@ class InternalPigeonOptions {
               options.dartOptions?.sourceOutPath == null)
           ? null
           : InternalDartOptions.fromDartOptions(
-              options.dartOptions ?? const DartOptions(),
+              options.dartOptions ??
+                  DartOptions(ignoreLints: options.ignoreLints),
               dartOut: options.dartOut,
               testOut: options.dartTestOut,
-              copyrightHeader: copyrightHeader,
-            ),
-      arkTSOptions = options.arkTSOut == null
-          ? null
-          : InternalArkTSOptions.fromArkTSOptions(
-              options.arkTSOptions ?? const ArkTSOptions(),
-              arkTSOut: options.arkTSOut!,
               copyrightHeader: copyrightHeader,
             ),
       copyrightHeader = options.copyrightHeader != null
@@ -173,9 +165,6 @@ class InternalPigeonOptions {
   /// Options that control how GObject source will be generated.
   final InternalGObjectOptions? gobjectOptions;
 
-  /// Options that control how ArkTS will be generated.
-  final InternalArkTSOptions? arkTSOptions;
-
   /// Path to a copyright header that will get prepended to generated code.
   final Iterable<String>? copyrightHeader;
 
@@ -205,26 +194,19 @@ IOSink? _openSink(String? output, {String basePath = ''}) {
   if (output == null) {
     return null;
   }
-  IOSink sink;
-  File file;
   if (output == 'stdout') {
-    sink = stdout;
-  } else {
-    file = File(path.posix.join(basePath, output));
-    file.createSync(recursive: true);
-    sink = file.openWrite();
+    return stdout;
   }
-  return sink;
+  final file = File(path.posix.join(basePath, output));
+  file.createSync(recursive: true);
+  return file.openWrite();
 }
 
 /// An adapter that will call a generator to write code to a sink
 /// based on the contents of [InternalPigeonOptions].
 abstract class GeneratorAdapter {
-  /// Constructor for [GeneratorAdapter]
-  GeneratorAdapter(this.fileTypeList);
-
   /// A list of file types the generator should create.
-  List<FileType> fileTypeList;
+  List<FileType> get fileTypeList;
 
   /// Returns an [IOSink] instance to be written to
   /// if the [GeneratorAdapter] should generate.
@@ -269,10 +251,10 @@ void _errorOnInheritedClass(List<Error> errors, String generator, Root root) {
 /// A [GeneratorAdapter] that generates the AST.
 class AstGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [AstGeneratorAdapter].
-  AstGeneratorAdapter();
+  const AstGeneratorAdapter();
 
   @override
-  List<FileType> fileTypeList = const <FileType>[FileType.na];
+  List<FileType> get fileTypeList => const <FileType>[FileType.na];
 
   @override
   void generate(
@@ -295,13 +277,13 @@ class AstGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates Dart source code.
 class DartGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [DartGeneratorAdapter].
-  DartGeneratorAdapter();
+  const DartGeneratorAdapter();
 
   /// A string representing the name of the language being generated.
-  String languageString = 'Dart';
+  static const String languageString = 'Dart';
 
   @override
-  List<FileType> fileTypeList = const <FileType>[FileType.na];
+  List<FileType> get fileTypeList => const <FileType>[FileType.na];
 
   @override
   void generate(
@@ -334,10 +316,10 @@ class DartGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates Dart test source code.
 class DartTestGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [DartTestGeneratorAdapter].
-  DartTestGeneratorAdapter();
+  const DartTestGeneratorAdapter();
 
   @override
-  List<FileType> fileTypeList = const <FileType>[FileType.na];
+  List<FileType> get fileTypeList => const <FileType>[FileType.na];
 
   @override
   void generate(
@@ -382,15 +364,16 @@ class DartTestGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates Objective-C code.
 class ObjcGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [ObjcGeneratorAdapter].
-  ObjcGeneratorAdapter({
-    this.fileTypeList = const <FileType>[FileType.header, FileType.source],
-  });
+  const ObjcGeneratorAdapter();
 
   /// A string representing the name of the language being generated.
-  String languageString = 'Objective-C';
+  static const String languageString = 'Objective-C';
 
   @override
-  List<FileType> fileTypeList;
+  List<FileType> get fileTypeList => const <FileType>[
+    FileType.header,
+    FileType.source,
+  ];
 
   @override
   void generate(
@@ -443,13 +426,13 @@ class ObjcGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates Java source code.
 class JavaGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [JavaGeneratorAdapter].
-  JavaGeneratorAdapter();
+  const JavaGeneratorAdapter();
 
   /// A string representing the name of the language being generated.
-  String languageString = 'Java';
+  static const String languageString = 'Java';
 
   @override
-  List<FileType> fileTypeList = const <FileType>[FileType.na];
+  List<FileType> get fileTypeList => const <FileType>[FileType.na];
 
   @override
   void generate(
@@ -487,13 +470,13 @@ class JavaGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates Swift source code.
 class SwiftGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [SwiftGeneratorAdapter].
-  SwiftGeneratorAdapter();
+  const SwiftGeneratorAdapter();
 
   /// A string representing the name of the language being generated.
-  String languageString = 'Swift';
+  static const String languageString = 'Swift';
 
   @override
-  List<FileType> fileTypeList = const <FileType>[FileType.na];
+  List<FileType> get fileTypeList => const <FileType>[FileType.na];
 
   @override
   void generate(
@@ -528,15 +511,16 @@ class SwiftGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates C++ source code.
 class CppGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [CppGeneratorAdapter].
-  CppGeneratorAdapter({
-    this.fileTypeList = const <FileType>[FileType.header, FileType.source],
-  });
+  const CppGeneratorAdapter();
 
   /// A string representing the name of the language being generated.
-  String languageString = 'C++';
+  static const String languageString = 'C++';
 
   @override
-  List<FileType> fileTypeList;
+  List<FileType> get fileTypeList => const <FileType>[
+    FileType.header,
+    FileType.source,
+  ];
 
   @override
   void generate(
@@ -589,15 +573,16 @@ class CppGeneratorAdapter implements GeneratorAdapter {
 /// A [GeneratorAdapter] that generates GObject source code.
 class GObjectGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [GObjectGeneratorAdapter].
-  GObjectGeneratorAdapter({
-    this.fileTypeList = const <FileType>[FileType.header, FileType.source],
-  });
+  const GObjectGeneratorAdapter();
 
   /// A string representing the name of the language being generated.
-  String languageString = 'GObject';
+  static const String languageString = 'GObject';
 
   @override
-  List<FileType> fileTypeList;
+  List<FileType> get fileTypeList => const <FileType>[
+    FileType.header,
+    FileType.source,
+  ];
 
   @override
   void generate(
@@ -658,49 +643,13 @@ class GObjectGeneratorAdapter implements GeneratorAdapter {
   }
 }
 
-/// A [GeneratorAdapter] that generates ArkTS source code.
-class ArkTSGeneratorAdapter implements GeneratorAdapter {
-  /// Constructor for [ArkTSGeneratorAdapter].
-  ArkTSGeneratorAdapter({this.fileTypeList = const <FileType>[FileType.na]});
-
-  @override
-  List<FileType> fileTypeList;
-
-  @override
-  void generate(
-    StringSink sink,
-    InternalPigeonOptions options,
-    Root root,
-    FileType fileType,
-  ) {
-    if (options.arkTSOptions == null) {
-      return;
-    }
-    const ArkTSGenerator generator = ArkTSGenerator();
-    generator.generate(
-      options.arkTSOptions!,
-      root,
-      sink,
-      dartPackageName: options.dartPackageName,
-    );
-  }
-
-  @override
-  IOSink? shouldGenerate(InternalPigeonOptions options, FileType _) =>
-      _openSink(options.arkTSOptions?.arkTSOut,
-          basePath: options.basePath ?? '');
-
-  @override
-  List<Error> validate(InternalPigeonOptions options, Root root) => <Error>[];
-}
-
 /// A [GeneratorAdapter] that generates Kotlin source code.
 class KotlinGeneratorAdapter implements GeneratorAdapter {
   /// Constructor for [KotlinGeneratorAdapter].
-  KotlinGeneratorAdapter({this.fileTypeList = const <FileType>[FileType.na]});
+  const KotlinGeneratorAdapter();
 
   @override
-  List<FileType> fileTypeList;
+  List<FileType> get fileTypeList => const <FileType>[FileType.na];
 
   @override
   void generate(
@@ -1964,36 +1913,62 @@ class RootBuilder extends dart_ast_visitor.RecursiveAstVisitor<Object?> {
 
     if (_currentApi != null) {
       // Methods without named return types aren't supported.
-      final dart_ast.TypeAnnotation returnType = node.returnType!;
-      returnType as dart_ast.NamedType;
-      _currentApi!.methods.add(
-        Method(
-          name: node.name.lexeme,
-          returnType: TypeDeclaration(
-            baseName: _getNamedTypeQualifiedName(returnType),
-            typeArguments: _typeAnnotationsToTypeArguments(
-              returnType.typeArguments,
+      final dart_ast.TypeAnnotation? returnType = node.returnType;
+      if (returnType is! dart_ast.NamedType) {
+        // In order to support implicit types (either `dynamic` or inherited
+        // return types), type aliases, function types, or record types, we'd
+        // need to use the analyzer's element model, via `getParsedUnit` instead
+        // of `getParsedUnit` in `Pigeon.parseFile`, and then access the
+        // resolved return type, via
+        // `node.declaredFragment!.element.returnType`.
+        String erroneousDeclaration = node.name.lexeme;
+        dart_ast.AstNode? enclosingDeclaration = node.parent;
+        while (enclosingDeclaration != null &&
+            enclosingDeclaration is! dart_ast.ClassDeclaration) {
+          enclosingDeclaration = enclosingDeclaration.parent;
+        }
+        if (enclosingDeclaration is dart_ast.ClassDeclaration) {
+          erroneousDeclaration =
+              '${enclosingDeclaration.name.lexeme}.$erroneousDeclaration';
+        }
+        _errors.add(
+          Error(
+            message:
+                'Expected a named type for the return type of '
+                '("$erroneousDeclaration").',
+            lineNumber: calculateLineNumber(source, node.offset),
+          ),
+        );
+      } else {
+        _currentApi!.methods.add(
+          Method(
+            name: node.name.lexeme,
+            returnType: TypeDeclaration(
+              baseName: _getNamedTypeQualifiedName(returnType),
+              typeArguments: _typeAnnotationsToTypeArguments(
+                returnType.typeArguments,
+              ),
+              isNullable: returnType.question != null,
             ),
-            isNullable: returnType.question != null,
+            parameters: arguments,
+            isStatic: isStatic,
+            location: switch (_currentApi!) {
+              AstHostApi() => ApiLocation.host,
+              AstProxyApi() => ApiLocation.host,
+              AstFlutterApi() => ApiLocation.flutter,
+              AstEventChannelApi() => ApiLocation.host,
+            },
+            isAsynchronous: isAsynchronous,
+            objcSelector: objcSelector,
+            swiftFunction: swiftFunction,
+            offset: node.offset,
+            taskQueueType: taskQueueType,
+            documentationComments: _documentationCommentsParser(
+              node.documentationComment?.tokens,
+            ),
           ),
-          parameters: arguments,
-          isStatic: isStatic,
-          location: switch (_currentApi!) {
-            AstHostApi() => ApiLocation.host,
-            AstProxyApi() => ApiLocation.host,
-            AstFlutterApi() => ApiLocation.flutter,
-            AstEventChannelApi() => ApiLocation.host,
-          },
-          isAsynchronous: isAsynchronous,
-          objcSelector: objcSelector,
-          swiftFunction: swiftFunction,
-          offset: node.offset,
-          taskQueueType: taskQueueType,
-          documentationComments: _documentationCommentsParser(
-            node.documentationComment?.tokens,
-          ),
-        ),
-      );
+        );
+      }
     } else if (_currentClass != null) {
       _errors.add(
         Error(
