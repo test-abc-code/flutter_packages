@@ -138,7 +138,7 @@ export class UrlLauncher implements UrlLauncherApi {
   launchSms(url: string): boolean {
     let phoneNum = this.parseUrl(url, UrlLauncher.LAUNCH_TYPE_SMS);
     let messageBody: string = '';
-    
+
     // 解析短信内容
     let questionMarkIndex = phoneNum.indexOf('?');
     if (questionMarkIndex !== -1) {
