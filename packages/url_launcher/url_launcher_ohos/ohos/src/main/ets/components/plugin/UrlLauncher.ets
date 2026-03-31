@@ -142,6 +142,23 @@ export class UrlLauncher implements UrlLauncherApi {
 
   launchSms(url: string): boolean {
     let phoneNum = this.parseUrl(url, UrlLauncher.LAUNCH_TYPE_SMS);
+    let messageBody: string = '';
+ 	 
+ 	  // 解析短信内容
+ 	  let questionMarkIndex = phoneNum.indexOf('?');
+ 	  if (questionMarkIndex !== -1) {
+ 	    let queryString = phoneNum.substring(questionMarkIndex + 1);
+ 	    phoneNum = phoneNum.substring(0, questionMarkIndex);
+ 	    let bodyMatch = queryString.match(/(?:^|&)body=([^&]*)/);
+ 	    if (bodyMatch) {
+        try {
+          messageBody = decodeURIComponent(bodyMatch[1]);
+ 	      } catch (e) {
+ 	        messageBody = bodyMatch[1];
+ 	      }
+ 	    }
+ 	  }
+
     let formatNum = this.format(phoneNum);
 
     let msgParam = new SendMessageParams();
@@ -154,6 +171,9 @@ export class UrlLauncher implements UrlLauncherApi {
     let actionData: ESObject = {};
     actionData.contactObjects = JSON.stringify(params);
     actionData.pageFlag = 'conversation';
+    if (messageBody) {
+ 	    actionData.content = messageBody;
+ 	  }
     let str : Want = {
       'bundleName': UrlLauncher.MMS_BUNDLE_NAME,
       'abilityName': UrlLauncher.MMS_ABILITY_NAME,
@@ -163,6 +183,7 @@ export class UrlLauncher implements UrlLauncherApi {
       ]
     };
     Log.i(TAG, 'jumpToMms want: %s', JSON.stringify(params));
+    Log.i(TAG, 'jumpToMms want: %s, body: %s', JSON.stringify(params), messageBody);
     this.context.startAbility(str).then(() => {
       Log.i(TAG, 'jumpToMms success.');
     }).catch((error: ESObject) => {
