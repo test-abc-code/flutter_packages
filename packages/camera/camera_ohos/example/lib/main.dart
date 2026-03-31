@@ -70,6 +70,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   double _maxAvailableZoom = 1.0;
   double _currentScale = 1.0;
   double _baseScale = 1.0;
+  CameraDescription? _selectedCameraDescription;
+  StreamSubscription<CameraErrorEvent>? _cameraErrorSubscription;
 
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
@@ -107,6 +109,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
   @override
   void dispose() {
+    _cameraErrorSubscription?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _flashModeControlRowAnimationController.dispose();
     _exposureModeControlRowAnimationController.dispose();
@@ -125,7 +128,33 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (state == AppLifecycleState.inactive) {
       cameraController.dispose();
     } else if (state == AppLifecycleState.resumed) {
+      _refreshAvailableCameras();
       _initializeCameraController(cameraController.description);
+    }
+  }
+
+  @override
+  void didChangeMetrics() {
+    // Refresh available cameras when display metrics change (e.g., fold/unfold)
+    _refreshAvailableCameras();
+  }
+
+  Future<void> _refreshAvailableCameras() async {
+    try {
+      final List<CameraDescription> newCameras =
+          await CameraPlatform.instance.availableCameras();
+      if (!mounted) return;
+      final Set<String> oldNames =
+          _cameras.map((CameraDescription c) => c.name).toSet();
+      final Set<String> newNames =
+          newCameras.map((CameraDescription c) => c.name).toSet();
+      if (!setEquals(oldNames, newNames)) {
+        setState(() {
+          _cameras = newCameras;
+        });
+      }
+    } on CameraException catch (e) {
+      _logError(e.code, e.description);
     }
   }
 
@@ -593,7 +622,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
             width: 90.0,
             child: RadioListTile<CameraDescription>(
               title: Icon(getCameraLensIcon(cameraDescription.lensDirection)),
-              groupValue: controller?.description,
+              groupValue: _selectedCameraDescription,
               value: cameraDescription,
               onChanged: onChanged,
             ),
@@ -633,10 +662,37 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
   Future<void> onNewCameraSelected(CameraDescription cameraDescription) async {
     if (controller != null) {
-           try {
-        await controller!
-            .setDescription(cameraDescription)
-            .catchError((error) => {showInSnackBar(error.toString())});
+      try {
+        await controller!.setDescription(cameraDescription);
+        if (mounted) {
+          setState(() {
+            _selectedCameraDescription = cameraDescription;
+          });
+        }
+        await _cameraErrorSubscription?.cancel();
+        _cameraErrorSubscription = CameraPlatform.instance
+            .onCameraError(controller!.cameraId)
+            .listen((CameraErrorEvent event) {
+          if (event.description == 'CAMERA_AUTO_SWITCHED_TO_REAR') {
+            final CameraDescription? backCamera =
+                _cameras.cast<CameraDescription?>().firstWhere(
+                      (CameraDescription? c) =>
+                          c?.lensDirection == CameraLensDirection.back,
+                      orElse: () => null,
+                    );
+            if (backCamera != null && mounted) {
+              final bool wasFront = _selectedCameraDescription?.lensDirection ==
+                  CameraLensDirection.front;
+              setState(() {
+                _selectedCameraDescription = backCamera;
+              });
+              if (wasFront) {
+                showInSnackBar(
+                    'Auto-switched to rear camera in tri-fold dual-screen mode');
+              }
+            }
+          }
+        });
         await Future.wait(<Future<Object?>>[
           // The exposure mode is currently not supported on the web.
           ...!kIsWeb
@@ -659,7 +715,28 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
               .then((double value) => _minAvailableZoom = value),
         ]);
       } on CameraException catch (e) {
-        showInSnackBar(e.toString());
+        if (e.code == 'CameraError' &&
+            e.description == 'FRONT_CAMERA_UNAVAILABLE') {
+          showInSnackBar(
+              'Front camera unavailable in tri-fold dual-screen mode');
+          // The old camera session was already released by ETS create(); re-open rear camera
+          final CameraDescription? backCamera =
+              _cameras.cast<CameraDescription?>().firstWhere(
+                    (CameraDescription? c) =>
+                        c?.lensDirection == CameraLensDirection.back,
+                    orElse: () => null,
+                  );
+          if (backCamera != null) {
+            if (mounted)
+              setState(() {
+                _selectedCameraDescription = backCamera;
+              });
+            _initializeCameraController(backCamera)
+                .catchError((Object err) => showInSnackBar(err.toString()));
+          }
+        } else {
+          showInSnackBar(e.toString());
+        }
       }
     } else {
       return _initializeCameraController(cameraDescription);
@@ -668,6 +745,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
   Future<void> _initializeCameraController(
       CameraDescription cameraDescription) async {
+    await _cameraErrorSubscription?.cancel();
+    _cameraErrorSubscription = null;
     final CameraController cameraController = CameraController(
       cameraDescription,
       mediaSettings: MediaSettings(
@@ -679,6 +758,11 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     );
 
     controller = cameraController;
+    if (mounted) {
+      setState(() {
+        _selectedCameraDescription = cameraDescription;
+      });
+    }
 
     // If the controller is updated then update the UI.
     cameraController.addListener(() {
@@ -709,8 +793,64 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
             .getMinZoomLevel(cameraController.cameraId)
             .then((double value) => _minAvailableZoom = value),
       ]);
+
+      _cameraErrorSubscription = CameraPlatform.instance
+          .onCameraError(cameraController.cameraId)
+          .listen((CameraErrorEvent event) {
+        if (event.description == 'CAMERA_AUTO_SWITCHED_TO_REAR') {
+          // 三折叠双屏状态下自动切换到后置摄像头，更新按钮状态
+          final CameraDescription? backCamera =
+              _cameras.cast<CameraDescription?>().firstWhere(
+                    (CameraDescription? c) =>
+                        c?.lensDirection == CameraLensDirection.back,
+                    orElse: () => null,
+                  );
+          if (backCamera != null && mounted) {
+            // 只有之前是前置摄像头时才提示已切换，后置切到后置无需提示
+            final bool wasFront = _selectedCameraDescription?.lensDirection ==
+                CameraLensDirection.front;
+            setState(() {
+              _selectedCameraDescription = backCamera;
+            });
+            if (wasFront) {
+              showInSnackBar(
+                  'Auto-switched to rear camera in tri-fold dual-screen mode');
+            }
+          }
+        }
+      });
     } on CameraException catch (e) {
       switch (e.code) {
+        case 'CameraError':
+          // Front camera blocked by tri-fold dual-screen guard
+          if (e.description == 'FRONT_CAMERA_UNAVAILABLE') {
+            showInSnackBar(
+                'Front camera unavailable in tri-fold dual-screen mode');
+            // The old camera session was already released by ETS create(); re-open rear camera
+            // to restore preview instead of leaving a black screen.
+            final CameraDescription? backCamera =
+                _cameras.cast<CameraDescription?>().firstWhere(
+                      (CameraDescription? c) =>
+                          c?.lensDirection == CameraLensDirection.back,
+                      orElse: () => null,
+                    );
+            if (backCamera != null) {
+              if (mounted)
+                setState(() {
+                  _selectedCameraDescription = backCamera;
+                });
+              _initializeCameraController(backCamera)
+                  .catchError((Object err) => showInSnackBar(err.toString()));
+              return; // Skip final setState; inner call will update UI
+            }
+            if (mounted)
+              setState(() {
+                controller = null;
+              });
+            return;
+          } else {
+            _showCameraException(e);
+          }
         case 'CameraAccessDenied':
           showInSnackBar('You have denied camera access.');
         case 'CameraAccessDeniedWithoutPrompt':
@@ -788,8 +928,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   void onAudioModeButtonPressed() {
     enableAudio = !enableAudio;
     if (mounted) {
-        setState(() {});
-      }
+      setState(() {});
+    }
     if (controller != null) {
       onNewCameraSelected(controller!.description);
     }
@@ -1027,9 +1167,10 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (Platform.operatingSystem == 'ohos') {
       final FileSelector instance = FileSelector();
       int? fileFd = await instance.openFileByPath(videoFile!.path);
-      vController =  VideoPlayerController.fileFd(fileFd!);
+      vController = VideoPlayerController.fileFd(fileFd!);
     } else {
-      vController =  kIsWeb? VideoPlayerController.network(videoFile!.path)
+      vController = kIsWeb
+          ? VideoPlayerController.network(videoFile!.path)
           : VideoPlayerController.file(File(videoFile!.path));
     }
     videoPlayerListener = () {
