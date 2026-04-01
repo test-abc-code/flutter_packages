@@ -177,7 +177,6 @@ export class UrlLauncher implements UrlLauncherApi {
       ]
     };
     Log.i(TAG, 'jumpToMms want: %s', JSON.stringify(params));
-    Log.i(TAG, 'jumpToMms want: %s, body: %s', JSON.stringify(params), messageBody);
     this.context.startAbility(str).then(() => {
       Log.i(TAG, 'jumpToMms success.');
     }).catch((error: ESObject) => {
