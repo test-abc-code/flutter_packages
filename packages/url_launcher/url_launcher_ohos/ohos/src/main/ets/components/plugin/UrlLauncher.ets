@@ -43,6 +43,7 @@ export class UrlLauncher implements UrlLauncherApi {
   static MMS_BUNDLE_NAME = "com.ohos.mms";
   static MMS_ABILITY_NAME = "com.ohos.mms.MainAbility";
   static MMS_ENTITIES = 'entity.system.home';
+  static SMS_QUERY_BODY_REGEX: RegExp = /(?:^|&)body=([^&]*)/;
 
   private context: common.UIAbilityContext;
 
@@ -144,11 +145,12 @@ export class UrlLauncher implements UrlLauncherApi {
     if (questionMarkIndex !== -1) {
       let queryString = phoneNum.substring(questionMarkIndex + 1);
       phoneNum = phoneNum.substring(0, questionMarkIndex);
-      let bodyMatch = queryString.match(/(?:^|&)body=([^&]*)/);
+      let bodyMatch = queryString.match(UrlLauncher.SMS_QUERY_BODY_REGEX);
       if (bodyMatch) {
         try {
           messageBody = decodeURIComponent(bodyMatch[1]);
         } catch (e) {
+          Log.e(TAG, 'decodeURIComponent failed for sms body, raw: ' + bodyMatch[1] + ', error: ' + e);
           messageBody = bodyMatch[1];
         }
       }
