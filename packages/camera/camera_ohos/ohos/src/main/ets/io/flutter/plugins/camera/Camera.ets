@@ -687,7 +687,9 @@ export class Camera implements CameraCaptureStateListener {
       this.flutterTexture.getSurfaceId().toString());
     let photoProfileIndex = this.cameraFeatures
                                 .getResolution()
-                                .getPhotoProfileIndex(this.cameraOutputCapability.photoProfiles);
+                                .getPhotoProfileIndex(
+                                  this.cameraOutputCapability.photoProfiles,
+                                  this.cameraOutputCapability.previewProfiles[previewProfileIndex]);
     this.photoOutPut = this.cameraManager.createPhotoOutput(
       this.cameraOutputCapability.photoProfiles[photoProfileIndex]);
 
@@ -811,7 +813,9 @@ export class Camera implements CameraCaptureStateListener {
       this.flutterTexture.getSurfaceId().toString());
     let photoProfileIndex = this.cameraFeatures
                                 .getResolution()
-                                .getPhotoProfileIndex(profiles.photoProfiles);
+                                .getPhotoProfileIndex(
+                                  profiles.photoProfiles,
+                                  profiles.previewProfiles[previewProfileIndex]);
     this.photoOutPut = this.cameraManager.createPhotoOutput(
       profiles.photoProfiles[photoProfileIndex]);
     let imageReceiverSurfaceId: string = await this.imageStreamReader!.getReceivingSurfaceId();
