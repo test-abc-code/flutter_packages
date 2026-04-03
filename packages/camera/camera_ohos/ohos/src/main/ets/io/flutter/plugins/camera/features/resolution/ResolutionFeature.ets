@@ -92,6 +92,33 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
   }
 
   public getPhotoProfileIndex(profiles: Array<camera.Profile>): number {
+    // `previewSize` is set before we select photo profiles.
+    const previewAspectRatio =
+      this.simplifyAspectRatio(this.previewSize.width, this.previewSize.height);
+
+    const sameAspectProfiles = profiles.filter((profile: camera.Profile) =>
+      this.simplifyAspectRatio(profile.size.width, profile.size.height) === previewAspectRatio);
+
+    // Fallback: keep original behavior if no exact ratio match exists.
+    if (sameAspectProfiles.length === 0) {
+      return this.getBestAvailableProfileIndex(profiles, this.currentSetting);
+    }
+
+    // Pick the best profile within the same aspect ratio group.
+    const selectedProfile = sameAspectProfiles[
+      this.getBestAvailableProfileIndex(sameAspectProfiles, this.currentSetting)
+    ];
+
+    // Map back to index in the full `profiles` list.
+    const selectedProfileIndex = profiles.findIndex((profile: camera.Profile) =>
+      profile.size.width === selectedProfile.size.width &&
+      profile.size.height === selectedProfile.size.height &&
+      profile.format === selectedProfile.format);
+
+    if (selectedProfileIndex >= 0) {
+      return selectedProfileIndex;
+    }
+
     return this.getBestAvailableProfileIndex(profiles, this.currentSetting);
   }
 
@@ -151,26 +178,20 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
         }
       }
     } else {
-      // Collect all preview configuration ratios.
-      const previewAspectRatios: Set<string> = new Set();
-      previewProfilesArray.forEach((profile: camera.Profile) => {
-        const aspectRatio = this.simplifyAspectRatio(profile.size.width, profile.size.height);
-        previewAspectRatios.add(aspectRatio);
-      });
+      // Keep video output consistent with the chosen preview aspect ratio.
+      const previewProfileIndex = this.getPreviewProfileIndex(previewProfilesArray);
+      bestPreviewProfile = previewProfilesArray[previewProfileIndex];
+      const previewAspectRatio = this.simplifyAspectRatio(
+        bestPreviewProfile.size.width, bestPreviewProfile.size.height
+      );
+      const sameAspectVideos = videoProfilesArray.filter((videoProfile: camera.VideoProfile) =>
+        this.simplifyAspectRatio(videoProfile.size.width, videoProfile.size.height) === previewAspectRatio
+      );
       const presetSize: camera.Size | undefined = ResolutionFeature.PRESET_SIZE_MAP.get(this.currentSetting);
+      const candidateVideos = sameAspectVideos.length > 0 ? sameAspectVideos : videoProfilesArray;
+      bestVideoProfile = candidateVideos[0];
       let minDifference = Number.MAX_VALUE;
-
-      // Iterate through all recording profiles to retrieve the optimal recording resolution.
-      for (let i = 0; i < videoProfilesArray.length; i++) {
-        const videoProfile = videoProfilesArray[i];
-        const videoAspectRatio = this.simplifyAspectRatio(videoProfile.size.width, videoProfile.size.height);
-
-        // Check if the video ratio exists in the preview configuration.
-        if (!previewAspectRatios.has(videoAspectRatio)) {
-          continue;
-        }
-
-        // Check if it exactly matches the preset resolution.
+      for (const videoProfile of candidateVideos) {
         if (presetSize &&
           videoProfile.size.width === presetSize.width &&
           videoProfile.size.height === presetSize.height) {
@@ -183,7 +204,6 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
           bestVideoProfile = videoProfile;
         }
       }
-      bestPreviewProfile = this.findMatchingPreviewProfile(previewProfilesArray, bestVideoProfile!);
     }
 
     // If it does not match, set it to the default value.

@@ -15,7 +15,6 @@ import 'package:video_player/video_player.dart';
 
 import 'camera_controller.dart';
 import 'camera_preview.dart';
-import 'fileselector/file_selector.dart';
 
 /// Camera example home widget.
 class CameraExampleHome extends StatefulWidget {
@@ -70,6 +69,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   double _maxAvailableZoom = 1.0;
   double _currentScale = 1.0;
   double _baseScale = 1.0;
+  bool isStartVideoPlayer = false;
 
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
@@ -743,6 +743,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           imageFile = file;
           videoController?.dispose();
           videoController = null;
+          isStartVideoPlayer = false;
         });
         if (file != null) {
           showInSnackBar('Picture saved to ${file.path}');
@@ -1020,14 +1021,9 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
       return;
     }
     final VideoPlayerController vController;
-    if (Platform.operatingSystem == 'ohos') {
-      final FileSelector instance = FileSelector();
-      int? fileFd = await instance.openFileByPath(videoFile!.path);
-      vController =  VideoPlayerController.fileFd(fileFd!);
-    } else {
-      vController =  kIsWeb? VideoPlayerController.network(videoFile!.path)
-          : VideoPlayerController.file(File(videoFile!.path));
-    }
+    vController = kIsWeb
+        ? VideoPlayerController.network(videoFile!.path)
+        : VideoPlayerController.file(File(videoFile!.path));
     videoPlayerListener = () {
       if (videoController != null) {
         // Refreshing the state to update video player with the correct ratio.
@@ -1044,6 +1040,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (mounted) {
       setState(() {
         imageFile = null;
+        isStartVideoPlayer = true;
         videoController = vController;
       });
     }
