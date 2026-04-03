@@ -70,6 +70,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   double _maxAvailableZoom = 1.0;
   double _currentScale = 1.0;
   double _baseScale = 1.0;
+  bool isStartVideoPlayer = false;
 
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
@@ -743,6 +744,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           imageFile = file;
           videoController?.dispose();
           videoController = null;
+          isStartVideoPlayer = false;
         });
         if (file != null) {
           showInSnackBar('Picture saved to ${file.path}');
@@ -1044,6 +1046,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (mounted) {
       setState(() {
         imageFile = null;
+        isStartVideoPlayer = true;
         videoController = vController;
       });
     }
