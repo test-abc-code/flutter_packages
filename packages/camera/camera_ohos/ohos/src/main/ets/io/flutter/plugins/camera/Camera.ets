@@ -782,6 +782,8 @@ export class Camera implements CameraCaptureStateListener {
       let previewProfileIndex = this.cameraFeatures
                                     .getResolution()
                                     .getPreviewProfileIndex(this.cameraOutputCapability.previewProfiles);
+      let previewSize: camera.Size = this.cameraOutputCapability.previewProfiles[previewProfileIndex].size;
+      this.cameraFeatures.getResolution().setPreviewSize(previewSize);
       // 查找匹配的拍照配置
       let photoProfileIndex = this.cameraFeatures
                                   .getResolution()
@@ -796,8 +798,6 @@ export class Camera implements CameraCaptureStateListener {
       
       const surfaceIdString = surfaceId.toString();
 
-      let previewSize: camera.Size = this.cameraOutputCapability.previewProfiles[previewProfileIndex].size;
-      this.cameraFeatures.getResolution().setPreviewSize(previewSize);
       this.previewOutput = this.cameraManager.createPreviewOutput(
         this.cameraOutputCapability.previewProfiles[previewProfileIndex],
         surfaceIdString);
@@ -948,6 +948,8 @@ export class Camera implements CameraCaptureStateListener {
     let previewProfileIndex = this.cameraFeatures
                                   .getResolution()
                                   .getPreviewProfileIndex(profiles.previewProfiles);
+    let previewSize: camera.Size = profiles.previewProfiles[previewProfileIndex].size;
+    this.cameraFeatures.getResolution().setPreviewSize(previewSize);
     this.previewOutput = this.cameraManager.createPreviewOutput(
       profiles.previewProfiles[previewProfileIndex],
       this.flutterTexture.getSurfaceId().toString());
