@@ -70,6 +70,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   double _currentScale = 1.0;
   double _baseScale = 1.0;
   bool isStartVideoPlayer =  false;
+  String? _lastLoggedPreviewSignature;
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
 
@@ -226,20 +227,20 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
   /// Display the thumbnail of the captured image or video.
   Widget _thumbnailWidget() {
-    QRCaptureController _controller = QRCaptureController();
+    final VideoPlayerController? localVideoController = videoController;
     return Expanded(
       child: Align(
         alignment: Alignment.centerRight,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            if (!isStartVideoPlayer  && imageFile == null )
+            if (localVideoController == null && imageFile == null)
               Container()
             else
               SizedBox(
                 width: 64.0,
                 height: 64.0,
-                child: (!isStartVideoPlayer || imageFile != null)
+                child: (localVideoController == null)
                     ? (
                     // The captured image on the web contains a network-accessible URL
                     // pointing to a location within the browser. It may be displayed
@@ -247,12 +248,15 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                     // bytes to memory.
                     kIsWeb
                         ? Image.network(imageFile!.path)
-                        : QRCaptureView(controller: _controller))
+                        : Image.file(File(imageFile!.path)))
                     : Container(
                     decoration: BoxDecoration(
                         border: Border.all(color: Colors.pink)),
                     child: Center(
-                        child: QRCaptureView(controller: _controller)
+                        child: AspectRatio(
+                            aspectRatio:
+                            localVideoController.value.aspectRatio,
+                            child: VideoPlayer(localVideoController))
                     )      ),
               ),
           ],
@@ -670,6 +674,12 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
     // If the controller is updated then update the UI.
     cameraController.addListener(() {
+      final Size? size = cameraController.value.previewSize;
+      final String signature =
+          '${size?.width}x${size?.height}|${cameraController.value.deviceOrientation}|${cameraController.value.previewPauseOrientation}|${cameraController.value.isPreviewPaused}';
+      if (signature != _lastLoggedPreviewSignature) {
+        _lastLoggedPreviewSignature = signature;
+      }
       if (mounted) {
         setState(() {});
       }
@@ -741,6 +751,9 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
       if (mounted) {
         setState(() {
           imageFile = file;
+          videoController?.dispose();
+          videoController = null;
+          isStartVideoPlayer = false;
           Singleton.getInstance().setData(imageFile?.path ?? '');
         });
         if (file != null) {
@@ -1022,8 +1035,34 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   }
 
   Future<void> _startVideoPlayer() async {
-    isStartVideoPlayer = true;
-    setState((){});
+    if (videoFile == null) {
+      return;
+    }
+    final VideoPlayerController vController;
+    vController = kIsWeb
+        ? VideoPlayerController.network(videoFile!.path)
+        : VideoPlayerController.file(File(videoFile!.path));
+    videoPlayerListener = () {
+      if (videoController != null) {
+        // Refreshing the state to update video player with the correct ratio.
+        if (mounted) {
+          setState(() {});
+        }
+        videoController!.removeListener(videoPlayerListener!);
+      }
+    };
+    vController.addListener(videoPlayerListener!);
+    await vController.setLooping(true);
+    await vController.initialize();
+    await videoController?.dispose();
+    if (mounted) {
+      setState(() {
+        imageFile = null;
+        isStartVideoPlayer = true;
+        videoController = vController;
+      });
+    }
+    await vController.play();
   }
 
   Future<XFile?> takePicture() async {
