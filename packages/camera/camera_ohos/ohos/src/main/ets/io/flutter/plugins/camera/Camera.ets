@@ -806,6 +806,8 @@ export class Camera implements CameraCaptureStateListener {
     let previewProfileIndex = this.cameraFeatures
                                   .getResolution()
                                   .getPreviewProfileIndex(profiles.previewProfiles);
+    let previewSize: camera.Size = profiles.previewProfiles[previewProfileIndex].size;
+    this.cameraFeatures.getResolution().setPreviewSize(previewSize);
     this.previewOutput = this.cameraManager.createPreviewOutput(
       profiles.previewProfiles[previewProfileIndex],
       this.flutterTexture.getSurfaceId().toString());
