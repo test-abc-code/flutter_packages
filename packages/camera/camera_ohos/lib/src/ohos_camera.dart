@@ -123,16 +123,32 @@ class OhosCamera extends CameraPlatform {
     unawaited(onCameraInitialized(cameraId)
         .first
         .then((CameraInitializedEvent value) {
-      completer.complete();
+      if (!completer.isCompleted) {
+        completer.complete();
+      }
     }));
+
+    StreamSubscription<CameraErrorEvent>? errorSub;
+    errorSub = onCameraError(cameraId).listen((CameraErrorEvent event) {
+      if (!completer.isCompleted) {
+        completer.completeError(
+            CameraException('CameraError', event.description));
+        errorSub?.cancel();
+      }
+    });
 
     try {
       await _hostApi.initialize(imageFormatGroupToPlatform(imageFormatGroup));
     } on PlatformException catch (e, s) {
+      unawaited(errorSub.cancel());
       completer.completeError(CameraException(e.code, e.message), s);
     }
 
-    return completer.future;
+    try {
+      return await completer.future;
+    } finally {
+      unawaited(errorSub.cancel());
+    }
   }
 
   @override

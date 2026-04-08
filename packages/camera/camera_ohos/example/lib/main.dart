@@ -70,6 +70,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   double _maxAvailableZoom = 1.0;
   double _currentScale = 1.0;
   double _baseScale = 1.0;
+  CameraDescription? _selectedCameraDescription;
+  StreamSubscription<CameraErrorEvent>? _cameraErrorSubscription;
 
   // Counting pointers (number of user fingers on screen)
   int _pointers = 0;
@@ -107,6 +109,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
   @override
   void dispose() {
+    _cameraErrorSubscription?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     _flashModeControlRowAnimationController.dispose();
     _exposureModeControlRowAnimationController.dispose();
@@ -125,16 +128,42 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (state == AppLifecycleState.inactive) {
       cameraController.dispose();
     } else if (state == AppLifecycleState.resumed) {
+      _refreshAvailableCameras();
       _initializeCameraController(cameraController.description);
+    }
+  }
+
+  @override
+  void didChangeMetrics() {
+    // Refresh available cameras when display metrics change (e.g., fold/unfold)
+    _refreshAvailableCameras();
+  }
+
+  Future<void> _refreshAvailableCameras() async {
+    try {
+      final List<CameraDescription> newCameras = await CameraPlatform.instance
+          .availableCameras();
+      if (!mounted) return;
+      final Set<String> oldNames = _cameras
+          .map((CameraDescription c) => c.name)
+          .toSet();
+      final Set<String> newNames = newCameras
+          .map((CameraDescription c) => c.name)
+          .toSet();
+      if (!setEquals(oldNames, newNames)) {
+        setState(() {
+          _cameras = newCameras;
+        });
+      }
+    } on CameraException catch (e) {
+      _logError(e.code, e.description);
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Camera example'),
-      ),
+      appBar: AppBar(title: const Text('Camera example')),
       body: Column(
         children: <Widget>[
           Expanded(
@@ -144,16 +173,14 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                 border: Border.all(
                   color:
                       controller != null && controller!.value.isRecordingVideo
-                          ? Colors.redAccent
-                          : Colors.grey,
+                      ? Colors.redAccent
+                      : Colors.grey,
                   width: 3.0,
                 ),
               ),
               child: Padding(
                 padding: const EdgeInsets.all(1.0),
-                child: Center(
-                  child: _cameraPreviewWidget(),
-                ),
+                child: Center(child: _cameraPreviewWidget()),
               ),
             ),
           ),
@@ -162,10 +189,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           Padding(
             padding: const EdgeInsets.all(5.0),
             child: Row(
-              children: <Widget>[
-                _cameraTogglesRowWidget(),
-                _thumbnailWidget(),
-              ],
+              children: <Widget>[_cameraTogglesRowWidget(), _thumbnailWidget()],
             ),
           ),
         ],
@@ -193,15 +217,16 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
         child: CameraPreview(
           controller!,
           child: LayoutBuilder(
-              builder: (BuildContext context, BoxConstraints constraints) {
-            return GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onScaleStart: _handleScaleStart,
-              onScaleUpdate: _handleScaleUpdate,
-              onTapDown: (TapDownDetails details) =>
-                  onViewFinderTap(details, constraints),
-            );
-          }),
+            builder: (BuildContext context, BoxConstraints constraints) {
+              return GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onScaleStart: _handleScaleStart,
+                onScaleUpdate: _handleScaleUpdate,
+                onTapDown: (TapDownDetails details) =>
+                    onViewFinderTap(details, constraints),
+              );
+            },
+          ),
         ),
       );
     }
@@ -217,11 +242,15 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
       return;
     }
 
-    _currentScale = (_baseScale * details.scale)
-        .clamp(_minAvailableZoom, _maxAvailableZoom);
+    _currentScale = (_baseScale * details.scale).clamp(
+      _minAvailableZoom,
+      _maxAvailableZoom,
+    );
 
-    await CameraPlatform.instance
-        .setZoomLevel(controller!.cameraId, _currentScale);
+    await CameraPlatform.instance.setZoomLevel(
+      controller!.cameraId,
+      _currentScale,
+    );
   }
 
   /// Display the thumbnail of the captured image or video.
@@ -242,21 +271,22 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                 height: 64.0,
                 child: (localVideoController == null)
                     ? (
-                        // The captured image on the web contains a network-accessible URL
-                        // pointing to a location within the browser. It may be displayed
-                        // either with Image.network or Image.memory after loading the image
-                        // bytes to memory.
-                        kIsWeb
-                            ? Image.network(imageFile!.path)
-                            : Image.file(File(imageFile!.path)))
+                      // The captured image on the web contains a network-accessible URL
+                      // pointing to a location within the browser. It may be displayed
+                      // either with Image.network or Image.memory after loading the image
+                      // bytes to memory.
+                      kIsWeb
+                          ? Image.network(imageFile!.path)
+                          : Image.file(File(imageFile!.path)))
                     : Container(
                         decoration: BoxDecoration(
-                            border: Border.all(color: Colors.pink)),
+                          border: Border.all(color: Colors.pink),
+                        ),
                         child: Center(
                           child: AspectRatio(
-                              aspectRatio:
-                                  localVideoController.value.aspectRatio,
-                              child: VideoPlayer(localVideoController)),
+                            aspectRatio: localVideoController.value.aspectRatio,
+                            child: VideoPlayer(localVideoController),
+                          ),
                         ),
                       ),
               ),
@@ -291,9 +321,10 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                     IconButton(
                       icon: const Icon(Icons.filter_center_focus),
                       color: Colors.blue,
-                      onPressed:
-                          controller != null ? onFocusModeButtonPressed : null,
-                    )
+                      onPressed: controller != null
+                          ? onFocusModeButtonPressed
+                          : null,
+                    ),
                   ]
                 : <Widget>[],
             IconButton(
@@ -302,9 +333,11 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
               onPressed: controller != null ? onAudioModeButtonPressed : null,
             ),
             IconButton(
-              icon: Icon(controller?.value.isCaptureOrientationLocked ?? false
-                  ? Icons.screen_lock_rotation
-                  : Icons.screen_rotation),
+              icon: Icon(
+                controller?.value.isCaptureOrientationLocked ?? false
+                    ? Icons.screen_lock_rotation
+                    : Icons.screen_rotation,
+              ),
               color: Colors.blue,
               onPressed: controller != null
                   ? onCaptureOrientationLockButtonPressed
@@ -387,9 +420,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           color: Colors.grey.shade50,
           child: Column(
             children: <Widget>[
-              const Center(
-                child: Text('Exposure Mode'),
-              ),
+              const Center(child: Text('Exposure Mode')),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: <Widget>[
@@ -397,12 +428,14 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                     style: styleAuto,
                     onPressed: controller != null
                         ? () =>
-                            onSetExposureModeButtonPressed(ExposureMode.auto)
+                              onSetExposureModeButtonPressed(ExposureMode.auto)
                         : null,
                     onLongPress: () {
                       if (controller != null) {
-                        CameraPlatform.instance
-                            .setExposurePoint(controller!.cameraId, null);
+                        CameraPlatform.instance.setExposurePoint(
+                          controller!.cameraId,
+                          null,
+                        );
                         showInSnackBar('Resetting exposure point');
                       }
                     },
@@ -411,8 +444,9 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                   TextButton(
                     style: styleLocked,
                     onPressed: controller != null
-                        ? () =>
-                            onSetExposureModeButtonPressed(ExposureMode.locked)
+                        ? () => onSetExposureModeButtonPressed(
+                            ExposureMode.locked,
+                          )
                         : null,
                     child: const Text('LOCKED'),
                   ),
@@ -425,9 +459,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                   ),
                 ],
               ),
-              const Center(
-                child: Text('Exposure Offset'),
-              ),
+              const Center(child: Text('Exposure Offset')),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: <Widget>[
@@ -437,7 +469,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                     min: _minAvailableExposureOffset,
                     max: _maxAvailableExposureOffset,
                     label: _currentExposureOffset.toString(),
-                    onChanged: _minAvailableExposureOffset ==
+                    onChanged:
+                        _minAvailableExposureOffset ==
                             _maxAvailableExposureOffset
                         ? null
                         : setExposureOffset,
@@ -471,9 +504,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           color: Colors.grey.shade50,
           child: Column(
             children: <Widget>[
-              const Center(
-                child: Text('Focus Mode'),
-              ),
+              const Center(child: Text('Focus Mode')),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: <Widget>[
@@ -484,8 +515,10 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                         : null,
                     onLongPress: () {
                       if (controller != null) {
-                        CameraPlatform.instance
-                            .setFocusPoint(controller!.cameraId, null);
+                        CameraPlatform.instance.setFocusPoint(
+                          controller!.cameraId,
+                          null,
+                        );
                       }
                       showInSnackBar('Resetting focus point');
                     },
@@ -517,7 +550,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
         IconButton(
           icon: const Icon(Icons.camera_alt),
           color: Colors.blue,
-          onPressed: cameraController != null &&
+          onPressed:
+              cameraController != null &&
                   cameraController.value.isInitialized &&
                   !cameraController.value.isRecordingVideo
               ? onTakePictureButtonPressed
@@ -526,31 +560,35 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
         IconButton(
           icon: const Icon(Icons.videocam),
           color: Colors.blue,
-          onPressed: cameraController != null &&
+          onPressed:
+              cameraController != null &&
                   cameraController.value.isInitialized &&
                   !cameraController.value.isRecordingVideo
               ? onVideoRecordButtonPressed
               : null,
         ),
         IconButton(
-          icon: cameraController != null &&
+          icon:
+              cameraController != null &&
                   (!cameraController.value.isRecordingVideo ||
                       cameraController.value.isRecordingPaused)
               ? const Icon(Icons.play_arrow)
               : const Icon(Icons.pause),
           color: Colors.blue,
-          onPressed: cameraController != null &&
+          onPressed:
+              cameraController != null &&
                   cameraController.value.isInitialized &&
                   cameraController.value.isRecordingVideo
               ? cameraController.value.isRecordingPaused
-                  ? onResumeButtonPressed
-                  : onPauseButtonPressed
+                    ? onResumeButtonPressed
+                    : onPauseButtonPressed
               : null,
         ),
         IconButton(
           icon: const Icon(Icons.stop),
           color: Colors.red,
-          onPressed: cameraController != null &&
+          onPressed:
+              cameraController != null &&
                   cameraController.value.isInitialized &&
                   cameraController.value.isRecordingVideo
               ? onStopButtonPressed
@@ -560,10 +598,11 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
           icon: const Icon(Icons.pause_presentation),
           color:
               cameraController != null && cameraController.value.isPreviewPaused
-                  ? Colors.red
-                  : Colors.blue,
-          onPressed:
-              cameraController == null ? null : onPausePreviewButtonPressed,
+              ? Colors.red
+              : Colors.blue,
+          onPressed: cameraController == null
+              ? null
+              : onPausePreviewButtonPressed,
         ),
       ],
     );
@@ -593,7 +632,7 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
             width: 90.0,
             child: RadioListTile<CameraDescription>(
               title: Icon(getCameraLensIcon(cameraDescription.lensDirection)),
-              groupValue: controller?.description,
+              groupValue: _selectedCameraDescription,
               value: cameraDescription,
               onChanged: onChanged,
             ),
@@ -602,18 +641,15 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
       }
     }
 
-    return RadioGroup<CameraDescription>(
- 	       groupValue: controller?.description,
- 	       onChanged: onChanged,
- 	       child: Row(children: toggles)
- 	     );
+    return Row(children: toggles);
   }
 
   String timestamp() => DateTime.now().millisecondsSinceEpoch.toString();
 
   void showInSnackBar(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   void onViewFinderTap(TapDownDetails details, BoxConstraints constraints) {
@@ -633,22 +669,54 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
 
   Future<void> onNewCameraSelected(CameraDescription cameraDescription) async {
     if (controller != null) {
-           try {
-        await controller!
-            .setDescription(cameraDescription)
-            .catchError((error) => {showInSnackBar(error.toString())});
+      try {
+        await controller!.setDescription(cameraDescription);
+        if (mounted) {
+          setState(() {
+            _selectedCameraDescription = cameraDescription;
+          });
+        }
+        await _cameraErrorSubscription?.cancel();
+        _cameraErrorSubscription = CameraPlatform.instance
+            .onCameraError(controller!.cameraId)
+            .listen((CameraErrorEvent event) {
+              if (event.description == 'CAMERA_AUTO_SWITCHED_TO_REAR') {
+                final CameraDescription? backCamera = _cameras
+                    .cast<CameraDescription?>()
+                    .firstWhere(
+                      (CameraDescription? c) =>
+                          c?.lensDirection == CameraLensDirection.back,
+                      orElse: () => null,
+                    );
+                if (backCamera != null && mounted) {
+                  final bool wasFront =
+                      _selectedCameraDescription?.lensDirection ==
+                      CameraLensDirection.front;
+                  setState(() {
+                    _selectedCameraDescription = backCamera;
+                  });
+                  if (wasFront) {
+                    showInSnackBar(
+                      'Auto-switched to rear camera in tri-fold dual-screen mode',
+                    );
+                  }
+                }
+              }
+            });
         await Future.wait(<Future<Object?>>[
           // The exposure mode is currently not supported on the web.
           ...!kIsWeb
               ? <Future<Object?>>[
                   CameraPlatform.instance
                       .getMinExposureOffset(controller!.cameraId)
-                      .then((double value) =>
-                          _minAvailableExposureOffset = value),
+                      .then(
+                        (double value) => _minAvailableExposureOffset = value,
+                      ),
                   CameraPlatform.instance
                       .getMaxExposureOffset(controller!.cameraId)
                       .then(
-                          (double value) => _maxAvailableExposureOffset = value)
+                        (double value) => _maxAvailableExposureOffset = value,
+                      ),
                 ]
               : <Future<Object?>>[],
           CameraPlatform.instance
@@ -659,7 +727,31 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
               .then((double value) => _minAvailableZoom = value),
         ]);
       } on CameraException catch (e) {
-        showInSnackBar(e.toString());
+        if (e.code == 'CameraError' &&
+            e.description == 'FRONT_CAMERA_UNAVAILABLE') {
+          showInSnackBar(
+            'Front camera unavailable in tri-fold dual-screen mode',
+          );
+          // The old camera session was already released by ETS create(); re-open rear camera
+          final CameraDescription? backCamera = _cameras
+              .cast<CameraDescription?>()
+              .firstWhere(
+                (CameraDescription? c) =>
+                    c?.lensDirection == CameraLensDirection.back,
+                orElse: () => null,
+              );
+          if (backCamera != null) {
+            if (mounted)
+              setState(() {
+                _selectedCameraDescription = backCamera;
+              });
+            _initializeCameraController(
+              backCamera,
+            ).catchError((Object err) => showInSnackBar(err.toString()));
+          }
+        } else {
+          showInSnackBar(e.toString());
+        }
       }
     } else {
       return _initializeCameraController(cameraDescription);
@@ -667,18 +759,27 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   }
 
   Future<void> _initializeCameraController(
-      CameraDescription cameraDescription) async {
+    CameraDescription cameraDescription,
+  ) async {
+    await _cameraErrorSubscription?.cancel();
+    _cameraErrorSubscription = null;
     final CameraController cameraController = CameraController(
       cameraDescription,
       mediaSettings: MediaSettings(
-        resolutionPreset:
-            kIsWeb ? ResolutionPreset.max : ResolutionPreset.medium,
+        resolutionPreset: kIsWeb
+            ? ResolutionPreset.max
+            : ResolutionPreset.medium,
         enableAudio: enableAudio,
       ),
       imageFormatGroup: ImageFormatGroup.jpeg,
     );
 
     controller = cameraController;
+    if (mounted) {
+      setState(() {
+        _selectedCameraDescription = cameraDescription;
+      });
+    }
 
     // If the controller is updated then update the UI.
     cameraController.addListener(() {
@@ -696,10 +797,13 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
                 CameraPlatform.instance
                     .getMinExposureOffset(cameraController.cameraId)
                     .then(
-                        (double value) => _minAvailableExposureOffset = value),
+                      (double value) => _minAvailableExposureOffset = value,
+                    ),
                 CameraPlatform.instance
                     .getMaxExposureOffset(cameraController.cameraId)
-                    .then((double value) => _maxAvailableExposureOffset = value)
+                    .then(
+                      (double value) => _maxAvailableExposureOffset = value,
+                    ),
               ]
             : <Future<Object?>>[],
         CameraPlatform.instance
@@ -709,8 +813,70 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
             .getMinZoomLevel(cameraController.cameraId)
             .then((double value) => _minAvailableZoom = value),
       ]);
+
+      _cameraErrorSubscription = CameraPlatform.instance
+          .onCameraError(cameraController.cameraId)
+          .listen((CameraErrorEvent event) {
+            if (event.description == 'CAMERA_AUTO_SWITCHED_TO_REAR') {
+              // 三折叠双屏状态下自动切换到后置摄像头，更新按钮状态
+              final CameraDescription? backCamera = _cameras
+                  .cast<CameraDescription?>()
+                  .firstWhere(
+                    (CameraDescription? c) =>
+                        c?.lensDirection == CameraLensDirection.back,
+                    orElse: () => null,
+                  );
+              if (backCamera != null && mounted) {
+                // 只有之前是前置摄像头时才提示已切换，后置切到后置无需提示
+                final bool wasFront =
+                    _selectedCameraDescription?.lensDirection ==
+                    CameraLensDirection.front;
+                setState(() {
+                  _selectedCameraDescription = backCamera;
+                });
+                if (wasFront) {
+                  showInSnackBar(
+                    'Auto-switched to rear camera in tri-fold dual-screen mode',
+                  );
+                }
+              }
+            }
+          });
     } on CameraException catch (e) {
       switch (e.code) {
+        case 'CameraError':
+          // Front camera blocked by tri-fold dual-screen guard
+          if (e.description == 'FRONT_CAMERA_UNAVAILABLE') {
+            showInSnackBar(
+              'Front camera unavailable in tri-fold dual-screen mode',
+            );
+            // The old camera session was already released by ETS create(); re-open rear camera
+            // to restore preview instead of leaving a black screen.
+            final CameraDescription? backCamera = _cameras
+                .cast<CameraDescription?>()
+                .firstWhere(
+                  (CameraDescription? c) =>
+                      c?.lensDirection == CameraLensDirection.back,
+                  orElse: () => null,
+                );
+            if (backCamera != null) {
+              if (mounted)
+                setState(() {
+                  _selectedCameraDescription = backCamera;
+                });
+              _initializeCameraController(
+                backCamera,
+              ).catchError((Object err) => showInSnackBar(err.toString()));
+              return; // Skip final setState; inner call will update UI
+            }
+            if (mounted)
+              setState(() {
+                controller = null;
+              });
+            return;
+          } else {
+            _showCameraException(e);
+          }
         case 'CameraAccessDenied':
           showInSnackBar('You have denied camera access.');
         case 'CameraAccessDeniedWithoutPrompt':
@@ -788,8 +954,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
   void onAudioModeButtonPressed() {
     enableAudio = !enableAudio;
     if (mounted) {
-        setState(() {});
-      }
+      setState(() {});
+    }
     if (controller != null) {
       onNewCameraSelected(controller!.description);
     }
@@ -805,7 +971,8 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
         } else {
           await cameraController.lockCaptureOrientation();
           showInSnackBar(
-              'Capture orientation locked to ${cameraController.value.lockedCaptureOrientation.toString().split('.').last}');
+            'Capture orientation locked to ${cameraController.value.lockedCaptureOrientation.toString().split('.').last}',
+          );
         }
       }
     } on CameraException catch (e) {
@@ -1027,9 +1194,10 @@ class _CameraExampleHomeState extends State<CameraExampleHome>
     if (Platform.operatingSystem == 'ohos') {
       final FileSelector instance = FileSelector();
       int? fileFd = await instance.openFileByPath(videoFile!.path);
-      vController =  VideoPlayerController.fileFd(fileFd!);
+      vController = VideoPlayerController.fileFd(fileFd!);
     } else {
-      vController =  kIsWeb? VideoPlayerController.network(videoFile!.path)
+      vController = kIsWeb
+          ? VideoPlayerController.network(videoFile!.path)
           : VideoPlayerController.file(File(videoFile!.path));
     }
     videoPlayerListener = () {
@@ -1088,9 +1256,7 @@ class CameraApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: CameraExampleHome(),
-    );
+    return const MaterialApp(home: CameraExampleHome());
   }
 }
 
