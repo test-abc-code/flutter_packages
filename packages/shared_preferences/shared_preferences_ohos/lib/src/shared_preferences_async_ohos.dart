@@ -198,33 +198,10 @@ base class SharedPreferencesAsyncOhos
         convertOptionsToPigeonOptions(options);
     final SharedPreferencesAsyncApi api = getApiForBackend(pigeonOptions);
     // Request JSON encoded string list.
-    final StringListResult? result =
-        await _convertKnownExceptions<StringListResult?>(
-            () async => api.getStringList(key, pigeonOptions));
-    if (result == null) {
-      return null;
-    }
-    switch (result.type) {
-      case StringListLookupResultType.jsonEncoded:
-        // Force-unwrap is safe because a value is always set for this type.
-        final String jsonEncodedStringList = result.jsonEncodedValue!;
-        final String jsonEncodedString =
-            jsonEncodedStringList.substring(jsonListPrefix.length);
-        try {
-          final List<String> decodedList =
-              (jsonDecode(jsonEncodedString) as List<dynamic>).cast<String>();
-          return decodedList;
-        } catch (e) {
-          throw TypeError();
-        }
-      case StringListLookupResultType.platformEncoded:
-        final List<String>? stringList =
-            await _convertKnownExceptions<List<String>?>(() async =>
-                api.getPlatformEncodedStringList(key, pigeonOptions));
-        return stringList?.cast<String>().toList();
-      case StringListLookupResultType.unexpectedString:
-        throw TypeError();
-    }
+    final List<String>? result =
+    await _convertKnownExceptions<List<String>?>(
+            () async => ((await api.getStringList(key, pigeonOptions)) as List<Object?>?)?.cast<String>().toList());
+    return result;
   }
 
   Future<T?> _convertKnownExceptions<T>(Future<T?> Function() method) async {
