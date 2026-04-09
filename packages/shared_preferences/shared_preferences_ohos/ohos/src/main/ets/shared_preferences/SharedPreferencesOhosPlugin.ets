@@ -28,7 +28,7 @@ import {
 const TAG = "SharedPreferencesOhosPlugin";
 const PREFERENCES_NAME = "FlutterSharedPreferences";
 const LIST_IDENTIFIER = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu";
-
+const JSON_LIST_PREFIX = LIST_IDENTIFIER + "!"
 // ListEncoder implementation
 interface ListEncoder {
   encode(list: string[]): string;
@@ -130,9 +130,14 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
         return null;
       }
       const value = await this.plugin.preferences.get(key, null) as ExtendedPreferenceValue;
-      if (typeof value === 'string' && value.startsWith(LIST_IDENTIFIER)) {
-        const decoded: string[] = this.plugin.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
-        return decoded;
+      if (typeof value === 'string') {
+        if (value.startsWith(JSON_LIST_PREFIX)) {
+          const decoded: string[] = this.plugin.listEncoder.decode(value.substring(JSON_LIST_PREFIX.length));
+          return decoded;
+        }else if (value.startsWith(LIST_IDENTIFIER)) {
+          const decoded: string[] = this.plugin.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
+          return decoded;
+        }
       }
       return null;
     } catch (err) {
@@ -141,11 +146,11 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
     }
   }
 
-  async getStringList(key: string, options: SharedPreferencesPigeonOptions): Promise<StringListResult | null> {
+  async getStringList(key: string, options: SharedPreferencesPigeonOptions): Promise<Array<string> | null> {
     try {
       const list = await this.getPlatformEncodedStringList(key, options);
       if (list != null) {
-        return new StringListResult(JSON.stringify(list), StringListLookupResultType.jsonEncoded);
+        return list;
       }
       return null;
     } catch (err) {
@@ -512,10 +517,6 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   async setString(key: string, value: string): Promise<void> {
-    if (value.startsWith(LIST_IDENTIFIER)) {
-      return Promise.reject(new Error(
-        "StorageError: This string cannot be stored as it clashes with special identifier prefixes"));
-    }
     return this.put(key, value);
   }
 
@@ -581,10 +582,15 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   transformPref(value: ExtendedPreferenceValue): ESObject {
-    if (typeof value === 'string' && value.startsWith(LIST_IDENTIFIER)) {
+    if (typeof value === 'string') {
       try {
-        const decoded: string[] = this.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
-        return decoded;
+        if (value.startsWith(JSON_LIST_PREFIX)) {
+          const decoded: string[] = this.listEncoder.decode(value.substring(JSON_LIST_PREFIX.length));
+          return decoded;
+        }else if (value.startsWith(LIST_IDENTIFIER)) {
+          const decoded: string[] = this.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
+          return decoded;
+        }
       } catch (err) {
         Log.w(TAG, "Failed to decode list: " + JSON.stringify(err));
         return value;

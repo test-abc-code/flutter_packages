@@ -425,7 +425,7 @@ class SharedPreferencesAsyncApi {
   }
 
   /// Gets the JSON-encoded List<String> value stored with [key], if any.
-  Future<StringListResult?> getStringList(
+  Future<List<String>?> getStringList(
       String key, SharedPreferencesPigeonOptions options) async {
     final String pigeonVar_channelName =
         'dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesAsyncApi.getStringList$pigeonVar_messageChannelSuffix';
@@ -446,7 +446,7 @@ class SharedPreferencesAsyncApi {
         details: pigeonVar_replyList[2],
       );
     } else {
-      return (pigeonVar_replyList[0] as StringListResult?);
+      return (pigeonVar_replyList[0] as List<Object?>?)?.cast<String>();
     }
   }
 
