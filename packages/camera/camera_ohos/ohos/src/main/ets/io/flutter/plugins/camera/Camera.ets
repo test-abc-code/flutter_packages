@@ -782,6 +782,7 @@ export class Camera implements CameraCaptureStateListener {
     result.success(null);
   }
 
+
   startPreviewWithImageStream(imageStreamChannel: EventChannel) {
     this.setStreamHandler(imageStreamChannel);
     this.startImageStream();

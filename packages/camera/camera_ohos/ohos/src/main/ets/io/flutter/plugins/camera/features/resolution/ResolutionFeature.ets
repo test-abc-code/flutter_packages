@@ -130,6 +130,7 @@ export class ResolutionFeature extends CameraFeature<ResolutionPreset> {
     return index;
   }
 
+
   public getVideoSessionProfile(
     previewProfilesArray: Array<camera.Profile>,
     videoProfilesArray: Array<camera.VideoProfile>): VideoSessionProfile {
