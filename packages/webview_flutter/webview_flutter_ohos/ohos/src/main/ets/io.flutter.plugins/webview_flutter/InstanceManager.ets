@@ -44,7 +44,6 @@ export class InstanceManager {
 
   public remove(identifier: number): ESObject | null {
     this.logWarningIfFinalizationListenerHasStopped();
-
     return this.Instances.delete(identifier) as ESObject | null;
   }
 
