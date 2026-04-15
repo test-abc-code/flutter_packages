@@ -117,6 +117,23 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  /// 使用新的 WebViewPage 打开网页（推荐）
+  Future<void> _launchInWebViewPage(String url) async {
+    if (!await launcher.launch(
+      url,
+      useSafariVC: true,
+      useWebView: true,
+      enableJavaScript: true,
+      enableDomStorage: true,
+      universalLinksOnly: false,
+      headers: <String, String>{
+        'harmony_browser_page': 'pages/WebViewPage'
+      },
+    )) {
+      throw Exception('Could not launch $url');
+    }
+  }
+
   Future<void> _launchEmail(String url) async {
     if (!await launcher.launch(
       url,
@@ -244,6 +261,17 @@ class _MyHomePageState extends State<MyHomePage> {
                 }),
                 child: const Text('Launch in app (DOM storage ON)'),
               ),
+              // 使用新的 WebViewPage 示例（推荐）
+              ElevatedButton(
+                onPressed: () => setState(() {
+                  _launched = _launchInWebViewPage(toLaunch);
+                }),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('Launch in WebViewPage (推荐)'),
+              ),
               const Padding(padding: EdgeInsets.all(16.0)),
               ElevatedButton(
                 onPressed: () => setState(() {
@@ -255,14 +283,38 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: const Text('Launch in app + close after 5 seconds'),
               ),
               const Padding(padding: EdgeInsets.all(16.0)),
+              // 应用商店跳转示例
+              const Padding(
+                padding: EdgeInsets.all(8.0),
+                child: Text(
+                  'OHOS 特有功能 - 应用商店跳转',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
               ElevatedButton(
                 onPressed: () => setState(() {
-                  //此处包名应该更换成 C+AppID
+                  // 华为视频 App 详情页示例
                   const String url =
                       'store://appgallery.huawei.com/app/detail?id=com.huawei.hmsapp.himovie';
                   _launched = _launchAppGalleryDetails(url);
                 }),
-                child: const Text('Launch AppGallery Details'),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red,
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('打开华为视频 App 详情页'),
+              ),
+              ElevatedButton(
+                onPressed: () => setState(() {
+                  // 应用市场首页
+                  const String url = 'store://appgallery.huawei.com';
+                  _launched = _launchAppGalleryDetails(url);
+                }),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.red[700],
+                  foregroundColor: Colors.white,
+                ),
+                child: const Text('打开华为应用市场'),
               ),
               if (_launchAppGalleryLog?.isNotEmpty ?? false)
                 Text(_launchAppGalleryLog!),

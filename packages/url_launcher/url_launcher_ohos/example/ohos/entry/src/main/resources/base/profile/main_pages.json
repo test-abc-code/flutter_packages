@@ -1,6 +1,7 @@
 {
   "src": [
     "pages/Index",
-    "pages/LaunchInAppPage"
+    "pages/LaunchInAppPage",
+    "pages/WebViewPage"
   ]
 }

@@ -133,11 +133,160 @@ flutter pub get
 | enableDomStorage   | 当该值设置为true ，WebView启用DOM存储  | bool    | yes       | 
 | headers            | 在网页中打开Url时的请求头参数 | Map<String, String>   | yes       |
 
-## 4. 遗留问题
+## 4. WebView 使用指南
 
-## 5. 其他
+### 4.1 内置 WebView (inAppWebView) 配置
 
-## 6. 开源协议
+与 Android/iOS 不同，OHOS 平台的 WebView 需要开发者在自己的 Entry 模块中创建页面。使用内置 WebView 时，需要在 `headers` 参数中指定页面路径。
+
+#### 步骤 1: 创建 WebView 页面
+
+在 `entry/src/main/ets/pages/` 目录下创建 WebView 页面，例如 `WebViewPage.ets`：
+
+```typescript
+// entry/src/main/ets/pages/WebViewPage.ets
+import { emitter } from '@kit.BasicServicesKit';
+import { webview } from '@kit.ArkWeb';
+import router from '@ohos.router';
+
+@Entry
+@Component
+struct WebViewPage {
+  @State url: string = '';
+  controller: webview.WebviewController = new webview.WebviewController();
+
+  aboutToAppear() {
+    // 获取路由参数
+    let params = router.getParams() as Record<string, Object>;
+    if (params && params['url']) {
+      this.url = params['url'] as string;
+    }
+
+    // 订阅 closeWebView 事件
+    emitter.on('closeWebView', () => {
+      router.back();
+    });
+  }
+
+  aboutToDisappear() {
+    // 取消订阅事件
+    emitter.off('closeWebView');
+  }
+
+  build() {
+    Column() {
+      // 标题栏
+      Row() {
+        Button('返回')
+          .onClick(() => router.back())
+        Text('WebView')
+          .fontSize(18)
+          .fontWeight(FontWeight.Bold)
+      }
+      .width('100%')
+      .height(56)
+
+      // WebView
+      Web({ src: this.url, controller: this.controller })
+        .width('100%')
+        .layoutWeight(1)
+        .javaScriptAccess(true)
+        .domStorageAccess(true)
+    }
+    .width('100%')
+    .height('100%')
+  }
+}
+```
+
+#### 步骤 2: 在 main_pages.json 中声明页面
+
+编辑 `entry/src/main/resources/base/profile/main_pages.json`：
+
+```json
+{
+  "src": [
+    "pages/Index",
+    "pages/WebViewPage"
+  ]
+}
+```
+
+#### 步骤 3: 在 Dart 代码中使用
+
+```dart
+import 'package:url_launcher/url_launcher.dart';
+
+// 使用内置 WebView 打开网页
+Future<void> openInWebView(String url) async {
+  final Uri uri = Uri.parse(url);
+  
+  await launchUrl(
+    uri,
+    mode: LaunchMode.inAppWebView,
+    webViewConfiguration: WebViewConfiguration(
+      enableJavaScript: true,
+      enableDomStorage: true,
+      // 重要：必须指定 harmony_browser_page
+      headers: {
+        'harmony_browser_page': 'pages/WebViewPage',
+      },
+    ),
+  );
+}
+```
+
+### 4.2 关闭 WebView
+
+在 OHOS 平台，`closeWebView()` 通过 emitter 发送事件来关闭 WebView：
+
+```dart
+// Dart 端关闭 WebView
+await closeInAppWebView();
+```
+
+WebView 页面需要订阅该事件（如上面的示例所示）：
+
+```typescript
+// 在 WebViewPage.ets 中
+import { emitter } from '@kit.BasicServicesKit';
+
+aboutToAppear() {
+  emitter.on('closeWebView', () => {
+    router.back();
+  });
+}
+
+aboutToDisappear() {
+  emitter.off('closeWebView');
+}
+```
+
+### 4.3 完整示例
+
+查看 [示例工程](./example) 中的完整实现：
+- Dart 代码: `example/lib/main.dart`
+- WebView 页面: `example/ohos/entry/src/main/ets/pages/WebViewPage.ets`
+
+## 5. 应用商店跳转 (OHOS 特有)
+
+OHOS 平台支持跳转到华为应用市场 (AppGallery)：
+
+```dart
+// 打开指定应用的详情页
+const String url = 'store://appgallery.huawei.com/app/detail?id=APP_ID';
+await launchUrl(Uri.parse(url));
+
+// 打开应用市场首页
+const String storeUrl = 'store://appgallery.huawei.com';
+await launchUrl(Uri.parse(storeUrl));
+```
+
+## 6. 遗留问题
+
+## 7. 其他
+
+## 8. 开源协议
 
 本项目基于 [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/master/packages/url_launcher/url_launcher/LICENSE) ，请自由地享受和参与开源。
 
