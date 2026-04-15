@@ -88,7 +88,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickImages(source: SourceSpecification, options: ImageSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>) {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_ability", "image_picker plugin requires a foreground ability", null));
+      result.error(new FlutterError("no_activity", "image_picker plugin requires a foreground activity", null));
       return;
     }
 
@@ -111,13 +111,13 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickVideos(source: SourceSpecification, options: VideoSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>): void {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("no_activity", "image_picker plugin requires a foreground activity", null));
       return;
     }
 
     this.setCameraDevice(delegate, source);
     if (generalOptions.getAllowMultiple()) {
-      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("multi_video_not_supported", "Multi-video selection is not implemented", null));
     } else {
       switch (source.getType()) {
         case SourceType.GALLERY: {
@@ -134,7 +134,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickMedia(mediaSelectionOptions: MediaSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>): void {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("no_activity", "image_picker plugin requires a foreground activity", null));
       return;
     }
     delegate.chooseMediaFromGallery(mediaSelectionOptions, generalOptions, result);
@@ -143,7 +143,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   async retrieveLostResults(): Promise<CacheRetrievalResult | null> {
     let delegate = this.getImagePickerDelegate();
     if (delegate == null) {
-      throw new FlutterError("no_ability", "image_picker plugin requires a foreground ability", null);
+      throw new FlutterError("no_activity", "image_picker plugin requires a foreground activity", null);
     }
     return await delegate.retrieveLostImage().then((result) => {
       return result;
@@ -210,6 +210,7 @@ class AbilityState {
       this.delegate = delegate;
     }
 
+    let self = this;
     this.abilityLifecycleCallback = {
       onAbilityCreate(ability) {
         console.log('AbilityLifecycleCallback onAbilityCreate.');
@@ -228,12 +229,18 @@ class AbilityState {
       },
       onAbilityDestroy(ability) {
         console.log('AbilityLifecycleCallback onAbilityDestroy.');
+        if (self.delegate != null) {
+          self.delegate.saveStateBeforeResult();
+        }
       },
       onAbilityForeground(ability) {
         console.log('AbilityLifecycleCallback onAbilityForeground.');
       },
       onAbilityBackground(ability) {
         console.log('AbilityLifecycleCallback onAbilityBackground.');
+        if (self.delegate != null) {
+          self.delegate.saveStateBeforeResult();
+        }
       },
       onAbilityContinue(ability) {
         console.log('AbilityLifecycleCallback onAbilityContinue.');
