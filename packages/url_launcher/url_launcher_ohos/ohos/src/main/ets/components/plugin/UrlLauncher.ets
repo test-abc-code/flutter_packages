@@ -240,18 +240,31 @@ export class UrlLauncher implements UrlLauncherApi {
   }
 
   /**
-   * 跳转到应用商店详情页
+   * 跳转到应用商店
+   * 支持详情页和首页
    * 文档参考：https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-ability-kit#section42001122242
    * @param url
    * @returns
    */
   launchAppGallery(url: string): boolean {
     Log.d(TAG, 'launchAppGallery:' + url);
-    //url 格式示范 store://appgallery.huawei.com/app/detail?id=C5765880207855137621
-    let want: Want = {
-      'action': 'ohos.want.action.appdetail',
-      'uri': url,
-    };
+    
+    let want: Want;
+    // 判断是详情页还是首页
+    if (url.includes('/app/detail')) {
+      // 应用详情页 store://appgallery.huawei.com/app/detail?id=xxx
+      want = {
+        'action': 'ohos.want.action.appdetail',
+        'uri': url,
+      };
+    } else {
+      // 应用市场首页 store://appgallery.huawei.com
+      want = {
+        'action': 'ohos.want.action.main',
+        'uri': url,
+      };
+    }
+    
     try {
       this.context.startAbility(want)
     } catch (e) {
