@@ -7,7 +7,7 @@
   "main": "",
   "version": "1.0.0",
   "dependencies": {
-    "integration_test": "file:../har/integration_test.har",
-    "url_launcher_ohos": "file:../har/url_launcher_ohos.har"
+    "url_launcher_ohos": "file:../har/url_launcher_ohos.har",
+    "@ohos/flutter_ohos": "har/flutter.har"
   }
 }

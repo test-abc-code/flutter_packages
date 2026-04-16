@@ -87,10 +87,9 @@ export struct InAppBrowser {
       Row() {
         // 返回按钮
         Button() {
-          Image($r('app.media.icon'))
-            .width(24)
-            .height(24)
-            .fillColor('#ff576b95')
+          Text('←')
+            .fontSize(24)
+            .fontColor('#ff576b95')
         }
         .type(ButtonType.Circle)
         .backgroundColor(Color.Transparent)
@@ -173,26 +172,20 @@ export struct InAppBrowser {
         .onErrorReceive((event) => {
           Log.e(TAG, 'WebView error: ' + JSON.stringify(event));
           this.isLoading = false;
-          promptAction.showToast({ 
-            message: '页面加载失败: ' + (event?.error.getErrorInfo() ?? '未知错误') 
-          });
-        })
-        .onCommonDialog((event) => {
-          // 处理 JavaScript 弹窗
-          if (event) {
-            return true;
+          if (event && event.error) {
+            promptAction.showToast({ 
+              message: '页面加载失败: ' + event.error.getErrorInfo() 
+            });
           }
-          return false;
         })
 
       // 底部导航栏
       Row() {
         // 后退按钮
         Button() {
-          Image($r('app.media.icon'))
-            .width(24)
-            .height(24)
-            .fillColor(this.canGoBack ? '#ff576b95' : '#cccccc')
+          Text('←')
+            .fontSize(20)
+            .fontColor(this.canGoBack ? '#ff576b95' : '#cccccc')
         }
         .type(ButtonType.Circle)
         .backgroundColor(Color.Transparent)
@@ -207,10 +200,9 @@ export struct InAppBrowser {
 
         // 前进按钮
         Button() {
-          Image($r('app.media.icon'))
-            .width(24)
-            .height(24)
-            .fillColor(this.canGoForward ? '#ff576b95' : '#cccccc')
+          Text('→')
+            .fontSize(20)
+            .fontColor(this.canGoForward ? '#ff576b95' : '#cccccc')
         }
         .type(ButtonType.Circle)
         .backgroundColor(Color.Transparent)
@@ -225,10 +217,9 @@ export struct InAppBrowser {
 
         // 刷新按钮
         Button() {
-          Image($r('app.media.icon'))
-            .width(24)
-            .height(24)
-            .fillColor('#ff576b95')
+          Text('↻')
+            .fontSize(20)
+            .fontColor('#ff576b95')
         }
         .type(ButtonType.Circle)
         .backgroundColor(Color.Transparent)
@@ -240,10 +231,9 @@ export struct InAppBrowser {
 
         // 在浏览器中打开
         Button() {
-          Image($r('app.media.icon'))
-            .width(24)
-            .height(24)
-            .fillColor('#ff576b95')
+          Text('🌐')
+            .fontSize(20)
+            .fontColor('#ff576b95')
         }
         .type(ButtonType.Circle)
         .backgroundColor(Color.Transparent)

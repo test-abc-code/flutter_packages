@@ -13,6 +13,8 @@
     "@ohos/flutter_ohos": "file:./har/flutter.har"
   },
   "overrides": {
-    "@ohos/flutter_ohos": "file:./har/flutter.har"
+    "@ohos/flutter_ohos": "file:./har/flutter.har",
+    "url_launcher_ohos": "file:./har/url_launcher_ohos.har",
+    "@ohos/flutter_module": "file:./entry"
   }
 }
