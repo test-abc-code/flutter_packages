@@ -18,6 +18,11 @@ dependencies:
     path: ../
   local_auth_android: ^2.0.0
   local_auth_darwin: ^2.0.0
+  local_auth_ohos:
+    git:
+      url: "https://gitcode.com/openharmony-tpc/flutter_packages.git"
+      path: "packages/local_auth/local_auth_ohos"
+      ref: "br_local_auth-v3.0.1_ohos"
 
 dev_dependencies:
   build_runner: ^2.1.10
