@@ -470,8 +470,13 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     try {
       this.preferences = data_preferences.getPreferencesSync(binding.getApplicationContext(), { name: PREFERENCES_NAME });
       Log.i(TAG, "Succeeded in getting preferences.");
+      // Register async API only after preferences are initialized	 
+      setupSharedPreferencesAsyncApi(binding.getBinaryMessenger(), this.asyncApiImpl, '.data_store')
     } catch(err) {
       Log.w(TAG, "Failed to get preferences."+ JSON.stringify(err));
+      // Even if preferences initialization fails, we should still register the async API 
+      // so that it can properly return errors instead of hanging 
+      setupSharedPreferencesAsyncApi(binding.getBinaryMessenger(), this.asyncApiImpl, '.data_store');
     }
   }
 
