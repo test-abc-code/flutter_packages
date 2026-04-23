@@ -173,23 +173,23 @@ void main() {
 
     await controller.startVideoRecording();
     final int recordingStart = DateTime.now().millisecondsSinceEpoch;
-    sleep(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
 
     await controller.pauseVideoRecording();
     startPause = DateTime.now().millisecondsSinceEpoch;
-    sleep(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
     await controller.resumeVideoRecording();
     timePaused += DateTime.now().millisecondsSinceEpoch - startPause;
 
-    sleep(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
 
     await controller.pauseVideoRecording();
     startPause = DateTime.now().millisecondsSinceEpoch;
-    sleep(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
     await controller.resumeVideoRecording();
     timePaused += DateTime.now().millisecondsSinceEpoch - startPause;
 
-    sleep(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
 
     final XFile file = await controller.stopVideoRecording();
     final int recordingTime =
@@ -234,7 +234,7 @@ void main() {
       expect(
           (err as PlatformException).message,
           equals(
-              'Device does not support switching the camera while recording'));
+              'Camera switching is not supported while recording.'));
       failed = true;
     }
 

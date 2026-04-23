@@ -386,7 +386,7 @@ class OhosCamera extends CameraPlatform {
 
   @override
   Future<double> getMinExposureOffset(int cameraId) async {
-    final int? minExposureOffset = await _channel.invokeMethod<int>(
+    final num? minExposureOffset = await _channel.invokeMethod<num>(
       'getMinExposureOffset',
       <String, dynamic>{'cameraId': cameraId},
     );
@@ -396,7 +396,7 @@ class OhosCamera extends CameraPlatform {
 
   @override
   Future<double> getMaxExposureOffset(int cameraId) async {
-    final int? maxExposureOffset = await _channel.invokeMethod<int>(
+    final num? maxExposureOffset = await _channel.invokeMethod<num>(
       'getMaxExposureOffset',
       <String, dynamic>{'cameraId': cameraId},
     );
@@ -416,7 +416,7 @@ class OhosCamera extends CameraPlatform {
 
   @override
   Future<double> setExposureOffset(int cameraId, double offset) async {
-    final int? appliedOffset = await _channel.invokeMethod<int>(
+    final num? appliedOffset = await _channel.invokeMethod<num>(
       'setExposureOffset',
       <String, dynamic>{
         'cameraId': cameraId,
@@ -596,8 +596,8 @@ class OhosCamera extends CameraPlatform {
         final Map<String, Object?> arguments = _getArgumentDictionary(call);
         cameraEventStreamController.add(CameraInitializedEvent(
           cameraId,
-          (arguments['previewWidth']! as int).toDouble(),
-          (arguments['previewHeight']! as int).toDouble(),
+          (arguments['previewWidth']! as num).toDouble(),
+          (arguments['previewHeight']! as num).toDouble(),
           deserializeExposureMode(arguments['exposureMode']!.toString()),
           arguments['exposurePointSupported']! as bool,
           deserializeFocusMode(arguments['focusMode']!.toString()),
