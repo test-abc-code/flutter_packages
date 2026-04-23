@@ -1,0 +1,85 @@
+diff --git a/packages/webview_flutter/webview_flutter_ohos/ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets b/packages/webview_flutter/webview_flutter_ohos/ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets
+index 6333b5d66..63a56994d 100644
+--- a/packages/webview_flutter/webview_flutter_ohos/ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets
++++ b/packages/webview_flutter/webview_flutter_ohos/ohos/src/main/ets/io.flutter.plugins/webview_flutter/WebViewHostApiImpl.ets
+@@ -232,6 +232,7 @@ export class WebViewHostApiImpl extends WebViewHostApi {
+   async addJavaScriptChannel(instanceId: number, javaScriptChannelInstanceId: number): Promise<void> {
+     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
+     const javaScriptChannel: JavaScriptChannel = this.instanceManager.getInstance(javaScriptChannelInstanceId);
++    const channelName: string = javaScriptChannel.getJavaScriptChannelName();
+     await webView.waitControllerAttached();
+     try {
+       webView.getController().registerJavaScriptProxy(
+@@ -240,10 +241,11 @@ export class WebViewHostApiImpl extends WebViewHostApi {
+             javaScriptChannel.postMessage(message)
+           },
+         },
+-        javaScriptChannel.getJavaScriptChannelName(),
++        channelName,
+         ["postMessage"]
+       )
+       webView.getController().refresh()
++      webView.addJavaScriptChannelRef(channelName, javaScriptChannel);
+     } catch (err) {
+       Log.e(TAG, "addJavaScriptChannel err = " + err);
+     }
+@@ -252,7 +254,9 @@ export class WebViewHostApiImpl extends WebViewHostApi {
+   removeJavaScriptChannel(instanceId: number, javaScriptChannelInstanceId: number): void {
+     const webView: WebViewPlatformView = this.instanceManager.getInstance(instanceId);
+     const javaScriptChannel: JavaScriptChannel = this.instanceManager.getInstance(javaScriptChannelInstanceId);
+-    webView.getController().deleteJavaScriptRegister(javaScriptChannel.getJavaScriptChannelName());
++    const channelName: string = javaScriptChannel.getJavaScriptChannelName();
++    webView.getController().deleteJavaScriptRegister(channelName);
++    webView.removeJavaScriptChannelRef(channelName);
+   }
+ 
+   setDownloadListener(instanceId: number, listenerInstanceId: number) {
+@@ -308,6 +312,8 @@ export class WebViewPlatformView extends PlatformView {
+ 
+   isWebviewBinding: boolean = false;
+ 
++  private javaScriptChannels: Map<string, JavaScriptChannel> = new Map();
++
+   private webViewFlutterApi: WebViewFlutterApiImpl;
+ 
+   private visibleAreaEventEnable: boolean = true;
+@@ -444,6 +450,24 @@ export class WebViewPlatformView extends PlatformView {
+     Log.d(TAG, "onControllerAttached");
+     if (this.userAgentString) {
+       this.setCustomUserAgent(this.userAgentString);
++    }
++    // Re-register all JavaScript Channels with the new controller
++    this.javaScriptChannels.forEach((javaScriptChannel: JavaScriptChannel, channelName: string) => {
++      try {
++        this.controller.registerJavaScriptProxy(
++          {
++            postMessage: (message: string) => {
++              javaScriptChannel.postMessage(message)
++            },
++          },
++          channelName,
++          ["postMessage"]
++        );
++      } catch (err) {
++        Log.e(TAG, "re-register JavaScriptChannel '" + channelName + "' err = " + err);
++      }
++    });
++    if (this.userAgentString || this.javaScriptChannels.size > 0) {
+       this.controller.refresh();
+     }
+     this.controllerAttached = true;
+@@ -454,6 +478,14 @@ export class WebViewPlatformView extends PlatformView {
+     this.isWebviewBinding = false;
+   }
+ 
++  addJavaScriptChannelRef(channelName: string, javaScriptChannel: JavaScriptChannel) {
++    this.javaScriptChannels.set(channelName, javaScriptChannel);
++  }
++
++  removeJavaScriptChannelRef(channelName: string) {
++    this.javaScriptChannels.delete(channelName);
++  }
++
+   setOnDisposeCallback(callback: () => void) {
+     this.onDisposeCallback = callback;
+   }
