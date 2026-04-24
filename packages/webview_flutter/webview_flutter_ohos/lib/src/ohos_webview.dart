@@ -1065,7 +1065,7 @@ class WebChromeClient extends OhosObject {
     @visibleForTesting super.instanceManager,
   }) : super.detached() {
     OhosWebViewFlutterApis.instance.ensureSetUp();
-    api.createFromInstance(this);
+    _createFuture = api.createFromInstance(this);
   }
 
   /// Constructs a [WebChromeClient] without creating the associated TS
@@ -1090,9 +1090,19 @@ class WebChromeClient extends OhosObject {
     super.instanceManager,
   }) : super.detached();
 
+  /// Future that completes when the native instance is created.
+  Future<void>? _createFuture;
+
   /// Pigeon Host Api implementation for [WebChromeClient].
   @visibleForTesting
   static WebChromeClientHostApiImpl api = WebChromeClientHostApiImpl();
+
+  /// Ensures the native instance is created before calling methods that need it.
+  Future<void> _ensureCreated() async {
+    if (_createFuture != null) {
+      await _createFuture;
+    }
+  }
 
   /// Notify the host application that a file should be downloaded.
   final void Function(WebView webView, int progress)? onProgressChanged;
@@ -1173,7 +1183,8 @@ class WebChromeClient extends OhosObject {
   /// Defaults to false.
   Future<void> setSynchronousReturnValueForOnShowFileChooser(
     bool value,
-  ) {
+  ) async {
+    await _ensureCreated();
     if (value && onShowFileChooser == null) {
       throw StateError(
         'Setting this to true requires `onShowFileChooser` to be nonnull.',
@@ -1200,7 +1211,8 @@ class WebChromeClient extends OhosObject {
   /// Defaults to false.
   Future<void> setSynchronousReturnValueForOnConsoleMessage(
     bool value,
-  ) {
+  ) async {
+    await _ensureCreated();
     if (value && onConsoleMessage == null) {
       throw StateError(
         'Setting this to true requires `onConsoleMessage` to be nonnull.',
@@ -1227,7 +1239,8 @@ class WebChromeClient extends OhosObject {
   /// Defaults to false.
   Future<void> setSynchronousReturnValueForOnJsAlert(
     bool value,
-  ) {
+  ) async {
+    await _ensureCreated();
     if (value && onJsAlert == null) {
       throw StateError(
         'Setting this to true requires `onJsAlert` to be nonnull.',
@@ -1251,7 +1264,8 @@ class WebChromeClient extends OhosObject {
   /// Defaults to false.
   Future<void> setSynchronousReturnValueForOnJsConfirm(
     bool value,
-  ) {
+  ) async {
+    await _ensureCreated();
     if (value && onJsConfirm == null) {
       throw StateError(
         'Setting this to true requires `onJsConfirm` to be nonnull.',
@@ -1275,7 +1289,8 @@ class WebChromeClient extends OhosObject {
   /// Defaults to false.
   Future<void> setSynchronousReturnValueForOnJsPrompt(
     bool value,
-  ) {
+  ) async {
+    await _ensureCreated();
     if (value && onJsPrompt == null) {
       throw StateError(
         'Setting this to true requires `onJsPrompt` to be nonnull.',

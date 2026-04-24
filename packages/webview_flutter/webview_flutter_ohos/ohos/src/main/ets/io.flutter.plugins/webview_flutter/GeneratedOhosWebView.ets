@@ -203,7 +203,7 @@ class WebViewHostApiCodec extends StandardMessageCodec {
 
   readValueOfType(type: number, buffer: ByteBuffer): ESObject {
     switch (type) {
-      case 128:
+      case 134:
         return WebViewPoint.fromArray(this.readValue(buffer));
       default:
         return super.readValueOfType(type, buffer);
@@ -212,7 +212,7 @@ class WebViewHostApiCodec extends StandardMessageCodec {
 
   writeValue(stream: ByteBuffer, value: ESObject): ESObject {
     if (value instanceof WebViewPoint) {
-      stream.writeInt8(128);
+      stream.writeInt8(134);
       super.writeValue(stream, value.toArray());
     } else {
       super.writeValue(stream, value);
@@ -1252,7 +1252,7 @@ class WebChromeClientFlutterApiCodec extends StandardMessageCodec {
 
   readValueOfType(type: number, buffer: ByteBuffer): ESObject {
     switch (type) {
-      case 128:
+      case 135:
         return ConsoleMessage.fromArray(this.readValue(buffer));
       default:
         return super.readValueOfType(type, buffer);
@@ -1261,7 +1261,7 @@ class WebChromeClientFlutterApiCodec extends StandardMessageCodec {
 
   writeValue(stream: ByteBuffer, value: ESObject): ESObject {
     if (value instanceof ConsoleMessage) {
-      stream.writeInt8(128);
+      stream.writeInt8(135);
       super.writeValue(stream, value.toArray());
     } else {
       super.writeValue(stream, value);
@@ -1754,6 +1754,60 @@ interface WebResourceErrorDataBuilder {
   build: () => WebResourceErrorData;
 }
 
+interface WebResourceResponseDataBuilder {
+  statusCode: number;
+  setStatusCode: (setterArg: number) => WebResourceResponseDataBuilder;
+  build: () => WebResourceResponseData;
+}
+
+export class WebResourceResponseData {
+  private statusCode: number = 0;
+
+  private constructor() {
+  }
+
+  getStatusCode(): number {
+    return this.statusCode;
+  }
+
+  setStatusCode(setterArg: number) {
+    if (setterArg == null) {
+      throw new Error("Nonnull field \"statusCode\" is null.")
+    }
+    this.statusCode = setterArg;
+  }
+
+  public static Builder(): WebResourceResponseDataBuilder {
+    const builder: WebResourceResponseDataBuilder = {
+      statusCode: 0,
+      setStatusCode(setterArg: number): WebResourceResponseDataBuilder {
+        builder.statusCode = setterArg;
+        return builder;
+      },
+      build(): WebResourceResponseData {
+        const pigeonReturn = new WebResourceResponseData();
+        pigeonReturn.setStatusCode(builder.statusCode);
+        return pigeonReturn;
+      }
+    }
+
+    return builder;
+  }
+
+  toArray(): Array<ESObject> {
+    const toArrayResult: Array<ESObject> = new Array<ESObject>();
+    toArrayResult.push(this.statusCode);
+    return toArrayResult;
+  }
+
+  static fromArray(list: Array<ESObject>): WebResourceResponseData {
+    const pigeonResult = new WebResourceResponseData();
+    const statusCode: number = list[0];
+    pigeonResult.setStatusCode(statusCode);
+    return pigeonResult;
+  }
+}
+
 export class WebResourceErrorData {
   private errorCode: number = 0;
 
@@ -2007,21 +2061,26 @@ class WebViewClientFlutterApiCodec extends StandardMessageCodec {
 
   readValueOfType(type: number, buffer: ByteBuffer): ESObject {
     switch (type) {
-      case 128:
-        return WebResourceErrorData.fromArray(this.readValue(buffer));
-      case 129:
+      case 131:
         return WebResourceRequestData.fromArray(this.readValue(buffer));
+      case 132:
+        return WebResourceResponseData.fromArray(this.readValue(buffer));
+      case 133:
+        return WebResourceErrorData.fromArray(this.readValue(buffer));
       default:
         return super.readValueOfType(type, buffer);
     }
   }
 
   writeValue(stream: ByteBuffer, value: ESObject): ESObject {
-    if (value instanceof WebResourceErrorData) {
-      stream.writeInt8(128);
+    if (value instanceof WebResourceRequestData) {
+      stream.writeInt8(131);
       super.writeValue(stream, value.toArray());
-    } else if (value instanceof WebResourceRequestData) {
-      stream.writeInt8(129);
+    } else if (value instanceof WebResourceResponseData) {
+      stream.writeInt8(132);
+      super.writeValue(stream, value.toArray());
+    } else if (value instanceof WebResourceErrorData) {
+      stream.writeInt8(133);
       super.writeValue(stream, value.toArray());
     } else {
       super.writeValue(stream, value);
@@ -2131,7 +2190,7 @@ export abstract class WebViewClientFlutterApi {
     instanceIdArg: number,
     webViewInstanceIdArg: number,
     requestArg: WebResourceRequestData,
-    errorArg: WebResourceErrorData,
+    responseArg: WebResourceResponseData,
     callback: Reply<void>
   ): void {
     const channel: BasicMessageChannel<ESObject> = new BasicMessageChannel<ESObject>(
@@ -2140,7 +2199,7 @@ export abstract class WebViewClientFlutterApi {
       WebViewClientFlutterApi.getCodec()
     );
     channel.send(
-      [instanceIdArg, webViewInstanceIdArg, requestArg, errorArg],
+      [instanceIdArg, webViewInstanceIdArg, requestArg, responseArg],
       (channelReply: ESObject) => callback.reply(null)
     );
   }

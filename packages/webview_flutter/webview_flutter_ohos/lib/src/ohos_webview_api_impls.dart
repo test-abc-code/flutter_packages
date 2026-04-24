@@ -378,7 +378,6 @@ class WebViewHostApiImpl extends WebViewHostApi {
       client != null ? instanceManager.getIdentifier(client) : null,
     );
   }
-
 }
 
 /// Flutter API implementation for [WebView].
@@ -623,14 +622,14 @@ class JavaScriptChannelFlutterApiImpl extends JavaScriptChannelFlutterApi {
   final InstanceManager instanceManager;
 
   @override
-  void postMessage(int instanceId, String message) {
+  void postMessage(int instanceId, Object? message) {
     final JavaScriptChannel? instance = instanceManager
         .getInstanceWithWeakReference(instanceId) as JavaScriptChannel?;
     assert(
       instance != null,
       'InstanceManager does not contain a JavaScriptChannel with instanceId: $instanceId',
     );
-    instance!.postMessage(message);
+    instance!.postMessage(message?.toString() ?? '');
   }
 }
 
@@ -769,6 +768,27 @@ class WebViewClientFlutterApiImpl extends WebViewClientFlutterApi {
         _toWebResourceError(error),
       );
     }
+  }
+
+  @override
+  void onReceivedHttpError(
+    int instanceId,
+    int webViewInstanceId,
+    WebResourceRequestData request,
+    WebResourceResponseData response,
+  ) {
+    final WebViewClient? instance = instanceManager
+        .getInstanceWithWeakReference(instanceId) as WebViewClient?;
+    final WebView? webViewInstance = instanceManager
+        .getInstanceWithWeakReference(webViewInstanceId) as WebView?;
+    assert(
+      instance != null,
+      'InstanceManager does not contain a WebViewClient with instanceId: $instanceId',
+    );
+    assert(
+      webViewInstance != null,
+      'InstanceManager does not contain a WebView with instanceId: $webViewInstanceId',
+    );
   }
 
   @override
@@ -1030,7 +1050,7 @@ class WebChromeClientFlutterApiImpl extends WebChromeClientFlutterApi {
   }
 
   @override
-  Future<List<String?>> onShowFileChooser(
+  Future<List<String>> onShowFileChooser(
     int instanceId,
     int webViewInstanceId,
     int paramsInstanceId,

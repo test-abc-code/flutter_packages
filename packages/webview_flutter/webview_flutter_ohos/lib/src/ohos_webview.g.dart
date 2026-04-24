@@ -104,6 +104,27 @@ class WebResourceRequestData {
   }
 }
 
+class WebResourceResponseData {
+  WebResourceResponseData({
+    required this.statusCode,
+  });
+
+  int statusCode;
+
+  Object encode() {
+    return <Object?>[
+      statusCode,
+    ];
+  }
+
+  static WebResourceResponseData decode(Object result) {
+    result as List<Object?>;
+    return WebResourceResponseData(
+      statusCode: result[0]! as int,
+    );
+  }
+}
+
 class WebResourceErrorData {
   WebResourceErrorData({
     required this.errorCode,
@@ -186,10 +207,19 @@ class ConsoleMessage {
 
   static ConsoleMessage decode(Object result) {
     result as List<Object?>;
+    final levelValue = result[2];
+    ConsoleMessageLevel level;
+    if (levelValue is int) {
+      level = ConsoleMessageLevel.values[levelValue];
+    } else if (levelValue is ConsoleMessageLevel) {
+      level = levelValue;
+    } else {
+      level = ConsoleMessageLevel.unknown;
+    }
     return ConsoleMessage(
       lineNumber: result[0]! as int,
       message: result[1]! as String,
-      level: ConsoleMessageLevel.values[result[2]! as int],
+      level: level,
       sourceId: result[3]! as String,
     );
   }
@@ -436,7 +466,7 @@ class _WebViewHostApiCodec extends StandardMessageCodec {
   @override
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
-      case 128:
+      case 134:
         return WebViewPoint.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
@@ -1542,7 +1572,8 @@ class WebSettingsHostApi {
     }
   }
 
-  Future<void> setAllowFullScreenRotate(int arg_instanceId, bool arg_enabled) async {
+  Future<void> setAllowFullScreenRotate(
+      int arg_instanceId, bool arg_enabled) async {
     final BasicMessageChannel<Object?> channel = BasicMessageChannel<Object?>(
         'dev.flutter.pigeon.webview_flutter_ohos.WebSettingsHostApi.setAllowFullScreenRotate',
         codec,
@@ -1622,10 +1653,8 @@ abstract class JavaScriptChannelFlutterApi {
           final int? arg_instanceId = (args[0] as int?);
           assert(arg_instanceId != null,
               'Argument for dev.flutter.pigeon.webview_flutter_ohos.JavaScriptChannelFlutterApi.postMessage was null, expected non-null int.');
-          final String? arg_message = (args[1] as String?);
-          assert(arg_message != null,
-              'Argument for dev.flutter.pigeon.webview_flutter_ohos.JavaScriptChannelFlutterApi.postMessage was null, expected non-null String.');
-          api.postMessage(arg_instanceId!, arg_message!);
+          final String arg_message = args[1]?.toString() ?? '';
+          api.postMessage(arg_instanceId!, arg_message);
           return;
         });
       }
@@ -1696,11 +1725,14 @@ class _WebViewClientFlutterApiCodec extends StandardMessageCodec {
 
   @override
   void writeValue(WriteBuffer buffer, Object? value) {
-    if (value is WebResourceErrorData) {
-      buffer.putUint8(128);
+    if (value is WebResourceRequestData) {
+      buffer.putUint8(131);
       writeValue(buffer, value.encode());
-    } else if (value is WebResourceRequestData) {
-      buffer.putUint8(129);
+    } else if (value is WebResourceResponseData) {
+      buffer.putUint8(132);
+      writeValue(buffer, value.encode());
+    } else if (value is WebResourceErrorData) {
+      buffer.putUint8(133);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -1710,10 +1742,12 @@ class _WebViewClientFlutterApiCodec extends StandardMessageCodec {
   @override
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
-      case 128:
-        return WebResourceErrorData.decode(readValue(buffer)!);
-      case 129:
+      case 131:
         return WebResourceRequestData.decode(readValue(buffer)!);
+      case 132:
+        return WebResourceResponseData.decode(readValue(buffer)!);
+      case 133:
+        return WebResourceErrorData.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }
@@ -1740,6 +1774,9 @@ abstract class WebViewClientFlutterApi {
 
   void doUpdateVisitedHistory(
       int instanceId, int webViewInstanceId, String url, bool isReload);
+
+  void onReceivedHttpError(int instanceId, int webViewInstanceId,
+      WebResourceRequestData request, WebResourceResponseData response);
 
   void onReceivedHttpAuthRequest(int instanceId, int webViewInstanceId,
       int httpAuthHandlerInstanceId, String host, String realm);
@@ -1943,6 +1980,38 @@ abstract class WebViewClientFlutterApi {
               'Argument for dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.doUpdateVisitedHistory was null, expected non-null bool.');
           api.doUpdateVisitedHistory(
               arg_instanceId!, arg_webViewInstanceId!, arg_url!, arg_isReload!);
+          return;
+        });
+      }
+    }
+    {
+      final BasicMessageChannel<Object?> channel = BasicMessageChannel<Object?>(
+          'dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError',
+          codec,
+          binaryMessenger: binaryMessenger);
+      if (api == null) {
+        channel.setMessageHandler(null);
+      } else {
+        channel.setMessageHandler((Object? message) async {
+          assert(message != null,
+              'Argument for dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError was null.');
+          final List<Object?> args = (message as List<Object?>?)!;
+          final int? arg_instanceId = (args[0] as int?);
+          assert(arg_instanceId != null,
+              'Argument for dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError was null, expected non-null int.');
+          final int? arg_webViewInstanceId = (args[1] as int?);
+          assert(arg_webViewInstanceId != null,
+              'Argument for dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError was null, expected non-null int.');
+          final WebResourceRequestData? arg_request =
+              (args[2] as WebResourceRequestData?);
+          assert(arg_request != null,
+              'Argument for dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError was null, expected non-null WebResourceRequestData.');
+          final WebResourceResponseData? arg_response =
+              (args[3] as WebResourceResponseData?);
+          assert(arg_response != null,
+              'Argument for dev.flutter.pigeon.webview_flutter_ohos.WebViewClientFlutterApi.onReceivedHttpError was null, expected non-null WebResourceResponseData.');
+          api.onReceivedHttpError(arg_instanceId!, arg_webViewInstanceId!,
+              arg_request!, arg_response!);
           return;
         });
       }
@@ -2290,7 +2359,7 @@ class _WebChromeClientFlutterApiCodec extends StandardMessageCodec {
   @override
   void writeValue(WriteBuffer buffer, Object? value) {
     if (value is ConsoleMessage) {
-      buffer.putUint8(128);
+      buffer.putUint8(135);
       writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
@@ -2300,7 +2369,7 @@ class _WebChromeClientFlutterApiCodec extends StandardMessageCodec {
   @override
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
-      case 128:
+      case 135:
         return ConsoleMessage.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);

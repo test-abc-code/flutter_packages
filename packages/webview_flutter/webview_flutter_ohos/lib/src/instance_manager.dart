@@ -194,4 +194,15 @@ class InstanceManager {
     } while (containsIdentifier(identifier));
     return identifier;
   }
+
+  /// Clears all stored instances and resets the identifier counter.
+  void clear() {
+    for (final int identifier in _strongInstances.keys.toList()) {
+      _strongInstances.remove(identifier);
+    }
+    for (final int identifier in _weakInstances.keys.toList()) {
+      _weakInstances.remove(identifier);
+    }
+    _nextIdentifier = 0;
+  }
 }

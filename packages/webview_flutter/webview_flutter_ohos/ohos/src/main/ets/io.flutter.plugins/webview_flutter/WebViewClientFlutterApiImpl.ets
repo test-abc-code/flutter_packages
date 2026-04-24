@@ -9,6 +9,7 @@ import {
   Reply,
   WebResourceErrorData,
   WebResourceRequestData,
+  WebResourceResponseData,
   WebViewClientFlutterApi,
   WebViewFlutterApi,
   HttpAuthHandler,
@@ -40,6 +41,15 @@ export class WebViewClientFlutterApiImpl extends WebViewClientFlutterApi {
     return WebResourceErrorData.Builder()
       .setErrorCode(resource.getErrorCode())
       .setDescription(resource.getErrorInfo())
+      .build();
+  }
+
+  static createWebResourceResponseData(response: WebResourceResponse): WebResourceResponseData {
+    if (!response) {
+      return WebResourceResponseData.Builder().setStatusCode(-1).build();
+    }
+    return WebResourceResponseData.Builder()
+      .setStatusCode(response.getResponseCode())
       .build();
   }
 
@@ -126,7 +136,7 @@ export class WebViewClientFlutterApiImpl extends WebViewClientFlutterApi {
       this.getIdentifierForClient(webViewClient),
       webViewIdentifier,
       WebViewClientFlutterApiImpl.createWebResourceRequestData(request),
-      WebViewClientFlutterApiImpl.createWebResourceErrorData(response),
+      WebViewClientFlutterApiImpl.createWebResourceResponseData(response),
       callback
     )
   }
