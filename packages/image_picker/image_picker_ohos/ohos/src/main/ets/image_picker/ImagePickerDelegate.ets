@@ -17,7 +17,8 @@ import {
   VideoSelectionOptions,
   Result,
   CacheRetrievalResult,
-  CacheRetrievalResultBuilder,
+  CacheRetrievalType,
+  CacheRetrievalError,
   MediaSelectionOptions,
   GeneralOptions
 } from './Messages'
@@ -88,20 +89,18 @@ export default class ImagePickerDelegate {
   }
 
   async retrieveLostImage(): Promise<CacheRetrievalResult | null> {
-    // let cacheMap: HashMap<string, ESObject|null> = await this.cache.getCacheMap().then(map=> {
-    //   return map;
-    // });
     let cacheMap: HashMap<string, ESObject | null> = await this.cache.getCacheMap()
     if (cacheMap.isEmpty()) {
       return null;
     }
-    let result = new CacheRetrievalResultBuilder(null, null, null, null);
+    let result = new CacheRetrievalResult();
     let type: ESObject = cacheMap.get(ImagePickerCache.MAP_KEY_TYPE);
-    if (type != null && result.setType) {
-      result.setType(type);
+    if (type != null) {
+      result.setType(type as CacheRetrievalType);
     }
-    if (result.setError) {
-      result.setError(cacheMap.get(ImagePickerCache.MAP_KEY_ERROR));
+    let error: ESObject = cacheMap.get(ImagePickerCache.MAP_KEY_ERROR);
+    if (error != null) {
+      result.setError(error as CacheRetrievalError);
     }
 
     let pathList: ArrayList<string> = cacheMap.get(ImagePickerCache.MAP_KEY_PATH_LIST) as ArrayList<string>;
@@ -119,13 +118,10 @@ export default class ImagePickerDelegate {
           })
         );
       }
-      if (result.setPaths) {
-        result.setPaths(newPathList);
-      }
-
+      result.setPaths(newPathList);
     }
     this.cache.clear();
-    return result.build ? result.build() : null;
+    return result;
   }
 
   chooseMedia(maxMultiple: number, handleType: string, type?: photoAccessHelper.PhotoViewMIMETypes) {
@@ -189,7 +185,6 @@ export default class ImagePickerDelegate {
           path = await this.getResizedImagePath(path, this.pendingCallState.imageOptions);
         }
         let realPath = FileUtils.getPathFromUri(this.context, path);
-        Log.i(ImagePickerDelegate.TAG, "getPathFromUri : " + realPath);
         pathList.add(realPath);
       }
     } else {
@@ -237,7 +232,6 @@ export default class ImagePickerDelegate {
       return;
     }
 
-    Log.i(ImagePickerDelegate.TAG, "launchTakeVideoWithCameraWant duration: " + options.getMaxDurationSeconds());
     this.launchTakeVideoWithCameraWant(options.getMaxDurationSeconds());
   }
 
@@ -273,7 +267,6 @@ export default class ImagePickerDelegate {
 
   // 选择单个图片
   chooseImageFromGallery(options: ImageSelectionOptions, usePhotoPicker: boolean, result: Result<ArrayList<string>>) {
-    Log.i(ImagePickerDelegate.TAG, "chooseImageFromGallery enter");
     if (!this.setPendingOptionsAndResult(options, null, result)) {
       this.finishWithAlreadyActiveError(result);
       return;
@@ -327,9 +320,7 @@ export default class ImagePickerDelegate {
   setPendingOptionsAndResult(imageOptions: ImageSelectionOptions | null, videoOptions: VideoSelectionOptions | null,
     result: Result<ArrayList<string>>): boolean {
     if (this.pendingCallState !== null && this.pendingCallState !== undefined) {
-      Log.i(ImagePickerDelegate.TAG, "There is already an open gallery, use it directly to select images");
     } else {
-      Log.i(ImagePickerDelegate.TAG, "Prepare to awaken a new one");
       this.pendingCallState = new PendingCallState(imageOptions, videoOptions, result);
     }
     this.cache.clear();
@@ -353,7 +344,6 @@ export default class ImagePickerDelegate {
   }
 
   async handleImageResult(path: string, shouldDeleteOriginalIfScaled: boolean): Promise<void> {
-    Log.i(ImagePickerDelegate.TAG, 'handleImageResult enter');
     let localImageOptions: ImageSelectionOptions | null = null;
     if (this.pendingCallState != null) {
       localImageOptions = this.pendingCallState.imageOptions;
@@ -370,33 +360,11 @@ export default class ImagePickerDelegate {
     }
   }
 
-  async handleMediaResult(paths: Array<string>) {
-    let localImageOptions: ImageSelectionOptions | null = null;
-    if (this.pendingCallState !== null) {
-      localImageOptions = this.pendingCallState.imageOptions;
-    }
-
-    if (localImageOptions !== null) {
-      for (let i: number = 0; i < paths.length; i++) {
-        let path = paths[i];
-        Log.i("yjm 0801 path" + i, ":" + path);
-        let finalImagePath = await this.getResizedImagePath(path, localImageOptions).then((path) => {
-          return path;
-        });
-        if (finalImagePath !== null && finalImagePath === path) {
-          fs.unlink(path);
-        }
-        this.finishWithSuccess(finalImagePath);
-      }
-    }
-  }
-
   handleVideoResult(path: string | null, shouldDeleteOriginalIfScaled: boolean): void {
     this.finishWithSuccess(path);
   }
 
   finishWithSuccess(path: string | null): void {
-    Log.i(ImagePickerDelegate.TAG, path);
     let pathList: ArrayList<string> = new ArrayList();
     if (path !== null) {
       pathList.add(path)
