@@ -27,7 +27,7 @@ export default class FileUtils {
     }
     const uuid = util.generateRandomUUID();
     if (!context) {
-      return
+      return null;
     }
     {
       const targetDirectoryPath = context.cacheDir + "/" + uuid;

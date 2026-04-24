@@ -370,7 +370,7 @@ export default class ImagePickerDelegate {
     }
   }
 
-  async handleMediaResult(paths: Array<string>) {
+  async handleMediaResult(paths: Array<string>, shouldDeleteOriginalIfScaled: boolean = false) {
     let localImageOptions: ImageSelectionOptions | null = null;
     if (this.pendingCallState !== null) {
       localImageOptions = this.pendingCallState.imageOptions;
@@ -383,7 +383,7 @@ export default class ImagePickerDelegate {
         let finalImagePath = await this.getResizedImagePath(path, localImageOptions).then((path) => {
           return path;
         });
-        if (finalImagePath !== null && finalImagePath === path) {
+        if (finalImagePath !== null && finalImagePath !== path && shouldDeleteOriginalIfScaled) {
           fs.unlink(path);
         }
         this.finishWithSuccess(finalImagePath);

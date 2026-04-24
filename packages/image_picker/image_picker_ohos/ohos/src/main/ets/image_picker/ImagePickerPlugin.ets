@@ -88,7 +88,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickImages(source: SourceSpecification, options: ImageSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>) {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_ability", "image_picker plugin requires a foreground ability", null));
+      result.error(new FlutterError("no_activity", "image_picker plugin requires a foreground ability", null));
       return;
     }
 
@@ -111,7 +111,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickVideos(source: SourceSpecification, options: VideoSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>): void {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("no_activity", "image_pickerplugin requires a foreground ability", null));
       return;
     }
 
@@ -135,7 +135,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickMedia(mediaSelectionOptions: MediaSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>): void {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("no_activity", "image_pickerplugin requires a foreground ability", null));
       return;
     }
     delegate.chooseMediaFromGallery(mediaSelectionOptions, generalOptions, result);
@@ -144,7 +144,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   async retrieveLostResults(): Promise<CacheRetrievalResult | null> {
     let delegate = this.getImagePickerDelegate();
     if (delegate == null) {
-      throw new FlutterError("no_ability", "image_picker plugin requires a foreground ability", null);
+      throw new FlutterError("no_activity", "image_picker plugin requires a foreground ability", null);
     }
     return await delegate.retrieveLostImage().then((result) => {
       return result;
