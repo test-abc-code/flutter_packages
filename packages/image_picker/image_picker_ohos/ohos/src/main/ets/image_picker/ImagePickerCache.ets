@@ -45,13 +45,11 @@ export default class ImagePickerCache {
 
   constructor(context: common.Context) {
     this.context = context;
-    data_preferences.getPreferences(this.context, ImagePickerCache.SHARED_PREFERENCES_NAME)
-      .then((preferences) => {
-        this.preferences = preferences;
-      })
-      .catch(() => {
-        Log.e(TAG, "getPreferences failed");
-      });
+    try {
+      this.preferences = data_preferences.getPreferencesSync(this.context, { name: ImagePickerCache.SHARED_PREFERENCES_NAME });
+    } catch (err) {
+      Log.e(TAG, "getPreferencesSync failed: " + JSON.stringify(err));
+    }
   }
 
   saveType(type: CacheType): void {
@@ -69,7 +67,7 @@ export default class ImagePickerCache {
 
   private setType(type: string): void {
     try {
-      this.setPreferenceData(ImagePickerCache.SHARED_PREFERENCES_NAME, type);
+      this.setPreferenceData(ImagePickerCache.SHARED_PREFERENCE_TYPE_KEY, type);
     } catch (err) {
       Log.e(TAG, "setType failed");
     }
@@ -79,15 +77,12 @@ export default class ImagePickerCache {
     if (this.preferences == null) {
       return;
     }
-    this.preferences.put(key, data)
-      .then(() => {
-        this.preferences.flush().catch(() => {
-          Log.e(TAG, "preferences flush failed");
-        });
-      })
-      .catch(() => {
-        Log.e(TAG, "preferences put failed");
-      });
+    try {
+      this.preferences.putSync(key, data);
+      this.preferences.flushSync();
+    } catch (err) {
+      Log.e(TAG, "preferences put/flush failed: " + JSON.stringify(err));
+    }
   }
 
   private async getPreferenceData(key: string, defValue: data_preferences.ValueType | null): Promise<data_preferences.ValueType | null> {
@@ -270,11 +265,14 @@ export default class ImagePickerCache {
           });
         resultMap.set(ImagePickerCache.MAP_KEY_MAX_HEIGHT, maxHeightValue);
       }
-      await this.getPreferenceData(ImagePickerCache.SHARED_PREFERENCE_IMAGE_QUALITY_KEY, 100)
-        .then((data) => {
-          return data;
-        });
-      resultMap.set(ImagePickerCache.MAP_KEY_IMAGE_QUALITY, ImagePickerCache);
+    }
+
+    let imageQualityValue = await this.getPreferenceData(ImagePickerCache.SHARED_PREFERENCE_IMAGE_QUALITY_KEY, 100)
+      .then((data) => {
+        return data;
+      });
+    if (hasData) {
+      resultMap.set(ImagePickerCache.MAP_KEY_IMAGE_QUALITY, imageQualityValue);
     }
 
     return resultMap;
