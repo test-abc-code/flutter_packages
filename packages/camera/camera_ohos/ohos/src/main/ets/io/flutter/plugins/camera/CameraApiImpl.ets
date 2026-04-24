@@ -162,55 +162,90 @@ export class CameraApiImpl extends CameraApi {
     }
   }
   // Fix method signature to match CameraApi interface
+  // Pigeon host API 签名为同步 void，无法通过 Result 直接回传错误，
+  // 因此底层 error/notImplemented/异常统一通过 DartMessenger.sendCameraErrorEvent
+  // 上报给 Dart 端的 onCameraError 流，避免错误被静默吞掉。
   pausePreview(): void {
+    if (this.camera == null) {
+      Log.e(TAG, 'pausePreview: camera is null');
+      return;
+    }
+    const cameraRef: Camera = this.camera;
     try {
       const methodResult: CameraMethodResult = {
         success: (value: Any) => {
-          console.log('pausePreview success');
+          Log.i(TAG, 'pausePreview success');
         },
         error: (errorCode: string, errorMessage: string, errorDetails: Any) => {
-          console.error(`pausePreview error: ${errorCode}: ${errorMessage}`);
+          Log.e(TAG, `pausePreview error: ${errorCode}: ${errorMessage}`);
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            `PAUSE_PREVIEW_ERROR: ${errorCode}: ${errorMessage}`);
         },
         notImplemented: () => {
-          console.error('pausePreview not implemented');
+          Log.e(TAG, 'pausePreview not implemented');
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            'PAUSE_PREVIEW_ERROR: not implemented');
         }
       };
-      this.camera!.pausePreview(methodResult);
+      cameraRef.pausePreview(methodResult);
     } catch (error) {
-      console.error('PAUSE_PREVIEW_ERROR: Failed to pause preview');
+      const message: string = (error as Error).message ?? String(error);
+      Log.e(TAG, 'PAUSE_PREVIEW_ERROR: ' + message);
+      try {
+        cameraRef.dartMessenger.sendCameraErrorEvent('PAUSE_PREVIEW_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'pausePreview: failed to send error event - ' + sendErr);
+      }
     }
   }
 
   // Fix method signature to match CameraApi interface
   resumePreview(): void {
+    if (this.camera == null) {
+      Log.e(TAG, 'resumePreview: camera is null');
+      return;
+    }
+    const cameraRef: Camera = this.camera;
     try {
       const methodResult: CameraMethodResult = {
         success: (value: Any) => {
-          console.log('resumePreview success');
+          Log.i(TAG, 'resumePreview success');
         },
         error: (errorCode: string, errorMessage: string, errorDetails: Any) => {
-          console.error(`resumePreview error: ${errorCode}: ${errorMessage}`);
+          Log.e(TAG, `resumePreview error: ${errorCode}: ${errorMessage}`);
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            `RESUME_PREVIEW_ERROR: ${errorCode}: ${errorMessage}`);
         },
         notImplemented: () => {
-          console.error('resumePreview not implemented');
+          Log.e(TAG, 'resumePreview not implemented');
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            'RESUME_PREVIEW_ERROR: not implemented');
         }
       };
-      this.camera!.resumePreview(methodResult);
+      cameraRef.resumePreview(methodResult);
     } catch (error) {
-      console.error('RESUME_PREVIEW_ERROR: Failed to resume preview');
+      const message: string = (error as Error).message ?? String(error);
+      Log.e(TAG, 'RESUME_PREVIEW_ERROR: ' + message);
+      try {
+        cameraRef.dartMessenger.sendCameraErrorEvent('RESUME_PREVIEW_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'resumePreview: failed to send error event - ' + sendErr);
+      }
     }
   }
   // resumePreview(): void {
   //   throw new Error('Method not implemented.');
   // }
+  // 与 Android/iOS 保持一致，直接返回原始浮点变焦能力，不再做 Math.floor 截断，
+  // 避免设备真实最大变焦（如 5.5x）被强制下取整为 5.0 而限制 UI 滑块上限。
   getMaxZoomLevel(): number {
     try {
       if (this.camera == null) {
         return 1.0;
       }
-      return Math.floor(this.camera!.getMaxZoomLevel());
+      return this.camera!.getMaxZoomLevel();
     } catch (error) {
-      console.error('getMaxZoomLevel error:', error);
+      Log.e(TAG, 'getMaxZoomLevel error: ' + ((error as Error).message ?? String(error)));
       return 1.0;
     }
   }
@@ -220,9 +255,9 @@ export class CameraApiImpl extends CameraApi {
       if (this.camera == null) {
         return 1.0;
       }
-      return Math.floor(this.camera!.getMinZoomLevel());
+      return this.camera!.getMinZoomLevel();
     } catch (error) {
-      console.error('getMinZoomLevel error:', error);
+      Log.e(TAG, 'getMinZoomLevel error: ' + ((error as Error).message ?? String(error)));
       return 1.0;
     }
   }
@@ -246,30 +281,46 @@ export class CameraApiImpl extends CameraApi {
     }
   }
 
-  async setDescriptionWhileRecording(description: string): Promise<void> {
-    return new Promise<void>((resolve, reject) => {
+  // Pigeon host API 签名为同步 Promise<void>，但 Pigeon 框架在 Messages.ets 的
+  // dispatch 中不会 await 该 Promise，reject 出来的错误会以
+  // "Unhandled promise rejection" 丢失。改为同步实现并通过
+  // DartMessenger.sendCameraErrorEvent 把错误上报给 Dart onCameraError 流。
+  setDescriptionWhileRecording(description: string): Promise<void> {
+    if (this.camera == null) {
+      Log.e(TAG, 'setDescriptionWhileRecording: camera is null');
+      return Promise.resolve();
+    }
+    const cameraRef: Camera = this.camera;
+    try {
+      const methodResult: CameraMethodResult = {
+        success: (value: Any) => {
+          Log.i(TAG, 'setDescriptionWhileRecording success');
+        },
+        error: (errorCode: string, errorMessage: string, errorDetails: Any) => {
+          Log.e(TAG, `setDescriptionWhileRecording error: ${errorCode}: ${errorMessage}`);
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            `DESCRIPTION_WHILE_RECORDING_ERROR: ${errorCode}: ${errorMessage}`);
+        },
+        notImplemented: () => {
+          Log.e(TAG, 'setDescriptionWhileRecording not implemented');
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            'DESCRIPTION_WHILE_RECORDING_ERROR: not implemented');
+        }
+      };
+      const cameraProperties: CameraProperties =
+        new CameraPropertiesImpl(description, CameraUtils.getCameraManager(this.context));
+      cameraRef.setDescriptionWhileRecording(methodResult, cameraProperties);
+    } catch (error) {
+      const message: string = (error as Error).message ?? String(error);
+      Log.e(TAG, 'DESCRIPTION_WHILE_RECORDING_ERROR: ' + message);
       try {
-        const methodResult: CameraMethodResult = {
-          success: (value: Any) => {
-            console.log('setDescriptionWhileRecording success');
-            resolve();
-          },
-          error: (errorCode: string, errorMessage: string, errorDetails: Any) => {
-            console.error(`setDescriptionWhileRecording error: ${errorCode}: ${errorMessage}`);
-            reject(new Error(`${errorMessage}`));
-          },
-          notImplemented: () => {
-            console.error('setDescriptionWhileRecording not implemented');
-            reject(new Error('setDescriptionWhileRecording not implemented'));
-          }
-        };
-        const cameraProperties: CameraProperties = new CameraPropertiesImpl(description, CameraUtils.getCameraManager(this.context));
-        this.camera?.setDescriptionWhileRecording(methodResult, cameraProperties);
-      } catch (error) {
-        console.error('DESCRIPTION_ERROR: Failed to set description while recording');
-        reject(error);
+        cameraRef.dartMessenger.sendCameraErrorEvent(
+          'DESCRIPTION_WHILE_RECORDING_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'setDescriptionWhileRecording: failed to send error event - ' + sendErr);
       }
-    });
+    }
+    return Promise.resolve();
   }
   private methodChannel: MethodChannel;
   private binaryMessenger: BinaryMessenger;
@@ -434,19 +485,48 @@ export class CameraApiImpl extends CameraApi {
   }
 
   // 在 initialize 方法中增强错误处理
+  // 注意：Pigeon 生成的 host API 接口签名为同步 void，但 Camera.open 内部为异步 Promise。
+  // 为避免吞掉异步初始化错误，这里通过 .then/.catch 链显式处理 Promise，
+  // 并在失败时通过 DartMessenger.sendCameraErrorEvent 通知 Dart 端，
+  // 触发 onCameraError 流，使 Dart 侧的 initializeCamera Completer 能以错误结束。
   initialize(imageFormat: PlatformImageFormatGroup): void {
     this.curStatus = STATUS.INITIALIZE_ING;
-    if (this.camera != null) {
-      try {
-        const imageFormatString = PlatformImageFormatGroup[imageFormat];
-        this.currentImageFormat = imageFormatString;
-        this.camera.open(imageFormatString);
-        this.curStatus = STATUS.DEFAULT;
-      } catch (e) {
-        this.curStatus = STATUS.DEFAULT;
-      }
-    } else {
+    if (this.camera == null) {
       this.curStatus = STATUS.DEFAULT;
+      Log.e(TAG, 'initialize: camera is null, did you call create() first?');
+      return;
+    }
+    const imageFormatString = PlatformImageFormatGroup[imageFormat];
+    this.currentImageFormat = imageFormatString;
+    const cameraRef: Camera = this.camera;
+    try {
+      cameraRef.open(imageFormatString)
+        .then((): void => {
+          this.curStatus = STATUS.DEFAULT;
+          Log.i(TAG, 'initialize: camera.open completed');
+        })
+        .catch((err: Error): void => {
+          this.curStatus = STATUS.DEFAULT;
+          const message: string = err && err.message ? err.message : String(err);
+          Log.e(TAG, 'initialize: camera.open failed - ' + message);
+          // Camera.open 内部失败路径自身会发送 sendCameraErrorEvent，
+          // 这里再兜底一次，确保 Dart 端 onCameraError 一定能收到通知。
+          try {
+            cameraRef.dartMessenger.sendCameraErrorEvent('INITIALIZE_ERROR: ' + message);
+          } catch (sendErr) {
+            Log.e(TAG, 'initialize: failed to send camera error event - ' + sendErr);
+          }
+        });
+    } catch (e) {
+      // 同步异常路径
+      this.curStatus = STATUS.DEFAULT;
+      const message: string = (e as Error).message ?? String(e);
+      Log.e(TAG, 'initialize: synchronous error - ' + message);
+      try {
+        cameraRef.dartMessenger.sendCameraErrorEvent('INITIALIZE_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'initialize: failed to send camera error event - ' + sendErr);
+      }
     }
   }
 
@@ -599,21 +679,45 @@ export class CameraApiImpl extends CameraApi {
     }
   }
 
+  // Pigeon host API 签名为同步 void，异常通过 DartMessenger.sendCameraErrorEvent
+  // 上报给 Dart 端 onCameraError 流，便于上层感知图像流启停失败。
   startImageStream(): void {
+    if (this.camera == null) {
+      Log.e(TAG, 'startImageStream: camera is null');
+      return;
+    }
+    const cameraRef: Camera = this.camera;
     try {
-      this.camera!.startPreviewWithImageStream(this.imageStreamChannel);
-      console.log('startImageStream success');
+      cameraRef.startPreviewWithImageStream(this.imageStreamChannel);
+      Log.i(TAG, 'startImageStream success');
     } catch (error) {
-      console.error('startImageStream error:', error);
+      const message: string = (error as Error).message ?? String(error);
+      Log.e(TAG, 'startImageStream error: ' + message);
+      try {
+        cameraRef.dartMessenger.sendCameraErrorEvent('START_IMAGE_STREAM_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'startImageStream: failed to send error event - ' + sendErr);
+      }
     }
   }
 
   stopImageStream(): void {
+    if (this.camera == null) {
+      Log.e(TAG, 'stopImageStream: camera is null');
+      return;
+    }
+    const cameraRef: Camera = this.camera;
     try {
-      this.camera!.startPreview();
-      console.log('stopImageStream success');
+      cameraRef.startPreview();
+      Log.i(TAG, 'stopImageStream success');
     } catch (error) {
-      console.error('stopImageStream error:', error);
+      const message: string = (error as Error).message ?? String(error);
+      Log.e(TAG, 'stopImageStream error: ' + message);
+      try {
+        cameraRef.dartMessenger.sendCameraErrorEvent('STOP_IMAGE_STREAM_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'stopImageStream: failed to send error event - ' + sendErr);
+      }
     }
   }
 
@@ -707,29 +811,47 @@ export class CameraApiImpl extends CameraApi {
     }
   }
 
+  // Pigeon host API 签名为同步 void，错误统一通过 DartMessenger.sendCameraErrorEvent
+  // 上报给 Dart 端 onCameraError 流，避免错误被静默吞掉。
   setFocusMode(focusMode: PlatformFocusMode): void {
+    if (this.camera == null) {
+      Log.e(TAG, 'setFocusMode: camera is null');
+      return;
+    }
+    const cameraRef: Camera = this.camera;
     try {
       const focusModeString = PlatformFocusMode[focusMode];
       const mode = FocusMode.getValueForString(focusModeString);
       if (mode == null) {
-        console.error(`FOCUS_MODE_ERROR: Unknown focus mode ${focusModeString}`);
+        const errMsg = `FOCUS_MODE_ERROR: Unknown focus mode ${focusModeString}`;
+        Log.e(TAG, errMsg);
+        cameraRef.dartMessenger.sendCameraErrorEvent(errMsg);
         return;
       }
 
       const methodResult: CameraMethodResult = {
         success: (value: Any) => {
-          console.log('setFocusMode success');
+          Log.i(TAG, 'setFocusMode success');
         },
         error: (errorCode: string, errorMessage: string, errorDetails: Any) => {
-          console.error(`setFocusMode error: ${errorCode}: ${errorMessage}`);
+          Log.e(TAG, `setFocusMode error: ${errorCode}: ${errorMessage}`);
+          cameraRef.dartMessenger.sendCameraErrorEvent(
+            `FOCUS_MODE_ERROR: ${errorCode}: ${errorMessage}`);
         },
         notImplemented: () => {
-          console.error('setFocusMode not implemented');
+          Log.e(TAG, 'setFocusMode not implemented');
+          cameraRef.dartMessenger.sendCameraErrorEvent('FOCUS_MODE_ERROR: not implemented');
         }
       };
-      this.camera!.setFocusMode(methodResult, mode);
+      cameraRef.setFocusMode(methodResult, mode);
     } catch (error) {
-      console.error('FOCUS_MODE_ERROR: Failed to set focus mode');
+      const message: string = (error as Error).message ?? String(error);
+      Log.e(TAG, 'FOCUS_MODE_ERROR: ' + message);
+      try {
+        cameraRef.dartMessenger.sendCameraErrorEvent('FOCUS_MODE_ERROR: ' + message);
+      } catch (sendErr) {
+        Log.e(TAG, 'setFocusMode: failed to send error event - ' + sendErr);
+      }
     }
   }
 
