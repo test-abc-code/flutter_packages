@@ -290,19 +290,24 @@ export class UrlLauncher implements UrlLauncherApi {
 
   openUrlInWebView(url: string, options: WebViewOptions): boolean {
     let headers = options.getHeaders();
-    if (!headers.has('harmony_browser_page')) {
+
+    // Default WebView page path, consistent with Android/iOS built-in WebView behavior
+    let harmonyBrowserPage = headers.get('harmony_browser_page');
+    if (!harmonyBrowserPage || harmonyBrowserPage === '') {
+      // If no page is configured, show a helpful error message
       promptAction.showToast({
-        message: '请在 launch 函数的 headers 参数中添加 harmony_browser_page 和对应的值，并在鸿蒙工程中增加对应的页面和配置路由',
+        message: 'WebView page not configured. Please set "harmony_browser_page" in headers, ' +
+                 'or use the default page "pages/LaunchInAppPage" from the url_launcher_ohos example.',
       });
       return false;
     }
 
-    let harmonyBrowserPage = headers.get('harmony_browser_page');
     router.pushUrl({ url: harmonyBrowserPage, params: {'url': url, 'options': options} }).catch((error: BusinessError) => {
       Log.e(TAG, 'Failed to open url: ', harmonyBrowserPage, ', Error: ', JSON.stringify(error));
       if (error.code == 100002) {
         promptAction.showToast({
-          message: harmonyBrowserPage + ' 页面不存在，或者没有在 main_pages.json 中声明',
+          message: 'WebView page "' + harmonyBrowserPage + '" not found. ' +
+                   'Please ensure the page exists and is registered in main_pages.json',
         });
       }
     });

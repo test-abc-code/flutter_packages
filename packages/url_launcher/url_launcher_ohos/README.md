@@ -134,9 +134,74 @@ Open  `entry/src/main/resources/base/element/string.json` and add the following 
 | enableDomStorage   | When this value is set to true, the WebView enables DOM storage  | bool    | yes       | 
 | headers            | The request header parameter when opening a URL on a web page | Map<String, String> | yes       |
 
-## 4. Known Issues
+## 4. OHOS WebView Configuration
 
-## 5. Others
+### 4.1 Difference from Android/iOS
+
+On Android and iOS platforms, `LaunchMode.inAppWebView` uses the built-in system WebView component and requires no additional configuration.
+
+On the OHOS platform, due to system architecture limitations, you need to configure a WebView page in your application to load URLs.
+
+### 4.2 Quick Start
+
+To maintain consistency with Android/iOS, the plugin automatically uses the default WebView page `pages/LaunchInAppPage`.
+
+**Step 1**: Copy the WebView page to your project
+
+Copy the file `example/ohos/entry/src/main/ets/pages/LaunchInAppPage.ets` to your application's `entry/src/main/ets/pages/` directory.
+
+**Step 2**: Copy the WebView component to your project
+
+Copy the `InAppBrowser.ets` file from `example/ohos/entry/src/main/ets/components/` to your application's corresponding directory (recommended: `entry/src/main/ets/components/`).
+
+**Step 3**: Update main_pages.json
+
+Open `entry/src/main/resources/base/profile/main_pages.json` and add the page configuration:
+
+```json
+{
+  "src": [
+    "pages/Index",
+    "pages/LaunchInAppPage"
+  ]
+}
+```
+
+**Step 4**: Import the WebView component in EntryAbility
+
+Open `entry/src/main/ets/entryability/EntryAbility.ets` and add the import at the top of the file:
+
+```typescript
+import { InAppBrowser } from '.../components/InAppBrowser'; // Adjust the path according to your project structure
+```
+
+### 4.3 Custom WebView Page
+
+If you need custom WebView behavior, you can specify a custom page in headers:
+
+```dart
+await launchUrl(
+  Uri.parse('https://flutter.dev'),
+  mode: LaunchMode.inAppWebView,
+  webViewConfiguration: WebViewConfiguration(
+    headers: {
+      'harmony_browser_page': 'pages/CustomWebViewPage', // Your custom page path
+    },
+  ),
+);
+```
+
+### 4.4 Closing WebView
+
+Use the `closeWebView()` method to close the WebView page:
+
+```dart
+await closeInAppWebView();
+```
+
+## 5. Known Issues
+
+## 6. Others
 
 ## 6. License
 

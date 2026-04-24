@@ -133,9 +133,74 @@ flutter pub get
 | enableDomStorage   | 当该值设置为true ，WebView启用DOM存储  | bool    | yes       | 
 | headers            | 在网页中打开Url时的请求头参数 | Map<String, String>   | yes       |
 
-## 4. 遗留问题
+## 4. OHOS WebView 配置说明
 
-## 5. 其他
+### 4.1 与 Android/iOS 的差异
+
+在 Android 和 iOS 平台上，`LaunchMode.inAppWebView` 使用系统内置的 WebView 组件，无需额外配置。
+
+在 OHOS 平台上，由于系统架构限制，需要在应用中配置一个 WebView 页面来完成 URL 加载。
+
+### 4.2 快速开始
+
+为保持与 Android/iOS 的一致性，插件会自动使用默认的 WebView 页面 `pages/LaunchInAppPage`。
+
+**步骤 1**: 复制 WebView 组件到您的工程
+
+将 `example/ohos/entry/src/main/ets/pages/LaunchInAppPage.ets` 文件复制到您的应用的 `entry/src/main/ets/pages/` 目录下。
+
+**步骤 2**: 复制 WebView 组件到您的工程
+
+将 `example/ohos/entry/src/main/ets/components/` 目录下的 `InAppBrowser.ets` 文件复制到您的应用相应目录下（建议放在 `entry/src/main/ets/components/` 目录）。
+
+**步骤 3**: 更新 main_pages.json
+
+打开 `entry/src/main/resources/base/profile/main_pages.json`，添加页面配置：
+
+```json
+{
+  "src": [
+    "pages/Index",
+    "pages/LaunchInAppPage"
+  ]
+}
+```
+
+**步骤 4**: 在 EntryAbility 中导入 WebView 组件
+
+打开 `entry/src/main/ets/entryability/EntryAbility.ets`，在文件顶部添加导入：
+
+```typescript
+import { InAppBrowser } from '.../components/InAppBrowser'; // 请根据实际路径调整
+```
+
+### 4.3 自定义 WebView 页面
+
+如果您需要自定义 WebView 行为，可以在 headers 中指定自定义页面：
+
+```dart
+await launchUrl(
+  Uri.parse('https://flutter.dev'),
+  mode: LaunchMode.inAppWebView,
+  webViewConfiguration: WebViewConfiguration(
+    headers: {
+      'harmony_browser_page': 'pages/CustomWebViewPage', // 您的自定义页面路径
+    },
+  ),
+);
+```
+
+### 4.4 关闭 WebView
+
+使用 `closeWebView()` 方法关闭 WebView 页面：
+
+```dart
+await closeInAppWebView();
+```
+
+## 5. 遗留问题
+
+## 6. 其他
 
 ## 6. 开源协议
 
