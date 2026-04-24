@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
 
@@ -25,7 +27,7 @@ class OpenTextPage extends StatelessWidget {
       return;
     }
     final String fileName = file.name;
-    final bytes = await file.readAsBytes();
+    final Uint8List bytes = await file.readAsBytes();
     final String fileContent = utf8.decode(bytes);
 
     if (context.mounted) {

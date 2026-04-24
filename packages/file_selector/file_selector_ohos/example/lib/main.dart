@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-//import 'package:file_selector_ohos/file_selector_ohos.dart';
+import 'package:file_selector_ohos/file_selector_ohos.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_driver/driver_extension.dart';
@@ -11,7 +11,6 @@ import 'home_page.dart';
 import 'open_image_page.dart';
 import 'open_multiple_images_page.dart';
 import 'open_text_page.dart';
-import 'package:file_selector_ohos/file_selector_ohos.dart';
 
 /// Entry point for integration tests that require espresso.
 void integrationTestMain() {

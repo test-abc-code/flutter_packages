@@ -4,8 +4,8 @@
 
 import 'dart:typed_data';
 
-import 'package:file_selector_ohos/src/file_selector_ohos.dart';
 import 'package:file_selector_ohos/src/file_selector_api.g.dart';
+import 'package:file_selector_ohos/src/file_selector_ohos.dart';
 import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
@@ -17,17 +17,17 @@ import 'file_selector_ohos_test.mocks.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late FileSelectorAndroid plugin;
+  late FileSelectorOhos plugin;
   late MockFileSelectorApi mockApi;
 
   setUp(() {
     mockApi = MockFileSelectorApi();
-    plugin = FileSelectorAndroid(api: mockApi);
+    plugin = FileSelectorOhos(api: mockApi);
   });
 
   test('registered instance', () {
-    FileSelectorAndroid.registerWith();
-    expect(FileSelectorPlatform.instance, isA<FileSelectorAndroid>());
+    FileSelectorOhos.registerWith();
+    expect(FileSelectorPlatform.instance, isA<FileSelectorOhos>());
   });
 
   group('openFile', () {
