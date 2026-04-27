@@ -186,6 +186,13 @@ class InstanceManager {
         _strongInstances.containsKey(identifier);
   }
 
+  /// Clears all instances from this manager.
+  void clear() {
+    _weakInstances.clear();
+    _strongInstances.clear();
+    _nextIdentifier = 0;
+  }
+
   int _nextUniqueIdentifier() {
     late int identifier;
     do {

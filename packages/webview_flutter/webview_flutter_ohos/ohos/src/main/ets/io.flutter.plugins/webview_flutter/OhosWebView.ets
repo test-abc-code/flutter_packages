@@ -84,7 +84,7 @@ export struct OhosWebView {
           .onWindowExit(this.webView.onWindowExit)
           .domStorageAccess(this.webView.getWebSettings().getDomStorageEnabled())
           .allowWindowOpenMethod(this.webView.getWebSettings().getJavaScriptCanOpenWindowsAutomatically())
-          .multiWindowAccess(false)
+          .multiWindowAccess(this.webView.getWebSettings().getSupportMultipleWindows())
           .javaScriptAccess(this.webView.getWebSettings().getJavaScriptEnabled())
           .mediaPlayGestureAccess(this.webView.getWebSettings().getMediaPlaybackRequiresUserGesture())
           .zoomAccess(this.webView.getWebSettings().getSupportZoom())

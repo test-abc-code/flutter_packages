@@ -236,8 +236,8 @@ export class WebViewHostApiImpl extends WebViewHostApi {
     try {
       webView.getController().registerJavaScriptProxy(
         {
-          postMessage: (message: string) => {
-            javaScriptChannel.postMessage(message)
+          postMessage: (message: ESObject) => {
+            javaScriptChannel.postMessage(String(message))
           },
         },
         javaScriptChannel.getJavaScriptChannelName(),
@@ -411,10 +411,9 @@ export class WebViewPlatformView extends PlatformView {
 
   onConsoleMessage = (event: ESObject) => {
     let message:ConsoleMessage = event.message;
-    if (message.getMessageLevel() == MessageLevel.Error || message.getMessageLevel() == MessageLevel.Warn) {
-      if (this.webChromeClient) {
+    // 移除日志级别过滤，将所有级别的 console 消息都转发给 Dart 层（与 Android/iOS 行为一致）
+    if (this.webChromeClient) {
         this.webChromeClient.onConsoleMessage(event.message);
-      }
     } else {
       Log.d(TAG, "logLevel: " + message.getMessageLevel() + " "+ message.getMessage());
     }
@@ -624,7 +623,8 @@ class WebSettingsImpl implements WebSettings {
   multiWindowAccess : boolean = false;
   backgroundColor : string = "";
   javaScriptAccess : boolean = false;
-  mediaPlayGestureAccess : boolean = false;
+  // Default to true to match Android behavior (media playback requires user gesture by default)
+  mediaPlayGestureAccess : boolean = true;
   zoomAccess : boolean = true;
   overviewModeAccess : boolean = false;
   wideViewModeAccess: boolean = false;

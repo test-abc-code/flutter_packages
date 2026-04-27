@@ -36,6 +36,8 @@ dependency_overrides:
 dev_dependencies:
   espresso: ^0.4.0
   flutter_test:
+    sdk: flutter  
+  integration_test:
     sdk: flutter
 
 flutter:

@@ -28,4 +28,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   mockito: ^5.4.4
-  pigeon: ^25.3.2
+  pigeon: 
+    git:
+      url: https://gitcode.com/openharmony-tpc/flutter_packages.git
+      ref: br_pigeon-v25.3.2_ohos
+      path: packages/pigeon
