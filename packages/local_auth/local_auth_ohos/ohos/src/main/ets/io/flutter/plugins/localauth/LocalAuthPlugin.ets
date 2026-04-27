@@ -163,21 +163,23 @@ export default class LocalAuthPlugin implements FlutterPlugin, AbilityAware, Met
    * Returns true if this device can support biometric authentication, whether any biometrics are
    * enrolled or not.
    */
-  deviceCanSupportBiometrics(): Boolean {
-    return this.supportHardware(userAuth.UserAuthType.FINGERPRINT, userAuth.AuthTrustLevel.ATL1)
-      || this.supportHardware(userAuth.UserAuthType.FACE, userAuth.AuthTrustLevel.ATL1);
+  deviceCanSupportBiometrics(): boolean {
+    return this.queryAvailable(userAuth.UserAuthType.FACE) || this.queryAvailable(userAuth.UserAuthType.FINGERPRINT)
   }
 
-  private supportHardware(authType: userAuth.UserAuthType, authTrustLevel: userAuth.AuthTrustLevel): boolean {
-    try {
-      Log.i(TAG, `supportHardware start, authType: ${authType}, authTrustLevel: ${authTrustLevel}`);
-      userAuth.getAvailableStatus(authType, authTrustLevel);
-    } catch (err) {
-      Log.e(TAG, `Failed to getAvailableStatus, Code: ${err?.code}, message: ${err?.message}`);
-      return err?.code != userAuth.UserAuthResultCode.TYPE_NOT_SUPPORT;
+  queryAvailable(type: userAuth.UserAuthType): boolean {
+    let isAvailable: boolean = false;
+    if (!type) {
+      return false;
     }
-    Log.d(TAG, `supportHardware success, authType: ${authType}, authTrustLevel: ${authTrustLevel}`);
-    return true;
+    try {
+      userAuth.getAvailableStatus(type, userAuth.AuthTrustLevel.ATL1);
+      isAvailable = true;
+    } catch (error) {
+      Log.e(TAG, `auth trust level is not supported cause ${error.code} ${error.message}`);
+      isAvailable = false;
+    }
+    return isAvailable;
   }
 
   /**
@@ -201,6 +203,14 @@ export default class LocalAuthPlugin implements FlutterPlugin, AbilityAware, Met
       result.error("NotAvailable", "Required security features not enabled", null);
       return;
     }
+
+    let available : boolean = this.deviceCanSupportBiometrics()
+    if (!available) {
+      authInProgress = false;
+      result.error("NotAvailable", "Face and fingerprint are both not available",null);
+      return;
+    }
+
     authInProgress = true;
     let isBiometricOnly: boolean = call.argument("biometricOnly");
     let allowCredentials: boolean = isBiometricOnly && await this.canAuthenticateWithDeviceCredential();
