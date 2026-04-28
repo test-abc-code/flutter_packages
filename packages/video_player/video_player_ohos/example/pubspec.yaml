@@ -1,6 +1,7 @@
 name: example
 description: An example Flutter application for video_player_ohos.
 
+
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
 version: 1.0.0+2
