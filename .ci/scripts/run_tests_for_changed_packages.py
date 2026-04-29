@@ -7,6 +7,7 @@ import os
 import json
 import sys
 import subprocess
+from datetime import datetime
 from pathlib import Path
 from typing import List, Set
 from logger import Logger
@@ -14,6 +15,8 @@ from logger import Logger
 
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 TOOL_PATH = PROJECT_ROOT / 'script' / 'tool' / 'bin' / 'flutter_plugin_tools.dart'
+WORK_DIR = Path(os.environ.get('WORK_DIR', str(PROJECT_ROOT)))
+LOG_DIR = WORK_DIR / 'Archive' / 'out' / 'unit_tests_logs'
 
 
 def ensure_tool_dependencies() -> bool:
@@ -95,40 +98,47 @@ def find_test_directories(pkg_name: str) -> List[str]:
     return results
 
 
-def run_tests_for_package(pkg_name: str) -> bool:
+def run_tests_for_package(test_path: str, log_file: Path) -> bool:
     """Run dart tests for the specified package
     
     Returns:
         True if tests passed, False otherwise
     """
-    Logger.info(f'Running tests for {pkg_name}...')
-
+    Logger.info(f'Running tests for {test_path}...')
+    
     try:
-        result = subprocess.run(
-            [
-                'dart', str(TOOL_PATH),
-                'dart-test',
-                '--packages', pkg_name,
-                '--log-timing'
-            ],
-            cwd=str(PROJECT_ROOT),
-            env=os.environ.copy(),
-            capture_output=False,
-            text=True,
-            check=False
-        )
-
-        sys.stdout.flush()
+        with open(log_file, 'a', encoding='utf-8') as log_f:
+            log_f.write(f'\n{"=" * 80}\n')
+            log_f.write(f'Test started at {datetime.now().isoformat()}\n')
+            log_f.write(f'Package: {test_path}\n')
+            log_f.write(f'Command: dart {TOOL_PATH} dart-test --packages {test_path} --log-timing\n')
+            log_f.write('=' * 80 + '\n\n')
+            log_f.flush()
+            
+            result = subprocess.run(
+                [
+                    'dart', str(TOOL_PATH),
+                    'dart-test',
+                    '--packages', test_path,
+                    '--log-timing'
+                ],
+                cwd=str(PROJECT_ROOT),
+                env=os.environ.copy(),
+                stdout=log_f,
+                stderr=subprocess.STDOUT,
+                text=True,
+                check=False
+            )
 
         if result.returncode == 0:
-            Logger.info(f'✓ {pkg_name} tests passed')
+            Logger.info(f'✓ {test_path} tests passed')
             return True
         else:
-            Logger.error(f'✗ {pkg_name} tests failed, exit code: {result.returncode}')
+            Logger.error(f'✗ {test_path} tests failed, exit code: {result.returncode}')
             return False
 
     except Exception as e:
-        Logger.error(f'✗ {pkg_name} test error: {e}')
+        Logger.error(f'✗ {test_path} test error: {e}')
         return False
 
 
@@ -145,6 +155,15 @@ def main() -> int:
         return 1
 
     Logger.step(f'Found {len(packages)} modified package(s): {", ".join(packages)}')
+    
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    log_file = LOG_DIR / f'unit_tests_{timestamp}.log'
+    
+    with open(log_file, 'w', encoding='utf-8') as log_f:
+        log_f.write(f'Unit tests started at {datetime.now().isoformat()}\n')
+        log_f.write(f'Packages: {", ".join(packages)}\n')
+        log_f.write('=' * 80 + '\n')
 
     success_count = 0
     fail_count = 0
@@ -159,12 +178,17 @@ def main() -> int:
             continue
 
         for test_dir in test_directories:
-            if run_tests_for_package(test_dir):
+            if run_tests_for_package(test_dir, log_file):
                 success_count += 1
             else:
                 fail_count += 1
 
-    Logger.step(f'Tests complete: passed {success_count}, failed {fail_count}, skipped {skipped_count}')
+    with open(log_file, 'a', encoding='utf-8') as log_f:
+        log_f.write(f'\n{"=" * 80}\n')
+        log_f.write(f'Tests complete at {datetime.now().isoformat()}\n')
+        log_f.write(f'Results: passed {success_count}, failed {fail_count}, skipped {skipped_count}\n')
+
+    Logger.step(f'Tests complete: passed {success_count}, failed {fail_count}, skipped {skipped_count} (log: {log_file})')
 
     return 0 if fail_count == 0 else 1
 
