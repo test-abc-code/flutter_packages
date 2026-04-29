@@ -17,7 +17,8 @@ import {
   VideoSelectionOptions,
   Result,
   CacheRetrievalResult,
-  CacheRetrievalResultBuilder,
+  CacheRetrievalType,
+  CacheRetrievalError,
   MediaSelectionOptions,
   GeneralOptions
 } from './Messages'
@@ -88,20 +89,21 @@ export default class ImagePickerDelegate {
   }
 
   async retrieveLostImage(): Promise<CacheRetrievalResult | null> {
-    // let cacheMap: HashMap<string, ESObject|null> = await this.cache.getCacheMap().then(map=> {
-    //   return map;
-    // });
+    Log.i(ImagePickerDelegate.TAG, "retrieveLostImage enter");
     let cacheMap: HashMap<string, ESObject | null> = await this.cache.getCacheMap()
+    Log.i(ImagePickerDelegate.TAG, "retrieveLostImage cacheMap size=" + cacheMap.length);
     if (cacheMap.isEmpty()) {
+      Log.i(ImagePickerDelegate.TAG, "retrieveLostImage cacheMap is empty, return null");
       return null;
     }
-    let result = new CacheRetrievalResultBuilder(null, null, null, null);
+    let result = new CacheRetrievalResult();
     let type: ESObject = cacheMap.get(ImagePickerCache.MAP_KEY_TYPE);
-    if (type != null && result.setType) {
-      result.setType(type);
+    if (type != null) {
+      result.setType(type as CacheRetrievalType);
     }
-    if (result.setError) {
-      result.setError(cacheMap.get(ImagePickerCache.MAP_KEY_ERROR));
+    let error: ESObject = cacheMap.get(ImagePickerCache.MAP_KEY_ERROR);
+    if (error != null) {
+      result.setError(error as CacheRetrievalError);
     }
 
     let pathList: ArrayList<string> = cacheMap.get(ImagePickerCache.MAP_KEY_PATH_LIST) as ArrayList<string>;
@@ -119,13 +121,10 @@ export default class ImagePickerDelegate {
           })
         );
       }
-      if (result.setPaths) {
-        result.setPaths(newPathList);
-      }
-
+      result.setPaths(newPathList);
     }
     this.cache.clear();
-    return result.build ? result.build() : null;
+    return result;
   }
 
   chooseMedia(maxMultiple: number, handleType: string, type?: photoAccessHelper.PhotoViewMIMETypes) {
@@ -367,27 +366,6 @@ export default class ImagePickerDelegate {
       this.finishWithSuccess(finalImagePath);
     } else {
       this.finishWithSuccess(path);
-    }
-  }
-
-  async handleMediaResult(paths: Array<string>, shouldDeleteOriginalIfScaled: boolean = false) {
-    let localImageOptions: ImageSelectionOptions | null = null;
-    if (this.pendingCallState !== null) {
-      localImageOptions = this.pendingCallState.imageOptions;
-    }
-
-    if (localImageOptions !== null) {
-      for (let i: number = 0; i < paths.length; i++) {
-        let path = paths[i];
-        Log.i("yjm 0801 path" + i, ":" + path);
-        let finalImagePath = await this.getResizedImagePath(path, localImageOptions).then((path) => {
-          return path;
-        });
-        if (finalImagePath !== null && finalImagePath !== path && shouldDeleteOriginalIfScaled) {
-          fs.unlink(path);
-        }
-        this.finishWithSuccess(finalImagePath);
-      }
     }
   }
 

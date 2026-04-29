@@ -41,6 +41,14 @@ import Log from '@ohos/flutter_ohos/src/main/ets/util/Log';
 
 const TAG: string = "ImagePickerPlugin";
 
+function doRegisterLifecycleCallback(context: ESObject, callback: ESObject): number {
+  return context.registerAbilityLifecycleCallback(callback) as number;
+}
+
+function doUnregisterLifecycleCallback(context: ESObject, callbackId: number): void {
+  context.unregisterAbilityLifecycleCallback(callbackId);
+}
+
 //export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware, ImagePickerApi {
 export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   private static TAG = "ImagePickerPlugin";
@@ -88,7 +96,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickImages(source: SourceSpecification, options: ImageSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>) {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_activity", "image_picker plugin requires a foreground ability", null));
+      result.error(new FlutterError("no_ability", "image_picker plugin requires a foreground ability", null));
       return;
     }
 
@@ -111,7 +119,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickVideos(source: SourceSpecification, options: VideoSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>): void {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_activity", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
       return;
     }
 
@@ -135,7 +143,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   pickMedia(mediaSelectionOptions: MediaSelectionOptions, generalOptions: GeneralOptions, result: Result<ArrayList<string>>): void {
     let delegate: ImagePickerDelegate | null = this.getImagePickerDelegate();
     if (delegate === null) {
-      result.error(new FlutterError("no_activity", "image_pickerplugin requires a foreground ability", null));
+      result.error(new FlutterError("no_ability", "image_pickerplugin requires a foreground ability", null));
       return;
     }
     delegate.chooseMediaFromGallery(mediaSelectionOptions, generalOptions, result);
@@ -144,7 +152,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   async retrieveLostResults(): Promise<CacheRetrievalResult | null> {
     let delegate = this.getImagePickerDelegate();
     if (delegate == null) {
-      throw new FlutterError("no_activity", "image_picker plugin requires a foreground ability", null);
+      throw new FlutterError("no_activity", "image_picker plugin requires a foreground activity.", null);
     }
     return await delegate.retrieveLostImage().then((result) => {
       return result;
@@ -195,6 +203,7 @@ class AbilityState {
   private messenger: BinaryMessenger | null = null;
   private delegate: ImagePickerDelegate | null = null;
   private abilityLifecycleCallback: AbilityLifecycleCallback;
+  private lifecycleCallbackId: number = -1;
 
   constructor(ability: UIAbility, delegate?: ImagePickerDelegate | null, messenger?: BinaryMessenger, handler?: ImagePickerApi, abilityBinding?: AbilityPluginBinding, context?: common.Context) {
     this.ability = ability;
@@ -211,6 +220,7 @@ class AbilityState {
       this.delegate = delegate;
     }
 
+    const self = this;
     this.abilityLifecycleCallback = {
       onAbilityCreate(ability) {
         console.log('AbilityLifecycleCallback onAbilityCreate.');
@@ -229,12 +239,18 @@ class AbilityState {
       },
       onAbilityDestroy(ability) {
         console.log('AbilityLifecycleCallback onAbilityDestroy.');
+        if (self.delegate) {
+          self.delegate.saveStateBeforeResult();
+        }
       },
       onAbilityForeground(ability) {
         console.log('AbilityLifecycleCallback onAbilityForeground.');
       },
       onAbilityBackground(ability) {
         console.log('AbilityLifecycleCallback onAbilityBackground.');
+        if (self.delegate) {
+          self.delegate.saveStateBeforeResult();
+        }
       },
       onAbilityContinue(ability) {
         console.log('AbilityLifecycleCallback onAbilityContinue.');
@@ -243,9 +259,30 @@ class AbilityState {
 
     this.delegate = ImagePickerPlugin.constructorDelegate(this.ability);
     ImagePickerApi.setup(messenger as BinaryMessenger, handler);
+
+    let currentAbility = this.ability;
+    if (currentAbility && currentAbility.context) {
+      try {
+        let appContext = currentAbility.context.getApplicationContext();
+        this.lifecycleCallbackId = doRegisterLifecycleCallback(appContext, this.abilityLifecycleCallback);
+      } catch (err) {
+        Log.e(TAG, "registerAbilityLifecycleCallback failed: " + JSON.stringify(err));
+      }
+    }
   }
 
   release(): void {
+    let currentAbility = this.ability;
+    if (this.lifecycleCallbackId !== -1 && currentAbility && currentAbility.context) {
+      try {
+        let appContext = currentAbility.context.getApplicationContext();
+        doUnregisterLifecycleCallback(appContext, this.lifecycleCallbackId);
+      } catch (err) {
+        Log.e(TAG, "unregisterAbilityLifecycleCallback failed: " + JSON.stringify(err));
+      }
+      this.lifecycleCallbackId = -1;
+    }
+
     if (this.abilityBinding != null) {
       this.abilityBinding = null;
     }
