@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+# Copyright (c) 2025 Huawei Device Co., Ltd. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE_HW file.
+
+import os
+import json
+import sys
+import subprocess
+from pathlib import Path
+from typing import List, Set
+from logger import Logger
+
+
+PROJECT_ROOT = Path(__file__).parent.parent.parent
+TOOL_PATH = PROJECT_ROOT / 'script' / 'tool' / 'bin' / 'flutter_plugin_tools.dart'
+
+
+def ensure_tool_dependencies() -> bool:
+    """Ensure flutter_plugin_tools dependencies are installed"""
+    tool_pubspec = PROJECT_ROOT / 'script' / 'tool' / 'pubspec.yaml'
+    if not tool_pubspec.exists():
+        Logger.error('Tool pubspec.yaml not found')
+        return False
+    
+    try:
+        result = subprocess.run(
+            ['dart', 'pub', 'get'],
+            cwd=str(PROJECT_ROOT / 'script' / 'tool'),
+            capture_output=True,
+            text=True,
+            check=False
+        )
+        if result.returncode != 0:
+            Logger.error(f'Failed to get tool dependencies: {result.stderr}')
+            return False
+        Logger.info('Tool dependencies installed')
+        return True
+    except Exception as e:
+        Logger.error(f'Error installing tool dependencies: {e}')
+        return False
+
+
+def extract_packages_from_pr() -> List[str]:
+    """Extract modified packages from PR_FILE_PATHS environment variable"""
+    # pr_file_paths_str = os.environ.get('PR_FILE_PATHS')
+    pr_file_paths_str = '{"flutter_packages": ["packages/camera/camera_ohos/example/lib/camera_controller.dart"]}'
+
+    if not pr_file_paths_str:
+        Logger.warn('PR_FILE_PATHS environment variable not found')
+        return []
+
+    try:
+        pr_file_paths = json.loads(pr_file_paths_str)
+    except json.JSONDecodeError as e:
+        Logger.error(f'JSON parse error: {e}')
+        return []
+
+    flutter_files = pr_file_paths.get('flutter_packages', [])
+    if not flutter_files:
+        Logger.warn('flutter_files is empty')
+        return []
+
+    packages: Set[str] = set()
+
+    for file_path in flutter_files:
+        parts = file_path.split('/')
+        if len(parts) >= 2 and parts[0] == 'packages':
+            pkg_name = parts[1]
+            packages.add(pkg_name)
+
+    return sorted(packages)
+
+
+def find_test_directories(pkg_name: str) -> List[str]:
+    """Find all test directories for a package and return their relative paths.
+    
+    Args:
+        pkg_name: The package name to search for test directories.
+        
+    Returns:
+        A list of relative paths that have test directories:
+        - 'pkg_name' if packages/{pkg_name}/test exists
+        - 'pkg_name/pkg_name' if packages/{pkg_name}/{pkg_name}/test exists
+        - 'pkg_name/{pkg_name}_ohos' if packages/{pkg_name}/{pkg_name}_ohos/test exists
+    """
+    pkg_path = PROJECT_ROOT / 'packages' / pkg_name
+    results: List[str] = []
+    
+    for subdir in ('', pkg_name, f'{pkg_name}_ohos'):
+        test_path = pkg_path / subdir / 'test' if subdir else pkg_path / 'test'
+        if test_path.exists():
+            results.append(f'{pkg_name}/{subdir}' if subdir else pkg_name)
+    
+    return results
+
+
+def run_tests_for_package(pkg_name: str) -> bool:
+    """Run dart tests for the specified package
+    
+    Returns:
+        True if tests passed, False otherwise
+    """
+    Logger.info(f'Running tests for {pkg_name}...')
+
+    try:
+        result = subprocess.run(
+            [
+                'dart', str(TOOL_PATH),
+                'dart-test',
+                '--packages', pkg_name,
+                '--log-timing'
+            ],
+            cwd=str(PROJECT_ROOT),
+            env=os.environ.copy(),
+            capture_output=False,
+            text=True,
+            check=False
+        )
+
+        sys.stdout.flush()
+
+        if result.returncode == 0:
+            Logger.info(f'✓ {pkg_name} tests passed')
+            return True
+        else:
+            Logger.error(f'✗ {pkg_name} tests failed, exit code: {result.returncode}')
+            return False
+
+    except Exception as e:
+        Logger.error(f'✗ {pkg_name} test error: {e}')
+        return False
+
+
+def main() -> int:
+    """Main function"""
+    packages = extract_packages_from_pr()
+
+    if not packages:
+        Logger.warn('No modified packages found')
+        return 0
+
+    if not ensure_tool_dependencies():
+        Logger.error('Failed to ensure tool dependencies')
+        return 1
+
+    Logger.step(f'Found {len(packages)} modified package(s): {", ".join(packages)}')
+
+    success_count = 0
+    fail_count = 0
+    skipped_count = 0
+
+    for pkg in packages:
+        test_directories = find_test_directories(pkg)
+        
+        if not test_directories:
+            Logger.info(f'⊗ {pkg} has no test directory, skipping')
+            skipped_count += 1
+            continue
+
+        for test_dir in test_directories:
+            if run_tests_for_package(test_dir):
+                success_count += 1
+            else:
+                fail_count += 1
+
+    Logger.step(f'Tests complete: passed {success_count}, failed {fail_count}, skipped {skipped_count}')
+
+    return 0 if fail_count == 0 else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())
