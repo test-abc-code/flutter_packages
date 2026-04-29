@@ -152,7 +152,7 @@ export default class ImagePickerPlugin implements FlutterPlugin, AbilityAware {
   async retrieveLostResults(): Promise<CacheRetrievalResult | null> {
     let delegate = this.getImagePickerDelegate();
     if (delegate == null) {
-      throw new FlutterError("no_activity", "image_picker plugin requires a foreground activity.", null);
+      throw new FlutterError("no_ability", "image_picker plugin requires a foreground ability", null);
     }
     return await delegate.retrieveLostImage().then((result) => {
       return result;
