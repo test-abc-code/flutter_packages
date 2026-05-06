@@ -185,6 +185,7 @@ export default class ImagePickerDelegate {
           path = await this.getResizedImagePath(path, this.pendingCallState.imageOptions);
         }
         let realPath = FileUtils.getPathFromUri(this.context, path);
+        Log.i(ImagePickerDelegate.TAG, "getPathFromUri : " + realPath);
         pathList.add(realPath);
       }
     } else {
@@ -231,7 +232,7 @@ export default class ImagePickerDelegate {
       this.finishWithAlreadyActiveError(result);
       return;
     }
-
+    Log.i(ImagePickerDelegate.TAG, "launchTakeVideoWithCameraWant duration: " + options.getMaxDurationSeconds());
     this.launchTakeVideoWithCameraWant(options.getMaxDurationSeconds());
   }
 
@@ -267,6 +268,7 @@ export default class ImagePickerDelegate {
 
   // 选择单个图片
   chooseImageFromGallery(options: ImageSelectionOptions, usePhotoPicker: boolean, result: Result<ArrayList<string>>) {
+    Log.i(ImagePickerDelegate.TAG, "chooseImageFromGallery enter");
     if (!this.setPendingOptionsAndResult(options, null, result)) {
       this.finishWithAlreadyActiveError(result);
       return;
@@ -320,7 +322,9 @@ export default class ImagePickerDelegate {
   setPendingOptionsAndResult(imageOptions: ImageSelectionOptions | null, videoOptions: VideoSelectionOptions | null,
     result: Result<ArrayList<string>>): boolean {
     if (this.pendingCallState !== null && this.pendingCallState !== undefined) {
+      Log.i(ImagePickerDelegate.TAG, "There is already an open gallery, use it directly to select images");
     } else {
+      Log.i(ImagePickerDelegate.TAG, "Prepare to awaken a new one");
       this.pendingCallState = new PendingCallState(imageOptions, videoOptions, result);
     }
     this.cache.clear();
@@ -344,6 +348,7 @@ export default class ImagePickerDelegate {
   }
 
   async handleImageResult(path: string, shouldDeleteOriginalIfScaled: boolean): Promise<void> {
+    Log.i(ImagePickerDelegate.TAG, 'handleImageResult enter');
     let localImageOptions: ImageSelectionOptions | null = null;
     if (this.pendingCallState != null) {
       localImageOptions = this.pendingCallState.imageOptions;
@@ -365,6 +370,7 @@ export default class ImagePickerDelegate {
   }
 
   finishWithSuccess(path: string | null): void {
+    Log.i(ImagePickerDelegate.TAG, path);
     let pathList: ArrayList<string> = new ArrayList();
     if (path !== null) {
       pathList.add(path)
