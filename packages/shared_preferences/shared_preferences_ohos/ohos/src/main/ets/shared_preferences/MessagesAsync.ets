@@ -71,9 +71,25 @@ export class StringListResult {
     );
   }
 }
+
+// 这个最小包装类只用于让枚举值走自定义 codec 的 129 类型分支。
+class StringListLookupResultTypeBox {
+  value: StringListLookupResultType;
+
+  constructor(value: StringListLookupResultType) {
+    this.value = value;
+  }
+}
 // Custom codec for handling the async API types
 class PigeonCodec extends StandardMessageCodec {
   writeValue(stream: ESObject, value: ESObject): ESObject {
+    if (value instanceof StringListLookupResultTypeBox) {
+      stream.writeUint8(129);
+      // 这里把枚举包装后按自定义类型 129 写出；如果直接按普通 number 写，
+      // Dart 侧可能会按错误的运行时类型读回，导致bool/double/int类型错位。
+      this.writeValue(stream, BigInt(Number((value as StringListLookupResultTypeBox).value)));
+      return stream;
+    }
     if (typeof value === 'bigint') {
       stream.writeUint8(4);
       stream.writeInt64(value, true);
@@ -87,7 +103,13 @@ class PigeonCodec extends StandardMessageCodec {
       return this.writeValue(stream, encoded);
     } else if (value instanceof StringListResult) {
       stream.writeUint8(131);
-      const encoded = (value as StringListResult).encode();
+      const stringListResult = value as StringListResult;
+      // 第二个字段是枚举，必须再包一层，确保 Dart 解码 StringListResult
+      // 时能保留枚举语义，而不是退化成普通数字。
+      const encoded = [
+        stringListResult.jsonEncodedValue ?? null,
+        new StringListLookupResultTypeBox(stringListResult.type),
+      ];
       return this.writeValue(stream, encoded);
     } else {
       return super.writeValue(stream, value);
@@ -99,9 +121,19 @@ class PigeonCodec extends StandardMessageCodec {
   readValueOfType(type: number, buffer: ESObject): Object | null {
     switch (type) {
       case 129:
-        // 处理 StringListLookupResultType 枚举
-        const enumValue = this.readValue(buffer) as number | null;
-        return enumValue;
+        // 读取 StringListLookupResultTypeBox 写入的枚举值，并校验它是否
+        // 属于已知枚举成员，避免无效值继续向上游传播。
+        const rawEnumValue = this.readValue(buffer) as number | bigint | null;
+        const enumValue = rawEnumValue == null ? null : Number(rawEnumValue);
+        if (enumValue == null) {
+          return null;
+        }
+        if (enumValue === StringListLookupResultType.platformEncoded ||
+            enumValue === StringListLookupResultType.jsonEncoded ||
+            enumValue === StringListLookupResultType.unexpectedString) {
+          return enumValue as StringListLookupResultType;
+        }
+        return null;
       case 130:
         // 处理 SharedPreferencesPigeonOptions
         const optionsData = this.readValue(buffer) as Array<Object>;
