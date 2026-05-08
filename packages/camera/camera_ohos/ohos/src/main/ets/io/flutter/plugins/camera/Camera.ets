@@ -1465,7 +1465,7 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   public setDescriptionWhileRecording(result: MethodResult, properties: CameraProperties) {
-    result.error("error", "Camera switching is not supported while recording.", null);
+    result.error("error", "Device does not support switching the camera while recording", null);
     return;
   }
 
