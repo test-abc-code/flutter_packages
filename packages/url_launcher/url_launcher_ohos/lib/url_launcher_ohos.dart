@@ -9,10 +9,6 @@ import 'package:url_launcher_platform_interface/url_launcher_platform_interface.
 
 import 'src/messages.g.dart';
 
-/// The default OHOS WebView page path for in-app WebView mode.
-/// Developers can override this by providing their own page in headers.
-const String kDefaultHarmonyBrowserPage = 'pages/LaunchInAppPage';
-
 /// An implementation of [UrlLauncherPlatform] for Ohos.
 class UrlLauncherOhos extends UrlLauncherPlatform {
   /// Creates a new plugin implementation instance.
@@ -68,20 +64,12 @@ class UrlLauncherOhos extends UrlLauncherPlatform {
   }) async {
     final bool succeeded;
     if (useWebView) {
-      // For OHOS, provide a default WebView page if not specified.
-      // This makes OHOS behavior consistent with Android/iOS which have
-      // built-in WebView support.
-      final Map<String, String> webViewHeaders =
-          Map<String, String>.from(headers);
-      if (!webViewHeaders.containsKey('harmony_browser_page')) {
-        webViewHeaders['harmony_browser_page'] = kDefaultHarmonyBrowserPage;
-      }
       succeeded = await _hostApi.openUrlInWebView(
           url,
           WebViewOptions(
               enableJavaScript: enableJavaScript,
               enableDomStorage: enableDomStorage,
-              headers: webViewHeaders));
+              headers: headers));
     } else {
       succeeded = await _hostApi.launchUrl(url, headers);
     }

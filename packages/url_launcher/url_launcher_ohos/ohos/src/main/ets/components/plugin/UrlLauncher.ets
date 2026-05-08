@@ -292,15 +292,8 @@ export class UrlLauncher implements UrlLauncherApi {
     let headers = options.getHeaders();
 
     // Default WebView page path, consistent with Android/iOS built-in WebView behavior
-    let harmonyBrowserPage = headers.get('harmony_browser_page');
-    if (!harmonyBrowserPage || harmonyBrowserPage === '') {
-      // If no page is configured, show a helpful error message
-      promptAction.showToast({
-        message: 'WebView page not configured. Please set "harmony_browser_page" in headers, ' +
-                 'or use the default page "pages/LaunchInAppPage" from the url_launcher_ohos example.',
-      });
-      return false;
-    }
+    // If not configured by user, use the default page from url_launcher_ohos example
+    let harmonyBrowserPage = headers.get('harmony_browser_page') || 'pages/LaunchInAppPage';
 
     router.pushUrl({ url: harmonyBrowserPage, params: {'url': url, 'options': options} }).catch((error: BusinessError) => {
       Log.e(TAG, 'Failed to open url: ', harmonyBrowserPage, ', Error: ', JSON.stringify(error));
