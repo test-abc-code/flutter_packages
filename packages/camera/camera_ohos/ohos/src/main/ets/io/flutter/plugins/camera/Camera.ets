@@ -71,6 +71,9 @@ export class Camera implements CameraCaptureStateListener {
   private flutterTexture: SurfaceTextureEntry;
   private resolutionPreset: ResolutionPreset;
   private enableAudio: boolean;
+  private videoFps: number | null;
+  private videoBitrate: number | null;
+  private audioBitrate: number | null;
   private applicationContext: Context;
   private textureRegistry: TextureRegistry | null = null;
   dartMessenger: DartMessenger;
@@ -138,6 +141,9 @@ export class Camera implements CameraCaptureStateListener {
     enableAudio: boolean,
     permissions: CameraPermissions,
     textureRegistry?: TextureRegistry,
+    videoFps?: number | null,
+    videoBitrate?: number | null,
+    audioBitrate?: number | null,
   ) {
     if (ability == null) {
       throw new Error('No Ability available!');
@@ -145,6 +151,9 @@ export class Camera implements CameraCaptureStateListener {
 
     this.ability = ability;
     this.enableAudio = enableAudio;
+    this.videoFps = videoFps ?? null;
+    this.videoBitrate = videoBitrate ?? null;
+    this.audioBitrate = audioBitrate ?? null;
     this.permissions = permissions;
     this.flutterTexture = flutterTexture;
     this.dartMessenger = dartMessenger;
@@ -420,12 +429,13 @@ export class Camera implements CameraCaptureStateListener {
       return;
     }
 
-    this.nowZoom = zoom;
-    zoomLevel.setValue(zoom);
     try {
       this.getCurSession().setZoomRatio(zoom);
+      this.nowZoom = zoom;
+      zoomLevel.setValue(zoom);
+      result.success(null);
     } catch (error) {
-      result.error("setZoomLevelFailed", "Could not set exposure point.", null);
+      result.error("setZoomLevelFailed", "Could not set zoom level.", null);
     }
   }
 
@@ -796,7 +806,9 @@ export class Camera implements CameraCaptureStateListener {
       Log.d(TAG, "videoSession stop error" + e.toString());
     } finally {
       try {
-        fs.close(this.captureFile);
+        if (this.captureFile != null) {
+          fs.close(this.captureFile);
+        }
         this.captureFile = null;
         this.isVideoMode = false;
         this.open(this.imageFormatGroup);
@@ -1110,6 +1122,7 @@ export class Camera implements CameraCaptureStateListener {
 
         this.aVRecorderProfile.videoFrameWidth = videoSessionProfile.getCaptureProfile()?.size.width;
         this.aVRecorderProfile.videoFrameHeight = videoSessionProfile.getCaptureProfile()?.size.height;
+        this.applyVideoCaptureSettings();
         const avRecorderConfig = await this.getAVRecorderConfig(fd, this.getCurrentPreviewRotation());
         await this.avRecorder.prepare(avRecorderConfig).then(async () => {
           this.videoId = await this.avRecorder?.getInputSurface();
@@ -1186,6 +1199,18 @@ export class Camera implements CameraCaptureStateListener {
       };
     }
     return aVRecorderConfig;
+  }
+
+  private applyVideoCaptureSettings(): void {
+    if (this.videoFps != null && this.videoFps > 0) {
+      this.aVRecorderProfile.videoFrameRate = Math.round(this.videoFps);
+    }
+    if (this.videoBitrate != null && this.videoBitrate > 0) {
+      this.aVRecorderProfile.videoBitrate = Math.round(this.videoBitrate);
+    }
+    if (this.audioBitrate != null && this.audioBitrate > 0) {
+      this.aVRecorderProfile.audioBitrate = Math.round(this.audioBitrate);
+    }
   }
 
   async prepareRecording(result: MethodResult): Promise<void> {
@@ -1465,7 +1490,7 @@ export class Camera implements CameraCaptureStateListener {
   }
 
   public setDescriptionWhileRecording(result: MethodResult, properties: CameraProperties) {
-    result.error("error", "Camera switching is not supported while recording.", null);
+    result.error("error", "Device does not support switching the camera while recording", null);
     return;
   }
 

@@ -208,7 +208,7 @@ export class CameraApiImpl extends CameraApi {
       if (this.camera == null) {
         return 1.0;
       }
-      return Math.floor(this.camera!.getMaxZoomLevel());
+      return this.camera!.getMaxZoomLevel();
     } catch (error) {
       console.error('getMaxZoomLevel error:', error);
       return 1.0;
@@ -220,14 +220,14 @@ export class CameraApiImpl extends CameraApi {
       if (this.camera == null) {
         return 1.0;
       }
-      return Math.floor(this.camera!.getMinZoomLevel());
+      return this.camera!.getMinZoomLevel();
     } catch (error) {
       console.error('getMinZoomLevel error:', error);
       return 1.0;
     }
   }
 
-  setFocusPoint(point: PlatformPoint, result: Result<void>): void {
+  setFocusPoint(point: PlatformPoint | null, result: Result<void>): void {
     try {
       const methodResult: CameraMethodResult = {
         success: (value: Any) => {
@@ -240,7 +240,8 @@ export class CameraApiImpl extends CameraApi {
           result.error(new Error('FOCUS_POINT_ERROR: Method not implemented'));
         }
       };
-      this.camera!.setFocusPoint(methodResult, new Point(point.getX(), point.getY()));
+      const focusPoint: Point = point == null ? new Point(null, null) : new Point(point.getX(), point.getY());
+      this.camera!.setFocusPoint(methodResult, focusPoint);
     } catch (error) {
       result.error(new Error('FOCUS_POINT_ERROR: Failed to set focus point'));
     }
@@ -287,6 +288,9 @@ export class CameraApiImpl extends CameraApi {
   private currentImageFormat: string = 'jpeg';
   private currentResolutionPreset: ResolutionPreset = ResolutionPreset.medium;
   private currentEnableAudio: boolean = false;
+  private currentFps: number | null = null;
+  private currentVideoBitrate: number | null = null;
+  private currentAudioBitrate: number | null = null;
   private cameraIdPositionMap: Map<string, camera.CameraPosition> = new Map();
 
   constructor(ability: UIAbility, binaryMessenger: BinaryMessenger, textureRegistry: TextureRegistry) {
@@ -345,6 +349,9 @@ export class CameraApiImpl extends CameraApi {
                     case 'cameraName': return cameraName;
                     case 'resolutionPreset': return mediaSettings.getResolutionPreset();
                     case 'enableAudio': return mediaSettings.getEnableAudio();
+                    case 'fps': return mediaSettings.getFps();
+                    case 'videoBitrate': return mediaSettings.getVideoBitrate();
+                    case 'audioBitrate': return mediaSettings.getAudioBitrate();
                     default: return null;
                   }
                 }
@@ -437,16 +444,17 @@ export class CameraApiImpl extends CameraApi {
   initialize(imageFormat: PlatformImageFormatGroup): void {
     this.curStatus = STATUS.INITIALIZE_ING;
     if (this.camera != null) {
-      try {
-        const imageFormatString = PlatformImageFormatGroup[imageFormat];
-        this.currentImageFormat = imageFormatString;
-        this.camera.open(imageFormatString);
+      const imageFormatString = PlatformImageFormatGroup[imageFormat];
+      this.currentImageFormat = imageFormatString;
+      this.camera.open(imageFormatString).then(() => {
         this.curStatus = STATUS.DEFAULT;
-      } catch (e) {
+      }).catch((e: Error) => {
+        Log.e(TAG, 'initialize failed: ' + e.message);
         this.curStatus = STATUS.DEFAULT;
-      }
+      });
     } else {
       this.curStatus = STATUS.DEFAULT;
+      throw new Error('Camera has not been created.');
     }
   }
 
@@ -669,7 +677,7 @@ export class CameraApiImpl extends CameraApi {
     }
   }
 
-  setExposurePoint(point: PlatformPoint, result: Result<void>): void {
+  setExposurePoint(point: PlatformPoint | null, result: Result<void>): void {
     try {
       const methodResult: CameraMethodResult = {
         success: (value: Any) => {
@@ -682,7 +690,8 @@ export class CameraApiImpl extends CameraApi {
           result.error(new Error('EXPOSURE_POINT_ERROR: Method not implemented'));
         }
       };
-      this.camera!.setExposurePoint(methodResult, new Point(point.getX(), point.getY()));
+      const exposurePoint: Point = point == null ? new Point(null, null) : new Point(point.getX(), point.getY());
+      this.camera!.setExposurePoint(methodResult, exposurePoint);
     } catch (error) {
       result.error(new Error('EXPOSURE_POINT_ERROR: Failed to set exposure point'));
     }
@@ -774,9 +783,15 @@ export class CameraApiImpl extends CameraApi {
     let cameraName: string = call.argument('cameraName') as string;
     const resolutionPreset: ResolutionPreset = call.argument('resolutionPreset') as ResolutionPreset;
     let enableAudio: boolean = call.argument('enableAudio') as boolean;
+    const fps = call.argument('fps') as number | null;
+    const videoBitrate = call.argument('videoBitrate') as number | null;
+    const audioBitrate = call.argument('audioBitrate') as number | null;
 
     this.currentResolutionPreset = resolutionPreset;
     this.currentEnableAudio = enableAudio;
+    this.currentFps = fps;
+    this.currentVideoBitrate = videoBitrate;
+    this.currentAudioBitrate = audioBitrate;
     cameraName = this.resolveCurrentCameraId(cameraName);
     const dartMessenger: DartMessenger =
       new DartMessenger(this.binaryMessenger, this.textureId);
@@ -793,7 +808,10 @@ export class CameraApiImpl extends CameraApi {
         resolutionPreset,
         enableAudio,
         this.cameraPermissions,
-        this.textureRegistry);
+        this.textureRegistry,
+        fps,
+        videoBitrate,
+        audioBitrate);
 
     this.camera.onAutoSwitchToRearCamera = (): void => {
       this.switchToRearCamera().catch((e: Error): void =>
@@ -878,7 +896,10 @@ export class CameraApiImpl extends CameraApi {
       this.currentResolutionPreset,
       this.currentEnableAudio,
       this.cameraPermissions,
-      this.textureRegistry
+      this.textureRegistry,
+      this.currentFps,
+      this.currentVideoBitrate,
+      this.currentAudioBitrate
     );
     this.camera.onAutoSwitchToRearCamera = (): void => {
       this.switchToRearCamera().catch((e: Error): void =>

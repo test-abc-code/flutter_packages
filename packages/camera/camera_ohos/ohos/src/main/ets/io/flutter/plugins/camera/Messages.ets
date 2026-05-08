@@ -311,21 +311,21 @@ export class PlatformMediaSettings {
     return this.resolutionPreset;
   }
 
-  private fps: number;
+  private fps: number | null;
 
-  getFps(): number {
+  getFps(): number | null {
     return this.fps;
   }
 
-  private videoBitrate: number;
+  private videoBitrate: number | null;
 
-  getVideoBitrate(): number {
+  getVideoBitrate(): number | null {
     return this.videoBitrate;
   }
 
-  private audioBitrate: number;
+  private audioBitrate: number | null;
 
-  getAudioBitrate(): number {
+  getAudioBitrate(): number | null {
     return this.audioBitrate;
   }
 
@@ -335,7 +335,7 @@ export class PlatformMediaSettings {
     return this.enableAudio;
   }
 
-  constructor(resolutionPreset: PlatformResolutionPreset, fps: number, videoBitrate: number, audioBitrate: number, enableAudio: boolean) {
+  constructor(resolutionPreset: PlatformResolutionPreset, fps: number | null, videoBitrate: number | null, audioBitrate: number | null, enableAudio: boolean) {
     this.resolutionPreset = resolutionPreset;
     this.fps = fps;
     this.videoBitrate = videoBitrate;
@@ -343,8 +343,8 @@ export class PlatformMediaSettings {
     this.enableAudio = enableAudio;
   }
 
-  toList(): Object[] {
-    let arr: Object[] = new Array();
+  toList(): ESObject[] {
+    let arr: ESObject[] = new Array();
     arr.push(this.resolutionPreset);
     arr.push(this.fps);
     arr.push(this.videoBitrate);
@@ -353,8 +353,8 @@ export class PlatformMediaSettings {
     return arr;
   }
 
-  static fromList(arr: Object[]): PlatformMediaSettings {
-    let instance: PlatformMediaSettings = new PlatformMediaSettings(PlatformResolutionPreset[PlatformResolutionPreset[arr[0] as number]], arr[1] as number, arr[2] as number, arr[3] as number, arr[4] as boolean);
+  static fromList(arr: ESObject[]): PlatformMediaSettings {
+    let instance: PlatformMediaSettings = new PlatformMediaSettings(PlatformResolutionPreset[PlatformResolutionPreset[arr[0] as number]], arr[1] as number | null, arr[2] as number | null, arr[3] as number | null, arr[4] as boolean);
     return instance;
   }
 }
@@ -450,7 +450,7 @@ export abstract class CameraApi {
   *
   *  A null value resets to the default exposure point.
   */
-  abstract setExposurePoint(point: PlatformPoint , result: Result<void>): void;
+  abstract setExposurePoint(point: PlatformPoint | null , result: Result<void>): void;
   /* Returns the minimum exposure offset of the camera with the given ID.*/
   abstract getMinExposureOffset(): number;
   /* Returns the maximum exposure offset of the camera with the given ID.*/
@@ -469,7 +469,7 @@ export abstract class CameraApi {
   *
   *  A null value resets to the default focus point.
   */
-  abstract setFocusPoint(point: PlatformPoint , result: Result<void>): void;
+  abstract setFocusPoint(point: PlatformPoint | null , result: Result<void>): void;
   /* Returns the maximum zoom level of the camera with the given ID.*/
   abstract getMaxZoomLevel(): number;
   /* Returns the minimum zoom level of the camera with the given ID.*/
@@ -876,7 +876,7 @@ export abstract class CameraApi {
               }
               let resultCallback: Result<void> = new ResultImp();
 
-              api!.setExposurePoint(args[0] as PlatformPoint, resultCallback);
+              api!.setExposurePoint(args[0] as PlatformPoint | null, resultCallback);
             } });
       } else {
         channel.setMessageHandler(null);
@@ -1021,7 +1021,7 @@ export abstract class CameraApi {
               }
               let resultCallback: Result<void> = new ResultImp();
 
-              api!.setFocusPoint(args[0] as PlatformPoint, resultCallback);
+              api!.setFocusPoint(args[0] as PlatformPoint | null, resultCallback);
             } });
       } else {
         channel.setMessageHandler(null);
