@@ -145,6 +145,102 @@ export async function documentPickerSelect(option: picker.DocumentSelectOptions,
   return undefined;
 }
 
+/**
+ * 判断 mimeTypes 是否仅包媒体类型（image/*、video/*、*\/*）。
+ * - 如果是返回对应 picker.PhotoViewMIMETypes，执行 PhotoViewPicker；
+ * - 如果是 mime（如 image/png）或非媒体 mime（如 application/pdf）执行 DocumentViewPicker
+ */
+export function pickPhotoViewMimeType(mimeTypes: Array<string> | null): picker.PhotoViewMIMETypes | null {
+  if (mimeTypes == null || mimeTypes.length === 0) {
+    return null;
+  }
+  let hasImage: boolean = false;
+  let hasVideo: boolean = false;
+  for (let mime of mimeTypes) {
+    if (mime === '*/*') {
+      hasImage = true;
+      hasVideo = true;
+    } else if (mime === 'image/*') {
+      hasImage = true;
+    } else if (mime === 'video/*') {
+      hasVideo = true;
+    } else {
+      return null;
+    }
+  }
+  if (hasImage && hasVideo) {
+    return picker.PhotoViewMIMETypes.IMAGE_VIDEO_TYPE;
+  }
+  if (hasImage) {
+    return picker.PhotoViewMIMETypes.IMAGE_TYPE;
+  }
+  if (hasVideo) {
+    return picker.PhotoViewMIMETypes.VIDEO_TYPE;
+  }
+  return null;
+}
+
+/** 文件后缀的反向映射表 */
+const MIME_TO_EXTENSIONS: Map<string, Array<string>> = new Map<string, Array<string>>([
+  ['image/jpeg', ['jpg', 'jpeg']],
+  ['image/png', ['png']],
+  ['image/gif', ['gif']],
+  ['image/webp', ['webp']],
+  ['image/bmp', ['bmp']],
+  ['image/heif', ['heic', 'heif']],
+  ['image/svg+xml', ['svg']],
+  ['video/mp4', ['mp4']],
+  ['video/3gpp', ['3gp']],
+  ['video/webm', ['webm']],
+  ['video/quicktime', ['mov']],
+  ['video/x-matroska', ['mkv']],
+  ['audio/mpeg', ['mp3']],
+  ['audio/x-wav', ['wav']],
+  ['audio/aac', ['aac']],
+  ['audio/flac', ['flac']],
+  ['application/pdf', ['pdf']],
+  ['application/msword', ['doc']],
+  ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', ['docx']],
+  ['application/vnd.ms-excel', ['xls']],
+  ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ['xlsx']],
+  ['application/vnd.ms-powerpoint', ['ppt']],
+  ['application/vnd.openxmlformats-officedocument.presentationml.presentation', ['pptx']],
+  ['application/rtf', ['rtf']],
+  ['application/epub+zip', ['epub']],
+  ['text/plain', ['txt', 'log']],
+  ['text/csv', ['csv']],
+  ['text/html', ['html', 'htm']],
+  ['text/xml', ['xml']],
+  ['application/json', ['json']],
+  ['application/xml', ['xml']],
+  ['application/zip', ['zip']],
+  ['application/gzip', ['gz']],
+  ['application/x-tar', ['tar']],
+  ['application/x-7z-compressed', ['7z']],
+  ['application/x-rar-compressed', ['rar']],
+]);
+
+//把 mime 列表反向映射为对应的扩展名列表
+export function tryConvertMimetypesToExtensions(mimeTypes: Array<string> | null): Array<string> {
+  let result: Array<string> = [];
+  if (mimeTypes == null || mimeTypes.length === 0) {
+    return result;
+  }
+  for (let mime of mimeTypes) {
+    let exts: Array<string> | undefined = MIME_TO_EXTENSIONS.get(mime);
+    if (exts != null) {
+      for (let ext of exts) {
+        if (result.indexOf(ext) === -1) {
+          result.push(ext);
+        }
+      }
+    } else {
+      Log.w(TAG, 'MIME type not mapped to extensions, ignored: ' + mime);
+    }
+  }
+  return result;
+}
+
 export async function filePicker(initialDirectory: string, allowedTypes: FileTypes, selectorNumber?: number): Promise<ESObject> {
   let documentSelectOptions = new picker.DocumentSelectOptions();
   documentSelectOptions.defaultFilePathUri = initialDirectory;
@@ -154,7 +250,19 @@ export async function filePicker(initialDirectory: string, allowedTypes: FileTyp
   let file_suffix: Array<string> = [];
   if (allowedTypes.extensions != null) {
     for (let extensionType of allowedTypes.extensions) {
-      file_suffix.push("." + extensionType);
+      let suffix: string = "." + extensionType;
+      if (file_suffix.indexOf(suffix) === -1) {
+        file_suffix.push(suffix);
+      }
+    }
+  }
+  if (allowedTypes.mimeTypes != null && allowedTypes.mimeTypes.length > 0) {
+    let derived: Array<string> = tryConvertMimetypesToExtensions(allowedTypes.mimeTypes);
+    for (let extensionType of derived) {
+      let suffix: string = "." + extensionType;
+      if (file_suffix.indexOf(suffix) === -1) {
+        file_suffix.push(suffix);
+      }
     }
   }
   documentSelectOptions.fileSuffixFilters = file_suffix;
