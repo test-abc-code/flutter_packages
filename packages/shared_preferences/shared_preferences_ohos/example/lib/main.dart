@@ -4,8 +4,10 @@
 
 // ignore_for_file: public_member_api_docs, unreachable_from_main
 
+import 'dart:developer' as developer;
+
 import 'package:flutter/material.dart';
-import 'package:shared_preferences_ohos/src/shared_preferences_async_ohos.dart'; // Fixed import path
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 import 'package:shared_preferences_platform_interface/types.dart';
 import 'package:shared_preferences_ohos/shared_preferences_ohos.dart';
@@ -47,6 +49,16 @@ class SharedPreferencesDemoState extends State<SharedPreferencesDemo> {
   final SharedPreferencesAsyncOhosOptions options =
       const SharedPreferencesAsyncOhosOptions();
   static const String _counterKey = 'counter';
+  static const Set<String> _asyncTestKeys = <String>{
+    'test_int64',
+    'test_uint32',
+    'test_int32',
+    'test_double',
+    'test_double_is_int',
+    'test_string',
+    'test_bool',
+    'test_string_list',
+  };
   late Future<int> _counter;
 
   // Store the latest test data to display in the UI.
@@ -81,6 +93,11 @@ class SharedPreferencesDemoState extends State<SharedPreferencesDemo> {
       await _prefs.setDouble('test_double_is_int', 100.0, options);
       await _prefs.setString('test_string', 'Hello OHOS', options);
       await _prefs.setBool('test_bool', true, options);
+      await _prefs.setStringList(
+        'test_string_list',
+        <String>['one', 'two', 'three'],
+        options,
+      );
 
       // Build display text
       StringBuffer displayText = StringBuffer();
@@ -93,6 +110,7 @@ class SharedPreferencesDemoState extends State<SharedPreferencesDemo> {
       displayText.writeln('setDouble key: test_double_is_int, value: 100.0');
       displayText.writeln('setString key: test_string, value: Hello OHOS');
       displayText.writeln('setBool key: test_bool, value: true');
+      displayText.writeln('setStringList key: test_string_list, value: [one, two, three]');
       displayText.writeln('*' * 50);
 
       // Get individual values
@@ -103,6 +121,9 @@ class SharedPreferencesDemoState extends State<SharedPreferencesDemo> {
       displayText.writeln('getDouble test_double_is_int: ${await _prefs.getDouble('test_double_is_int', options)}');
       displayText.writeln('getString test_string: ${await _prefs.getString('test_string', options)}');
       displayText.writeln('getBool test_bool: ${await _prefs.getBool('test_bool', options)}');
+      displayText.writeln(
+        'getStringList test_string_list: ${await _prefs.getStringList('test_string_list', options)}',
+      );
       displayText.writeln('*' * 50);
 
       // Get all stored data using getPreferences
@@ -118,13 +139,71 @@ class SharedPreferencesDemoState extends State<SharedPreferencesDemo> {
       });
       displayText.writeln('*' * 50);
 
+      final Set<String> asyncKeys = await _prefs.getKeys(
+        const GetPreferencesParameters(filter: PreferencesFilters()),
+        options,
+      );
+      displayText.writeln('async getKeys: $asyncKeys');
+
+      await _prefs.clear(
+        const ClearPreferencesParameters(
+          filter: PreferencesFilters(allowList: _asyncTestKeys),
+        ),
+        options,
+      );
+      displayText.writeln('async clear: done');
+      displayText.writeln('*' * 50);
+
+      // Legacy SharedPreferences API coverage for README interfaces.
+      final SharedPreferences legacyPrefs = await SharedPreferences.getInstance();
+      displayText.writeln('legacy getInstance: ${legacyPrefs.runtimeType}');
+      final bool legacySetString = await legacyPrefs.setString('legacy_string', 'legacy');
+      final bool legacySetInt = await legacyPrefs.setInt('legacy_int', 7);
+      final bool legacySetDouble = await legacyPrefs.setDouble('legacy_double', 7.7);
+      final bool legacySetBool = await legacyPrefs.setBool('legacy_bool', true);
+      final bool legacySetStringList =
+          await legacyPrefs.setStringList('legacy_list', <String>['l1', 'l2']);
+      displayText.writeln('legacy setString: $legacySetString');
+      displayText.writeln('legacy setInt: $legacySetInt');
+      displayText.writeln('legacy setDouble: $legacySetDouble');
+      displayText.writeln('legacy setBool: $legacySetBool');
+      displayText.writeln('legacy setStringList: $legacySetStringList');
+      displayText.writeln(
+        'legacy getString: ${legacyPrefs.getString('legacy_string')}',
+      );
+      displayText.writeln(
+        'legacy getInt: ${legacyPrefs.getInt('legacy_int')}',
+      );
+      displayText.writeln(
+        'legacy getDouble: ${legacyPrefs.getDouble('legacy_double')}',
+      );
+      displayText.writeln(
+        'legacy getBool: ${legacyPrefs.getBool('legacy_bool')}',
+      );
+      displayText.writeln(
+        'legacy getStringList: ${legacyPrefs.getStringList('legacy_list')}',
+      );
+      displayText.writeln(
+        'legacy containsKey: ${legacyPrefs.containsKey('legacy_string')}',
+      );
+      displayText.writeln(
+        'legacy getKeys: ${legacyPrefs.getKeys()}',
+      );
+      await legacyPrefs.reload();
+      await legacyPrefs.remove('legacy_string');
+      await legacyPrefs.clear();
+      displayText.writeln('legacy reload/remove/clear: done');
+
       setState(() {
         _testResults = {'result': displayText.toString()};
       });
     } catch (e, stackTrace) {
-      setState(() {
-        _testResults = <String, Object>{'error': '$e'};
-      });
+      developer.log(
+        'SharedPreferences demo initialization failed',
+        name: 'shared_preferences_ohos.example',
+        error: e,
+        stackTrace: stackTrace,
+      );
     }
   }
 
