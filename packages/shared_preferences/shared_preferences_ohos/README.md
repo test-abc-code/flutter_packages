@@ -1,19 +1,24 @@
-
 <p align="center">
   <h1 align="center"> <code>shared_preferences</code> </h1>
 </p>
 
-This project is based on  [shared_preferences@2.5.4](https://pub.dev/packages/shared_preferences/versions/2.5.4)  .
+This project is developed as the OpenHarmony platform implementation based on [shared_preferences@2.5.4](https://pub.dev/packages/shared_preferences/versions/2.5.4).
 
-## 1. Installation and Usage
+## Introduction
 
-### 1.1 Installation
+`shared_preferences_ohos` provides OpenHarmony storage support for `shared_preferences`, and persists the following primitive value types locally:
 
-Go to the project directory and add the following dependencies in pubspec.yaml：
+- `String`
+- `int`
+- `double`
+- `bool`
+- `List<String>`
 
-<!-- tabs:start -->
+> Note: This plugin is designed for lightweight key-value persistence, not for critical business data.
 
-#### pubspec.yaml
+## Installation
+
+Go to your project directory and add the following dependency in `pubspec.yaml`:
 
 ```yaml
 dependencies:
@@ -30,23 +35,84 @@ Execute Command
 flutter pub get
 ```
 
-<!-- tabs:end -->
+> TAG naming rule: original library version-ohos-version number-betax. For changes between different TAGs, see OHOSCHANGELOG.md.
 
-### 1.2 Usage
+Version mapping (available configurations in the current repository):
 
-For use cases [shared_preferences_ohos/example](./example)
+| Flutter framework version | TAG name | Remark |
+| --- | --- | --- |
+| 3.35.8-ohos-0.0.3 | 2.5.4-ohos-1.0.0 | |
+| 3.41.4-ohos-1.0.0 | 2.5.4-ohos-1.0.0 | |
 
-## 2. Constraints
+## Constraints
 
-### 2.1 Compatibility
+### Compatibility
 
-This document is verified based on the following versions:
+Tested with the following versions:
 
-1. Flutter: 3.35.7; SDK: 5.0.0(12); IDE: DevEco Studio: 5.1.0.828; ROM: 5.1.0.130 SP8;
+1. Flutter: 3.35.8-ohos-0.0.3; SDK: 5.0.0(12); IDE: DevEco Studio: 6.1.1.268; ROM: 6.1.0.117 SP36;
+2. Flutter: 3.41.4-ohos-1.0.0; SDK: 5.0.0(12); IDE: DevEco Studio: 6.1.1.268; ROM: 6.1.0.117 SP36;
 
-## 3. Properties
+### Permission Requirements
 
-> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+None.
+
+## Usage example
+
+### Async API and backend options (OpenHarmony supported)
+
+```dart
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_ohos/shared_preferences_ohos.dart';
+
+Future<void> asyncUsage() async {
+  final SharedPreferencesAsync prefs = SharedPreferencesAsync();
+  const SharedPreferencesAsyncOhosOptions options =
+      SharedPreferencesAsyncOhosOptions(
+    backend: SharedPreferencesOhosBackendLibrary.SharedPreferences,
+    originalSharedPreferencesOptions: OhosSharedPreferencesStoreOptions(
+      fileName: 'the_name_of_a_file',
+    ),
+  );
+
+  await prefs.setString('action', 'Start', options: options);
+  final String? action = await prefs.getString('action', options: options);
+  print('action=$action');
+}
+```
+
+## Usage Notes
+
+- `SharedPreferencesAsyncOhos`: OpenHarmony implementation of `SharedPreferencesAsyncPlatform`.
+- Filtering capability: Supports combined filtering with `prefix` and `allowList` (`getPreferences`, `clear`, `getKeys`, etc.).
+- Backend switching: `SharedPreferencesAsyncOhosOptions.backend` supports `DataStore` and `SharedPreferences`.
+
+## API Description
+
+### API
+
+> [!TIP] In the "ohos Support" column, `yes` means this item is supported on the ohos platform, and `no` means it is not supported. The usage is cross-platform consistent, and the behavior aligns with iOS or Android.
+
+#### SharedPreferences
+
+| Name | Type | Parameter Type | Return Value | OHOS Platform Support | Description |
+| --- | --- | --- | --- | --- | --- |
+| `getInstance()` | function | `-` | `Future<SharedPreferences>` | yes | Return a SharedPreferences instance |
+| `getString()` | function | `String key` | `String` | yes | Get the stored string value |
+| `getInt()` | function | `String key` | `Int` | yes | Get the stored integer value |
+| `getDouble()` | function | `String key` | `Double` | yes | Get the stored floating-point value |
+| `getBool()` | function | `String key` | `Bool` | yes | Get the stored boolean value |
+| `getStringList()` | function | `String key` | `StringList` | yes | Get the stored string list |
+| `setString()` | function | `String key, String value` | `Future<bool>` | yes | Store a string value |
+| `setInt()` | function | `String key, int value` | `Future<bool>` | yes | Store an integer value |
+| `setDouble()` | function | `String key, double value` | `Future<bool>` | yes | Store a floating-point value |
+| `setBool()` | function | `String key, bool value` | `Future<bool>` | yes | Store a boolean value |
+| `setStringList()` | function | `String key, List<String> value` | `Future<bool>` | yes | Store a string list |
+| `remove()` | function | `String key` | `Future<bool>` | yes | Remove the stored value |
+| `clear()` | function | `-` | `Future<bool>` | yes | Remove all stored values |
+| `reload()` | function | `-` | `Future<bool>` | yes | Reload stored values from disk |
+| `containsKey()` | function | `String key` | `bool` | yes | Check if a key exists in preferences |
+| `getKeys()` | function | `-` | `Set<String>` | yes | Return all keys in preferences |
 
 #### Storage type
 
@@ -58,7 +124,7 @@ This document is verified based on the following versions:
 | bool         | Store boolean values        | bool   | yes              |
 | List<String> | Store string lists          | List   | yes              |
 
-### Parameters
+#### Parameters
 
 | Name   | Description                                                  | Type    | **ohos Support** |
 | ------ | ------------------------------------------------------------ | ------- | ---------------- |
@@ -66,36 +132,26 @@ This document is verified based on the following versions:
 | value  | The value to be stored (String, int, double, bool, or List<String>) | dynamic | yes              |
 | prefix | An optional prefix for all keys to avoid naming conflicts    | String  | yes              |
 
-## 4. API
+## Directory structure
 
-> [!TIP] If the value of **ohos Support** is **yes**, it means that the ohos platform supports this property; **no** means the opposite; **partially** means some capabilities of this property are supported. The usage method is the same on different platforms and the effect is the same as that of iOS or Android.
+```text
+shared_preferences_ohos/
+├─ lib/
+│  ├─ shared_preferences_ohos.dart
+│  └─ src/
+│     ├─ shared_preferences_ohos.dart
+│     └─ shared_preferences_async_ohos.dart
+├─ ohos/
+├─ example/
+├─ test/
+└─ pubspec.yaml
+```
 
-#### SharedPreferences
+## Contributing
 
-| Name            | **return value**          | Description                          | Type     | **ohos Support** |
-| --------------- | ------------------------- | ------------------------------------ | -------- | ---------------- |
-| getInstance()   | Future<SharedPreferences> | Return a SharedPreferences instance  | function | yes              |
-| getString()     | String                    | Get the stored string value          | function | yes              |
-| getInt()        | Int                       | Get the stored integer value         | function | yes              |
-| getDouble()     | Double                    | Get the stored floating-point value  | function | yes              |
-| getBool()       | Bool                      | Get the stored boolean value         | function | yes              |
-| getStringList() | StringList                | Get the stored string list           | function | yes              |
-| setString()     | Future<bool>              | Store a string value                 | function | yes              |
-| setInt()        | Future<bool>              | Store an integer value               | function | yes              |
-| setDouble()     | Future<bool>              | Store a floating-point value         | function | yes              |
-| setBool()       | Future<bool>              | Store a boolean value                | function | yes              |
-| setStringList() | Future<bool>              | Store a string list                  | function | yes              |
-| remove()        | Future<bool>              | Remove the stored value              | function | yes              |
-| clear()         | Future<bool>              | Remove all stored values             | function | yes              |
-| reload()        | Future<bool>              | Reload stored values from disk       | function | yes              |
-| containsKey()   | bool                      | Check if a key exists in preferences | function | yes              |
-| getKeys()       | Set<String>               | Return all keys in preferences       | function | yes              |
+If you encounter any issues during use, you can submit an [Issue](https://gitcode.com/openharmony-tpc/flutter_packages/issues). You are also very welcome to contribute through [PR](https://gitcode.com/openharmony-tpc/flutter_packages/pulls).
 
-## 5. Known Issues
-
-## 6. Others
-
-## 7.**License**
+## License
 
 This project is licensed under [BSD-3-Clause](https://gitcode.com/openharmony-tpc/flutter_packages/blob/br_shared_preferences-v2.5.4_ohos/packages/shared_preferences/shared_preferences/LICENSE)
 
