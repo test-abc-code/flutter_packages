@@ -28,6 +28,9 @@ import {
 const TAG = "SharedPreferencesOhosPlugin";
 const PREFERENCES_NAME = "FlutterSharedPreferences";
 const LIST_IDENTIFIER = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu";
+// Dart 侧写入 JSON 字符串列表时会额外带一个专用标记，用来和旧版
+// platform 编码的字符串列表格式区分开，避免读取时误判。
+const JSON_LIST_IDENTIFIER = `${LIST_IDENTIFIER}!`;
 
 // ListEncoder implementation
 interface ListEncoder {
@@ -130,7 +133,11 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
         return null;
       }
       const value = await this.plugin.preferences.get(key, null) as ExtendedPreferenceValue;
-      if (typeof value === 'string' && value.startsWith(LIST_IDENTIFIER)) {
+      // 这里只解码旧版 platform 编码格式。带 JSON_LIST_IDENTIFIER 的值
+      // 交给 getStringList/transformPref 处理，避免两种编码格式串用。
+      if (typeof value === 'string' &&
+          value.startsWith(LIST_IDENTIFIER) &&
+          !value.startsWith(JSON_LIST_IDENTIFIER)) {
         const decoded: string[] = this.plugin.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
         return decoded;
       }
@@ -143,11 +150,24 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
 
   async getStringList(key: string, options: SharedPreferencesPigeonOptions): Promise<StringListResult | null> {
     try {
-      const list = await this.getPlatformEncodedStringList(key, options);
-      if (list != null) {
-        return new StringListResult(JSON.stringify(list), StringListLookupResultType.jsonEncoded);
+      if (this.plugin.preferences == null) {
+        return null;
       }
-      return null;
+      const value = await this.plugin.preferences.get(key, null) as ExtendedPreferenceValue;
+      if (typeof value !== 'string') {
+        return null;
+      }
+      // 把原始存储形态返回给 Dart 侧，让生成代码能够区分：
+      // 1. JSON 编码字符串列表
+      // 2. 旧版 platform 编码字符串列表
+      // 3. 普通字符串（不应当按 List<String> 处理）
+      if (value.startsWith(JSON_LIST_IDENTIFIER)) {
+        return new StringListResult(value, StringListLookupResultType.jsonEncoded);
+      }
+      if (value.startsWith(LIST_IDENTIFIER)) {
+        return new StringListResult(undefined, StringListLookupResultType.platformEncoded);
+      }
+      return new StringListResult(undefined, StringListLookupResultType.unexpectedString);
     } catch (err) {
       Log.w(TAG, "Failed to getStringList: " + JSON.stringify(err));
       return Promise.reject(err);
@@ -239,7 +259,9 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
       if (this.plugin.preferences == null) {
         return Promise.reject(new Error("Preferences not initialized"));
       }
-      return this.plugin.put(key, LIST_IDENTIFIER + value);
+      // Dart 侧在调用 setEncodedStringList 前已经给 value 加好了前缀，
+      // 这里直接写入即可；如果原生侧再次拼接前缀，会导致后续解码失败。
+      return this.plugin.put(key, value);
     } catch (err) {
       Log.w(TAG, "Failed to setEncodedStringList: " + JSON.stringify(err));
       return Promise.reject(err);
@@ -275,6 +297,9 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
     }
   }
   
+  // sync SharedPreferencesApi 的 setter/clear 在 Dart 侧都是 bool 返回值，
+  // 因此成功回包必须是 `[true]`，不能回空数组；否则 Dart 读取 replyList[0]
+  // 时会触发 RangeError。
   // setBool
   {
     const channel = new BasicMessageChannel<Object>(binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setBool", api?.getCodec() ?? new StandardMessageCodec());
@@ -287,6 +312,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           let wrapped: Array<Object> = [];
           
           api.setBool(keyArg, valueArg).then(() => {
+            wrapped = [true];
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -311,6 +337,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           let wrapped: Array<Object> = [];
           
           api.setString(keyArg, valueArg).then(() => {
+            wrapped = [true];
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -335,6 +362,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           let wrapped: Array<Object> = [];
           
           api.setInt(keyArg, valueArg).then(() => {
+            wrapped = [true];
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -359,6 +387,35 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           let wrapped: Array<Object> = [];
           
           api.setDouble(keyArg, valueArg).then(() => {
+            wrapped = [true];
+            reply.reply(wrapped);
+          }).catch((err: Error) => {
+            const errs = wrapError(err);
+            reply.reply(errs);
+          });
+        }
+      });
+    } else {
+      channel.setMessageHandler(null);
+    }
+  }
+  
+  // setEncodedStringList
+  // Dart 侧生成的 sync SharedPreferencesApi 暴露了 setEncodedStringList，
+  // 所以 OHOS 侧必须注册同名 channel，并在成功时像其他 bool 返回值
+  // 接口一样回 `[true]`。
+  {
+    const channel = new BasicMessageChannel<Object>(binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setEncodedStringList", api?.getCodec() ?? new StandardMessageCodec());
+    if (api != null) {
+      channel.setMessageHandler({
+        onMessage(message: Object, reply: Reply<Object>): void {
+          const args = message as Array<Object>;
+          const keyArg = args[0] as string;
+          const valueArg = args[1] as string;
+          let wrapped: Array<Object> = [];
+
+          api.setString(keyArg, valueArg).then(() => {
+            wrapped = [true];
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -383,6 +440,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           let wrapped: Array<Object> = [];
           
           api.setStringList(keyArg, valueArg).then(() => {
+            wrapped = [true];
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -407,6 +465,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           let wrapped: Array<Object> = [];
           
           api.clear(prefixArg, allowListArg).then(() => {
+            wrapped = [true];
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -510,7 +569,10 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   async setString(key: string, value: string): Promise<void> {
-    if (value.startsWith(LIST_IDENTIFIER)) {
+    // 普通字符串不能与旧版列表前缀冲突；但带 JSON 标记的值来自
+    // setEncodedStringList，属于合法输入，需要放行。
+    if (value.startsWith(LIST_IDENTIFIER) &&
+        !value.startsWith(JSON_LIST_IDENTIFIER)) {
       return Promise.reject(new Error(
         "StorageError: This string cannot be stored as it clashes with special identifier prefixes"));
     }
@@ -579,7 +641,22 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   transformPref(value: ExtendedPreferenceValue): ESObject {
-    if (typeof value === 'string' && value.startsWith(LIST_IDENTIFIER)) {
+    // getAll() 会被 legacy SharedPreferences 使用。这里先处理 JSON 标记
+    // 的列表，避免它被误判成旧版 LIST_IDENTIFIER 格式。
+    if (typeof value === 'string' && value.startsWith(JSON_LIST_IDENTIFIER)) {
+      try {
+        const decoded: string[] =
+          this.listEncoder.decode(value.substring(JSON_LIST_IDENTIFIER.length));
+        return decoded;
+      } catch (err) {
+        Log.w(TAG, "解析 JSON 编码字符串列表失败: " + JSON.stringify(err));
+        return value;
+      }
+    }
+    // 兼容旧版 setStringList 写入的 platform 编码字符串列表。
+    if (typeof value === 'string' &&
+        value.startsWith(LIST_IDENTIFIER) &&
+        !value.startsWith(JSON_LIST_IDENTIFIER)) {
       try {
         const decoded: string[] = this.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
         return decoded;
