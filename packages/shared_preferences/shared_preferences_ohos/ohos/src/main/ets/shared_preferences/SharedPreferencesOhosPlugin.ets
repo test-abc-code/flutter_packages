@@ -28,7 +28,7 @@ import {
 const TAG = "SharedPreferencesOhosPlugin";
 const PREFERENCES_NAME = "FlutterSharedPreferences";
 const LIST_IDENTIFIER = "VGhpcyBpcyB0aGUgcHJlZml4IGZvciBhIGxpc3Qu";
-
+const JSON_LIST_PREFIX = LIST_IDENTIFIER + "!";
 // ListEncoder implementation
 interface ListEncoder {
   encode(list: string[]): string;
@@ -143,9 +143,18 @@ class SharedPreferencesAsyncApiImpl implements SharedPreferencesAsyncApi {
 
   async getStringList(key: string, options: SharedPreferencesPigeonOptions): Promise<StringListResult | null> {
     try {
-      const list = await this.getPlatformEncodedStringList(key, options);
-      if (list != null) {
-        return new StringListResult(JSON.stringify(list), StringListLookupResultType.jsonEncoded);
+      if (this.plugin.preferences == null) {
+        return null;
+      }
+      const value = await this.plugin.preferences.get(key, null) as ExtendedPreferenceValue;
+      if (typeof value === 'string') {
+        if (value.startsWith(JSON_LIST_PREFIX)) {
+          return new StringListResult(value, StringListLookupResultType.jsonEncoded);
+        } else if (value.startsWith(LIST_IDENTIFIER)) {
+          return new StringListResult(undefined, StringListLookupResultType.platformEncoded);
+        } else {
+          return new StringListResult(undefined, StringListLookupResultType.unexpectedString);
+        }
       }
       return null;
     } catch (err) {
@@ -284,7 +293,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           const args = message as Array<Object>;
           const keyArg = args[0] as string;
           const valueArg = args[1] as boolean;
-          let wrapped: Array<Object> = [];
+          const wrapped: Array<Object> = [true];
           
           api.setBool(keyArg, valueArg).then(() => {
             reply.reply(wrapped);
@@ -308,7 +317,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           const args = message as Array<Object>;
           const keyArg = args[0] as string;
           const valueArg = args[1] as string;
-          let wrapped: Array<Object> = [];
+          const wrapped: Array<Object> = [true];
           
           api.setString(keyArg, valueArg).then(() => {
             reply.reply(wrapped);
@@ -332,7 +341,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           const args = message as Array<Object>;
           const keyArg = args[0] as string;
           const valueArg = BigInt(args[1] as bigint);
-          let wrapped: Array<Object> = [];
+          const wrapped: Array<Object> = [true];
           
           api.setInt(keyArg, valueArg).then(() => {
             reply.reply(wrapped);
@@ -356,7 +365,7 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
           const args = message as Array<Object>;
           const keyArg = args[0] as string;
           const valueArg = args[1] as number;
-          let wrapped: Array<Object> = [];
+          const wrapped: Array<Object> = [true];
           
           api.setDouble(keyArg, valueArg).then(() => {
             reply.reply(wrapped);
@@ -371,18 +380,18 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
     }
   }
   
-  // setStringList
+  // setEncodedStringList
   {
-    const channel = new BasicMessageChannel<Object>(binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setStringList", api?.getCodec() ?? new StandardMessageCodec());
+    const channel = new BasicMessageChannel<Object>(binaryMessenger, "dev.flutter.pigeon.shared_preferences_ohos.SharedPreferencesApi.setEncodedStringList", api?.getCodec() ?? new StandardMessageCodec());
     if (api != null) {
       channel.setMessageHandler({
         onMessage(message: Object, reply: Reply<Object>): void {
           const args = message as Array<Object>;
           const keyArg = args[0] as string;
-          const valueArg = args[1] as Array<string>;
-          let wrapped: Array<Object> = [];
+          const valueArg = args[1] as string;
+          const wrapped: Array<Object> = [true];
           
-          api.setStringList(keyArg, valueArg).then(() => {
+          api.setEncodedStringList(keyArg, valueArg).then(() => {
             reply.reply(wrapped);
           }).catch((err: Error) => {
             const errs = wrapError(err);
@@ -403,8 +412,8 @@ export function setup(binaryMessenger: BinaryMessenger, api: SharedPreferencesAp
         onMessage(message: Object, reply: Reply<Object>): void {
           const args = message as Array<Object>;
           const prefixArg = args[0] as string;
-          const allowListArg = args[1] as Array<string>;
-          let wrapped: Array<Object> = [];
+          const allowListArg = args[1] as Array<string> | null;
+          const wrapped: Array<Object> = [true];
           
           api.clear(prefixArg, allowListArg).then(() => {
             reply.reply(wrapped);
@@ -467,17 +476,19 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     setup(binding.getBinaryMessenger(), this);
     
     // Initialize preferences and register async API after initialization
-    try {
-      this.preferences = data_preferences.getPreferencesSync(binding.getApplicationContext(), { name: PREFERENCES_NAME });
-      Log.i(TAG, "Succeeded in getting preferences.");
-      // Register async API only after preferences are initialized	 
-      setupSharedPreferencesAsyncApi(binding.getBinaryMessenger(), this.asyncApiImpl, '.data_store')
-    } catch(err) {
-      Log.w(TAG, "Failed to get preferences."+ JSON.stringify(err));
-      // Even if preferences initialization fails, we should still register the async API 
-      // so that it can properly return errors instead of hanging 
+    data_preferences.getPreferences(this.context, PREFERENCES_NAME).then((preferences) => {
+      this.preferences = preferences;
+      Log.i(TAG, 'Preferences initialized successfully');
+      
+      // Register async API only after preferences are initialized
       setupSharedPreferencesAsyncApi(binding.getBinaryMessenger(), this.asyncApiImpl, '.data_store');
-    }
+      Log.i(TAG, 'Async API registered successfully');
+    }).catch((err: Error) => {
+      Log.e(TAG, 'Failed to get preferences.' + err.message);
+      // Even if preferences initialization fails, we should still register the async API
+      // so that it can properly return errors instead of hanging
+      setupSharedPreferencesAsyncApi(binding.getBinaryMessenger(), this.asyncApiImpl, '.data_store');
+    });
   }
 
   onDetachedFromEngine(binding: FlutterPluginBinding): void {
@@ -510,10 +521,6 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   async setString(key: string, value: string): Promise<void> {
-    if (value.startsWith(LIST_IDENTIFIER)) {
-      return Promise.reject(new Error(
-        "StorageError: This string cannot be stored as it clashes with special identifier prefixes"));
-    }
     return this.put(key, value);
   }
 
@@ -543,13 +550,17 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     return this.put(key, value);
   }
 
+  async setEncodedStringList(key: string, value: string): Promise<void> {
+    return this.put(key, value);
+  }
+
   async setStringList(key: string, value: string[]): Promise<void> {
     Log.w(TAG, "setStringList :" + value);
     Log.w(TAG, "setStringList encoded:" + (LIST_IDENTIFIER + this.listEncoder.encode(value)));
     return this.put(key, LIST_IDENTIFIER + this.listEncoder.encode(value));
   }
 
-  async clear(prefix: string, allowList: string[]): Promise<void> {
+  async clear(prefix: string, allowList: string[] | null): Promise<void> {
     try {
       if (this.preferences == null) {
         return Promise.reject(new Error("Preferences not initialized"));
@@ -579,13 +590,21 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
   }
 
   transformPref(value: ExtendedPreferenceValue): ESObject {
-    if (typeof value === 'string' && value.startsWith(LIST_IDENTIFIER)) {
-      try {
-        const decoded: string[] = this.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
-        return decoded;
-      } catch (err) {
-        Log.w(TAG, "Failed to decode list: " + JSON.stringify(err));
-        return value;
+    if (typeof value === 'string') {
+      if (value.startsWith(JSON_LIST_PREFIX)) {
+        try {
+          return this.listEncoder.decode(value.substring(JSON_LIST_PREFIX.length));
+        } catch (err) {
+          Log.w(TAG, "Failed to decode JSON list: " + JSON.stringify(err));
+          return value;
+        }
+      } else if (value.startsWith(LIST_IDENTIFIER)) {
+        try {
+          return this.listEncoder.decode(value.substring(LIST_IDENTIFIER.length));
+        } catch (err) {
+          Log.w(TAG, "Failed to decode legacy list: " + JSON.stringify(err));
+          return value;
+        }
       }
     }
     if (typeof value === 'bigint') {
@@ -597,7 +616,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     return value;
   }
 
-  filterData(value: [string, ExtendedPreferenceValue], prefix: string, allowList: string[]): Map<string, Object> {
+  filterData(value: [string, ExtendedPreferenceValue], prefix: string, allowList: string[] | null): Map<string, Object> {
     const result = new Map<string, Object>();
     const key = value[0];
     const val = value[1];
@@ -607,7 +626,7 @@ export default class SharedPreferencesOhosPlugin implements FlutterPlugin, Share
     return result;
   }
 
-  async getAll(prefix: string, allowList: string[]): Promise<Map<string, Object>> {
+  async getAll(prefix: string, allowList: string[] | null): Promise<Map<string, Object>> {
     try {
       if (this.preferences == null) {
         return new Map<string, Object>();

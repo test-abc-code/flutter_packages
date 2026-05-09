@@ -54,13 +54,13 @@ export interface SharedPreferencesApi {
   setDouble(key: string, value: number): Promise<void>;
 
   /** Adds property to shared preferences data set of type String. */
-  setStringList(key: string, value: Array<string>): Promise<void>;
+  setEncodedStringList(key: string, value: string): Promise<void>;
 
   /** Removes all properties from shared preferences data set with matching prefix. */
-  clear(prefix: string, allowList: Array<string>): Promise<void>;
+  clear(prefix: string, allowList: Array<string> | null): Promise<void>;
 
   /** Gets all properties from shared preferences data set with matching prefix. */
-  getAll(prefix: string, allowList: Array<string>): Promise<Object>;
+  getAll(prefix: string, allowList: Array<string> | null): Promise<Object>;
 
   /** The codec used by SharedPreferencesApi. */
   getCodec(): MessageCodec<Object>;
