@@ -270,13 +270,14 @@ export default class ImagePickerCache {
           });
         resultMap.set(ImagePickerCache.MAP_KEY_MAX_HEIGHT, maxHeightValue);
       }
-      await this.getPreferenceData(ImagePickerCache.SHARED_PREFERENCE_IMAGE_QUALITY_KEY, 100)
-        .then((data) => {
-          return data;
-        });
-      resultMap.set(ImagePickerCache.MAP_KEY_IMAGE_QUALITY, ImagePickerCache);
     }
-
+    let imageQualityValue = await this.getPreferenceData(ImagePickerCache.SHARED_PREFERENCE_IMAGE_QUALITY_KEY, 100)
+      .then((data) => {
+        return data;
+      });
+    if (hasData) {
+      resultMap.set(ImagePickerCache.MAP_KEY_IMAGE_QUALITY, imageQualityValue);
+    }
     return resultMap;
   }
 }
