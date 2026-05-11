@@ -27,6 +27,7 @@ export default class FileUtils {
     }
     const uuid = util.generateRandomUUID();
     if (!context) {
+      fs.closeSync(inputFile);
       return null;
     }
     {
