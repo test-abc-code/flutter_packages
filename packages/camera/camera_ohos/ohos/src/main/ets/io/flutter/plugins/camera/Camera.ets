@@ -178,7 +178,7 @@ export class Camera implements CameraCaptureStateListener {
     return this.isVideoMode ? this.videoSession! : this.photoSession!;
   }
 
-  public async open(imageFormatGroup: string | null): Promise<void> {
+  public async open(imageFormatGroup: string | null, rethrowAfterErrorEvent: boolean = true): Promise<void> {
 
     this.imageFormatGroup = imageFormatGroup;
     const resolutionFeature: ResolutionFeature = this.cameraFeatures.getResolution();
@@ -249,7 +249,9 @@ export class Camera implements CameraCaptureStateListener {
       errorDescription = "Unknown camera error";
       }
       this.dartMessenger.sendCameraErrorEvent(errorDescription);
-      throw err as Error;
+      if (rethrowAfterErrorEvent) {
+        throw err as Error;
+      }
     }
   }
 
