@@ -17,7 +17,8 @@ import {
   VideoSelectionOptions,
   Result,
   CacheRetrievalResult,
-  CacheRetrievalResultBuilder,
+  CacheRetrievalType,
+  CacheRetrievalError,
   MediaSelectionOptions,
   GeneralOptions
 } from './Messages'
@@ -95,13 +96,14 @@ export default class ImagePickerDelegate {
     if (cacheMap.isEmpty()) {
       return null;
     }
-    let result = new CacheRetrievalResultBuilder(null, null, null, null);
+    let result = new CacheRetrievalResult();
     let type: ESObject = cacheMap.get(ImagePickerCache.MAP_KEY_TYPE);
-    if (type != null && result.setType) {
-      result.setType(type);
+    if (type != null) {
+      result.setType(type as CacheRetrievalType);
     }
-    if (result.setError) {
-      result.setError(cacheMap.get(ImagePickerCache.MAP_KEY_ERROR));
+    let error: ESObject = cacheMap.get(ImagePickerCache.MAP_KEY_ERROR);
+    if (error != null) {
+      result.setError(error as CacheRetrievalError);
     }
 
     let pathList: ArrayList<string> = cacheMap.get(ImagePickerCache.MAP_KEY_PATH_LIST) as ArrayList<string>;
@@ -119,13 +121,10 @@ export default class ImagePickerDelegate {
           })
         );
       }
-      if (result.setPaths) {
-        result.setPaths(newPathList);
-      }
-
+      result.setPaths(newPathList);
     }
     this.cache.clear();
-    return result.build ? result.build() : null;
+    return result;
   }
 
   chooseMedia(maxMultiple: number, handleType: string, type?: photoAccessHelper.PhotoViewMIMETypes) {
