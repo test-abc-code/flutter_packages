@@ -14,12 +14,14 @@ part 'ik_payment_transaction_wrappers.g.dart';
 /// Callback handlers for transaction status changes.
 abstract class IKTransactionObserverWrapper {
   /// Triggered when any transactions are updated.
-  void updatedTransactions(
-      {required List<IKPaymentTransactionWrapper> transactions});
+  void updatedTransactions({
+    required List<IKPaymentTransactionWrapper> transactions,
+  });
 
   /// Triggered when any transactions are removed from the payment queue.
-  void removedTransactions(
-      {required List<IKPaymentTransactionWrapper> transactions});
+  void removedTransactions({
+    required List<IKPaymentTransactionWrapper> transactions,
+  });
 }
 
 /// The state of a transaction.
@@ -85,6 +87,8 @@ class IKPaymentTransactionWrapper {
     this.originalTransaction,
     this.transactionTimeStamp,
     this.transactionIdentifier,
+    this.localVerificationData,
+    this.serverVerificationData,
     this.error,
   });
 
@@ -134,6 +138,12 @@ class IKPaymentTransactionWrapper {
   /// The value is `null` if it is an unsuccessful transaction.
   final String? transactionIdentifier;
 
+  /// The data used to verify this purchase locally.
+  final String? localVerificationData;
+
+  /// The data used to verify this purchase on the server.
+  final String? serverVerificationData;
+
   /// The error object
   ///
   /// Only available if the [transactionState] is
@@ -154,12 +164,22 @@ class IKPaymentTransactionWrapper {
         other.originalTransaction == originalTransaction &&
         other.transactionTimeStamp == transactionTimeStamp &&
         other.transactionIdentifier == transactionIdentifier &&
+        other.localVerificationData == localVerificationData &&
+        other.serverVerificationData == serverVerificationData &&
         other.error == error;
   }
 
   @override
-  int get hashCode => Object.hash(payment, transactionState,
-      originalTransaction, transactionTimeStamp, transactionIdentifier, error);
+  int get hashCode => Object.hash(
+    payment,
+    transactionState,
+    originalTransaction,
+    transactionTimeStamp,
+    transactionIdentifier,
+    localVerificationData,
+    serverVerificationData,
+    error,
+  );
 
   @override
   String toString() => _$IKPaymentTransactionWrapperToJson(this).toString();

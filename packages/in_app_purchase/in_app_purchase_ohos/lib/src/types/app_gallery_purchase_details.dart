@@ -29,19 +29,30 @@ class AppGalleryPurchaseDetails extends PurchaseDetails {
     String base64EncodedReceipt,
   ) {
     print('MethodCallHandlerImpl AppGalleryPurchaseDetails.fromIKTransaction ');
+    final String localVerificationData =
+        transaction.localVerificationData?.isNotEmpty == true
+        ? transaction.localVerificationData!
+        : base64EncodedReceipt;
+    final String serverVerificationData =
+        transaction.serverVerificationData?.isNotEmpty == true
+        ? transaction.serverVerificationData!
+        : localVerificationData;
     final AppGalleryPurchaseDetails purchaseDetails = AppGalleryPurchaseDetails(
       productID: transaction.payment.productId,
       purchaseID: transaction.transactionIdentifier,
       ikPaymentTransaction: transaction,
-      status: const IKTransactionStatusConverter()
-          .toPurchaseStatus(transaction.transactionState, transaction.error),
+      status: const IKTransactionStatusConverter().toPurchaseStatus(
+        transaction.transactionState,
+        transaction.error,
+      ),
       transactionDate: transaction.transactionTimeStamp != null
           ? (transaction.transactionTimeStamp! * 1000).toInt().toString()
           : null,
       verificationData: PurchaseVerificationData(
-          localVerificationData: base64EncodedReceipt,
-          serverVerificationData: base64EncodedReceipt,
-          source: kIAPSource),
+        localVerificationData: localVerificationData,
+        serverVerificationData: serverVerificationData,
+        source: kIAPSource,
+      ),
     );
     var statuus = purchaseDetails.status;
     if (purchaseDetails.status == PurchaseStatus.error ||

@@ -137,24 +137,30 @@ export class MethodCallHandlerImpl implements MethodCallHandler {
         productType: type,
       }
       iap.createPurchase(this.context, createPurchaseParam).then(async (createPurchaseResult) => {
-        let type: number = JSON.parse(createPurchaseResult.purchaseData).type
+        let purchaseData = JSON.parse(createPurchaseResult.purchaseData) as PurchaseData
+        let type: number = purchaseData.type
         if (type == iap.ProductType.AUTORENEWABLE) {
-          let jwsSubscriptionStatus: string = JSON.parse(createPurchaseResult.purchaseData).jwsSubscriptionStatus;
+          let jwsSubscriptionStatus: string = purchaseData.jwsSubscriptionStatus ?? '';
           let purchaseStr = JWTUtil.decodeJwtObj(jwsSubscriptionStatus);
           let purchaseOrderPayload = JSON.parse(purchaseStr) as PurchaseSubGroupStatusPayload;
+          let purchaseToken: string = purchaseOrderPayload.lastSubscriptionStatus?.purchaseToken ?? '';
           let map: Map<string, Any> = new Map();
           map.set('payment', args)
           map.set('transactionIdentifier',
             purchaseOrderPayload.lastSubscriptionStatus?.lastPurchaseOrder.purchaseOrderId)
+          map.set('localVerificationData', jwsSubscriptionStatus)
+          map.set('serverVerificationData', purchaseToken)
           map.set('transactionState', TransactionState.purchased)
           this.observer?.invokeMethod('updatedTransactions', [map])
         } else if (type == iap.ProductType.CONSUMABLE || type == iap.ProductType.NONCONSUMABLE) {
-          let jwsPurchaseOrder: string = JSON.parse(createPurchaseResult.purchaseData).jwsPurchaseOrder;
+          let jwsPurchaseOrder: string = purchaseData.jwsPurchaseOrder ?? '';
           let purchaseStr = JWTUtil.decodeJwtObj(jwsPurchaseOrder);
           let purchaseOrderPayload = JSON.parse(purchaseStr) as PurchaseOrderPayload;
           let map: Map<string, Any> = new Map();
           map.set('payment', args)
           map.set('transactionIdentifier', purchaseOrderPayload.purchaseOrderId)
+          map.set('localVerificationData', jwsPurchaseOrder)
+          map.set('serverVerificationData', purchaseOrderPayload.purchaseToken)
           map.set('transactionState', TransactionState.purchased)
           this.observer?.invokeMethod('updatedTransactions', [map])
         }
