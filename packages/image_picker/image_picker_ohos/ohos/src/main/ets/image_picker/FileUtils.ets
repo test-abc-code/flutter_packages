@@ -13,7 +13,7 @@ import { systemDateTime } from '@kit.BasicServicesKit';
 const TAG = "FileUtils";
 
 export default class FileUtils {
-  static getPathFromUri(context: common.Context | null, uri: string, defExtension?: string) {
+  static getPathFromUri(context: common.Context | null, uri: string, defExtension?: string): string|null {
     Log.i(TAG, "getPathFromUri : " + uri);
     let inputFile: fs.File;
     try {
@@ -27,7 +27,7 @@ export default class FileUtils {
     }
     const uuid = util.generateRandomUUID();
     if (!context) {
-      return
+      return null;
     }
     {
       const targetDirectoryPath = context.cacheDir + "/" + uuid;
