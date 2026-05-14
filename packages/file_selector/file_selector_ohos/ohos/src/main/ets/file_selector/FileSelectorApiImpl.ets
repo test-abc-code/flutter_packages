@@ -22,7 +22,7 @@ import MessageCodec from '@ohos/flutter_ohos/src/main/ets/plugin/common/MessageC
 import BasicMessageChannel, { Reply } from '@ohos/flutter_ohos/src/main/ets/plugin/common/BasicMessageChannel';
 import { AbilityPluginBinding } from '@ohos/flutter_ohos/src/main/ets/embedding/engine/plugins/ability/AbilityPluginBinding';
 import common from '@ohos.app.ability.common';
-import { photoPickerSelect, documentPickerSelect, filePicker } from './FIleSelectorUtil'
+import { photoPickerSelect, documentPickerSelect, filePicker, pickPhotoViewMimeType } from './FIleSelectorUtil'
 import ArrayList from '@ohos.util.ArrayList';
 import List from '@ohos.util.List';
 
@@ -41,7 +41,30 @@ export class FileSelectorApiImpl {
   }
 
   openFileWithExtensions(initialDirectory: string, allowedTypes: FileTypes, result: Result<FileResponse>): void {
-    Log.d(TAG, 'openFile types:' + allowedTypes.extensions + ' dir:' + initialDirectory)
+    Log.d(TAG, 'openFile mimeTypes:' + allowedTypes.mimeTypes
+      + ' extensions:' + allowedTypes.extensions + ' dir:' + initialDirectory);
+
+    // mimeTypes 为（image/*、video/*、*/*）执行PhotoViewPicker
+    const photoMime: picker.PhotoViewMIMETypes | null = pickPhotoViewMimeType(allowedTypes.mimeTypes);
+    if (photoMime !== null) {
+      this.runPhotoViewPickerForExtensions(photoMime, true, 'uri', (res: picker.PhotoSelectResult) => {
+        if (res == null || res.photoUris == null || res.photoUris.length === 0) {
+          result.error(new Error('User cancelled or PhotoViewPicker returned empty result'));
+          return;
+        }
+        FileSelectorApiImpl.toFileResponse(res.photoUris[0], photoMime, PICTURE)
+          .then((file) => result.success(file))
+          .catch((err: ESObject) => {
+            Log.e(TAG, 'PhotoViewPicker toFileResponse failed: ' + err);
+            result.error(err);
+          });
+      }, (err: ESObject) => {
+        result.error(new Error('Failed to read file, err: ' + err));
+      });
+      return;
+    }
+
+    // 否则执行 DocumentViewPicker（filePicker 内部会同时处理 extensions + mimeTypes 反向映射）
     filePicker(initialDirectory, allowedTypes, 1).then(async (filePickerResult: ESObject) => {
       if (filePickerResult != undefined) {
         let fileUris = await this.getUrisForPaths(filePickerResult);
@@ -62,7 +85,30 @@ export class FileSelectorApiImpl {
   }
 
   openFilesWithExtensions(initialDirectory: string, allowedTypes: FileTypes, result: Result<Array<FileResponse>>): void {
-    Log.d(TAG, 'openFiles types:' + allowedTypes.extensions + ' dir:' + initialDirectory)
+    Log.d(TAG, 'openFiles mimeTypes:' + allowedTypes.mimeTypes
+      + ' extensions:' + allowedTypes.extensions + ' dir:' + initialDirectory);
+
+     // mimeTypes 为（image/*、video/*、*/*）执行PhotoViewPicker
+    const photoMime: picker.PhotoViewMIMETypes | null = pickPhotoViewMimeType(allowedTypes.mimeTypes);
+    if (photoMime !== null) {
+      this.runPhotoViewPickerForExtensions(photoMime, false, 'uris', (res: picker.PhotoSelectResult) => {
+        if (res == null || res.photoUris == null || res.photoUris.length === 0) {
+          result.success([]);
+          return;
+        }
+        FileSelectorApiImpl.toFileListResponse(res.photoUris, photoMime)
+          .then((files) => result.success(files))
+          .catch((err: ESObject) => {
+            Log.e(TAG, 'PhotoViewPicker toFileListResponse failed: ' + err);
+            result.error(err);
+          });
+      }, (err: ESObject) => {
+        result.error(new Error('Failed to read files, err: ' + err));
+      });
+      return;
+    }
+
+    //否则执行 DocumentViewPicker（filePicker 内部会同时处理 extensions + mimeTypes 反向映射）
     filePicker(initialDirectory, allowedTypes).then((filePickerResult: ESObject) => {
       if (filePickerResult != undefined) {
         Log.i(TAG,'documentPickerSelect select files successfully, documentPicker uris: ' + filePickerResult);
@@ -143,6 +189,31 @@ export class FileSelectorApiImpl {
           break;
       }
     }
+  }
+
+  /**
+   * 扩展路径下：当 mime 命中相册类型时，拉起 PhotoViewPicker。
+   * singleSelect 为 true 时 maxSelectNumber=1；为 false 时不设置（沿用 photoPickerSelect 默认多选上限）。
+   */
+  private runPhotoViewPickerForExtensions(
+    photoMime: picker.PhotoViewMIMETypes,
+    singleSelect: boolean,
+    resultLogLabel: string,
+    onPhotoResult: (res: picker.PhotoSelectResult) => void,
+    onPickerFailure: (err: ESObject) => void,
+  ): void {
+    let photoOptions = new picker.PhotoSelectOptions();
+    photoOptions.MIMEType = photoMime;
+    if (singleSelect) {
+      photoOptions.maxSelectNumber = 1;
+    }
+    photoPickerSelect(photoOptions, this.getContext()).then((res: picker.PhotoSelectResult) => {
+      Log.i(TAG, 'PhotoViewPicker.select successfully, ' + resultLogLabel + ': ' + JSON.stringify(res));
+      onPhotoResult(res);
+    }).catch((err: ESObject) => {
+      Log.e(TAG, 'PhotoViewPicker.select failed: ' + err);
+      onPickerFailure(err);
+    });
   }
 
   getContext(): common.UIAbilityContext {
