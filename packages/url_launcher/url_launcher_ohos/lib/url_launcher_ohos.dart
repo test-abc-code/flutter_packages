@@ -73,17 +73,56 @@ class UrlLauncherOhos extends UrlLauncherPlatform {
     required Map<String, String> headers,
     String? webOnlyWindowName,
   }) async {
-    final bool succeeded;
+    final PreferredLaunchMode mode;
     if (useWebView) {
+      mode = PreferredLaunchMode.inAppWebView;
+    } else {
+      mode = PreferredLaunchMode.externalApplication;
+    }
+    return launchUrl(
+        url,
+        LaunchOptions(
+            mode: mode,
+            webViewConfiguration: InAppWebViewConfiguration(
+                enableDomStorage: enableDomStorage,
+                enableJavaScript: enableJavaScript,
+                headers: headers)));
+  }
+
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    final bool inApp;
+    switch (options.mode) {
+      case PreferredLaunchMode.inAppWebView:
+      case PreferredLaunchMode.inAppBrowserView:
+        // The OHOS implementation treats both modes as inAppWebView
+        // since there's no CustomTabs/SFSafariViewController equivalent
+        inApp = true;
+      case PreferredLaunchMode.externalApplication:
+      case PreferredLaunchMode.externalNonBrowserApplication:
+        inApp = false;
+      case PreferredLaunchMode.platformDefault:
+      // Intentionally treat any new values as platformDefault; support for any
+      // new mode requires intentional opt-in, otherwise falling back is the
+      // documented behavior.
+      // ignore: no_default_cases, unreachable_switch_default
+      default:
+        // By default, open web URLs in the application.
+        inApp = url.startsWith('http:') || url.startsWith('https:');
+    }
+
+    final bool succeeded;
+    if (inApp) {
       succeeded = await _hostApi.openUrlInWebView(
           url,
           WebViewOptions(
-              enableJavaScript: enableJavaScript,
-              enableDomStorage: enableDomStorage,
-              headers: headers));
+              enableJavaScript: options.webViewConfiguration.enableJavaScript,
+              enableDomStorage: options.webViewConfiguration.enableDomStorage,
+              headers: options.webViewConfiguration.headers));
     } else {
-      succeeded = await _hostApi.launchUrl(url, headers);
+      succeeded = await _hostApi.launchUrl(url, options.webViewConfiguration.headers);
     }
+
     // TODO(stuartmorgan): Remove this special handling as part of a
     // breaking change to rework failure handling across all platform. The
     // current behavior is backwards compatible with the previous Java error.
@@ -93,6 +132,36 @@ class UrlLauncherOhos extends UrlLauncherPlatform {
           message: 'No Activity found to handle intent { $url }');
     }
     return succeeded;
+  }
+
+  @override
+  Future<bool> supportsMode(PreferredLaunchMode mode) async {
+    switch (mode) {
+      case PreferredLaunchMode.platformDefault:
+      case PreferredLaunchMode.inAppWebView:
+      case PreferredLaunchMode.externalApplication:
+        return true;
+      case PreferredLaunchMode.inAppBrowserView:
+        // OHOS does not have CustomTabs/SFSafariViewController equivalent
+        return false;
+      case PreferredLaunchMode.externalNonBrowserApplication:
+        // Currently treated the same as externalApplication
+        return true;
+      // Default is a desired behavior here since support for new modes is
+      // always opt-in, and the enum lives in a different package, so silently
+      // adding "false" for new values is the correct behavior.
+      // ignore: no_default_cases, unreachable_switch_default
+      default:
+        return false;
+    }
+  }
+
+  @override
+  Future<bool> supportsCloseForMode(PreferredLaunchMode mode) async {
+    // closeWebView is supported for both inAppWebView and inAppBrowserView modes
+    // since OHOS treats them the same way
+    return mode == PreferredLaunchMode.inAppWebView ||
+           mode == PreferredLaunchMode.inAppBrowserView;
   }
 
   // Returns the part of [url] up to the first ':', or an empty string if there

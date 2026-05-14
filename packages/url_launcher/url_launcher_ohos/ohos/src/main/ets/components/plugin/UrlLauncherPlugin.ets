@@ -28,30 +28,50 @@ const TAG = "UrlLauncherPlugin"
 export default class UrlLauncherPlugin implements FlutterPlugin, AbilityAware {
 
   private pluginBinding: FlutterPluginBinding | null = null;
-  private urlLauncherApi: UrlLauncherApi | null = null;
+  private urlLauncher: UrlLauncher | null = null;
 
   getUniqueClassName(): string {
     return "UrlLauncherPlugin"
   }
 
   onAttachedToAbility(binding: AbilityPluginBinding): void {
-    console.debug(TAG, 'onAttachedToAbility ')
-    this.urlLauncherApi = new UrlLauncher(binding.getAbility().context);
-    this.urlLauncherApi.setup(
-      this.pluginBinding?.getBinaryMessenger() ?? null, this.urlLauncherApi);
+    console.debug(TAG, 'onAttachedToAbility')
+    if (this.urlLauncher == null) {
+      console.error(TAG, 'urlLauncher was never set.')
+      return;
+    }
+    // 更新 Ability 上下文
+    this.urlLauncher.setAbilityContext(binding.getAbility().context);
   }
+
   onDetachedFromAbility(): void {
-    this.urlLauncherApi?.setup(null, null);
+    if (this.urlLauncher == null) {
+      console.error(TAG, 'urlLauncher was never set.')
+      return;
+    }
+    // 清除 Ability 上下文
+    this.urlLauncher.setAbilityContext(null);
   }
 
   onAttachedToEngine(binding: FlutterPluginBinding): void {
     console.debug(TAG, 'onAttachedToEngine')
     this.pluginBinding = binding;
+    // 创建 UrlLauncher 实例，此时还没有 Ability 上下文
+    this.urlLauncher = new UrlLauncher(null);
+    this.urlLauncher.setup(binding.getBinaryMessenger(), this.urlLauncher);
   }
 
-
   onDetachedFromEngine(binding: FlutterPluginBinding): void {
-    this.urlLauncherApi?.setup(this.pluginBinding?.getBinaryMessenger() ?? null, null);
+    console.debug(TAG, 'onDetachedFromEngine')
+    if (this.urlLauncher == null) {
+      console.error(TAG, 'urlLauncher was never set.')
+      return;
+    }
+    let messenger = this.pluginBinding?.getBinaryMessenger();
+    if (messenger) {
+      this.urlLauncher.setup(messenger, null);
+    }
+    this.urlLauncher = null;
     this.pluginBinding = null;
   }
 }
